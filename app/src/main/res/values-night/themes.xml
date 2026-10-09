@@ -1,7 +1,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.MiniApp" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+    <!-- Mantiene la estética ejecutiva clara en modo noche para evitar inconsistencias -->
+    <style name="Base.Theme.MiniApp" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/corp_blue</item>
+        <item name="colorPrimaryVariant">@color/corp_navy_deep</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/corp_gold</item>
+        <item name="colorSecondaryVariant">@color/corp_gold_deep</item>
+        <item name="colorOnSecondary">@color/corp_navy_deep</item>
+        <item name="android:statusBarColor">@color/corp_paper</item>
+        <item name="android:navigationBarColor">@color/corp_paper</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

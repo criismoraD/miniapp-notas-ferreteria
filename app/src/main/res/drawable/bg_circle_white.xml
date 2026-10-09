@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Círculo blanco (icono de la cámara) -->
+<!-- Círculo blanco ejecutivo con anillo Azul Corporativo (icono cámara) -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">
     <solid android:color="#FFFFFF" />
+    <stroke android:width="1.5dp" android:color="#1B498A" />
 </shape>

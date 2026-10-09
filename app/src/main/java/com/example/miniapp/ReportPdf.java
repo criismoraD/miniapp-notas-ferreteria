@@ -1,6 +1,5 @@
 package com.example.miniapp;
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -10,24 +9,23 @@ import android.graphics.pdf.PdfDocument;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 /**
- * Genera un PDF de reporte de ventas con la API nativa PdfDocument.
- * Sin librerías externas. Pensado para compartir por WhatsApp o imprimir.
+ * Genera un PDF ejecutivo de reporte de ventas (Azul Corporativo y Dorado)
+ * con tipografía amplia y legible, listo para compartir por WhatsApp o imprimir.
  */
 public final class ReportPdf {
     private static final int PAGE_W = 595;   // ancho A4 en puntos (72dpi)
     private static final int PAGE_H = 842;   // alto A4 en puntos
     private static final int MARGIN = 40;
 
-    private static final int GREEN = Color.rgb(24, 76, 58);
-    private static final int INK = Color.rgb(30, 48, 38);
-    private static final int MUTED = Color.rgb(118, 128, 120);
-    private static final int LINE = Color.rgb(232, 235, 229);
-    private static final int LIME = Color.rgb(216, 240, 120);
+    private static final int CORP_BLUE = Glass.CORP_BLUE;
+    private static final int GOLD = Glass.GOLD;
+    private static final int INK = Glass.INK;
+    private static final int MUTED = Glass.MUTED;
+    private static final int LINE = Glass.LINE;
 
     private ReportPdf() {}
 
@@ -40,40 +38,45 @@ public final class ReportPdf {
     public static void build(List<Sale> sales, double grandTotal, Done cb) {
         try {
             PdfDocument doc = new PdfDocument();
-            Paint title = text(26, INK, true);
-            Paint sub = text(13, MUTED, false);
-            Paint big = text(34, GREEN, true);
-            Paint rowName = text(13, INK, false);
-            Paint rowMeta = text(11, MUTED, false);
-            Paint rowAmt = text(13, INK, true);
+            Paint title = text(28, CORP_BLUE, true);
+            Paint sub = text(15, MUTED, false);
+            Paint big = text(36, CORP_BLUE, true);
+            Paint rowName = text(15, INK, true);
+            Paint rowMeta = text(13, MUTED, false);
+            Paint rowAmt = text(16, CORP_BLUE, true);
             Paint lineP = new Paint();
             lineP.setColor(LINE);
-            lineP.setStrokeWidth(1);
+            lineP.setStrokeWidth(1.2f);
+
+            Paint goldBar = new Paint();
+            goldBar.setColor(GOLD);
+            goldBar.setStrokeWidth(3f);
 
             PdfDocument.PageInfo info = new PdfDocument.PageInfo.Builder(PAGE_W, PAGE_H, 1).create();
             PdfDocument.Page page = doc.startPage(info);
             Canvas c = page.getCanvas();
-            int y = MARGIN + 20;
+            int y = MARGIN + 24;
 
             c.drawText("Manos a la Obra", MARGIN, y, title); y += 26;
-            c.drawText("Reporte de ventas · Chiclayo", MARGIN, y, sub); y += 20;
+            c.drawText("Reporte ejecutivo de ventas · Chiclayo", MARGIN, y, sub); y += 16;
+            c.drawLine(MARGIN, y, PAGE_W - MARGIN, y, goldBar); y += 34;
             c.drawText("Total del período: S/ " + money(grandTotal), MARGIN, y, big); y += 24;
-            c.drawLine(MARGIN, y, PAGE_W - MARGIN, y, lineP); y += 22;
+            c.drawLine(MARGIN, y, PAGE_W - MARGIN, y, lineP); y += 26;
 
             if (sales.isEmpty()) {
                 c.drawText("No hay ventas registradas en este período.", MARGIN, y, sub);
             }
             for (Sale s : sales) {
-                if (y > PAGE_H - MARGIN - 40) break; // una sola página simple
+                if (y > PAGE_H - MARGIN - 44) break;
                 c.drawText(s.name, MARGIN, y, rowName);
                 String meta = UIUtils.dayLabel(s.date()) + " · " + s.time + " · " + s.qty + " prod.";
-                c.drawText(meta, MARGIN, y + 15, rowMeta);
+                c.drawText(meta, MARGIN, y + 18, rowMeta);
                 String amt = "S/ " + money(s.total);
-                c.drawText(amt, PAGE_W - MARGIN - text(13, INK, true).measureText(amt), y, rowAmt);
-                y += 34;
-                c.drawLine(MARGIN, y - 8, PAGE_W - MARGIN, y - 8, lineP);
+                c.drawText(amt, PAGE_W - MARGIN - rowAmt.measureText(amt), y, rowAmt);
+                y += 40;
+                c.drawLine(MARGIN, y - 10, PAGE_W - MARGIN, y - 10, lineP);
             }
-            c.drawText("Generado por Manos a la Obra", MARGIN, PAGE_H - MARGIN, sub);
+            c.drawText("Generado por Manos a la Obra · Gestión Ejecutiva", MARGIN, PAGE_H - MARGIN, sub);
             doc.finishPage(page);
 
             File out = new File(App.get().getCacheDir(), "reporte_ventas.pdf");
@@ -92,8 +95,7 @@ public final class ReportPdf {
         p.setColor(color);
         p.setTextSize(size);
         p.setAntiAlias(true);
-        p.setTypeface(Typeface.create(bold ? "sans-serif" : "sans-serif",
-                bold ? Typeface.BOLD : Typeface.NORMAL));
+        p.setTypeface(Typeface.create("sans-serif", bold ? Typeface.BOLD : Typeface.NORMAL));
         return p;
     }
 

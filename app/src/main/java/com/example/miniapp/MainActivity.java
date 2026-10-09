@@ -52,7 +52,10 @@ import java.util.Locale;
 import java.util.Map;
 
 public class MainActivity extends AppCompatActivity {
-    private final int GREEN=Color.rgb(24,76,58), INK=Color.rgb(30,48,38), MUTED=Color.rgb(118,128,120), PAPER=Color.rgb(246,247,244), LINE=Color.rgb(232,235,229), LIME=Color.rgb(216,240,120), WHITE=Color.WHITE;
+    private final int CORP_BLUE=Glass.CORP_BLUE, ROYAL_BLUE=Glass.ROYAL_BLUE, GREEN=Glass.CORP_BLUE,
+            INK=Glass.INK, MUTED=Glass.MUTED, PAPER=Glass.PAPER, LINE=Glass.LINE,
+            GOLD=Glass.GOLD, GOLD_BRIGHT=Glass.GOLD_BRIGHT, GOLD_DEEP=Glass.GOLD_DEEP,
+            GOLD_SOFT=Glass.GOLD_SOFT, BLUE_SOFT=Glass.BLUE_SOFT, LIME=Glass.GOLD_BRIGHT, WHITE=Color.WHITE;
     private LinearLayout root, body, bottomNav, cartPanel, homeXml;
     private String current="Inicio", activeCategory="Todos", searchText="";
     private EditText searchField;
@@ -161,16 +164,19 @@ public class MainActivity extends AppCompatActivity {
 
         updateCart();
 
-        // Primer render de la pantalla de Inicio.
+        // Primer render de la pantalla de Inicio con animaciones escalonadas.
         refreshHomeKpis();
-        Glass.animateIn(findViewById(R.id.kpi_card),120);
+        View livePill=findViewById(R.id.kpi_live_pill);
+        if(livePill!=null)Glass.shimmerPulse(livePill,1800);
+        Glass.animateIn(findViewById(R.id.kpi_card),90);
         Glass.animateInStaggered(voiceCardV,2);
         Glass.animateInStaggered(noteCardV,3);
+        if(openInv!=null)Glass.animateInStaggered(openInv,4);
+        if(openSales!=null)Glass.animateInStaggered(openSales,5);
     }
 
     /**
-     * Rellena la tarjeta de KPIs del XML con DATOS REALES.
-     * (Antes tenía "S/ 286.50", "12", "24" y "S/ 45" escritos a mano.)
+     * Rellena la tarjeta de KPIs del XML con DATOS REALES y animación de actualización.
      */
     private void refreshHomeKpis(){
         TextView total=findViewById(R.id.kpi_total);
@@ -184,8 +190,47 @@ public class MainActivity extends AppCompatActivity {
         int nProd=0;for(Product p:products)nProd+=p.stock;
         stock.setText(String.valueOf(nProd));
         week.setText("S/ "+money(salesWeekTotal()));
+        Glass.animateTextPop(total);
     }
-    private void show(String page){if(page.equals("Debug IA")&&!debugUnlocked)page="Inicio";current=page;String[] tabs={"Inicio","Inventario","Ventas","Debug IA"};for(int i=0;i<bottomNav.getChildCount()&&i<tabs.length;i++){LinearLayout item=(LinearLayout)bottomNav.getChildAt(i);boolean active=page.equals(tabs[i]);int color=active?GREEN:MUTED;for(int j=0;j<item.getChildCount();j++)((TextView)item.getChildAt(j)).setTextColor(color);item.setBackground(active?Glass.glassCard(this,Color.rgb(226,238,220),dp(16),0.95f):null);item.animate().scaleX(active?1.04f:1f).scaleY(active?1.04f:1f).setDuration(220).start();}searchField=null;if(page.equals("Inicio")){homeXml.setVisibility(View.VISIBLE);body.setVisibility(View.GONE);refreshHomeKpis();updateCart();Glass.screenEnter(homeXml);return;}homeXml.setVisibility(View.GONE);body.setVisibility(View.VISIBLE);body.removeAllViews();if(page.equals("Inventario"))inventoryPage();else if(page.equals("Debug IA")||page.equals("Ajustes"))morePage();else salesPage();Glass.screenEnter(body);updateCart();}
+    private void show(String page){
+        if(page.equals("Más")||page.equals("Ajustes"))page="Debug IA";
+        if(page.equals("Debug IA")&&!debugUnlocked)page="Inicio";
+        current=page;
+        String[] tabs={"Inicio","Inventario","Ventas","Debug IA"};
+        for(int i=0;i<bottomNav.getChildCount()&&i<tabs.length;i++){
+            LinearLayout item=(LinearLayout)bottomNav.getChildAt(i);
+            boolean active=page.equals(tabs[i]);
+            int color=active?CORP_BLUE:MUTED;
+            for(int j=0;j<item.getChildCount();j++){
+                TextView tv=(TextView)item.getChildAt(j);
+                tv.setTextColor(color);
+            }
+            item.setBackground(active?Glass.glassGold(this,18):null);
+            item.animate()
+                    .scaleX(active?1.05f:1f)
+                    .scaleY(active?1.05f:1f)
+                    .translationY(active?-dp(2):0f)
+                    .setDuration(240)
+                    .start();
+        }
+        searchField=null;
+        if(page.equals("Inicio")){
+            homeXml.setVisibility(View.VISIBLE);
+            body.setVisibility(View.GONE);
+            refreshHomeKpis();
+            updateCart();
+            Glass.screenEnter(homeXml);
+            return;
+        }
+        homeXml.setVisibility(View.GONE);
+        body.setVisibility(View.VISIBLE);
+        body.removeAllViews();
+        if(page.equals("Inventario"))inventoryPage();
+        else if(page.equals("Debug IA"))morePage();
+        else salesPage();
+        Glass.screenEnter(body);
+        updateCart();
+    }
     private void header(){headerTo(body);}
 
     /* ---------------- Módulo de debug oculto (gesto secreto) ---------------- */
@@ -203,9 +248,9 @@ public class MainActivity extends AppCompatActivity {
         View navMore=findViewById(R.id.nav_more);
         if(navMore!=null)navMore.setVisibility(debugUnlocked?View.VISIBLE:View.GONE);
 
-        // El logo solo es visible mientras el debug está bloqueado: es la puerta secreta.
+        // El logo mantiene presencia corporativa; cambia ligeramente de opacidad al desbloquear.
         View hdrLogo=findViewById(R.id.hdr_logo);
-        if(hdrLogo!=null)hdrLogo.setAlpha(debugUnlocked?0.35f:1f);
+        if(hdrLogo!=null)hdrLogo.setAlpha(debugUnlocked?0.75f:1f);
     }
 
     /** Cuenta los toques seguidos en el logo; a los 7 desbloquea el debug. */
@@ -236,13 +281,46 @@ public class MainActivity extends AppCompatActivity {
         // Aviso discreto a partir de la mitad del gesto.
         if(debugTapCount>=4)toast("Faltan "+faltan+" toques…");
     }
-    /** Encabezado compartido; {@code host} es el contenedor donde se dibuja. */
-    private void headerTo(LinearLayout host){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);TextView mark=label("⌁",25,LIME,true);mark.setGravity(Gravity.CENTER);mark.setBackground(Glass.circle(this,GREEN,15));mark.setOnClickListener(v->onLogoTapped());row.addView(mark,new LinearLayout.LayoutParams(dp(43),dp(43)));LinearLayout names=new LinearLayout(this);names.setOrientation(LinearLayout.VERTICAL);names.setPadding(dp(10),0,0,0);names.addView(label("Manos a la Obra",17,INK,true));names.addView(label("Tu ferretería · Chiclayo",13,MUTED,false));row.addView(names,new LinearLayout.LayoutParams(0,-2,1));TextView avatar=label("👨🏽‍🔧",23,INK,false);avatar.setGravity(Gravity.CENTER);avatar.setBackground(Glass.circle(this,Color.rgb(244,223,189),25));row.addView(avatar,new LinearLayout.LayoutParams(dp(43),dp(43)));TextView gear=label("🧪",20,WHITE,true);gear.setGravity(Gravity.CENTER);gear.setBackground(Glass.circle(this,Color.rgb(210,120,60),25));LinearLayout.LayoutParams gearLp=new LinearLayout.LayoutParams(dp(43),dp(43));gearLp.leftMargin=dp(8);row.addView(gear,gearLp);gear.setVisibility(debugUnlocked?View.VISIBLE:View.GONE);gear.setOnClickListener(v->{Glass.pressBounce(gear);AiLog.show(this);});avatar.setOnClickListener(v->{Glass.pressBounce(avatar);openVoicePicker();});host.addView(row,params(-1,dp(52),0,0,0,dp(18)));}
+    /** Encabezado corporativo unificado; idéntico al de Inicio en todas las pantallas. */
+    private void headerTo(LinearLayout host){
+        LinearLayout row=new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView mark=label("⌁",26,GOLD_BRIGHT,true);
+        mark.setGravity(Gravity.CENTER);
+        mark.setBackground(Glass.roundedBadge(this,CORP_BLUE,GOLD,16));
+        mark.setElevation(dp(4));
+        mark.setAlpha(debugUnlocked?0.75f:1f);
+        mark.setOnClickListener(v->onLogoTapped());
+        row.addView(mark,new LinearLayout.LayoutParams(dp(48),dp(48)));
+
+        LinearLayout names=new LinearLayout(this);
+        names.setOrientation(LinearLayout.VERTICAL);
+        names.setPadding(dp(12),0,0,0);
+        names.addView(label("Manos a la Obra",20,INK,true));
+        names.addView(label("Tu ferretería · Chiclayo",15,MUTED,true));
+        row.addView(names,new LinearLayout.LayoutParams(0,-2,1));
+
+        TextView avatar=label("👨🏽‍🔧",24,INK,false);
+        avatar.setGravity(Gravity.CENTER);
+        avatar.setBackground(Glass.circleWithBorder(this,GOLD_SOFT,GOLD,26));
+        avatar.setElevation(dp(3));
+        row.addView(avatar,new LinearLayout.LayoutParams(dp(48),dp(48)));
+
+        TextView gear=label("🧪",22,INK,true);
+        gear.setGravity(Gravity.CENTER);
+        gear.setBackground(Glass.circleWithBorder(this,GOLD_BRIGHT,CORP_BLUE,26));
+        gear.setElevation(dp(3));
+        LinearLayout.LayoutParams gearLp=new LinearLayout.LayoutParams(dp(48),dp(48));
+        gearLp.leftMargin=dp(8);
+        row.addView(gear,gearLp);
+        gear.setVisibility(debugUnlocked?View.VISIBLE:View.GONE);
+        gear.setOnClickListener(v->{Glass.pressBounce(gear);AiLog.show(this);});
+        avatar.setOnClickListener(v->{Glass.pressBounce(avatar);openVoicePicker();});
+        host.addView(row,params(-1,dp(58),0,0,0,dp(16)));
+    }
     private void summaryCard(){summaryCard(body);}
     /**
-     * Tarjeta principal de KPIs. Usa DATOS REALES de ventas (antes tenía
-     * "S/ 286.50", "12" y "24" escritos a mano, lo que no coincidía con la
-     * pestaña Ventas).
+     * Tarjeta principal de KPIs ejecutiva (Azul Corporativo + Dorado).
      */
     private void summaryCard(LinearLayout host){
         double hoy=salesDayTotal(new java.util.Date());
@@ -253,50 +331,235 @@ public class MainActivity extends AppCompatActivity {
 
         LinearLayout card=new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(dp(19),dp(18),dp(19),dp(16));
-        card.setBackground(Glass.glassDark(this,24));
-        card.setElevation(dp(8));
+        card.setPadding(dp(22),dp(20),dp(22),dp(20));
+        card.setBackground(Glass.glassDark(this,26));
+        card.setElevation(dp(10));
         card.setClipToOutline(true);
 
         LinearLayout row=new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.addView(label("Ventas de hoy",14,Color.rgb(211,226,216),false),new LinearLayout.LayoutParams(0,-2,1));
-        TextView live=label("●  Al día",12,LIME,true);
-        live.setPadding(dp(10),dp(7),dp(10),dp(7));
-        live.setBackground(round(Color.rgb(54,105,77),dp(18)));
+        row.addView(label("Ventas de hoy",17,Color.rgb(220,232,248),true),new LinearLayout.LayoutParams(0,-2,1));
+        TextView live=label("●  Al día",15,GOLD_BRIGHT,true);
+        live.setPadding(dp(14),dp(7),dp(14),dp(7));
+        live.setBackground(Glass.roundedBadge(this,ROYAL_BLUE,GOLD_BRIGHT,20));
         row.addView(live);
         card.addView(row);
 
-        // Cifra real del día (coincide con la pestaña Ventas).
-        card.addView(label("S/ "+money(hoy),34,WHITE,true),params(-1,-2,0,dp(9),0,dp(15)));
+        card.addView(label("S/ "+money(hoy),38,WHITE,true),params(-1,-2,0,dp(10),0,dp(16)));
 
         View line=new View(this);
-        line.setBackgroundColor(Color.rgb(69,111,87));
-        card.addView(line,new LinearLayout.LayoutParams(-1,dp(1)));
+        line.setBackgroundColor(Color.rgb(59,100,160));
+        card.addView(line,new LinearLayout.LayoutParams(-1,dp(2)));
 
         LinearLayout stats=new LinearLayout(this);
         String[][] values={
                 {"Ventas",String.valueOf(nVentas)},
                 {"Stock",String.valueOf(nProductos)},
                 {"Semana","S/ "+money(porCobrar)}};
-        for(String[] val:values){
+        for(int i=0;i<values.length;i++){
+            String[] val=values[i];
             LinearLayout col=new LinearLayout(this);
             col.setOrientation(LinearLayout.VERTICAL);
-            col.addView(label(val[0],13,Color.rgb(200,215,205),false));
-            col.addView(label(val[1],16,WHITE,true),params(-1,-2,0,dp(3),0,0));
+            col.addView(label(val[0],15,Color.rgb(198,217,245),true));
+            col.addView(label(val[1],20,i==2?GOLD_BRIGHT:WHITE,true),params(-1,-2,0,dp(4),0,0));
             stats.addView(col,new LinearLayout.LayoutParams(0,-2,1));
         }
-        stats.setPadding(0,dp(12),0,0);
+        stats.setPadding(0,dp(14),0,0);
         card.addView(stats);
-        host.addView(card,params(-1,-2,0,0,0,dp(4)));
+        host.addView(card,params(-1,-2,0,0,0,dp(6)));
         Glass.animateInStaggered(card,2);
     }
     private void voiceCard(){voiceCard(body);}
-    private void voiceCard(LinearLayout host){LinearLayout card=new LinearLayout(this);card.setGravity(Gravity.CENTER_VERTICAL);card.setPadding(dp(14),dp(12),dp(15),dp(12));card.setBackground(Glass.glassCard(this,Color.rgb(233,240,223),21,0.9f));card.setElevation(dp(4));card.setClipToOutline(true);TextView mic=label("🎙",23,WHITE,true);mic.setGravity(Gravity.CENTER);mic.setBackground(Glass.circle(this,GREEN,16));card.addView(mic,new LinearLayout.LayoutParams(dp(50),dp(50)));LinearLayout copy=new LinearLayout(this);copy.setOrientation(LinearLayout.VERTICAL);copy.setPadding(dp(12),0,0,0);copy.addView(label("Registra hablando",16,INK,true));copy.addView(label("“Vendí dos martillos y un clavo”",14,MUTED,false),params(-1,-2,0,dp(3),0,0));card.addView(copy,new LinearLayout.LayoutParams(0,-2,1));card.addView(label("›",27,GREEN,true));card.setOnClickListener(v->{Glass.pressBounce(card);openVoice();});host.addView(card,params(-1,-2,0,dp(18),0,dp(4)));Glass.animateInStaggered(card,3);}
-    private View shortcut(String emoji,String title,String target){LinearLayout card=new LinearLayout(this);card.setOrientation(LinearLayout.VERTICAL);card.setGravity(Gravity.CENTER_VERTICAL);card.setPadding(dp(15),dp(12),dp(15),dp(12));card.setBackground(Glass.glassCard(this,Color.WHITE,19,0.85f));card.setElevation(dp(3));card.addView(label(emoji,22,INK,false));card.addView(label(title,16,INK,true),params(-1,-2,0,dp(7),0,0));card.setOnClickListener(v->{Glass.pressBounce(card);show(target);});return card;}
-    private void inventoryPage(){header();title("Inventario","Todo lo que tienes en tu tienda");LinearLayout addRow=new LinearLayout(this);addRow.setOrientation(LinearLayout.HORIZONTAL);TextView addBtn=label("➕  Añadir producto",16,WHITE,true);addBtn.setGravity(Gravity.CENTER);addBtn.setPadding(dp(10),dp(12),dp(10),dp(12));addBtn.setBackground(round(GREEN,dp(15)));addRow.addView(addBtn,new LinearLayout.LayoutParams(0,dp(50),1));TextView aiBtn=label("✨  Con foto e IA",16,GREEN,true);aiBtn.setGravity(Gravity.CENTER);aiBtn.setPadding(dp(10),dp(12),dp(10),dp(12));aiBtn.setBackground(round(Color.rgb(233,240,223),dp(15)));LinearLayout.LayoutParams aiLp=new LinearLayout.LayoutParams(0,dp(50),1);aiLp.leftMargin=dp(8);addRow.addView(aiBtn,aiLp);body.addView(addRow,params(-1,-2,0,dp(14),0,dp(4)));addBtn.setOnClickListener(v->openProductForm(null));aiBtn.setOnClickListener(v->openAddProduct());searchField=new EditText(this);searchField.setSingleLine(true);searchField.setTextSize(16);searchField.setHint("⌕  Busca un producto…");searchField.setHintTextColor(MUTED);searchField.setPadding(dp(14),0,dp(14),0);searchField.setBackground(Glass.glassCard(this,Color.WHITE,15,0.92f));body.addView(searchField,params(-1,dp(52),0,dp(16),0,dp(12)));searchField.addTextChangedListener(new android.text.TextWatcher(){public void beforeTextChanged(CharSequence s,int st,int c,int a){}public void onTextChanged(CharSequence s,int st,int before,int count){searchText=s.toString();renderInventoryList();}public void afterTextChanged(android.text.Editable e){}});LinearLayout filters=new LinearLayout(this);filters.setOrientation(LinearLayout.HORIZONTAL);ScrollView horizontal=new ScrollView(this);horizontal.setHorizontalScrollBarEnabled(false);horizontal.addView(filters);body.addView(horizontal,new LinearLayout.LayoutParams(-1,dp(48)));String[] cats={"Todos","Herramientas","Eléctricos","Fijaciones","Pinturas","Plomería"};for(String c:cats){TextView chip=label(c,14,c.equals(activeCategory)?WHITE:MUTED,true);chip.setGravity(Gravity.CENTER);chip.setPadding(dp(14),0,dp(14),0);chip.setBackground(round(c.equals(activeCategory)?GREEN:WHITE,dp(22)));LinearLayout.LayoutParams cp=params(-2,dp(39),0,0,dp(8),0);filters.addView(chip,cp);chip.setOnClickListener(v->{activeCategory=c;body.removeAllViews();inventoryPage();});}LinearLayout list=new LinearLayout(this);list.setOrientation(LinearLayout.VERTICAL);list.setTag("inventory-list");body.addView(list);renderInventoryList();}
-    private void renderInventoryList(){View found=body.findViewWithTag("inventory-list");if(found==null)return;LinearLayout list=(LinearLayout)found;list.removeAllViews();for(Product p:products){if(!activeCategory.equals("Todos")&&!p.category.equals(activeCategory))continue;if(!p.name.toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT)))continue;list.addView(productRow(p,false));}if(list.getChildCount()==0)list.addView(label("No encontramos ese producto",16,MUTED,false),params(-1,dp(80),0,0,0,0));}
-    private View productRow(Product p,boolean compact){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(10),dp(10),dp(12),dp(10));row.setBackground(Glass.glassCard(this,Color.WHITE,18,0.9f));ImageView image=new ImageView(this);Bitmap disp=p.displayBitmap();if(disp!=null)image.setImageBitmap(disp);else image.setImageResource(p.image);image.setScaleType(ImageView.ScaleType.CENTER_CROP);image.setBackground(round(PAPER,dp(14)));image.setClipToOutline(true);row.addView(image,new LinearLayout.LayoutParams(dp(compact?74:86),dp(compact?74:86)));LinearLayout info=new LinearLayout(this);info.setOrientation(LinearLayout.VERTICAL);info.setPadding(dp(12),0,dp(5),0);info.addView(label(p.name,16,INK,true));if(p.desc!=null&&!p.desc.trim().isEmpty()){TextView dv=label(p.desc,12,MUTED,false);dv.setMaxLines(2);info.addView(dv,params(-1,-2,0,dp(2),0,0));}info.addView(label(p.category+" · "+p.stock+" disponibles",13,p.stock<=3?Color.rgb(199,111,64):MUTED,false),params(-1,-2,0,dp(4),0,0));info.addView(label("S/ "+money(p.price),17,GREEN,true),params(-1,-2,0,dp(5),0,0));row.addView(info,new LinearLayout.LayoutParams(0,-2,1));TextView add=label("+",26,WHITE,true);add.setGravity(Gravity.CENTER);add.setBackground(Glass.circle(this,GREEN,13));row.addView(add,new LinearLayout.LayoutParams(dp(42),dp(42)));add.setOnClickListener(v->{Glass.pressBounce(add);add(p);});row.setOnClickListener(v->openProductForm(p));LinearLayout.LayoutParams rp=params(-1,-2,0,dp(5),0,dp(7));row.setElevation(dp(2));Glass.animateInStaggered(row,0);return row;}
+    private void voiceCard(LinearLayout host){
+        LinearLayout card=new LinearLayout(this);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(16),dp(16),dp(16),dp(16));
+        card.setBackground(Glass.glassGold(this,24));
+        card.setElevation(dp(5));
+        card.setClipToOutline(true);
+        TextView mic=label("🎙",25,GOLD_BRIGHT,true);
+        mic.setGravity(Gravity.CENTER);
+        mic.setBackground(Glass.circleWithBorder(this,CORP_BLUE,GOLD,28));
+        card.addView(mic,new LinearLayout.LayoutParams(dp(56),dp(56)));
+        LinearLayout copy=new LinearLayout(this);
+        copy.setOrientation(LinearLayout.VERTICAL);
+        copy.setPadding(dp(14),0,dp(8),0);
+        copy.addView(label("Registra hablando",19,INK,true));
+        copy.addView(label("“Vendí dos martillos y un clavo”",16,MUTED,false),params(-1,-2,0,dp(4),0,0));
+        card.addView(copy,new LinearLayout.LayoutParams(0,-2,1));
+        card.addView(label("›",32,GOLD_DEEP,true));
+        card.setOnClickListener(v->{Glass.pressBounce(card);openVoice();});
+        host.addView(card,params(-1,-2,0,dp(18),0,dp(6)));
+        Glass.animateInStaggered(card,3);
+    }
+    private View shortcut(String emoji,String title,String target){
+        LinearLayout card=new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(18),dp(16),dp(18),dp(16));
+        card.setBackground(Glass.glassCard(this,Color.WHITE,22,0.96f));
+        card.setElevation(dp(4));
+        card.addView(label(emoji,26,INK,false));
+        card.addView(label(title,18,INK,true),params(-1,-2,0,dp(8),0,0));
+        card.setOnClickListener(v->{Glass.pressBounce(card);show(target);});
+        return card;
+    }
+    private void inventoryPage(){
+        header();
+        title("Inventario","Todo lo que tienes en tu tienda");
+
+        LinearLayout addRow=new LinearLayout(this);
+        addRow.setOrientation(LinearLayout.HORIZONTAL);
+
+        TextView addBtn=label("➕  Añadir producto",17,WHITE,true);
+        addBtn.setGravity(Gravity.CENTER);
+        addBtn.setPadding(dp(12),dp(14),dp(12),dp(14));
+        addBtn.setBackground(Glass.corpBlueButton(this,18));
+        addBtn.setElevation(dp(4));
+        addRow.addView(addBtn,new LinearLayout.LayoutParams(0,dp(56),1));
+
+        TextView aiBtn=label("✨  Con foto e IA",17,INK,true);
+        aiBtn.setGravity(Gravity.CENTER);
+        aiBtn.setPadding(dp(12),dp(14),dp(12),dp(14));
+        aiBtn.setBackground(Glass.goldButton(this,18));
+        aiBtn.setElevation(dp(4));
+        LinearLayout.LayoutParams aiLp=new LinearLayout.LayoutParams(0,dp(56),1);
+        aiLp.leftMargin=dp(10);
+        addRow.addView(aiBtn,aiLp);
+
+        body.addView(addRow,params(-1,-2,0,dp(14),0,dp(6)));
+        Glass.animateInStaggered(addRow,1);
+        addBtn.setOnClickListener(v->{Glass.pressBounce(addBtn);openProductForm(null);});
+        aiBtn.setOnClickListener(v->{Glass.pressBounce(aiBtn);openAddProduct();});
+
+        searchField=new EditText(this);
+        searchField.setSingleLine(true);
+        searchField.setTextSize(17);
+        searchField.setTextColor(INK);
+        searchField.setHint("⌕  Busca un producto…");
+        searchField.setHintTextColor(MUTED);
+        if(searchText!=null&&!searchText.isEmpty())searchField.setText(searchText);
+        searchField.setPadding(dp(18),0,dp(18),0);
+        searchField.setBackground(Glass.glassCard(this,Color.WHITE,18,0.98f));
+        searchField.setElevation(dp(3));
+        body.addView(searchField,params(-1,dp(56),0,dp(14),0,dp(14)));
+        Glass.animateInStaggered(searchField,2);
+        searchField.addTextChangedListener(new android.text.TextWatcher(){
+            public void beforeTextChanged(CharSequence s,int st,int c,int a){}
+            public void onTextChanged(CharSequence s,int st,int before,int count){
+                searchText=s.toString();
+                renderInventoryList();
+            }
+            public void afterTextChanged(android.text.Editable e){}
+        });
+
+        final LinearLayout filters=new LinearLayout(this);
+        filters.setOrientation(LinearLayout.HORIZONTAL);
+        filters.setGravity(Gravity.CENTER_VERTICAL);
+        android.widget.HorizontalScrollView horizontal=new android.widget.HorizontalScrollView(this);
+        horizontal.setHorizontalScrollBarEnabled(false);
+        horizontal.setClipToPadding(false);
+        horizontal.addView(filters);
+        body.addView(horizontal,params(-1,dp(52),0,0,0,dp(10)));
+        Glass.animateInStaggered(horizontal,3);
+
+        final String[] cats={"Todos","Herramientas","Eléctricos","Fijaciones","Pinturas","Plomería"};
+        final Runnable refreshChips=new Runnable(){
+            @Override public void run(){
+                filters.removeAllViews();
+                for(final String c:cats){
+                    boolean isSel=c.equals(activeCategory);
+                    final TextView chip=label(c,16,isSel?WHITE:INK,true);
+                    chip.setGravity(Gravity.CENTER);
+                    chip.setPadding(dp(18),0,dp(18),0);
+                    chip.setBackground(isSel
+                            ? Glass.corpBlueButton(MainActivity.this,24)
+                            : Glass.glassCard(MainActivity.this,Color.WHITE,24,0.96f));
+                    chip.setElevation(dp(isSel?4:1));
+                    LinearLayout.LayoutParams cp=params(-2,dp(44),0,dp(2),dp(9),dp(2));
+                    filters.addView(chip,cp);
+                    chip.setOnClickListener(v->{
+                        activeCategory=c;
+                        this.run();
+                        Glass.chipSelect(chip);
+                        renderInventoryList();
+                    });
+                }
+            }
+        };
+        refreshChips.run();
+
+        LinearLayout list=new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setTag("inventory-list");
+        body.addView(list);
+        renderInventoryList();
+    }
+    private void renderInventoryList(){
+        View found=body.findViewWithTag("inventory-list");
+        if(found==null)return;
+        LinearLayout list=(LinearLayout)found;
+        list.removeAllViews();
+        int idx=0;
+        for(Product p:products){
+            if(!activeCategory.equals("Todos")&&!p.category.equals(activeCategory))continue;
+            if(!p.name.toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT)))continue;
+            list.addView(productRow(p,false,idx++));
+        }
+        if(list.getChildCount()==0){
+            TextView empty=label("No encontramos ese producto en esta categoría",17,MUTED,true);
+            empty.setGravity(Gravity.CENTER);
+            empty.setPadding(dp(18),dp(28),dp(18),dp(28));
+            empty.setBackground(Glass.glassCard(this,Color.WHITE,20,0.92f));
+            list.addView(empty,params(-1,-2,0,dp(10),0,dp(10)));
+        }
+    }
+    private View productRow(Product p,boolean compact){return productRow(p,compact,0);}
+    private View productRow(Product p,boolean compact,int index){
+        LinearLayout row=new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(14),dp(14),dp(14),dp(14));
+        row.setBackground(Glass.glassCard(this,Color.WHITE,22,0.96f));
+
+        ImageView image=new ImageView(this);
+        Bitmap disp=p.displayBitmap();
+        if(disp!=null)image.setImageBitmap(disp);else image.setImageResource(p.image);
+        image.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        image.setBackground(Glass.roundedBadge(this,PAPER,LINE,16));
+        image.setClipToOutline(true);
+        int imgSz=dp(compact?80:92);
+        row.addView(image,new LinearLayout.LayoutParams(imgSz,imgSz));
+
+        LinearLayout info=new LinearLayout(this);
+        info.setOrientation(LinearLayout.VERTICAL);
+        info.setPadding(dp(14),0,dp(10),0);
+        info.addView(label(p.name,18,INK,true));
+        if(p.desc!=null&&!p.desc.trim().isEmpty()){
+            TextView dv=label(p.desc,15,MUTED,false);
+            dv.setMaxLines(2);
+            info.addView(dv,params(-1,-2,0,dp(3),0,0));
+        }
+        boolean lowStock=p.stock<=3;
+        TextView stockTv=label(p.category+" · "+(lowStock?"⚠️ ":"")+p.stock+" disp.",
+                15,lowStock?GOLD_DEEP:MUTED,true);
+        info.addView(stockTv,params(-1,-2,0,dp(5),0,0));
+        info.addView(label("S/ "+money(p.price),20,CORP_BLUE,true),params(-1,-2,0,dp(6),0,0));
+        row.addView(info,new LinearLayout.LayoutParams(0,-2,1));
+
+        TextView add=label("+",28,INK,true);
+        add.setGravity(Gravity.CENTER);
+        add.setBackground(Glass.goldButton(this,16));
+        add.setElevation(dp(3));
+        row.addView(add,new LinearLayout.LayoutParams(dp(48),dp(48)));
+        add.setOnClickListener(v->{Glass.pressBounce(add);add(p);});
+        row.setOnClickListener(v->{Glass.pressBounce(row);openProductForm(p);});
+
+        LinearLayout.LayoutParams rp=params(-1,-2,0,dp(6),0,dp(8));
+        row.setLayoutParams(rp);
+        row.setElevation(dp(3));
+        Glass.animateInStaggered(row,index);
+        return row;
+    }
     private void salesPage(){
         header();
         java.util.Date ref = selectedDay==null ? new java.util.Date() : parseDayKey(selectedDay);
@@ -310,14 +573,14 @@ public class MainActivity extends AppCompatActivity {
 
         LinearLayout balance=new LinearLayout(this);
         balance.setOrientation(LinearLayout.VERTICAL);
-        balance.setPadding(dp(20),dp(17),dp(20),dp(17));
-        balance.setBackground(Glass.glassCard(this,Color.WHITE,21,0.92f));
-        balance.setElevation(dp(5));
+        balance.setPadding(dp(22),dp(20),dp(22),dp(20));
+        balance.setBackground(Glass.glassDark(this,26));
+        balance.setElevation(dp(9));
         balance.setClipToOutline(true);
-        balance.addView(label(isToday?"Ingresos de hoy":"Ingresos de ese día",14,MUTED,false));
-        balance.addView(label("S/ "+money(total),31,INK,true),params(-1,-2,0,dp(5),0,dp(3)));
-        balance.addView(label("●  "+n+" venta"+(n==1?"":"s")+"   ·   Semana S/ "+money(salesWeekTotal()),14,Color.rgb(83,129,92),true));
-        body.addView(balance,params(-1,-2,0,dp(17),0,dp(12)));
+        balance.addView(label(isToday?"Ingresos de hoy":"Ingresos del día seleccionado",17,Color.rgb(220,232,248),true));
+        balance.addView(label("S/ "+money(total),36,WHITE,true),params(-1,-2,0,dp(8),0,dp(8)));
+        balance.addView(label("●  "+n+" venta"+(n==1?"":"s")+"   ·   Semana S/ "+money(salesWeekTotal()),16,GOLD_BRIGHT,true));
+        body.addView(balance,params(-1,-2,0,dp(16),0,dp(14)));
         Glass.animateInStaggered(balance,1);
 
         section("Elige un día",null);
@@ -329,15 +592,15 @@ public class MainActivity extends AppCompatActivity {
         int shown=0;
         for(Sale s:sales){
             if(!sameDay(s.when,ref))continue;
-            body.addView(saleRow(s));
+            body.addView(saleRow(s,shown));
             shown++;
         }
         if(shown==0){
-            TextView empty=label("Sin ventas registradas ese día.",14,MUTED,false);
+            TextView empty=label("Sin ventas registradas en este día.",17,MUTED,true);
             empty.setGravity(Gravity.CENTER);
-            empty.setPadding(dp(14),dp(22),dp(14),dp(22));
-            empty.setBackground(Glass.glassCard(this,Color.WHITE,18,0.8f));
-            body.addView(empty,params(-1,-2,0,0,0,dp(8)));
+            empty.setPadding(dp(18),dp(26),dp(18),dp(26));
+            empty.setBackground(Glass.glassCard(this,Color.WHITE,20,0.92f));
+            body.addView(empty,params(-1,-2,0,0,0,dp(10)));
         }
     }
 
@@ -350,7 +613,31 @@ public class MainActivity extends AppCompatActivity {
         long from=c.getTimeInMillis();
         return when>=from && when<from+86400000L;
     }
-    private View saleRow(Sale s){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(14),dp(14),dp(14),dp(14));row.setBackground(Glass.glassCard(this,Color.WHITE,17,0.9f));row.setElevation(dp(2));TextView icon=label("🧾",22,INK,false);icon.setGravity(Gravity.CENTER);icon.setBackground(Glass.circle(this,Color.rgb(237,242,230),14));row.addView(icon,new LinearLayout.LayoutParams(dp(46),dp(46)));LinearLayout txt=new LinearLayout(this);txt.setOrientation(LinearLayout.VERTICAL);txt.setPadding(dp(11),0,0,0);txt.addView(label(s.name,15,INK,true));txt.addView(label(s.time+" · "+s.qty+" producto"+(s.qty==1?"":"s"),13,MUTED,false),params(-1,-2,0,dp(4),0,0));row.addView(txt,new LinearLayout.LayoutParams(0,-2,1));row.addView(label("S/ "+money(s.total),16,INK,true));return row;}
+    private View saleRow(Sale s){return saleRow(s,0);}
+    private View saleRow(Sale s,int index){
+        LinearLayout row=new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(dp(16),dp(16),dp(16),dp(16));
+        row.setBackground(Glass.glassCard(this,Color.WHITE,20,0.96f));
+        row.setElevation(dp(3));
+
+        TextView icon=label("🧾",24,INK,false);
+        icon.setGravity(Gravity.CENTER);
+        icon.setBackground(Glass.circleWithBorder(this,GOLD_SOFT,GOLD,16));
+        row.addView(icon,new LinearLayout.LayoutParams(dp(52),dp(52)));
+
+        LinearLayout txt=new LinearLayout(this);
+        txt.setOrientation(LinearLayout.VERTICAL);
+        txt.setPadding(dp(14),0,dp(10),0);
+        txt.addView(label(s.name,17,INK,true));
+        txt.addView(label(s.time+"  ·  "+s.qty+" producto"+(s.qty==1?"":"s"),15,MUTED,false),params(-1,-2,0,dp(4),0,0));
+        row.addView(txt,new LinearLayout.LayoutParams(0,-2,1));
+
+        row.addView(label("S/ "+money(s.total),19,CORP_BLUE,true));
+        row.setLayoutParams(params(-1,-2,0,0,0,dp(10)));
+        Glass.animateInStaggered(row,index+2);
+        return row;
+    }
     /* ---------- Módulo de DEBUG de IA (reemplaza a "Configuración") ---------- */
     private void morePage(){
         header();
@@ -406,15 +693,16 @@ public class MainActivity extends AppCompatActivity {
 
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(dp(20),dp(16),dp(20),dp(16));
-        panel.setBackground(Glass.glassCard(this,Color.WHITE,24,1f));
-        TextView tv=label(info,12,INK,false);
+        panel.setPadding(dp(22),dp(18),dp(22),dp(18));
+        panel.setBackground(Glass.glassCard(this,Color.WHITE,26,1f));
+        TextView tv=label(info,15,INK,false);
         tv.setTextIsSelectable(true);
         panel.addView(tv);
 
         android.app.AlertDialog d=new android.app.AlertDialog.Builder(this)
                 .setView(panel).setPositiveButton("Entendido",null).create();
         d.show();
+        Glass.dialogEnter(panel);
         if(d.getWindow()!=null){
             d.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
             d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),
@@ -437,56 +725,56 @@ public class MainActivity extends AppCompatActivity {
 
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(dp(20),dp(18),dp(20),dp(18));
+        panel.setPadding(dp(22),dp(20),dp(22),dp(20));
         panel.setBackground(Glass.glassCard(this,Color.WHITE,26,1f));
 
-        // Encabezado con el orbe animado.
+        // Encabezado con el orbe animado (Azul Corporativo + Dorado).
         LinearLayout head=new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        liveOrb=label("🎧",24,WHITE,true);
+        liveOrb=label("🎧",26,GOLD_BRIGHT,true);
         liveOrb.setGravity(Gravity.CENTER);
-        liveOrb.setBackground(Glass.circle(this,GREEN,26));
-        head.addView(liveOrb,new LinearLayout.LayoutParams(dp(52),dp(52)));
+        liveOrb.setBackground(Glass.circleWithBorder(this,CORP_BLUE,GOLD,28));
+        head.addView(liveOrb,new LinearLayout.LayoutParams(dp(56),dp(56)));
         LinearLayout headTxt=new LinearLayout(this);
         headTxt.setOrientation(LinearLayout.VERTICAL);
-        headTxt.setPadding(dp(12),0,0,0);
-        headTxt.addView(label("Asistente en vivo",19,INK,true));
-        headTxt.addView(label("Voz "+voice.id+" · "+voice.style,12,MUTED,false),params(-1,-2,0,dp(2),0,0));
+        headTxt.setPadding(dp(14),0,0,0);
+        headTxt.addView(label("Asistente en vivo",22,INK,true));
+        headTxt.addView(label("Voz "+voice.id+" · "+voice.style,15,MUTED,true),params(-1,-2,0,dp(3),0,0));
         head.addView(headTxt,new LinearLayout.LayoutParams(0,-2,1));
         panel.addView(head,params(-1,-2,0,0,0,dp(14)));
 
         // Estado.
-        liveStatus=label("Conectando…",13,Color.rgb(83,129,92),true);
-        liveStatus.setPadding(dp(12),dp(9),dp(12),dp(9));
-        liveStatus.setBackground(Glass.glassCard(this,Color.rgb(233,240,223),14,0.95f));
-        panel.addView(liveStatus,params(-1,-2,0,0,0,dp(12)));
+        liveStatus=label("Conectando…",16,CORP_BLUE,true);
+        liveStatus.setPadding(dp(14),dp(10),dp(14),dp(10));
+        liveStatus.setBackground(Glass.glassGold(this,16));
+        panel.addView(liveStatus,params(-1,-2,0,0,0,dp(14)));
 
         // Transcripción del usuario y del modelo.
-        panel.addView(label("Tú dices",12,MUTED,true),params(-1,-2,0,0,0,dp(4)));
-        liveUserText=label("—",14,INK,false);
-        liveUserText.setPadding(dp(12),dp(10),dp(12),dp(10));
-        liveUserText.setBackground(Glass.glassCard(this,Color.rgb(240,244,238),14,0.9f));
+        panel.addView(label("Tú dices",15,MUTED,true),params(-1,-2,0,0,0,dp(5)));
+        liveUserText=label("—",16,INK,false);
+        liveUserText.setPadding(dp(14),dp(12),dp(14),dp(12));
+        liveUserText.setBackground(Glass.glassCard(this,PAPER,16,0.96f));
         panel.addView(liveUserText,params(-1,-2,0,0,0,dp(12)));
 
-        panel.addView(label("El asistente dice",12,MUTED,true),params(-1,-2,0,0,0,dp(4)));
-        liveModelText=label("—",14,INK,false);
-        liveModelText.setPadding(dp(12),dp(10),dp(12),dp(10));
-        liveModelText.setBackground(Glass.glassCard(this,Color.rgb(226,238,220),14,0.95f));
-        panel.addView(liveModelText,params(-1,-2,0,0,0,dp(10)));
+        panel.addView(label("El asistente dice",15,MUTED,true),params(-1,-2,0,0,0,dp(5)));
+        liveModelText=label("—",16,INK,false);
+        liveModelText.setPadding(dp(14),dp(12),dp(14),dp(12));
+        liveModelText.setBackground(Glass.glassBlue(this,16));
+        panel.addView(liveModelText,params(-1,-2,0,0,0,dp(12)));
 
         // --- Resultados que el asistente trae a la pantalla (inventario, ventas…) ---
-        panel.addView(label("En pantalla",12,MUTED,true),params(-1,-2,0,0,0,dp(4)));
+        panel.addView(label("En pantalla",15,MUTED,true),params(-1,-2,0,0,0,dp(5)));
         liveResultBox=label("Cuando pidas ver el inventario, las ventas o el resumen, "
-                +"aparecerá aquí.",13,Color.rgb(96,108,100),false);
-        liveResultBox.setPadding(dp(12),dp(10),dp(12),dp(10));
-        liveResultBox.setBackground(Glass.glassCard(this,Color.WHITE,14,1f));
+                +"aparecerá aquí.",15,MUTED,false);
+        liveResultBox.setPadding(dp(14),dp(12),dp(14),dp(12));
+        liveResultBox.setBackground(Glass.glassCard(this,Color.WHITE,16,1f));
         liveResultBox.setMinLines(4);
         ScrollView resultScroll=new ScrollView(this);
         resultScroll.addView(liveResultBox,new android.widget.FrameLayout.LayoutParams(-1,-2));
-        panel.addView(resultScroll,params(-1,0,0,0,0,dp(10)));
+        panel.addView(resultScroll,params(-1,0,0,0,0,dp(12)));
 
         panel.addView(label("Habla con naturalidad. Pídele «muéstrame el inventario», "
-                +"«abre la cámara» o «regístrame un martillo a 25 soles».",12,MUTED,false),
+                +"«abre la cámara» o «regístrame un martillo a 25 soles».",15,MUTED,false),
                 params(-1,-2,0,dp(2),0,0));
 
         liveDialog=new android.app.AlertDialog.Builder(this)
@@ -496,6 +784,7 @@ public class MainActivity extends AppCompatActivity {
                 .create();
         liveDialog.setOnDismissListener(d->stopLiveConversation());
         liveDialog.show();
+        Glass.dialogEnter(panel);
         if(liveDialog.getWindow()!=null){
             liveDialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
             liveDialog.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),
@@ -815,18 +1104,19 @@ public class MainActivity extends AppCompatActivity {
 
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(dp(20),dp(16),dp(20),dp(16));
-        panel.setBackground(Glass.glassCard(this,Color.WHITE,24,1f));
-        TextView tv=label(info,12,INK,false);
+        panel.setPadding(dp(22),dp(18),dp(22),dp(18));
+        panel.setBackground(Glass.glassCard(this,Color.WHITE,26,1f));
+        TextView tv=label(info,15,INK,false);
         tv.setTypeface(android.graphics.Typeface.MONOSPACE);
         tv.setTextIsSelectable(true);
         panel.addView(tv);
-        TextView list=label("Voces oficiales: "+voiceNamesSummary(),12,MUTED,false);
+        TextView list=label("Voces oficiales: "+voiceNamesSummary(),15,MUTED,false);
         panel.addView(list,params(-1,-2,0,dp(12),0,0));
 
         android.app.AlertDialog d=new android.app.AlertDialog.Builder(this)
                 .setView(panel).setPositiveButton("Cerrar",null).create();
         d.show();
+        Glass.dialogEnter(panel);
         if(d.getWindow()!=null){
             d.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
             d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),
@@ -859,13 +1149,13 @@ public class MainActivity extends AppCompatActivity {
         final java.util.List<VoiceOption> voices=VoiceOption.all();
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(dp(18),dp(16),dp(18),dp(16));
+        panel.setPadding(dp(20),dp(18),dp(20),dp(18));
         panel.setBackground(Glass.glassCard(this,Color.WHITE,26,1f));
 
-        TextView head=label("🗣  Voz del asistente",20,INK,true);
+        TextView head=label("🗣  Voz del asistente",22,INK,true);
         panel.addView(head);
         panel.addView(label("30 voces oficiales de Gemini Live. La elegida se envía al modelo "
-                +"gemini-3.8-live. Toca ▶ para oír una muestra.",12,MUTED,false),params(-1,-2,0,dp(3),0,dp(12)));
+                +"gemini-3.8-live. Toca ▶ para oír una muestra.",15,MUTED,false),params(-1,-2,0,dp(4),0,dp(14)));
 
         String current=selectedVoiceId();
 
@@ -876,37 +1166,37 @@ public class MainActivity extends AppCompatActivity {
             final VoiceOption vo=voices.get(i);
             LinearLayout row=new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(dp(12),dp(12),dp(12),dp(12));
+            row.setPadding(dp(14),dp(14),dp(14),dp(14));
             boolean isSel=vo.id.equals(current);
-            row.setBackground(Glass.glassCard(this,isSel?Color.rgb(226,238,220):Color.WHITE,16,isSel?1f:0.9f));
-            TextView play=label("▶",15,GREEN,true);
+            row.setBackground(isSel?Glass.glassGold(this,18):Glass.glassCard(this,Color.WHITE,18,0.96f));
+            TextView play=label("▶",17,CORP_BLUE,true);
             play.setGravity(Gravity.CENTER);
-            play.setBackground(Glass.circle(this,Color.rgb(238,243,236),13));
-            row.addView(play,new LinearLayout.LayoutParams(dp(38),dp(38)));
+            play.setBackground(Glass.circleWithBorder(this,BLUE_SOFT,CORP_BLUE,16));
+            row.addView(play,new LinearLayout.LayoutParams(dp(44),dp(44)));
             LinearLayout copy=new LinearLayout(this);
             copy.setOrientation(LinearLayout.VERTICAL);
-            copy.setPadding(dp(12),0,0,0);
-            copy.addView(label(vo.emoji+"  "+vo.id,16,INK,true));
-            copy.addView(label(vo.style+(vo.id.equals(current)?"   ·  EN USO":""),12,isSel?GREEN:MUTED,false),params(-1,-2,0,dp(2),0,0));
+            copy.setPadding(dp(14),0,0,0);
+            copy.addView(label(vo.emoji+"  "+vo.id,18,INK,true));
+            copy.addView(label(vo.style+(vo.id.equals(current)?"   ·  EN USO":""),15,isSel?GOLD_DEEP:MUTED,isSel),params(-1,-2,0,dp(3),0,0));
             row.addView(copy,new LinearLayout.LayoutParams(0,-2,1));
-            final TextView check=label(isSel?"●":"○",18,isSel?GREEN:LINE,true);
+            final TextView check=label(isSel?"●":"○",20,isSel?CORP_BLUE:LINE,true);
             row.addView(check);
-            LinearLayout.LayoutParams rp=params(-1,-2,0,0,0,dp(8));
+            LinearLayout.LayoutParams rp=params(-1,-2,0,0,0,dp(9));
             list.addView(row,rp);
             Glass.animateInStaggered(row,i);
             play.setOnClickListener(v->{Glass.pressBounce(play);speakPreview(vo);});
             row.setOnClickListener(v->{
                 prefs().edit().putString("voiceId",vo.id).apply();
                 AiLog.add("Voz","OK","Voz seleccionada: "+vo.id+" ("+vo.style+")");
-                check.setText("●");check.setTextColor(GREEN);
-                row.setBackground(Glass.glassCard(this,Color.rgb(226,238,220),16,1f));
+                check.setText("●");check.setTextColor(CORP_BLUE);
+                row.setBackground(Glass.glassGold(this,18));
                 for(int k=0;k<list.getChildCount();k++){
                     if(k==list.indexOfChild(row))continue;
                     LinearLayout other=(LinearLayout)list.getChildAt(k);
                     if(other.getChildCount()<3)continue;
                     TextView c=(TextView)other.getChildAt(other.getChildCount()-1);
                     c.setText("○");c.setTextColor(LINE);
-                    other.setBackground(Glass.glassCard(this,Color.WHITE,16,0.9f));
+                    other.setBackground(Glass.glassCard(this,Color.WHITE,18,0.96f));
                 }
                 toast("Voz: "+vo.id+" · "+vo.style);
             });
@@ -917,6 +1207,7 @@ public class MainActivity extends AppCompatActivity {
         android.app.AlertDialog d=new android.app.AlertDialog.Builder(this).setView(panel)
                 .setPositiveButton("Listo",null).create();
         d.show();
+        Glass.dialogEnter(panel);
         if(d.getWindow()!=null){
             d.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
             d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.93),
@@ -1014,27 +1305,30 @@ public class MainActivity extends AppCompatActivity {
         return k.substring(0,8)+"…"+k.substring(k.length()-4);
     }
 
-    /** Fila de acción dentro del módulo de debug. */
+    /** Fila de acción dentro del módulo de debug con estética Azul Corporativo y Dorado. */
     private void debugAction(String emoji,String title,String desc,Runnable onClick){
         LinearLayout card=new LinearLayout(this);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setPadding(dp(14),dp(14),dp(12),dp(14));
-        card.setBackground(Glass.glassCard(this,Color.WHITE,18,0.85f));
-        card.setElevation(dp(3));
-        TextView ic=label(emoji,22,INK,true);
+        card.setPadding(dp(16),dp(16),dp(16),dp(16));
+        card.setBackground(Glass.glassCard(this,Color.WHITE,22,0.96f));
+        card.setElevation(dp(4));
+
+        TextView ic=label(emoji,24,INK,true);
         ic.setGravity(Gravity.CENTER);
-        ic.setBackground(Glass.circle(this,Color.rgb(236,242,234),14));
-        card.addView(ic,new LinearLayout.LayoutParams(dp(46),dp(46)));
+        ic.setBackground(Glass.circleWithBorder(this,GOLD_SOFT,GOLD,16));
+        card.addView(ic,new LinearLayout.LayoutParams(dp(52),dp(52)));
+
         LinearLayout copy=new LinearLayout(this);
         copy.setOrientation(LinearLayout.VERTICAL);
-        copy.setPadding(dp(12),0,0,0);
-        copy.addView(label(title,16,INK,true));
-        copy.addView(label(desc,12,MUTED,false),params(-1,-2,0,dp(2),0,0));
+        copy.setPadding(dp(14),0,dp(8),0);
+        copy.addView(label(title,18,INK,true));
+        copy.addView(label(desc,15,MUTED,false),params(-1,-2,0,dp(4),0,0));
         card.addView(copy,new LinearLayout.LayoutParams(0,-2,1));
-        card.addView(label("›",24,MUTED,true));
+
+        card.addView(label("›",28,CORP_BLUE,true));
         card.setOnClickListener(v->{Glass.pressBounce(card);onClick.run();});
-        body.addView(card,params(-1,-2,0,0,0,dp(10)));
+        body.addView(card,params(-1,-2,0,0,0,dp(12)));
         Glass.animateInStaggered(card,body.getChildCount());
     }
 
@@ -1115,71 +1409,97 @@ public class MainActivity extends AppCompatActivity {
                 .setNegativeButton("Cancelar",null)
                 .show();
     }
-    private void title(String a,String b){View t1=label(a,27,INK,true);body.addView(t1,params(-1,-2,0,dp(8),0,dp(3)));View t2=label(b,15,MUTED,false);body.addView(t2,params(-1,-2,0,0,0,dp(7)));Glass.animateIn(t1,0);Glass.animateIn(t2,60);}
+    private void title(String a,String b){
+        View t1=label(a,30,INK,true);
+        body.addView(t1,params(-1,-2,0,dp(6),0,dp(4)));
+        View t2=label(b,17,MUTED,false);
+        body.addView(t2,params(-1,-2,0,0,0,dp(8)));
+        Glass.animateIn(t1,0);
+        Glass.animateIn(t2,60);
+    }
     private void section(String text,String action){sectionTo(body,text,action);}
     /** Título de sección; {@code host} es el contenedor destino. */
-    private void sectionTo(LinearLayout host,String text,String action){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.addView(label(text,20,INK,true),new LinearLayout.LayoutParams(0,-2,1));if(action!=null){TextView btn=label(action,15,GREEN,true);row.addView(btn);btn.setOnClickListener(v->show("Inventario"));}host.addView(row,params(-1,-2,0,dp(20),0,dp(11)));}
-    private void add(Product p){if(p.stock<=0){toast("Ya no queda stock");return;}int count=cart.containsKey(p.id)?cart.get(p.id):0;if(count>=p.stock){toast("No queda más stock de este producto");return;}cart.put(p.id,count+1);updateCart();toast(p.name+" agregado");}
+    private void sectionTo(LinearLayout host,String text,String action){
+        LinearLayout row=new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(label(text,22,INK,true),new LinearLayout.LayoutParams(0,-2,1));
+        if(action!=null){
+            TextView btn=label(action,17,CORP_BLUE,true);
+            row.addView(btn);
+            btn.setOnClickListener(v->show("Inventario"));
+        }
+        host.addView(row,params(-1,-2,0,dp(22),0,dp(12)));
+    }
+    private void add(Product p){
+        if(p.stock<=0){toast("Ya no queda stock");return;}
+        int count=cart.containsKey(p.id)?cart.get(p.id):0;
+        if(count>=p.stock){toast("No queda más stock de este producto");return;}
+        cart.put(p.id,count+1);
+        updateCart();
+        if(cartPanel!=null)Glass.animateTextPop(cartPanel);
+        toast(p.name+" agregado");
+    }
     private void openCartDialog(){
         if(cart.isEmpty()){toast("El carrito está vacío");return;}
         final android.app.AlertDialog[] dialogHolder=new android.app.AlertDialog[1];
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(dp(20),dp(16),dp(20),dp(18));
-        panel.setBackground(round(PAPER,dp(22)));
+        panel.setPadding(dp(22),dp(20),dp(22),dp(22));
+        panel.setBackground(Glass.glassCard(this,PAPER,26,1f));
 
         LinearLayout headerRow=new LinearLayout(this);
         headerRow.setGravity(Gravity.CENTER_VERTICAL);
-        TextView titleTv=label("🛒 Lista de venta actual",20,INK,true);
+        TextView titleTv=label("🛒 Venta actual",22,INK,true);
         headerRow.addView(titleTv,new LinearLayout.LayoutParams(0,-2,1));
 
-        TextView emptyBtn=label("🗑 Vaciar lista",13,Color.rgb(190,50,50),true);
-        emptyBtn.setPadding(dp(10),dp(6),dp(10),dp(6));
-        emptyBtn.setBackground(round(Color.rgb(254,235,235),dp(10)));
+        TextView emptyBtn=label("🗑 Vaciar",15,Color.rgb(185,40,40),true);
+        emptyBtn.setPadding(dp(12),dp(8),dp(12),dp(8));
+        emptyBtn.setBackground(round(Color.rgb(254,232,232),dp(12)));
         headerRow.addView(emptyBtn);
-        panel.addView(headerRow,params(-1,-2,0,0,0,dp(4)));
+        panel.addView(headerRow,params(-1,-2,0,0,0,dp(6)));
 
-        TextView subtitleTv=label("Revisa lo que agregaste, ajusta cantidades o quita productos.",13,MUTED,false);
-        panel.addView(subtitleTv,params(-1,-2,0,0,0,dp(12)));
+        TextView subtitleTv=label("Revisa productos o ajusta cantidades.",16,MUTED,false);
+        panel.addView(subtitleTv,params(-1,-2,0,0,0,dp(14)));
 
         ScrollView sv=new ScrollView(this);
         final LinearLayout itemsList=new LinearLayout(this);
         itemsList.setOrientation(LinearLayout.VERTICAL);
         sv.addView(itemsList,new FrameLayout.LayoutParams(-1,-2));
-        panel.addView(sv,params(-1,dp(260),0,0,0,dp(10)));
+        panel.addView(sv,params(-1,dp(280),0,0,0,dp(12)));
 
         LinearLayout totalRow=new LinearLayout(this);
         totalRow.setGravity(Gravity.CENTER_VERTICAL);
-        totalRow.setPadding(dp(14),dp(12),dp(14),dp(12));
-        totalRow.setBackground(round(Color.rgb(238,244,236),dp(14)));
-        TextView totalLabel=label("Total a cobrar:",15,INK,true);
-        final TextView totalVal=label(cartTotal(),19,GREEN,true);
+        totalRow.setPadding(dp(16),dp(14),dp(16),dp(14));
+        totalRow.setBackground(Glass.glassGold(this,16));
+        TextView totalLabel=label("Total a cobrar:",17,INK,true);
+        final TextView totalVal=label(cartTotal(),22,CORP_BLUE,true);
         totalVal.setGravity(Gravity.END);
         totalRow.addView(totalLabel,new LinearLayout.LayoutParams(0,-2,1));
         totalRow.addView(totalVal);
-        panel.addView(totalRow,params(-1,-2,0,0,0,dp(14)));
+        panel.addView(totalRow,params(-1,-2,0,0,0,dp(16)));
 
         LinearLayout actionsRow=new LinearLayout(this);
         actionsRow.setOrientation(LinearLayout.HORIZONTAL);
 
         Button closeBtn=new Button(this);
-        closeBtn.setText("Seguir agregando");
+        closeBtn.setText("+ Agregar más");
         closeBtn.setTextColor(INK);
-        closeBtn.setTextSize(14);
+        closeBtn.setTextSize(16);
+        closeBtn.setTypeface(null,Typeface.BOLD);
         closeBtn.setAllCaps(false);
-        closeBtn.setBackground(round(Color.rgb(230,233,230),dp(12)));
+        closeBtn.setBackground(Glass.glassCard(this,Color.WHITE,16,1f));
 
         final Button payBtn=new Button(this);
-        payBtn.setText("Cobrar "+cartTotal()+" →");
+        payBtn.setText("Cobrar →");
         payBtn.setTextColor(INK);
-        payBtn.setTextSize(14);
+        payBtn.setTextSize(16);
         payBtn.setTypeface(null,Typeface.BOLD);
         payBtn.setAllCaps(false);
-        payBtn.setBackground(round(LIME,dp(12)));
+        payBtn.setBackground(Glass.goldButton(this,16));
 
-        actionsRow.addView(closeBtn,new LinearLayout.LayoutParams(0,dp(48),1));
-        LinearLayout.LayoutParams payLp=new LinearLayout.LayoutParams(0,dp(48),1);
-        payLp.leftMargin=dp(8);
+        actionsRow.addView(closeBtn,new LinearLayout.LayoutParams(0,dp(54),1));
+        LinearLayout.LayoutParams payLp=new LinearLayout.LayoutParams(0,dp(54),1.15f);
+        payLp.leftMargin=dp(10);
         actionsRow.addView(payBtn,payLp);
         panel.addView(actionsRow,params(-1,-2,0,0,0,0));
 
@@ -1204,24 +1524,24 @@ public class MainActivity extends AppCompatActivity {
 
                     LinearLayout card=new LinearLayout(MainActivity.this);
                     card.setOrientation(LinearLayout.VERTICAL);
-                    card.setPadding(dp(12),dp(10),dp(12),dp(10));
-                    card.setBackground(round(WHITE,dp(14)));
-                    card.setElevation(dp(1));
+                    card.setPadding(dp(14),dp(12),dp(14),dp(12));
+                    card.setBackground(Glass.glassCard(MainActivity.this,WHITE,16,1f));
+                    card.setElevation(dp(2));
 
                     LinearLayout topRow=new LinearLayout(MainActivity.this);
                     topRow.setGravity(Gravity.CENTER_VERTICAL);
 
                     LinearLayout infoCol=new LinearLayout(MainActivity.this);
                     infoCol.setOrientation(LinearLayout.VERTICAL);
-                    infoCol.addView(label(p.name,15,INK,true));
-                    TextView priceTv=label("S/ "+money(unitPrice)+" c/u · Subtotal: S/ "+money(subtotal),12,MUTED,false);
-                    infoCol.addView(priceTv,params(-1,-2,0,dp(2),0,0));
+                    infoCol.addView(label(p.name,18,INK,true));
+                    TextView priceTv=label("S/ "+money(unitPrice)+" c/u  ·  Subtotal: S/ "+money(subtotal),15,MUTED,false);
+                    infoCol.addView(priceTv,params(-1,-2,0,dp(3),0,0));
                     topRow.addView(infoCol,new LinearLayout.LayoutParams(0,-2,1));
 
-                    TextView delBtn=label("🗑",16,Color.rgb(180,60,60),true);
+                    TextView delBtn=label("🗑",18,Color.rgb(185,40,40),true);
                     delBtn.setGravity(Gravity.CENTER);
-                    delBtn.setPadding(dp(8),dp(6),dp(8),dp(6));
-                    delBtn.setBackground(round(Color.rgb(254,238,238),dp(8)));
+                    delBtn.setPadding(dp(10),dp(8),dp(10),dp(8));
+                    delBtn.setBackground(round(Color.rgb(254,236,236),dp(10)));
                     delBtn.setOnClickListener(v->{
                         cart.remove(prodId);
                         cartPrice.remove(prodId);
@@ -1234,19 +1554,20 @@ public class MainActivity extends AppCompatActivity {
 
                     LinearLayout bottomRow=new LinearLayout(MainActivity.this);
                     bottomRow.setGravity(Gravity.CENTER_VERTICAL);
-                    bottomRow.setPadding(0,dp(8),0,0);
+                    bottomRow.setPadding(0,dp(10),0,0);
 
-                    TextView stockHint=label("Stock disponible: "+p.stock,11,p.stock<=3?Color.rgb(199,111,64):MUTED,false);
+                    TextView stockHint=label("Stock disponible: "+p.stock,15,p.stock<=3?GOLD_DEEP:MUTED,true);
                     bottomRow.addView(stockHint,new LinearLayout.LayoutParams(0,-2,1));
 
                     LinearLayout stepper=new LinearLayout(MainActivity.this);
                     stepper.setGravity(Gravity.CENTER_VERTICAL);
 
-                    TextView minusBtn=label("−",18,INK,true);
+                    TextView minusBtn=label("−",20,INK,true);
                     minusBtn.setGravity(Gravity.CENTER);
-                    minusBtn.setBackground(round(Color.rgb(238,241,237),dp(8)));
-                    stepper.addView(minusBtn,new LinearLayout.LayoutParams(dp(32),dp(32)));
+                    minusBtn.setBackground(Glass.roundedBadge(MainActivity.this,BLUE_SOFT,LINE,10));
+                    stepper.addView(minusBtn,new LinearLayout.LayoutParams(dp(40),dp(40)));
                     minusBtn.setOnClickListener(v->{
+                        Glass.pressBounce(minusBtn);
                         if(currentQty>1){
                             cart.put(prodId,currentQty-1);
                         }else{
@@ -1258,15 +1579,16 @@ public class MainActivity extends AppCompatActivity {
                         this.run();
                     });
 
-                    TextView qtyTv=label(""+currentQty,15,INK,true);
+                    TextView qtyTv=label(""+currentQty,18,INK,true);
                     qtyTv.setGravity(Gravity.CENTER);
-                    stepper.addView(qtyTv,new LinearLayout.LayoutParams(dp(36),-2));
+                    stepper.addView(qtyTv,new LinearLayout.LayoutParams(dp(42),-2));
 
-                    TextView plusBtn=label("+",18,INK,true);
+                    TextView plusBtn=label("+",20,INK,true);
                     plusBtn.setGravity(Gravity.CENTER);
-                    plusBtn.setBackground(round(Color.rgb(238,241,237),dp(8)));
-                    stepper.addView(plusBtn,new LinearLayout.LayoutParams(dp(32),dp(32)));
+                    plusBtn.setBackground(Glass.goldButton(MainActivity.this,10));
+                    stepper.addView(plusBtn,new LinearLayout.LayoutParams(dp(40),dp(40)));
                     plusBtn.setOnClickListener(v->{
+                        Glass.pressBounce(plusBtn);
                         if(currentQty<p.stock){
                             cart.put(prodId,currentQty+1);
                             updateCart();
@@ -1279,10 +1601,10 @@ public class MainActivity extends AppCompatActivity {
                     bottomRow.addView(stepper);
                     card.addView(bottomRow);
 
-                    itemsList.addView(card,params(-1,-2,0,0,0,dp(8)));
+                    itemsList.addView(card,params(-1,-2,0,0,0,dp(10)));
                 }
                 totalVal.setText(cartTotal());
-                payBtn.setText("Cobrar "+cartTotal()+" →");
+                payBtn.setText("Cobrar →");
             }
         };
 
@@ -1317,6 +1639,11 @@ public class MainActivity extends AppCompatActivity {
                 .create();
         dialogHolder[0]=d;
         d.show();
+        Glass.dialogEnter(panel);
+        if(d.getWindow()!=null){
+            d.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),-2);
+        }
     }
 
     private void updateCart(){
@@ -1336,26 +1663,26 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout info=new LinearLayout(this);
         info.setOrientation(LinearLayout.VERTICAL);
         info.setGravity(Gravity.CENTER_VERTICAL);
-        TextView q=label("🛒 "+qty+" producto"+(qty==1?"":"s")+" · S/ "+money(total),15,WHITE,true);
-        TextView hint=label("Toca para ver lista, quitar o vaciar",11,Color.rgb(215,227,218),false);
+        TextView q=label("🛒 "+qty+" prod. · S/ "+money(total),17,WHITE,true);
+        TextView hint=label("Toca para ver o editar lista",15,GOLD_BRIGHT,false);
         info.addView(q);
         info.addView(hint);
         cartPanel.addView(info,new LinearLayout.LayoutParams(0,-2,1));
 
-        TextView viewListBtn=label("Ver lista 📋",13,Color.rgb(22,48,34),true);
+        TextView viewListBtn=label("Lista",15,WHITE,true);
         viewListBtn.setGravity(Gravity.CENTER);
-        viewListBtn.setPadding(dp(10),dp(8),dp(10),dp(8));
-        viewListBtn.setBackground(round(Color.rgb(238,244,236),dp(10)));
+        viewListBtn.setPadding(dp(14),dp(9),dp(14),dp(9));
+        viewListBtn.setBackground(Glass.roundedBadge(this,ROYAL_BLUE,GOLD_BRIGHT,12));
         cartPanel.addView(viewListBtn,params(-2,-2,0,0,dp(8),0));
 
         Button charge=new Button(this);
         charge.setText("Cobrar →");
         charge.setTextColor(INK);
-        charge.setTextSize(14);
+        charge.setTextSize(16);
         charge.setTypeface(null,Typeface.BOLD);
         charge.setAllCaps(false);
-        charge.setBackground(round(LIME,dp(13)));
-        cartPanel.addView(charge,new LinearLayout.LayoutParams(-2,dp(44)));
+        charge.setBackground(Glass.goldButton(this,14));
+        cartPanel.addView(charge,new LinearLayout.LayoutParams(-2,dp(48)));
 
         info.setOnClickListener(v->openCartDialog());
         viewListBtn.setOnClickListener(v->openCartDialog());
@@ -1373,31 +1700,31 @@ public class MainActivity extends AppCompatActivity {
         }
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(dp(24),dp(14),dp(24),dp(22));
-        panel.setBackground(Glass.glassCard(this,Color.WHITE,28,0.98f));
+        panel.setPadding(dp(24),dp(16),dp(24),dp(24));
+        panel.setBackground(Glass.glassCard(this,Color.WHITE,28,0.99f));
 
-        TextView handle=label("━━━━",13,Color.rgb(213,219,210),true);
+        TextView handle=label("━━━━",15,LINE,true);
         handle.setGravity(Gravity.CENTER);
-        panel.addView(handle,params(-1,-2,0,0,0,dp(6)));
+        panel.addView(handle,params(-1,-2,0,0,0,dp(8)));
 
-        panel.addView(label("Registrar hablando",24,INK,true),params(-1,-2,0,0,0,dp(5)));
-        TextView hint=label("Elige cómo quieres hacerlo.",15,MUTED,false);
-        hint.setGravity(Gravity.CENTER);
-        panel.addView(hint,params(-1,-2,0,0,0,dp(17)));
+        panel.addView(label("Registrar hablando",25,INK,true),params(-1,-2,0,0,0,dp(6)));
+        TextView hint=label("Elige cómo quieres registrar tu operación.",16,MUTED,false);
+        panel.addView(hint,params(-1,-2,0,0,0,dp(18)));
 
-        // --- Opción 1: dictado por voz ---
+        // --- Opción 1: dictado por voz (Dorado Champagne + Azul Corporativo) ---
         panel.addView(voiceOptionCard("🎙","Dictado por voz",
                 "Dices los datos y la IA los ordena en los campos. Puedes pausar sin perder nada.",
-                Color.rgb(233,240,223),GREEN,true),params(-1,-2,0,0,0,dp(12)));
+                GOLD_SOFT,CORP_BLUE,true),params(-1,-2,0,0,0,dp(14)));
 
-        // --- Opción 2: conversación en vivo con el modelo ---
+        // --- Opción 2: conversación en vivo con el modelo (Azul Corporativo Suave) ---
         panel.addView(voiceOptionCard("🎧","Hablar con el modelo",
                 "Conversación de ida y vuelta en tiempo real, como una llamada. Puedes interrumpirlo.",
-                Color.rgb(226,239,249),Color.rgb(38,90,140),false),params(-1,-2,0,0,0,dp(12)));
+                BLUE_SOFT,ROYAL_BLUE,false),params(-1,-2,0,0,0,dp(14)));
 
-        TextView cancel=label("Ahora no",15,MUTED,true);
+        TextView cancel=label("Ahora no",17,MUTED,true);
         cancel.setGravity(Gravity.CENTER);
-        panel.addView(cancel,new LinearLayout.LayoutParams(-1,dp(48)));
+        cancel.setBackground(Glass.glassCard(this,PAPER,16,1f));
+        panel.addView(cancel,new LinearLayout.LayoutParams(-1,dp(52)));
 
         voiceDialog=new android.app.AlertDialog.Builder(this).setView(panel).create();
         cancel.setOnClickListener(v->voiceDialog.dismiss());
@@ -1407,7 +1734,7 @@ public class MainActivity extends AppCompatActivity {
             voiceDialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
             voiceDialog.getWindow().setLayout(getResources().getDisplayMetrics().widthPixels,-2);
         }
-        Glass.animateIn(panel,0);
+        Glass.dialogEnter(panel);
     }
 
     /** Tarjeta pulsable para cada opción del menú "Registrar hablando". */
@@ -1415,24 +1742,24 @@ public class MainActivity extends AppCompatActivity {
                                          int bg,int accent,boolean dictation){
         LinearLayout card=new LinearLayout(this);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setPadding(dp(14),dp(14),dp(14),dp(14));
-        card.setBackground(Glass.glassCard(this,bg,20,1f));
+        card.setPadding(dp(16),dp(16),dp(16),dp(16));
+        card.setBackground(dictation?Glass.glassGold(this,22):Glass.glassBlue(this,22));
         card.setElevation(dp(4));
         card.setClipToOutline(true);
 
-        TextView ic=label(emoji,24,accent,true);
+        TextView ic=label(emoji,26,dictation?GOLD_BRIGHT:WHITE,true);
         ic.setGravity(Gravity.CENTER);
-        ic.setBackground(Glass.circle(this,Color.WHITE,18));
-        card.addView(ic,new LinearLayout.LayoutParams(dp(54),dp(54)));
+        ic.setBackground(Glass.circleWithBorder(this,accent,GOLD,28));
+        card.addView(ic,new LinearLayout.LayoutParams(dp(56),dp(56)));
 
         LinearLayout copy=new LinearLayout(this);
         copy.setOrientation(LinearLayout.VERTICAL);
-        copy.setPadding(dp(12),0,dp(8),0);
-        copy.addView(label(title,17,INK,true));
-        copy.addView(label(detail,13,MUTED,false),params(-1,-2,0,dp(3),0,0));
+        copy.setPadding(dp(14),0,dp(8),0);
+        copy.addView(label(title,19,INK,true));
+        copy.addView(label(detail,15,MUTED,false),params(-1,-2,0,dp(4),0,0));
         card.addView(copy,new LinearLayout.LayoutParams(0,-2,1));
 
-        card.addView(label("›",26,accent,true));
+        card.addView(label("›",30,dictation?GOLD_DEEP:CORP_BLUE,true));
 
         card.setOnClickListener(v->{
             Glass.pressBounce(card);
@@ -1484,7 +1811,15 @@ public class MainActivity extends AppCompatActivity {
     private String cartTotal(){double total=0;for(Map.Entry<Integer,Integer> e:cart.entrySet()){double unit=cartPrice.containsKey(e.getKey())?cartPrice.get(e.getKey()):0;boolean hasUnit=unit>0;for(Product p:products)if(p.id==e.getKey())total+=hasUnit?unit*e.getValue():p.price*e.getValue();}return "S/ "+money(total);}
     private double cartTotalValue(){double total=0;for(Map.Entry<Integer,Integer> e:cart.entrySet()){double unit=cartPrice.containsKey(e.getKey())?cartPrice.get(e.getKey()):0;boolean hasUnit=unit>0;for(Product p:products)if(p.id==e.getKey())total+=hasUnit?unit*e.getValue():p.price*e.getValue();}return total;}
     private void stopListening(){if(pulse!=null){pulse.cancel();pulse=null;}if(recognizer!=null){try{recognizer.cancel();recognizer.destroy();}catch(Exception ignored){}recognizer=null;}if(voiceOrb!=null){voiceOrb.setScaleX(1f);voiceOrb.setScaleY(1f);}}
-    private TextView label(String text,int size,int color,boolean bold){TextView v=new TextView(this);v.setText(text);v.setTextSize(size);v.setTextColor(color);v.setFontFeatureSettings("kern");if(bold)v.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));else v.setTypeface(Typeface.create("sans-serif",Typeface.NORMAL));return v;}
+    private TextView label(String text,int size,int color,boolean bold){
+        TextView v=new TextView(this);
+        v.setText(text);
+        v.setTextSize(Math.max(size,15));
+        v.setTextColor(color);
+        v.setFontFeatureSettings("kern");
+        v.setTypeface(Typeface.create("sans-serif",bold?Typeface.BOLD:Typeface.NORMAL));
+        return v;
+    }
     private GradientDrawable round(int color,int radius){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(radius);return d;}
     private LinearLayout.LayoutParams params(int w,int h,int l,int t,int r,int b){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(w,h);p.setMargins(l,t,r,b);return p;}
     private int dp(float n){return (int)(n*getResources().getDisplayMetrics().density+.5f);}private String money(double n){return String.format(Locale.US,"%.2f",n);}private void toast(String m){Toast.makeText(this,m,Toast.LENGTH_SHORT).show();}
@@ -1969,15 +2304,17 @@ public class MainActivity extends AppCompatActivity {
                                       java.util.ArrayList<ScannedItem> similarItems){
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(dp(22),dp(16),dp(22),dp(18));
-        panel.setBackground(round(PAPER,dp(22)));
-        panel.addView(label(titulo,20,INK,true),params(-1,-2,0,0,0,dp(4)));
-        panel.addView(label("Comparado con tu inventario actual.",13,MUTED,false),params(-1,-2,0,0,0,dp(12)));
+        panel.setPadding(dp(22),dp(20),dp(22),dp(20));
+        panel.setBackground(Glass.glassCard(this,PAPER,26,1f));
+        panel.addView(label(titulo,22,INK,true),params(-1,-2,0,0,0,dp(6)));
+        panel.addView(label("Comparado con tu inventario actual.",16,MUTED,false),params(-1,-2,0,0,0,dp(14)));
 
         final android.widget.ScrollView sv=new android.widget.ScrollView(this);
-        TextView r=label(cuerpo,15,INK,false);
+        TextView r=label(cuerpo,16,INK,false);
+        r.setPadding(dp(14),dp(12),dp(14),dp(12));
+        r.setBackground(Glass.glassCard(this,WHITE,16,1f));
         sv.addView(r,new android.widget.FrameLayout.LayoutParams(-1,-2));
-        panel.addView(sv,params(-1,dp(260),0,0,0,dp(12)));
+        panel.addView(sv,params(-1,dp(270),0,0,0,dp(14)));
 
         final android.app.AlertDialog[] dlg=new android.app.AlertDialog[1];
         LinearLayout btnBar=new LinearLayout(this);
@@ -1987,11 +2324,11 @@ public class MainActivity extends AppCompatActivity {
             Button allBtn=new Button(this);
             allBtn.setText("🛒 Añadir TODO (exactas + sugeridas)");
             allBtn.setTextColor(INK);
-            allBtn.setTextSize(14);
+            allBtn.setTextSize(16);
             allBtn.setTypeface(null,Typeface.BOLD);
             allBtn.setAllCaps(false);
-            allBtn.setBackground(round(LIME,dp(12)));
-            btnBar.addView(allBtn,params(-1,dp(44),0,0,0,dp(6)));
+            allBtn.setBackground(Glass.goldButton(this,14));
+            btnBar.addView(allBtn,params(-1,dp(50),0,0,0,dp(8)));
             allBtn.setOnClickListener(v->{
                 if(dlg[0]!=null)dlg[0].dismiss();
                 java.util.ArrayList<ScannedItem> all=new java.util.ArrayList<>(exactItems);
@@ -2004,11 +2341,12 @@ public class MainActivity extends AppCompatActivity {
 
             Button exactBtn=new Button(this);
             exactBtn.setText("Solo exactas ("+exactItems.size()+")");
-            exactBtn.setTextColor(INK);
-            exactBtn.setTextSize(13);
+            exactBtn.setTextColor(WHITE);
+            exactBtn.setTextSize(15);
+            exactBtn.setTypeface(null,Typeface.BOLD);
             exactBtn.setAllCaps(false);
-            exactBtn.setBackground(round(Color.rgb(226,238,220),dp(12)));
-            row2.addView(exactBtn,new LinearLayout.LayoutParams(0,dp(42),1));
+            exactBtn.setBackground(Glass.corpBlueButton(this,14));
+            row2.addView(exactBtn,new LinearLayout.LayoutParams(0,dp(48),1));
             exactBtn.setOnClickListener(v->{
                 if(dlg[0]!=null)dlg[0].dismiss();
                 addScannedItemsToCart(exactItems,"exactas");
@@ -2017,27 +2355,28 @@ public class MainActivity extends AppCompatActivity {
             Button simBtn=new Button(this);
             simBtn.setText("Sugeridas ("+similarItems.size()+")");
             simBtn.setTextColor(INK);
-            simBtn.setTextSize(13);
+            simBtn.setTextSize(15);
+            simBtn.setTypeface(null,Typeface.BOLD);
             simBtn.setAllCaps(false);
-            simBtn.setBackground(round(Color.rgb(238,241,237),dp(12)));
-            LinearLayout.LayoutParams simLp=new LinearLayout.LayoutParams(0,dp(42),1);
-            simLp.leftMargin=dp(6);
+            simBtn.setBackground(Glass.glassBlue(this,14));
+            LinearLayout.LayoutParams simLp=new LinearLayout.LayoutParams(0,dp(48),1);
+            simLp.leftMargin=dp(8);
             row2.addView(simBtn,simLp);
             simBtn.setOnClickListener(v->{
                 if(dlg[0]!=null)dlg[0].dismiss();
                 addScannedItemsToCart(similarItems,"sugeridas");
             });
 
-            btnBar.addView(row2,params(-1,-2,0,0,0,dp(6)));
+            btnBar.addView(row2,params(-1,-2,0,0,0,dp(8)));
         }else if(!exactItems.isEmpty()){
             Button exactBtn=new Button(this);
             exactBtn.setText("🛒 Añadir al carrito ("+exactItems.size()+")");
             exactBtn.setTextColor(INK);
-            exactBtn.setTextSize(14);
+            exactBtn.setTextSize(16);
             exactBtn.setTypeface(null,Typeface.BOLD);
             exactBtn.setAllCaps(false);
-            exactBtn.setBackground(round(LIME,dp(12)));
-            btnBar.addView(exactBtn,params(-1,dp(44),0,0,0,dp(6)));
+            exactBtn.setBackground(Glass.goldButton(this,14));
+            btnBar.addView(exactBtn,params(-1,dp(50),0,0,0,dp(8)));
             exactBtn.setOnClickListener(v->{
                 if(dlg[0]!=null)dlg[0].dismiss();
                 addScannedItemsToCart(exactItems,"exactas");
@@ -2046,11 +2385,11 @@ public class MainActivity extends AppCompatActivity {
             Button simBtn=new Button(this);
             simBtn.setText("🔁 Añadir sugeridas al carrito ("+similarItems.size()+")");
             simBtn.setTextColor(INK);
-            simBtn.setTextSize(14);
+            simBtn.setTextSize(16);
             simBtn.setTypeface(null,Typeface.BOLD);
             simBtn.setAllCaps(false);
-            simBtn.setBackground(round(LIME,dp(12)));
-            btnBar.addView(simBtn,params(-1,dp(44),0,0,0,dp(6)));
+            simBtn.setBackground(Glass.goldButton(this,14));
+            btnBar.addView(simBtn,params(-1,dp(50),0,0,0,dp(8)));
             simBtn.setOnClickListener(v->{
                 if(dlg[0]!=null)dlg[0].dismiss();
                 addScannedItemsToCart(similarItems,"sugeridas");
@@ -2059,11 +2398,12 @@ public class MainActivity extends AppCompatActivity {
 
         Button closeBtn=new Button(this);
         closeBtn.setText("Cerrar");
-        closeBtn.setTextColor(MUTED);
-        closeBtn.setTextSize(13);
+        closeBtn.setTextColor(INK);
+        closeBtn.setTextSize(15);
+        closeBtn.setTypeface(null,Typeface.BOLD);
         closeBtn.setAllCaps(false);
-        closeBtn.setBackground(round(Color.rgb(240,242,239),dp(10)));
-        btnBar.addView(closeBtn,params(-1,dp(38),0,0,0,0));
+        closeBtn.setBackground(Glass.glassCard(this,WHITE,12,1f));
+        btnBar.addView(closeBtn,params(-1,dp(46),0,0,0,0));
         closeBtn.setOnClickListener(v->{
             if(dlg[0]!=null)dlg[0].dismiss();
         });
@@ -2075,6 +2415,11 @@ public class MainActivity extends AppCompatActivity {
                 .create();
         dlg[0]=b;
         b.show();
+        Glass.dialogEnter(panel);
+        if(b.getWindow()!=null){
+            b.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            b.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),-2);
+        }
     }
 
     /** Resultado de la comparación con una pista de por qué se eligió. */
@@ -2152,18 +2497,18 @@ public class MainActivity extends AppCompatActivity {
     private void openImageGenerator(){
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(dp(20),dp(18),dp(20),dp(18));
-        panel.setBackground(round(PAPER,dp(22)));
-        panel.addView(label("🎨  Generar imagen (IA)",20,INK,true),params(-1,-2,0,0,0,dp(4)));
-        panel.addView(label("Prueba del modelo de pago. Describe lo que quieres ver.",13,MUTED,false),params(-1,-2,0,0,0,dp(12)));
+        panel.setPadding(dp(22),dp(20),dp(22),dp(20));
+        panel.setBackground(Glass.glassCard(this,PAPER,26,1f));
+        panel.addView(label("🎨  Generar imagen (IA)",22,INK,true),params(-1,-2,0,0,0,dp(6)));
+        panel.addView(label("Prueba del modelo de pago. Describe lo que quieres ver.",16,MUTED,false),params(-1,-2,0,0,0,dp(14)));
         final EditText input=new EditText(this);
-        input.setHint("Ej.: un taladro percutor naranja sobre un banco de madera");
-        input.setTextSize(15);
+        input.setHint("Ej.: un taladro percutor dorado sobre un banco de madera");
+        input.setTextSize(17);
         input.setTextColor(INK);
         input.setHintTextColor(MUTED);
-        input.setPadding(dp(12),dp(10),dp(12),dp(10));
-        input.setBackground(round(WHITE,dp(12)));
-        panel.addView(input,params(-1,-2,0,0,0,dp(12)));
+        input.setPadding(dp(14),dp(12),dp(14),dp(12));
+        input.setBackground(Glass.glassCard(this,WHITE,14,1f));
+        panel.addView(input,params(-1,-2,0,0,0,dp(14)));
         ScrollView scroll=new ScrollView(this);
         final ImageView preview=new ImageView(this);
         preview.setAdjustViewBounds(true);
@@ -2184,6 +2529,11 @@ public class MainActivity extends AppCompatActivity {
             });
         }));
         dlg.show();
+        Glass.dialogEnter(panel);
+        if(dlg.getWindow()!=null){
+            dlg.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            dlg.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),-2);
+        }
     }
  
     /* ---------- Ventas de ejemplo repartidas en la semana (solo 1ª vez) ---------- */
@@ -2210,17 +2560,18 @@ public class MainActivity extends AppCompatActivity {
         ScrollView sc=new ScrollView(this);
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(dp(22),dp(16),dp(22),dp(18));
-        panel.setBackground(round(PAPER,dp(22)));
-        panel.addView(label(edit==null?"➕  Nuevo producto":"✏️  Editar producto",20,INK,true),params(-1,-2,0,0,0,dp(4)));
-        panel.addView(label(edit==null?"Llena los datos a mano o dictalos por voz.":"Cambia lo que necesites o dicta los nuevos datos.",13,MUTED,false),params(-1,-2,0,0,0,dp(10)));
-        // Atajo de dictado también en el CRUD básico (antes solo existía en el formulario por IA).
-        TextView dictBtn=label("🎙  Dictar datos por voz",15,Color.rgb(38,90,140),true);
+        panel.setPadding(dp(22),dp(20),dp(22),dp(20));
+        panel.setBackground(Glass.glassCard(this,PAPER,26,1f));
+        panel.addView(label(edit==null?"➕  Nuevo producto":"✏️  Editar producto",22,INK,true),params(-1,-2,0,0,0,dp(6)));
+        panel.addView(label(edit==null?"Llena los datos a mano o díctalos por voz.":"Cambia lo que necesites o dicta los nuevos datos.",16,MUTED,false),params(-1,-2,0,0,0,dp(12)));
+
+        TextView dictBtn=label("🎙  Dictar datos por voz",17,INK,true);
         dictBtn.setGravity(Gravity.CENTER);
-        dictBtn.setPadding(dp(14),dp(12),dp(14),dp(12));
-        dictBtn.setBackground(Glass.glassCard(this,Color.rgb(234,243,250),14,1f));
-        dictBtn.setElevation(dp(3));
+        dictBtn.setPadding(dp(16),dp(14),dp(16),dp(14));
+        dictBtn.setBackground(Glass.glassGold(this,16));
+        dictBtn.setElevation(dp(4));
         panel.addView(dictBtn,params(-1,-2,0,0,0,dp(14)));
+
         final EditText name=new EditText(this);
         final EditText price=new EditText(this);
         price.setInputType(android.text.InputType.TYPE_CLASS_NUMBER|android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL);
@@ -2230,7 +2581,7 @@ public class MainActivity extends AppCompatActivity {
         final EditText desc=new EditText(this);
         desc.setMinLines(2);desc.setSingleLine(false);
         if(edit!=null){name.setText(edit.name);price.setText(String.valueOf(edit.price));stock.setText(String.valueOf(edit.stock));cat.setText(edit.category);if(edit.desc!=null)desc.setText(edit.desc);}
-        // Etiquetas fijas: el hint desaparecía al escribir y se perdía la referencia.
+
         addLabeledField(panel,"Nombre del producto","Ej.: Cemento Sol 42.5 kg",name);
         addLabeledField(panel,"Precio en soles (S/)","Ej.: 28.5",price);
         addLabeledField(panel,"Stock","Ej.: 10",stock);
@@ -2243,12 +2594,6 @@ public class MainActivity extends AppCompatActivity {
                 .setNegativeButton("Cancelar",null);
         if(edit!=null)b.setNeutralButton("🗑 Eliminar",null);
         final android.app.AlertDialog d=b.create();
-        d.show();
-        if(d.getWindow()!=null){
-            d.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-            d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),
-                    (int)(getResources().getDisplayMetrics().heightPixels*0.88));
-        }
         d.setOnShowListener(dd->{
             dictBtn.setOnClickListener(v->{
                 Glass.pressBounce(dictBtn);
@@ -2270,6 +2615,12 @@ public class MainActivity extends AppCompatActivity {
             });
         });
         d.show();
+        Glass.dialogEnter(panel);
+        if(d.getWindow()!=null){
+            d.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),
+                    (int)(getResources().getDisplayMetrics().heightPixels*0.88));
+        }
     }
  
     private void saveManualProduct(String n,String c,double p,int s,String ds){
@@ -2283,7 +2634,28 @@ public class MainActivity extends AppCompatActivity {
  
     /* ---------- Botón de foto de notas en el Inicio ---------- */
     private void notePhotoCard(){notePhotoCard(body);}
-    private void notePhotoCard(LinearLayout host){LinearLayout card=new LinearLayout(this);card.setGravity(Gravity.CENTER_VERTICAL);card.setPadding(dp(15),dp(14),dp(15),dp(14));card.setBackground(Glass.glassCard(this,Color.rgb(227,238,247),21,0.9f));card.setElevation(dp(4));card.setClipToOutline(true);TextView cam=label("📷",22,INK,true);cam.setGravity(Gravity.CENTER);cam.setBackground(Glass.circle(this,Color.WHITE,16));card.addView(cam,new LinearLayout.LayoutParams(dp(50),dp(50)));LinearLayout copy=new LinearLayout(this);copy.setOrientation(LinearLayout.VERTICAL);copy.setPadding(dp(12),0,0,0);copy.addView(label("Leer apuntes o listas",16,INK,true));copy.addView(label("Pasa tus notas de ventas o la lista del cliente a la app",13,MUTED,false),params(-1,-2,0,dp(3),0,0));card.addView(copy,new LinearLayout.LayoutParams(0,-2,1));card.addView(label("›",27,Color.rgb(38,90,140),true));card.setOnClickListener(v->{Glass.pressBounce(card);openNoteMenu();});host.addView(card,params(-1,-2,0,dp(12),0,dp(4)));Glass.animateInStaggered(card,4);}
+    private void notePhotoCard(LinearLayout host){
+        LinearLayout card=new LinearLayout(this);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(16),dp(16),dp(16),dp(16));
+        card.setBackground(Glass.glassBlue(this,24));
+        card.setElevation(dp(5));
+        card.setClipToOutline(true);
+        TextView cam=label("📷",25,INK,true);
+        cam.setGravity(Gravity.CENTER);
+        cam.setBackground(Glass.circleWithBorder(this,Color.WHITE,ROYAL_BLUE,28));
+        card.addView(cam,new LinearLayout.LayoutParams(dp(56),dp(56)));
+        LinearLayout copy=new LinearLayout(this);
+        copy.setOrientation(LinearLayout.VERTICAL);
+        copy.setPadding(dp(14),0,dp(8),0);
+        copy.addView(label("Leer apuntes o listas",19,INK,true));
+        copy.addView(label("Pasa tus notas de ventas o la lista del cliente",16,MUTED,false),params(-1,-2,0,dp(4),0,0));
+        card.addView(copy,new LinearLayout.LayoutParams(0,-2,1));
+        card.addView(label("›",32,CORP_BLUE,true));
+        card.setOnClickListener(v->{Glass.pressBounce(card);openNoteMenu();});
+        host.addView(card,params(-1,-2,0,dp(14),0,dp(6)));
+        Glass.animateInStaggered(card,4);
+    }
 
     /* ---------- Menú: proforma de ventas o lista de cliente ---------- */
     private void openNoteMenu(){final String[] opts={"🧾  Mis apuntes de ventas (proforma)","🛒  Lista de un cliente"};new android.app.AlertDialog.Builder(this).setTitle("¿Qué foto vamos a leer?").setItems(opts,(d,w)->{if(w==0)openSalesNoteReader();else openClientListReader();}).show();}
@@ -2297,27 +2669,26 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout card=new LinearLayout(this);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setPadding(dp(20),dp(13),dp(20),dp(13));
-        card.setBackground(round(Color.rgb(24,76,58),dp(22)));
+        card.setPadding(dp(20),dp(14),dp(20),dp(14));
+        card.setBackground(Glass.glassDark(this,24));
         recOrb=new TextView(this);
         ((TextView)recOrb).setText("🎙");
-        ((TextView)recOrb).setTextSize(22);
+        ((TextView)recOrb).setTextSize(24);
         ((TextView)recOrb).setGravity(Gravity.CENTER);
-        recOrb.setBackground(round(Color.rgb(54,105,77),dp(30)));
-        card.addView(recOrb,new LinearLayout.LayoutParams(dp(46),dp(46)));
-        recHudText=label(msg,14,WHITE,true);
+        recOrb.setBackground(Glass.circleWithBorder(this,ROYAL_BLUE,GOLD_BRIGHT,30));
+        card.addView(recOrb,new LinearLayout.LayoutParams(dp(50),dp(50)));
+        recHudText=label(msg,16,WHITE,true);
         recHudText.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams textLp=new LinearLayout.LayoutParams(0,-2,1);
-        textLp.leftMargin=dp(12);
+        textLp.leftMargin=dp(14);
         card.addView(recHudText,textLp);
-        TextView stop=label("Detener",12,Color.rgb(216,240,120),true);
+        TextView stop=label("Detener",15,GOLD_BRIGHT,true);
         stop.setGravity(Gravity.CENTER);
-        stop.setPadding(dp(10),dp(8),dp(10),dp(8));
+        stop.setPadding(dp(12),dp(8),dp(12),dp(8));
         card.addView(stop,new LinearLayout.LayoutParams(-2,-2));
         recHud=new android.app.AlertDialog.Builder(this).setView(card).setCancelable(false).create();
         recHud.show();
         recHud.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-        // Ocupa solo la franja inferior, dejando visible el formulario detrás.
         android.view.Window w=recHud.getWindow();
         if(w!=null){
             w.setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.92),
@@ -2337,7 +2708,6 @@ public class MainActivity extends AppCompatActivity {
         pulseY.setRepeatCount(ObjectAnimator.INFINITE);
         pulseY.setInterpolator(new AccelerateDecelerateInterpolator());
         pulseY.start();
-        // Tocar la tarjeta o "Detener" termina la grabación.
         View.OnClickListener stopClick=v->{
             AiLog.add("Dictado","INFO","Grabación detenida por el usuario");
             if(recognizer!=null)recognizer.stopListening();
@@ -2359,25 +2729,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * Dictado de datos del producto en MODO CONTINUO.
-     *
-     * Antes se llamaba a SpeechRecognizer una sola vez: Android cerraba la sesión
-     * en la primera pausa y había que volver a empezar. Ahora se muestra un panel
-     * con botón Iniciar/Pausar que REINICIA el reconocedor tras cada pausa y va
-     * ACUMULANDO todo lo dicho, hasta que el usuario pausa y toca "Aplicar".
-     *
-     * Nota: el audio NO se manda a Gemini. Lo transcribe el reconocedor de Android
-     * (en el teléfono); SOLO el texto resultante viaja a Gemini para estructurarlo.
-     */
-    /**
      * Motor de dictado reutilizable con controles explícitos de ▶ Play y
-     * ➤ Enviar. Usa DictationEngine, que relanza el reconocedor solo: por eso
-     * una pausa de unos segundos NO corta el dictado.
-     *
-     * @param title    Título del diálogo.
-     * @param hint     Texto de ayuda bajo el título.
-     * @param example  Ejemplo de lo que se puede decir.
-     * @param onSend   Se ejecuta al tocar Enviar, con el texto dictado.
+     * ➤ Enviar, tipografía grande y paleta Azul Corporativo y Dorado.
      */
     private void openDictationDialog(String title,String hint,String example,
                                      final java.util.function.Consumer<String> onSend){
@@ -2389,50 +2742,50 @@ public class MainActivity extends AppCompatActivity {
 
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(dp(22),dp(18),dp(22),dp(18));
+        panel.setPadding(dp(22),dp(20),dp(22),dp(20));
         panel.setBackground(Glass.glassCard(this,Color.WHITE,26,1f));
-        panel.addView(label(title,21,INK,true),params(-1,-2,0,0,0,dp(4)));
-        panel.addView(label(hint,13,MUTED,false),params(-1,-2,0,0,0,dp(12)));
+        panel.addView(label(title,23,INK,true),params(-1,-2,0,0,0,dp(6)));
+        panel.addView(label(hint,16,MUTED,false),params(-1,-2,0,0,0,dp(14)));
 
-        final TextView estado=label("Toca ▶ para empezar",14,GREEN,true);
-        estado.setPadding(dp(12),dp(10),dp(12),dp(10));
-        estado.setBackground(Glass.glassCard(this,Color.rgb(233,240,223),14,0.95f));
-        panel.addView(estado,params(-1,-2,0,0,0,dp(12)));
+        final TextView estado=label("Toca ▶ para empezar",16,CORP_BLUE,true);
+        estado.setPadding(dp(14),dp(12),dp(14),dp(12));
+        estado.setBackground(Glass.glassGold(this,16));
+        panel.addView(estado,params(-1,-2,0,0,0,dp(14)));
 
-        panel.addView(label("Lo que vas diciendo",12,MUTED,true),params(-1,-2,0,0,0,dp(5)));
-        final TextView transcripcion=label("—",14,INK,false);
-        transcripcion.setPadding(dp(12),dp(10),dp(12),dp(10));
-        transcripcion.setBackground(Glass.glassCard(this,Color.rgb(240,244,238),14,0.9f));
+        panel.addView(label("Lo que vas diciendo",15,MUTED,true),params(-1,-2,0,0,0,dp(6)));
+        final TextView transcripcion=label("—",17,INK,false);
+        transcripcion.setPadding(dp(14),dp(12),dp(14),dp(12));
+        transcripcion.setBackground(Glass.glassCard(this,PAPER,16,0.96f));
         transcripcion.setMinLines(3);
-        panel.addView(transcripcion,params(-1,-2,0,0,0,dp(10)));
+        panel.addView(transcripcion,params(-1,-2,0,0,0,dp(12)));
 
         if(example!=null&&!example.isEmpty()){
-            panel.addView(label(example,12,MUTED,false),params(-1,-2,0,0,0,dp(12)));
+            panel.addView(label(example,15,MUTED,false),params(-1,-2,0,0,0,dp(14)));
         }
 
         // Fila de controles: ▶ Play  ·  🗑  ·  ➤ Enviar
         LinearLayout row=new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
 
-        final TextView play=label("▶  Play",16,WHITE,true);
+        final TextView play=label("▶  Play",17,WHITE,true);
         play.setGravity(Gravity.CENTER);
-        play.setBackground(Glass.gradientButton(this,Color.rgb(32,104,78),GREEN,16));
+        play.setBackground(Glass.corpBlueButton(this,16));
         play.setElevation(dp(5));
-        row.addView(play,new LinearLayout.LayoutParams(0,dp(54),1.4f));
+        row.addView(play,new LinearLayout.LayoutParams(0,dp(56),1.4f));
 
-        final TextView clearBtn=label("🗑",18,INK,true);
+        final TextView clearBtn=label("🗑",20,INK,true);
         clearBtn.setGravity(Gravity.CENTER);
-        clearBtn.setBackground(Glass.glassCard(this,Color.rgb(240,244,238),16,1f));
-        LinearLayout.LayoutParams cb=new LinearLayout.LayoutParams(0,dp(54),0.5f);
+        clearBtn.setBackground(Glass.glassCard(this,PAPER,16,1f));
+        LinearLayout.LayoutParams cb=new LinearLayout.LayoutParams(0,dp(56),0.5f);
         cb.leftMargin=dp(8);
         row.addView(clearBtn,cb);
 
-        final TextView send=label("➤  Enviar",16,WHITE,true);
+        final TextView send=label("➤  Enviar",17,INK,true);
         send.setGravity(Gravity.CENTER);
-        send.setBackground(Glass.gradientButton(this,Color.rgb(38,90,140),Color.rgb(38,90,140),16));
+        send.setBackground(Glass.goldButton(this,16));
         send.setElevation(dp(5));
         send.setAlpha(0.45f);
-        LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(0,dp(54),1.1f);
+        LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(0,dp(56),1.15f);
         sp.leftMargin=dp(8);
         row.addView(send,sp);
         panel.addView(row,params(-1,-2,0,0,0,0));
@@ -2502,10 +2855,11 @@ public class MainActivity extends AppCompatActivity {
         holder[0]=d;
         d.setOnDismissListener(dd->engine[0].stop());
         d.show();
+        Glass.dialogEnter(panel);
         if(d.getWindow()!=null){
             d.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
             d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),
-                    (int)(getResources().getDisplayMetrics().heightPixels*0.72));
+                    (int)(getResources().getDisplayMetrics().heightPixels*0.74));
         }
     }
 
@@ -2675,10 +3029,10 @@ public class MainActivity extends AppCompatActivity {
         ScrollView sc=new ScrollView(this);
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(dp(22),dp(16),dp(22),dp(18));
-        panel.setBackground(round(PAPER,dp(22)));
-        panel.addView(label("📦  Nuevo producto",20,INK,true),params(-1,-2,0,0,0,dp(4)));
-        panel.addView(label("Revisa la imagen de catálogo y completa los datos. Puedes dictarlos por voz.",13,MUTED,false),params(-1,-2,0,0,0,dp(12)));
+        panel.setPadding(dp(22),dp(20),dp(22),dp(20));
+        panel.setBackground(Glass.glassCard(this,PAPER,26,1f));
+        panel.addView(label("📦  Nuevo producto",22,INK,true),params(-1,-2,0,0,0,dp(6)));
+        panel.addView(label("Revisa la imagen de catálogo y completa los datos. Puedes dictarlos por voz.",16,MUTED,false),params(-1,-2,0,0,0,dp(14)));
         final ImageView prev=new ImageView(this);
         prev.setAdjustViewBounds(true);
         prev.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -2696,8 +3050,6 @@ public class MainActivity extends AppCompatActivity {
         desc.setMinLines(2);
         desc.setSingleLine(false);
 
-        // Etiqueta FIJA encima de cada campo: el "hint" desaparecía al escribir
-        // y ya no se sabía a qué dato pertenecía cada casilla.
         addLabeledField(panel,"Nombre del producto","Ej.: Martillo de uña",name);
         addLabeledField(panel,"Precio en soles (S/)","Ej.: 28.5",price);
         addLabeledField(panel,"Stock inicial","Ej.: 10",stock);
@@ -2727,6 +3079,7 @@ public class MainActivity extends AppCompatActivity {
             });
         });
         d.show();
+        Glass.dialogEnter(panel);
         if(d.getWindow()!=null){
             d.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
             d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),
@@ -2735,19 +3088,18 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * Añade al panel una etiqueta fija + su campo. La etiqueta indica siempre
-     * a qué dato corresponde la casilla, aunque ya tenga texto escrito.
+     * Añade al panel una etiqueta fija + su campo con tipografía grande.
      */
     private void addLabeledField(LinearLayout panel,String labelText,String hint,EditText field){
-        TextView lb=label(labelText,13,GREEN,true);
-        panel.addView(lb,params(-1,-2,0,dp(6),0,dp(5)));
+        TextView lb=label(labelText,16,CORP_BLUE,true);
+        panel.addView(lb,params(-1,-2,0,dp(8),0,dp(6)));
         field.setHint(hint);
-        field.setTextSize(15);
+        field.setTextSize(17);
         field.setTextColor(INK);
-        field.setHintTextColor(Color.rgb(160,168,160));
-        field.setPadding(dp(12),dp(11),dp(12),dp(11));
-        field.setBackground(Glass.glassCard(this,Color.WHITE,12,1f));
-        panel.addView(field,params(-1,-2,0,0,0,dp(4)));
+        field.setHintTextColor(MUTED);
+        field.setPadding(dp(14),dp(12),dp(14),dp(12));
+        field.setBackground(Glass.glassCard(this,Color.WHITE,14,1f));
+        panel.addView(field,params(-1,-2,0,0,0,dp(6)));
     }
 
     /* ---------- Añadir producto nuevo con foto → imagen de catálogo ---------- */
@@ -2913,27 +3265,31 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * Últimos 7 días con SELECTOR: al tocar un día se superpone la selección
-     * sobre el día actual. El día de hoy queda siempre marcado con un punto
-     * para no perder de vista cuál es.
+     * Últimos 7 días con SELECTOR horizontal amplio: tarjetas ejecutivas con
+     * tipografía grande (>= 15sp) en Azul Corporativo y Dorado.
      */
     private void weeklyStrip(){
         final java.util.Calendar hoy=java.util.Calendar.getInstance();
         java.text.SimpleDateFormat f=new java.text.SimpleDateFormat("EEE",new Locale("es","PE"));
+        java.text.SimpleDateFormat dayNum=new java.text.SimpleDateFormat("d",new Locale("es","PE"));
         java.text.SimpleDateFormat full=new java.text.SimpleDateFormat("EEEE d 'de' MMMM",new Locale("es","PE"));
 
         LinearLayout head=new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        head.addView(label(selectedDay==null?"Últimos 7 días":"Día seleccionado",15,INK,true),
+        head.addView(label(selectedDay==null?"Últimos 7 días":"Día seleccionado",18,INK,true),
                 new LinearLayout.LayoutParams(0,-2,1));
         if(selectedDay!=null){
-            TextView clear=label("✕  Ver hoy",12,GREEN,true);
-            clear.setPadding(dp(10),dp(6),dp(10),dp(6));
-            clear.setBackground(round(Color.rgb(233,240,223),dp(14)));
+            TextView clear=label("✕  Ver hoy",15,INK,true);
+            clear.setPadding(dp(14),dp(8),dp(14),dp(8));
+            clear.setBackground(Glass.glassGold(this,16));
             clear.setOnClickListener(v->{Glass.pressBounce(v);selectedDay=null;body.removeAllViews();salesPage();});
             head.addView(clear);
         }
-        body.addView(head,params(-1,-2,0,dp(4),0,dp(8)));
+        body.addView(head,params(-1,-2,0,dp(4),0,dp(10)));
+
+        android.widget.HorizontalScrollView sc=new android.widget.HorizontalScrollView(this);
+        sc.setHorizontalScrollBarEnabled(false);
+        sc.setClipToPadding(false);
 
         LinearLayout strip=new LinearLayout(this);
         strip.setOrientation(LinearLayout.HORIZONTAL);
@@ -2943,45 +3299,56 @@ public class MainActivity extends AppCompatActivity {
             String key=dayKey(d);
             double t=salesDayTotal(d.getTime());
             boolean isToday=(i==0);
-            boolean isSel=key.equals(selectedDay);
+            boolean isSel=selectedDay==null ? isToday : key.equals(selectedDay);
 
             LinearLayout col=new LinearLayout(this);
             col.setOrientation(LinearLayout.VERTICAL);
             col.setGravity(Gravity.CENTER);
-            col.setPadding(dp(3),dp(9),dp(3),dp(9));
-            // La selección manual manda; si no hay, se resalta el día actual.
-            int bg = isSel ? GREEN : (isToday ? Color.rgb(233,240,223) : Color.WHITE);
-            col.setBackground(round(bg,dp(14)));
+            col.setPadding(dp(12),dp(12),dp(12),dp(12));
+
+            if(isSel){
+                col.setBackground(Glass.corpBlueButton(this,18));
+                col.setElevation(dp(5));
+            }else if(isToday){
+                col.setBackground(Glass.glassGold(this,18));
+                col.setElevation(dp(3));
+            }else{
+                col.setBackground(Glass.glassCard(this,Color.WHITE,18,0.96f));
+                col.setElevation(dp(2));
+            }
             col.setClipToOutline(true);
-            if(isSel)col.setElevation(dp(4));
 
-            col.addView(label(f.format(d.getTime()).replace(".",""),11,isSel?WHITE:MUTED,true));
-            col.addView(label("S/ "+money(t),12,isSel?WHITE:INK,true),params(-1,-2,0,dp(4),0,0));
-            col.addView(label(isToday?"●":"",9,isSel?LIME:GREEN,true));
+            String dayLabelStr=DictationEngine.capitalize(f.format(d.getTime()).replace(".",""))+" "+dayNum.format(d.getTime());
+            col.addView(label(dayLabelStr,15,isSel?GOLD_BRIGHT:(isToday?GOLD_DEEP:MUTED),true));
+            col.addView(label("S/ "+money(t),16,isSel?WHITE:INK,true),params(-2,-2,0,dp(5),0,dp(3)));
+            col.addView(label(isToday?"● Hoy":"●",15,isSel?GOLD_BRIGHT:(isToday?GOLD_DEEP:LINE),true));
 
-            strip.addView(col,new LinearLayout.LayoutParams(0,-2,1));
+            LinearLayout.LayoutParams colLp=params(dp(96),-2,0,dp(2),dp(9),dp(4));
+            strip.addView(col,colLp);
             Glass.animateInStaggered(col,6-i);
             col.setOnClickListener(v->{
-                Glass.pressBounce(col);
+                Glass.chipSelect(col);
                 selectedDay=key;
                 body.removeAllViews();
                 salesPage();
                 toast(full.format(d.getTime()));
             });
         }
-        body.addView(strip,params(-1,-2,0,0,0,dp(6)));
+        sc.addView(strip);
+        sc.post(()->sc.fullScroll(View.FOCUS_RIGHT));
+        body.addView(sc,params(-1,-2,0,0,0,dp(8)));
 
-        // Resumen del periodo mostrado.
+        // Resumen del periodo mostrado con tipografía legible.
         String note;
         if(selectedDay==null){
-            note="Últimos 7 días · Total S/ "+money(salesWeekTotal())+"   ·   Toca un día para filtrar";
+            note="Últimos 7 días · Total S/ "+money(salesWeekTotal())+"  ·  Toca un día para filtrar";
         }else{
             java.util.Date sel=parseDayKey(selectedDay);
             int cnt=salesDayCount(sel);
-            note=full.format(sel)+" · Total S/ "+money(salesDayTotal(sel))
-                    +"   ·   "+cnt+" venta"+(cnt==1?"":"s");
+            note=DictationEngine.capitalize(full.format(sel))+" · Total S/ "+money(salesDayTotal(sel))
+                    +"  ·  "+cnt+" venta"+(cnt==1?"":"s");
         }
-        body.addView(label(note,12,MUTED,false),params(-1,-2,0,0,0,dp(10)));
+        body.addView(label(note,15,MUTED,true),params(-1,-2,0,dp(2),0,dp(12)));
     }
 
     /* ---------- Selección de día ---------- */
@@ -2997,28 +3364,32 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void reportButtons(){
-        body.addView(label("Comparte tu reporte",16,INK,true),params(-1,-2,0,dp(10),0,dp(8)));
+        body.addView(label("Comparte tu reporte",19,INK,true),params(-1,-2,0,dp(10),0,dp(10)));
         LinearLayout row=new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
-        String[][] b={{"📄","PDF"},{"🖨","Imprimir"},{"📤","Compartir"}};
+        String[][] b={{"📄","PDF"},{"🖨","Imprimir"},{"📤","WhatsApp"}};
         for(int i=0;i<b.length;i++){
             final int k=i;
-            TextView btn=label(b[i][0]+"  "+b[i][1],15,WHITE,true);
+            boolean isGold=(k==2);
+            TextView btn=label(b[i][0]+"  "+b[i][1],16,isGold?INK:WHITE,true);
             btn.setGravity(Gravity.CENTER);
-            btn.setPadding(dp(8),dp(11),dp(8),dp(11));
-            btn.setBackground(round(k==2?Color.rgb(37,120,80):GREEN,dp(14)));
+            btn.setPadding(dp(8),dp(12),dp(8),dp(12));
+            btn.setBackground(isGold
+                    ? Glass.goldButton(this,16)
+                    : (k==1 ? Glass.roundedBadge(this,ROYAL_BLUE,GOLD,16) : Glass.corpBlueButton(this,16)));
+            btn.setElevation(dp(4));
             btn.setClipToOutline(true);
-            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(48),1);
+            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(54),1);
             if(i>0)lp.leftMargin=dp(8);
             row.addView(btn,lp);
             btn.setOnClickListener(v->{
                 Glass.pressBounce(v);
                 if(k==0)exportPdf(false);
                 else if(k==1)printReport();
-                else exportPdf(false);
+                else exportPdf(true);
             });
         }
-        body.addView(row,params(-1,-2,0,0,0,dp(4)));
+        body.addView(row,params(-1,-2,0,0,0,dp(6)));
     }
 
     /* ---------- Reporte semanal + exportar / imprimir / WhatsApp ---------- */
@@ -3059,22 +3430,21 @@ public class MainActivity extends AppCompatActivity {
     private void openTextSale(){
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setPadding(dp(22),dp(16),dp(22),dp(18));
-        panel.setBackground(round(PAPER,dp(22)));
-        panel.addView(label("Escribe tu venta",21,INK,true),params(-1,-2,0,0,0,dp(4)));
-        panel.addView(label("Ej.: 3 martillos, 2 clavos y un foco",13,MUTED,false),params(-1,-2,0,0,0,dp(12)));
+        panel.setPadding(dp(22),dp(20),dp(22),dp(20));
+        panel.setBackground(Glass.glassCard(this,PAPER,26,1f));
+        panel.addView(label("Escribe tu venta",22,INK,true),params(-1,-2,0,0,0,dp(6)));
+        panel.addView(label("Ej.: 3 martillos, 2 clavos y un foco",16,MUTED,false),params(-1,-2,0,0,0,dp(14)));
         final EditText input=new EditText(this);
-        input.setTextSize(16);
+        input.setTextSize(17);
         input.setTextColor(INK);
         input.setHintTextColor(MUTED);
         input.setHint("cantidad y producto…");
         input.setSingleLine(false);
         input.setMinLines(2);
-        input.setPadding(dp(14),dp(10),dp(14),dp(10));
-        input.setBackground(round(WHITE,dp(12)));
-        panel.addView(input,params(-1,-2,0,0,0,dp(8)));
-        // Sugerencias del asistente: se reemplazan en su sitio, sin acumularse.
-        final TextView assistant=label("✍️ Escribe lo que vendiste y toca 「Anotar」.",13,Color.rgb(83,129,92),true);
+        input.setPadding(dp(14),dp(12),dp(14),dp(12));
+        input.setBackground(Glass.glassCard(this,WHITE,14,1f));
+        panel.addView(input,params(-1,-2,0,0,0,dp(10)));
+        final TextView assistant=label("✍️ Escribe lo que vendiste y toca 「Anotar」.",15,CORP_BLUE,true);
         assistant.setPadding(dp(2),dp(4),dp(2),dp(4));
         panel.addView(assistant,params(-1,-2,0,0,0,dp(6)));
         final android.app.AlertDialog d=new android.app.AlertDialog.Builder(this)
@@ -3099,6 +3469,11 @@ public class MainActivity extends AppCompatActivity {
             });
         });
         d.show();
+        Glass.dialogEnter(panel);
+        if(d.getWindow()!=null){
+            d.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),-2);
+        }
     }
 
 

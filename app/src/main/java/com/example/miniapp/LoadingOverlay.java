@@ -15,9 +15,8 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 
 /**
- * Overlay de carga elegante a pantalla completa. Muestra un ícono que pulsa,
- * una barra de progreso indeterminada y un mensaje de estado que el llamador
- * va actualizando ("Preparando…", "La IA está generando tu imagen…", etc.).
+ * Overlay de carga ejecutivo unificado con la paleta Azul Corporativo y Dorado.
+ * Muestra un ícono que pulsa, barra de progreso y tipografía amplia legible.
  */
 public class LoadingOverlay {
     private final Activity activity;
@@ -36,44 +35,48 @@ public class LoadingOverlay {
         if (activity.isFinishing()) return;
         dismiss();
         FrameLayout root = new FrameLayout(activity);
-        root.setBackgroundColor(Color.argb(178, 10, 18, 14));
+        root.setBackgroundColor(Color.argb(185, 10, 25, 47));
 
         LinearLayout card = new LinearLayout(activity);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setGravity(Gravity.CENTER);
-        card.setPadding(dp(30), dp(28), dp(30), dp(26));
+        card.setPadding(dp(32), dp(28), dp(32), dp(28));
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(Color.WHITE);
         bg.setCornerRadius(dp(26));
+        bg.setStroke(dp(2), Glass.GOLD);
         card.setBackground(bg);
-        card.setElevation(dp(8));
+        card.setElevation(dp(12));
 
         final TextView icon = new TextView(activity);
-        icon.setText("⚡");
-        icon.setTextSize(40);
+        icon.setText("✨");
+        icon.setTextSize(34);
         icon.setGravity(Gravity.CENTER);
-        card.addView(icon, new LinearLayout.LayoutParams(dp(90), dp(90)));
+        icon.setBackground(Glass.circleWithBorder(activity, Glass.GOLD_SOFT, Glass.GOLD, 36));
+        LinearLayout.LayoutParams iconLp = new LinearLayout.LayoutParams(dp(72), dp(72));
+        iconLp.bottomMargin = dp(14);
+        card.addView(icon, iconLp);
 
         TextView t = new TextView(activity);
-        t.setText("Trabajando…");
-        t.setTextSize(19);
-        t.setTextColor(Color.rgb(30, 48, 38));
+        t.setText("Procesando con IA…");
+        t.setTextSize(21);
+        t.setTextColor(Glass.CORP_BLUE);
         t.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         t.setGravity(Gravity.CENTER);
         card.addView(t, new LinearLayout.LayoutParams(-2, -2));
 
         status = new TextView(activity);
         status.setText(message);
-        status.setTextSize(14);
-        status.setTextColor(Color.rgb(118, 128, 120));
+        status.setTextSize(16);
+        status.setTextColor(Glass.MUTED);
         status.setGravity(Gravity.CENTER);
-        status.setPadding(0, dp(8), 0, dp(16));
-        card.addView(status, new LinearLayout.LayoutParams(dp(230), -2));
+        status.setPadding(0, dp(10), 0, dp(18));
+        card.addView(status, new LinearLayout.LayoutParams(dp(250), -2));
 
         ProgressBar pb = new ProgressBar(activity);
         pb.setIndeterminate(true);
-        pb.setIndeterminateTintList(ColorStateList.valueOf(Color.rgb(24, 76, 58)));
-        card.addView(pb, new LinearLayout.LayoutParams(dp(140), dp(6)));
+        pb.setIndeterminateTintList(ColorStateList.valueOf(Glass.CORP_BLUE));
+        card.addView(pb, new LinearLayout.LayoutParams(dp(150), dp(8)));
 
         root.addView(card, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
 
@@ -82,6 +85,7 @@ public class LoadingOverlay {
         dialog.setCancelable(false);
         dialog.show();
 
+        Glass.dialogEnter(card);
         pulse = ObjectAnimator.ofFloat(icon, "scaleX", 1f, 1.12f, 1f);
         pulse.setDuration(1000);
         pulse.setRepeatCount(ObjectAnimator.INFINITE);

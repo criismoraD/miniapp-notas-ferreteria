@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Diseño "premium glass" hecho 100% en XML para que se VEA en el preview de
-  Android Studio y en la app.
-
-  Técnica: cada tarjeta usa <layer-list> con un degradado redondeado + un borde
-  translúcido superior, replicando el efecto "glass" que antes solo existía en
-  código Java. Las animaciones (fade/slide) sí se aplican al abrir cada pantalla.
+  Diseño Ejecutivo Premium "Azul Corporativo y Dorado" hecho en XML + Java.
+  Tipografía amplia y legible en todos los módulos (sin textos pequeños),
+  jerarquía visual clara, alto contraste y micro-animaciones fluidas.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"
@@ -29,9 +26,9 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingStart="20dp"
-            android:paddingTop="6dp"
+            android:paddingTop="10dp"
             android:paddingEnd="20dp"
-            android:paddingBottom="22dp">
+            android:paddingBottom="26dp">
 
             <!-- ================== PANTALLA DE INICIO ================== -->
             <LinearLayout
@@ -40,22 +37,23 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <!-- Encabezado -->
+                <!-- Encabezado Corporativo Unificado -->
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="58dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <TextView
                         android:id="@+id/hdr_logo"
-                        android:layout_width="43dp"
-                        android:layout_height="43dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:background="@drawable/bg_logo"
+                        android:elevation="4dp"
                         android:gravity="center"
                         android:text="⌁"
-                        android:textColor="#D8F078"
-                        android:textSize="25sp"
+                        android:textColor="#F3C64D"
+                        android:textSize="26sp"
                         android:textStyle="bold" />
 
                     <LinearLayout
@@ -63,77 +61,79 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
-                        android:paddingStart="10dp">
+                        android:paddingStart="12dp">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Manos a la Obra"
-                            android:textColor="#1E3026"
-                            android:textSize="17sp"
+                            android:textColor="#0A192F"
+                            android:textSize="20sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Tu ferretería · Chiclayo"
-                            android:textColor="#768078"
-                            android:textSize="13sp" />
+                            android:textColor="#475569"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <TextView
                         android:id="@+id/hdr_avatar"
-                        android:layout_width="43dp"
-                        android:layout_height="43dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:background="@drawable/bg_avatar"
+                        android:elevation="3dp"
                         android:gravity="center"
                         android:text="👨🏽‍🔧"
-                        android:textSize="22sp" />
+                        android:textSize="24sp" />
 
-                    <!-- El botón de debug nace oculto: solo aparece si se
-                         desbloquea con el gesto secreto sobre el logo. -->
                     <TextView
                         android:id="@+id/hdr_debug"
-                        android:layout_width="43dp"
-                        android:layout_height="43dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:layout_marginStart="8dp"
                         android:background="@drawable/bg_debug_btn"
+                        android:elevation="3dp"
                         android:gravity="center"
                         android:text="🧪"
-                        android:textSize="20sp"
+                        android:textSize="22sp"
                         android:visibility="gone" />
                 </LinearLayout>
 
-                <!-- Saludo -->
+                <!-- Saludo Ejecutivo -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
                     android:text="¡Hola, Don José! 👋"
-                    android:textColor="#1E3026"
-                    android:textSize="27sp"
+                    android:textColor="#0A192F"
+                    android:textSize="30sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
                     android:layout_marginBottom="18dp"
                     android:text="Así va tu negocio hoy"
-                    android:textColor="#768078"
-                    android:textSize="16sp" />
+                    android:textColor="#475569"
+                    android:textSize="18sp" />
 
-                <!-- Tarjeta KPI (glass oscuro). Los valores se rellenan por código. -->
+                <!-- Tarjeta KPI (Azul Corporativo + Dorado) -->
                 <LinearLayout
                     android:id="@+id/kpi_card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_glass_dark"
-                    android:elevation="8dp"
+                    android:elevation="10dp"
                     android:orientation="vertical"
-                    android:paddingStart="19dp"
-                    android:paddingTop="18dp"
-                    android:paddingEnd="19dp"
-                    android:paddingBottom="16dp">
+                    android:paddingStart="22dp"
+                    android:paddingTop="20dp"
+                    android:paddingEnd="22dp"
+                    android:paddingBottom="20dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -146,20 +146,22 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="Ventas de hoy"
-                            android:textColor="#D3E2D8"
-                            android:textSize="14sp" />
+                            android:textColor="#DCE8F8"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
 
                         <TextView
+                            android:id="@+id/kpi_live_pill"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_pill_live"
-                            android:paddingStart="10dp"
+                            android:paddingStart="14dp"
                             android:paddingTop="7dp"
-                            android:paddingEnd="10dp"
+                            android:paddingEnd="14dp"
                             android:paddingBottom="7dp"
                             android:text="●  Al día"
-                            android:textColor="#D8F078"
-                            android:textSize="12sp"
+                            android:textColor="#F3C64D"
+                            android:textSize="15sp"
                             android:textStyle="bold" />
                     </LinearLayout>
 
@@ -167,23 +169,23 @@
                         android:id="@+id/kpi_total"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="9dp"
-                        android:layout_marginBottom="15dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="16dp"
                         android:text="S/ 0.00"
                         android:textColor="#FFFFFF"
-                        android:textSize="34sp"
+                        android:textSize="38sp"
                         android:textStyle="bold" />
 
                     <View
                         android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="#456F57" />
+                        android:layout_height="1.5dp"
+                        android:background="#3B64A0" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:paddingTop="12dp">
+                        android:paddingTop="14dp">
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -195,17 +197,18 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Ventas"
-                                android:textColor="#C8D7CD"
-                                android:textSize="13sp" />
+                                android:textColor="#C6D9F5"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/kpi_count"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="3dp"
+                                android:layout_marginTop="4dp"
                                 android:text="0"
                                 android:textColor="#FFFFFF"
-                                android:textSize="16sp"
+                                android:textSize="20sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
 
@@ -219,17 +222,18 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Stock"
-                                android:textColor="#C8D7CD"
-                                android:textSize="13sp" />
+                                android:textColor="#C6D9F5"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/kpi_stock"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="3dp"
+                                android:layout_marginTop="4dp"
                                 android:text="0"
                                 android:textColor="#FFFFFF"
-                                android:textSize="16sp"
+                                android:textSize="20sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
 
@@ -243,169 +247,176 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Semana"
-                                android:textColor="#C8D7CD"
-                                android:textSize="13sp" />
+                                android:textColor="#C6D9F5"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
 
                             <TextView
                                 android:id="@+id/kpi_week"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="3dp"
+                                android:layout_marginTop="4dp"
                                 android:text="S/ 0.00"
-                                android:textColor="#FFFFFF"
-                                android:textSize="16sp"
+                                android:textColor="#F3C64D"
+                                android:textSize="20sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Tarjeta "Registra hablando" -->
+                <!-- Tarjeta "Registra hablando" (Dorado Champagne + Azul Corporativo) -->
                 <LinearLayout
                     android:id="@+id/voice_card_xml"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
                     android:background="@drawable/bg_glass_mint"
-                    android:elevation="4dp"
+                    android:elevation="5dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="14dp">
+                    android:padding="16dp">
 
                     <TextView
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
                         android:background="@drawable/bg_circle_green"
                         android:gravity="center"
                         android:text="🎙"
-                        android:textSize="22sp" />
+                        android:textSize="25sp" />
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
-                        android:paddingStart="12dp">
+                        android:paddingStart="14dp"
+                        android:paddingEnd="8dp">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Registra hablando"
-                            android:textColor="#1E3026"
-                            android:textSize="16sp"
+                            android:textColor="#0A192F"
+                            android:textSize="19sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
+                            android:layout_marginTop="4dp"
                             android:text="Dictado por voz o conversa con el modelo"
-                            android:textColor="#768078"
-                            android:textSize="14sp" />
+                            android:textColor="#475569"
+                            android:textSize="16sp" />
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="›"
-                        android:textColor="#184C3A"
-                        android:textSize="27sp" />
+                        android:textColor="#B68B1E"
+                        android:textSize="32sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
 
-                <!-- Tarjeta "Leer apuntes o listas" -->
+                <!-- Tarjeta "Leer apuntes o listas" (Azul Corporativo Suave) -->
                 <LinearLayout
                     android:id="@+id/note_card_xml"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="14dp"
                     android:background="@drawable/bg_glass_sky"
-                    android:elevation="4dp"
+                    android:elevation="5dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="14dp">
+                    android:padding="16dp">
 
                     <TextView
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
                         android:background="@drawable/bg_circle_white"
                         android:gravity="center"
                         android:text="📷"
-                        android:textSize="22sp" />
+                        android:textSize="25sp" />
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
-                        android:paddingStart="12dp">
+                        android:paddingStart="14dp"
+                        android:paddingEnd="8dp">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Leer apuntes o listas"
-                            android:textColor="#1E3026"
-                            android:textSize="16sp"
+                            android:textColor="#0A192F"
+                            android:textSize="19sp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:text="Pasa tus notas de ventas o la lista del cliente a la app"
-                            android:textColor="#768078"
-                            android:textSize="14sp" />
+                            android:layout_marginTop="4dp"
+                            android:text="Pasa tus notas de ventas o la lista del cliente"
+                            android:textColor="#475569"
+                            android:textSize="16sp" />
                     </LinearLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="›"
-                        android:textColor="#265A8C"
-                        android:textSize="27sp" />
+                        android:textColor="#0F2C59"
+                        android:textSize="32sp"
+                        android:textStyle="bold" />
                 </LinearLayout>
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginBottom="11dp"
+                    android:layout_marginTop="22dp"
+                    android:layout_marginBottom="12dp"
                     android:text="¿Qué necesitas?"
-                    android:textColor="#1E3026"
-                    android:textSize="20sp"
+                    android:textColor="#0A192F"
+                    android:textSize="22sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="92dp"
+                    android:layout_height="108dp"
                     android:orientation="horizontal">
 
                     <TextView
                         android:id="@+id/open_inventory"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:layout_marginEnd="6dp"
+                        android:layout_marginEnd="7dp"
                         android:layout_weight="1"
                         android:background="@drawable/bg_glass_white"
-                        android:elevation="3dp"
+                        android:elevation="4dp"
                         android:gravity="center_vertical"
-                        android:padding="15dp"
+                        android:lineSpacingExtra="4dp"
+                        android:padding="18dp"
                         android:text="📦\nVer inventario"
-                        android:textColor="#1E3026"
-                        android:textSize="16sp"
+                        android:textColor="#0A192F"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/open_sales"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:layout_marginStart="6dp"
+                        android:layout_marginStart="7dp"
                         android:layout_weight="1"
                         android:background="@drawable/bg_glass_white"
-                        android:elevation="3dp"
+                        android:elevation="4dp"
                         android:gravity="center_vertical"
-                        android:padding="15dp"
+                        android:lineSpacingExtra="4dp"
+                        android:padding="18dp"
                         android:text="🧾\nMis ventas"
-                        android:textColor="#1E3026"
-                        android:textSize="16sp"
+                        android:textColor="#0A192F"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
@@ -423,32 +434,33 @@
     <LinearLayout
         android:id="@+id/cart_panel"
         android:layout_width="match_parent"
-        android:layout_height="68dp"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="12dp"
+        android:layout_height="76dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="8dp"
         android:background="@drawable/bg_glass_dark"
-        android:elevation="8dp"
+        android:elevation="10dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="17dp"
-        android:paddingEnd="12dp"
+        android:paddingStart="18dp"
+        android:paddingEnd="14dp"
         android:visibility="gone" />
 
     <LinearLayout
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="74dp"
         android:layout_marginStart="14dp"
         android:layout_marginEnd="14dp"
         android:layout_marginBottom="12dp"
         android:background="@drawable/bg_glass_white"
-        android:elevation="12dp"
+        android:elevation="14dp"
         android:gravity="center"
         android:orientation="horizontal"
         android:paddingStart="8dp"
         android:paddingEnd="8dp"
-        android:paddingTop="5dp"
-        android:paddingBottom="5dp">
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp">
 
         <LinearLayout
             android:id="@+id/nav_home"
@@ -457,8 +469,8 @@
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⌂" android:textColor="#184C3A" android:textSize="23sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Inicio" android:textColor="#184C3A" android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⌂" android:textColor="#0F2C59" android:textSize="24sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Inicio" android:textColor="#0F2C59" android:textSize="15sp" android:textStyle="bold" />
         </LinearLayout>
 
         <LinearLayout
@@ -468,8 +480,8 @@
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="▦" android:textColor="#768078" android:textSize="23sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Inventario" android:textColor="#768078" android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="▦" android:textColor="#475569" android:textSize="24sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Inventario" android:textColor="#475569" android:textSize="15sp" android:textStyle="bold" />
         </LinearLayout>
 
         <LinearLayout
@@ -479,8 +491,8 @@
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="▤" android:textColor="#768078" android:textSize="23sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ventas" android:textColor="#768078" android:textSize="12sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="▤" android:textColor="#475569" android:textSize="24sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ventas" android:textColor="#475569" android:textSize="15sp" android:textStyle="bold" />
         </LinearLayout>
 
         <LinearLayout
@@ -490,8 +502,8 @@
             android:layout_weight="1"
             android:gravity="center"
             android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⚙" android:textColor="#768078" android:textSize="21sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Más" android:textColor="#768078" android:textSize="11sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⚙" android:textColor="#475569" android:textSize="24sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Debug IA" android:textColor="#475569" android:textSize="15sp" android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
 

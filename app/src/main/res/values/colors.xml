@@ -2,4 +2,22 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta Premium: Azul Corporativo y Dorado -->
+    <color name="corp_navy_deep">#FF0A192F</color>
+    <color name="corp_blue">#FF0F2C59</color>
+    <color name="corp_blue_royal">#FF1B498A</color>
+    <color name="corp_blue_light">#FF2B6CB0</color>
+    <color name="corp_blue_soft">#FFEBF2FA</color>
+    <color name="corp_blue_ice">#FFDCE8F7</color>
+
+    <color name="corp_gold">#FFD4AF37</color>
+    <color name="corp_gold_bright">#FFF3C64D</color>
+    <color name="corp_gold_deep">#FFB68B1E</color>
+    <color name="corp_gold_soft">#FFFDF6E2</color>
+    <color name="corp_gold_border">#FFE5C558</color>
+
+    <color name="corp_paper">#FFF2F6FC</color>
+    <color name="corp_muted">#FF475569</color>
+    <color name="corp_line">#FFCBD5E1</color>
 </resources>
