@@ -82,7 +82,15 @@ public class MainActivity extends AppCompatActivity {
     /** Panel "En pantalla": muestra lo que el asistente trae a la vista. */
     private TextView liveResultBox;
 
-    @Override protected void onCreate(Bundle saved){super.onCreate(saved);getWindow().setStatusBarColor(PAPER);getWindow().setNavigationBarColor(PAPER);getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);WindowCompat.setDecorFitsSystemWindows(getWindow(),false);registerNoteReaders();seed();buildShell();applySafeInsets();show("Inicio");warnIfKeysMissing();}
+    /* ---- Módulo de debug OCULTO: se desbloquea tocando el logo 7 veces ---- */
+    private static final String PREF_DEBUG = "debug_unlocked";
+    private static final int DEBUG_TAPS_NEEDED = 7;
+    private static final long DEBUG_TAP_WINDOW_MS = 3000L;
+    private boolean debugUnlocked = false;
+    private int debugTapCount = 0;
+    private long firstDebugTap = 0L;
+
+    @Override protected void onCreate(Bundle saved){super.onCreate(saved);debugUnlocked=getPreferences(MODE_PRIVATE).getBoolean(PREF_DEBUG,false);getWindow().setStatusBarColor(PAPER);getWindow().setNavigationBarColor(PAPER);getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);WindowCompat.setDecorFitsSystemWindows(getWindow(),false);registerNoteReaders();seed();buildShell();applySafeInsets();show("Inicio");warnIfKeysMissing();}
 
     /** Avisa si no se configuraron las claves de Gemini (local.properties). */
     private void warnIfKeysMissing(){
@@ -119,6 +127,7 @@ public class MainActivity extends AppCompatActivity {
         View openSales=findViewById(R.id.open_sales);
         View hdrDebug=findViewById(R.id.hdr_debug);
         View hdrAvatar=findViewById(R.id.hdr_avatar);
+        View hdrLogo=findViewById(R.id.hdr_logo);
 
         if(voiceCardV!=null)voiceCardV.setOnClickListener(v->{Glass.pressBounce(v);openVoice();});
         if(noteCardV!=null)noteCardV.setOnClickListener(v->{Glass.pressBounce(v);openNoteMenu();});
@@ -126,12 +135,18 @@ public class MainActivity extends AppCompatActivity {
         if(openSales!=null)openSales.setOnClickListener(v->{Glass.pressBounce(v);show("Ventas");});
         if(hdrDebug!=null)hdrDebug.setOnClickListener(v->{Glass.pressBounce(v);AiLog.show(this);});
         if(hdrAvatar!=null)hdrAvatar.setOnClickListener(v->{Glass.pressBounce(v);openVoicePicker();});
+        // Gesto secreto: 7 toques en el logo desbloquean el módulo de debug.
+        if(hdrLogo!=null)hdrLogo.setOnClickListener(v->onLogoTapped());
 
         // --- Barra inferior ---
         findViewById(R.id.nav_home).setOnClickListener(v->show("Inicio"));
         findViewById(R.id.nav_inventory).setOnClickListener(v->show("Inventario"));
         findViewById(R.id.nav_sales).setOnClickListener(v->show("Ventas"));
-        findViewById(R.id.nav_more).setOnClickListener(v->show("Debug IA"));
+        findViewById(R.id.nav_more).setOnClickListener(v->{
+            if(debugUnlocked)show("Debug IA");else show("Inicio");
+        });
+
+        applyDebugVisibility();
 
         updateCart();
 
@@ -159,10 +174,59 @@ public class MainActivity extends AppCompatActivity {
         stock.setText(String.valueOf(nProd));
         week.setText("S/ "+money(salesWeekTotal()));
     }
-    private void show(String page){current=page;String[] tabs={"Inicio","Inventario","Ventas","Debug IA"};for(int i=0;i<bottomNav.getChildCount()&&i<tabs.length;i++){LinearLayout item=(LinearLayout)bottomNav.getChildAt(i);boolean active=page.equals(tabs[i]);int color=active?GREEN:MUTED;for(int j=0;j<item.getChildCount();j++)((TextView)item.getChildAt(j)).setTextColor(color);item.setBackground(active?Glass.glassCard(this,Color.rgb(226,238,220),dp(16),0.95f):null);item.animate().scaleX(active?1.04f:1f).scaleY(active?1.04f:1f).setDuration(220).start();}searchField=null;if(page.equals("Inicio")){homeXml.setVisibility(View.VISIBLE);body.setVisibility(View.GONE);refreshHomeKpis();updateCart();Glass.screenEnter(homeXml);return;}homeXml.setVisibility(View.GONE);body.setVisibility(View.VISIBLE);body.removeAllViews();if(page.equals("Inventario"))inventoryPage();else if(page.equals("Debug IA")||page.equals("Ajustes"))morePage();else salesPage();Glass.screenEnter(body);updateCart();}
+    private void show(String page){if(page.equals("Debug IA")&&!debugUnlocked)page="Inicio";current=page;String[] tabs={"Inicio","Inventario","Ventas","Debug IA"};for(int i=0;i<bottomNav.getChildCount()&&i<tabs.length;i++){LinearLayout item=(LinearLayout)bottomNav.getChildAt(i);boolean active=page.equals(tabs[i]);int color=active?GREEN:MUTED;for(int j=0;j<item.getChildCount();j++)((TextView)item.getChildAt(j)).setTextColor(color);item.setBackground(active?Glass.glassCard(this,Color.rgb(226,238,220),dp(16),0.95f):null);item.animate().scaleX(active?1.04f:1f).scaleY(active?1.04f:1f).setDuration(220).start();}searchField=null;if(page.equals("Inicio")){homeXml.setVisibility(View.VISIBLE);body.setVisibility(View.GONE);refreshHomeKpis();updateCart();Glass.screenEnter(homeXml);return;}homeXml.setVisibility(View.GONE);body.setVisibility(View.VISIBLE);body.removeAllViews();if(page.equals("Inventario"))inventoryPage();else if(page.equals("Debug IA")||page.equals("Ajustes"))morePage();else salesPage();Glass.screenEnter(body);updateCart();}
     private void header(){headerTo(body);}
+
+    /* ---------------- Módulo de debug oculto (gesto secreto) ---------------- */
+
+    /**
+     * Oculta o muestra los accesos al módulo de debug:
+     *  - el botón 🧪 del encabezado,
+     *  - la pestaña "Debug IA" de la barra inferior.
+     * Cuando está bloqueado, la barra inferior muestra solo 3 secciones.
+     */
+    private void applyDebugVisibility(){
+        View hdrDebug=findViewById(R.id.hdr_debug);
+        if(hdrDebug!=null)hdrDebug.setVisibility(debugUnlocked?View.VISIBLE:View.GONE);
+
+        View navMore=findViewById(R.id.nav_more);
+        if(navMore!=null)navMore.setVisibility(debugUnlocked?View.VISIBLE:View.GONE);
+
+        // El logo solo es visible mientras el debug está bloqueado: es la puerta secreta.
+        View hdrLogo=findViewById(R.id.hdr_logo);
+        if(hdrLogo!=null)hdrLogo.setAlpha(debugUnlocked?0.35f:1f);
+    }
+
+    /** Cuenta los toques seguidos en el logo; a los 7 desbloquea el debug. */
+    private void onLogoTapped(){
+        long now=System.currentTimeMillis();
+        if(now-firstDebugTap>DEBUG_TAP_WINDOW_MS){debugTapCount=0;firstDebugTap=now;}
+        debugTapCount++;
+        int faltan=DEBUG_TAPS_NEEDED-debugTapCount;
+        if(faltan<=0){
+            debugTapCount=0;
+            if(debugUnlocked){
+                toast("El módulo de debug ya está activado");
+            }else{
+                debugUnlocked=true;
+                getPreferences(MODE_PRIVATE).edit().putBoolean(PREF_DEBUG,true).apply();
+                applyDebugVisibility();
+                new android.app.AlertDialog.Builder(this)
+                        .setTitle("🧪  Modo debug activado")
+                        .setMessage("Ya puedes entrar desde la pestaña «Debug IA» de la barra "
+                                +"inferior, o desde el botón 🧪 del encabezado.\n\n"
+                                +"Para volver a ocultarlo, toca 7 veces más el logo.")
+                        .setPositiveButton("Ver debug",(d,w)->show("Debug IA"))
+                        .setNegativeButton("Cerrar",null)
+                        .show();
+            }
+            return;
+        }
+        // Aviso discreto a partir de la mitad del gesto.
+        if(debugTapCount>=4)toast("Faltan "+faltan+" toques…");
+    }
     /** Encabezado compartido; {@code host} es el contenedor donde se dibuja. */
-    private void headerTo(LinearLayout host){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);TextView mark=label("⌁",25,LIME,true);mark.setGravity(Gravity.CENTER);mark.setBackground(Glass.circle(this,GREEN,15));row.addView(mark,new LinearLayout.LayoutParams(dp(43),dp(43)));LinearLayout names=new LinearLayout(this);names.setOrientation(LinearLayout.VERTICAL);names.setPadding(dp(10),0,0,0);names.addView(label("Manos a la Obra",17,INK,true));names.addView(label("Tu ferretería · Chiclayo",13,MUTED,false));row.addView(names,new LinearLayout.LayoutParams(0,-2,1));TextView avatar=label("👨🏽‍🔧",23,INK,false);avatar.setGravity(Gravity.CENTER);avatar.setBackground(Glass.circle(this,Color.rgb(244,223,189),25));row.addView(avatar,new LinearLayout.LayoutParams(dp(43),dp(43)));TextView gear=label("🧪",20,WHITE,true);gear.setGravity(Gravity.CENTER);gear.setBackground(Glass.circle(this,Color.rgb(210,120,60),25));LinearLayout.LayoutParams gearLp=new LinearLayout.LayoutParams(dp(43),dp(43));gearLp.leftMargin=dp(8);row.addView(gear,gearLp);gear.setOnClickListener(v->{Glass.pressBounce(gear);AiLog.show(this);});avatar.setOnClickListener(v->{Glass.pressBounce(avatar);openVoicePicker();});host.addView(row,params(-1,dp(52),0,0,0,dp(18)));}
+    private void headerTo(LinearLayout host){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);TextView mark=label("⌁",25,LIME,true);mark.setGravity(Gravity.CENTER);mark.setBackground(Glass.circle(this,GREEN,15));row.addView(mark,new LinearLayout.LayoutParams(dp(43),dp(43)));LinearLayout names=new LinearLayout(this);names.setOrientation(LinearLayout.VERTICAL);names.setPadding(dp(10),0,0,0);names.addView(label("Manos a la Obra",17,INK,true));names.addView(label("Tu ferretería · Chiclayo",13,MUTED,false));row.addView(names,new LinearLayout.LayoutParams(0,-2,1));TextView avatar=label("👨🏽‍🔧",23,INK,false);avatar.setGravity(Gravity.CENTER);avatar.setBackground(Glass.circle(this,Color.rgb(244,223,189),25));row.addView(avatar,new LinearLayout.LayoutParams(dp(43),dp(43)));TextView gear=label("🧪",20,WHITE,true);gear.setGravity(Gravity.CENTER);gear.setBackground(Glass.circle(this,Color.rgb(210,120,60),25));LinearLayout.LayoutParams gearLp=new LinearLayout.LayoutParams(dp(43),dp(43));gearLp.leftMargin=dp(8);row.addView(gear,gearLp);gear.setVisibility(debugUnlocked?View.VISIBLE:View.GONE);gear.setOnClickListener(v->{Glass.pressBounce(gear);AiLog.show(this);});avatar.setOnClickListener(v->{Glass.pressBounce(avatar);openVoicePicker();});host.addView(row,params(-1,dp(52),0,0,0,dp(18)));}
     private void summaryCard(){summaryCard(body);}
     /**
      * Tarjeta principal de KPIs. Usa DATOS REALES de ventas (antes tenía
