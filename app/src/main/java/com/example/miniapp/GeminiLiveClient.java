@@ -58,11 +58,13 @@ public final class GeminiLiveClient {
             + "Hablas en español neutro, cálido y breve (máximo 2 frases por respuesta). "
             + "Ayudas a Don José a manejar su tienda: inventario, ventas, productos y reportes. "
             + "TIENES HERRAMIENTAS para controlar la app: úsalas SIEMPRE que el usuario pida "
-            + "ver, mostrar, abrir, registrar, buscar o escanear algo. Por ejemplo, si dice "
-            + "'muéstrame el inventario', llama a ver_inventario; si dice 'abre la cámara', "
-            + "llama a abrir_camara. Cuando una herramienta devuelva datos, RESUME en voz alta "
-            + "lo importante (no leas listas larguísimas) y di que ya se muestra en pantalla. "
-            + "Usa soles peruanos (S/) y sé directo.";
+            + "ver, mostrar, abrir, registrar, buscar o consultar algo. "
+            + "REGLA OBLIGATORIA: Si el usuario pregunta 'cuánto he vendido', 'cuánto vendí hoy', "
+            + "'ventas de hoy', 'mis ventas' o 'ingresos', LLAMA SIEMPRE a la herramienta 'ver_ventas'. "
+            + "NUNCA uses 'abrir_pantalla' para ventas o inventario, porque toda la información "
+            + "se debe mostrar y consultar directamente en la sección 'En pantalla' de esta misma ventana. "
+            + "Cuando 'ver_ventas' devuelva datos, responde en voz alta el total en soles y cuántas ventas hubo, "
+            + "e indica que el detalle completo ya se ve en pantalla. Usa soles peruanos (S/) y sé directo.";
 
     /** Declaración de las herramientas (function calling) que puede invocar el modelo. */
     private static JSONArray buildTools() {
@@ -72,7 +74,7 @@ public final class GeminiLiveClient {
 
             decls.put(new JSONObject()
                     .put("name", "ver_inventario")
-                    .put("description", "Muestra en pantalla la lista de productos del inventario "
+                    .put("description", "Muestra en el panel 'En pantalla' la lista de productos del inventario "
                             + "con su precio y stock. Úsala cuando el usuario pida ver, consultar, "
                             + "mostrar o listar el inventario o los productos.")
                     .put("parameters", new JSONObject()
@@ -85,9 +87,9 @@ public final class GeminiLiveClient {
 
             decls.put(new JSONObject()
                     .put("name", "ver_ventas")
-                    .put("description", "Muestra en pantalla el historial de ventas registradas. "
-                            + "Úsala cuando el usuario pida ver las ventas, el historial, "
-                            + "los registros o el reporte del día o de la semana.")
+                    .put("description", "Muestra en el panel 'En pantalla' de esta ventana el detalle completo y resumen de ventas. "
+                            + "Úsala SIEMPRE que el usuario pregunte cuánto ha vendido, cuánto se vendió hoy o en la semana, "
+                            + "el total de ventas, o pida ver los registros o ingresos.")
                     .put("parameters", new JSONObject()
                             .put("type", "object")
                             .put("properties", new JSONObject()

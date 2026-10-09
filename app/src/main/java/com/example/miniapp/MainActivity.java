@@ -91,6 +91,10 @@ public class MainActivity extends AppCompatActivity {
     /** Panel "En pantalla": muestra lo que el asistente trae a la vista. */
     private TextView liveResultBox;
 
+    /** Manejo de foto manual para producto nuevo o editado */
+    private ImageView currentManualProductImageView;
+    private Bitmap currentManualProductBitmap;
+
     /* ---- Módulo de debug OCULTO: se desbloquea tocando el logo 7 veces ---- */
     private static final String PREF_DEBUG = "debug_unlocked";
     private static final int DEBUG_TAPS_NEEDED = 7;
@@ -411,19 +415,23 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout addRow=new LinearLayout(this);
         addRow.setOrientation(LinearLayout.HORIZONTAL);
 
-        TextView addBtn=label("➕  Añadir producto",17,WHITE,true);
+        TextView addBtn=label("➕  Añadir producto",14,WHITE,true);
         addBtn.setGravity(Gravity.CENTER);
-        addBtn.setPadding(dp(12),dp(14),dp(12),dp(14));
+        addBtn.setSingleLine(true);
+        addBtn.setEllipsize(null);
+        addBtn.setPadding(dp(6),dp(12),dp(6),dp(12));
         addBtn.setBackground(Glass.corpBlueButton(this,18));
         addBtn.setElevation(dp(4));
-        addRow.addView(addBtn,new LinearLayout.LayoutParams(0,dp(56),1));
+        addRow.addView(addBtn,new LinearLayout.LayoutParams(0,dp(56),1f));
 
-        TextView aiBtn=label("✨  Con foto e IA",17,INK,true);
+        TextView aiBtn=label("📸  Fotos con IA",14,WHITE,true);
         aiBtn.setGravity(Gravity.CENTER);
-        aiBtn.setPadding(dp(12),dp(14),dp(12),dp(14));
-        aiBtn.setBackground(Glass.goldButton(this,18));
+        aiBtn.setSingleLine(true);
+        aiBtn.setEllipsize(null);
+        aiBtn.setPadding(dp(6),dp(12),dp(6),dp(12));
+        aiBtn.setBackground(Glass.roundedBadge(this,CORP_BLUE,GOLD_BRIGHT,18));
         aiBtn.setElevation(dp(4));
-        LinearLayout.LayoutParams aiLp=new LinearLayout.LayoutParams(0,dp(56),1);
+        LinearLayout.LayoutParams aiLp=new LinearLayout.LayoutParams(0,dp(56),1f);
         aiLp.leftMargin=dp(10);
         addRow.addView(aiBtn,aiLp);
 
@@ -764,14 +772,17 @@ public class MainActivity extends AppCompatActivity {
 
         // --- Resultados que el asistente trae a la pantalla (inventario, ventas…) ---
         panel.addView(label("En pantalla",15,MUTED,true),params(-1,-2,0,0,0,dp(5)));
-        liveResultBox=label("Cuando pidas ver el inventario, las ventas o el resumen, "
-                +"aparecerá aquí.",15,MUTED,false);
+        liveResultBox=label("Cuando pidas ver el inventario, las ventas o el resumen, aparecerá aquí con todo su detalle.",15,INK,false);
         liveResultBox.setPadding(dp(14),dp(12),dp(14),dp(12));
         liveResultBox.setBackground(Glass.glassCard(this,Color.WHITE,16,1f));
-        liveResultBox.setMinLines(4);
+        liveResultBox.setTextIsSelectable(true);
+        liveResultBox.setMinLines(3);
         ScrollView resultScroll=new ScrollView(this);
         resultScroll.addView(liveResultBox,new android.widget.FrameLayout.LayoutParams(-1,-2));
-        panel.addView(resultScroll,params(-1,0,0,0,0,dp(12)));
+        LinearLayout.LayoutParams scrollLp=new LinearLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT,0,1.0f);
+        scrollLp.setMargins(0,0,0,dp(10));
+        panel.addView(resultScroll,scrollLp);
 
         panel.addView(label("Habla con naturalidad. Pídele «muéstrame el inventario», "
                 +"«abre la cámara» o «regístrame un martillo a 25 soles».",15,MUTED,false),
@@ -897,20 +908,24 @@ public class MainActivity extends AppCompatActivity {
             if(f.isEmpty()||norm(p.name).contains(f)||norm(p.category).contains(f))visibles.add(p);
         }
         StringBuilder sb=new StringBuilder();
-        sb.append("📋  Inventario");
+        sb.append("📋  INVENTARIO DE PRODUCTOS");
         if(!filtro.isEmpty())sb.append(" · \"").append(filtro).append("\"");
-        sb.append("  (").append(visibles.size()).append(" productos)\n\n");
-        int shown=0;
-        for(Product p:visibles){
-            if(shown>=40){sb.append("\n… y ").append(visibles.size()-shown).append(" más.");break;}
-            sb.append("• ").append(p.name).append("  —  S/ ").append(money(p.price))
-              .append("  ·  stock ").append(p.stock).append("\n");
-            shown++;
+        sb.append("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+        sb.append("Total: ").append(visibles.size()).append(" productos encontrados\n");
+        sb.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n");
+        if(visibles.isEmpty()){
+            sb.append("No encontré productos con ese filtro.");
+        }else{
+            int shown=0;
+            for(Product p:visibles){
+                if(shown>=50){sb.append("… y ").append(visibles.size()-shown).append(" productos más.\n");break;}
+                sb.append("• ").append(p.name).append("\n")
+                  .append("   Precio: S/ ").append(money(p.price))
+                  .append("  |  Stock: ").append(p.stock).append(" un.  |  ").append(p.category).append("\n\n");
+                shown++;
+            }
         }
-        if(visibles.isEmpty())sb.append("No encontré productos con ese filtro.");
         setLiveResult(sb.toString().trim());
-        // Abrimos la pantalla real de inventario detrás del diálogo.
-        show("Inventario");
 
         org.json.JSONObject r=new org.json.JSONObject();
         r.put("ok",true);
@@ -919,7 +934,7 @@ public class MainActivity extends AppCompatActivity {
         StringBuilder corto=new StringBuilder();
         int c=0;
         for(Product p:visibles){
-            if(c>=12)break;
+            if(c>=6)break;
             if(corto.length()>0)corto.append("; ");
             corto.append(p.name).append(" S/").append(money(p.price)).append(" stock ").append(p.stock);
             c++;
@@ -936,22 +951,30 @@ public class MainActivity extends AppCompatActivity {
         long lim=System.currentTimeMillis()-(semana?7L*86400000L:86400000L);
         for(Sale s:sales)if(s.when>=lim)lista.add(s);
 
-        StringBuilder sb=new StringBuilder();
-        sb.append(semana?"📊  Ventas de la semana":"🧾  Ventas de hoy")
-          .append("  (").append(lista.size()).append(" registros)\n\n");
         double total=0;
-        int shown=0;
-        for(Sale s:lista){
-            if(shown>=40){sb.append("\n… y ").append(lista.size()-shown).append(" más.");break;}
-            total+=s.total;
-            sb.append("• ").append(s.name).append(" · ").append(s.time)
-              .append("  —  S/ ").append(money(s.total)).append("\n");
-            shown++;
+        for(Sale s:lista)total+=s.total;
+
+        StringBuilder sb=new StringBuilder();
+        sb.append(semana?"📊  VENTAS DE LA SEMANA":"🧾  DETALLE DE VENTAS DE HOY").append("\n");
+        sb.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+        sb.append("💰 TOTAL VENDIDO: S/ ").append(money(total)).append("\n");
+        sb.append("📦 OPERACIONES:   ").append(lista.size()).append(" ventas registradas\n");
+        sb.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n");
+
+        if(lista.isEmpty()){
+            sb.append("Aún no tienes ventas registradas en este periodo.\n\n")
+              .append("Puedes registrar una venta diciendo por ejemplo:\n")
+              .append("«Registra venta de 2 martillos a 50 soles».");
+        }else{
+            sb.append("Detalle de las operaciones:\n\n");
+            int idx=1;
+            for(Sale s:lista){
+                sb.append(idx++).append(".  ").append(s.time).append("\n")
+                  .append("    • ").append(s.name).append("\n")
+                  .append("    • Total cobrado: S/ ").append(money(s.total)).append("\n\n");
+            }
         }
-        if(lista.isEmpty())sb.append("Todavía no hay ventas registradas en ese periodo.");
-        else sb.append("\nTotal: S/ ").append(money(total));
         setLiveResult(sb.toString().trim());
-        show("Ventas");
 
         org.json.JSONObject r=new org.json.JSONObject();
         r.put("ok",true);
@@ -1046,14 +1069,14 @@ public class MainActivity extends AppCompatActivity {
         double semana=salesWeekTotal();
         int stockTotal=0;
         for(Product p:products)stockTotal+=p.stock;
-        String txt="📊  Resumen de hoy\n\n"
-                +"• Ventas: S/ "+money(hoy)+"\n"
-                +"• Operaciones: "+nHoy+"\n"
-                +"• Esta semana: S/ "+money(semana)+"\n"
-                +"• Productos: "+products.size()+"\n"
-                +"• Stock total: "+stockTotal+" unidades";
+        String txt="📊  RESUMEN EJECUTIVO DEL NEGOCIO\n"
+                +"━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+                +"• Ventas de hoy:    S/ "+money(hoy)+" ("+nHoy+" operaciones)\n"
+                +"• Ventas semana:    S/ "+money(semana)+"\n"
+                +"• Total productos:  "+products.size()+" en catálogo\n"
+                +"• Unidades stock:   "+stockTotal+" unidades disponibles\n"
+                +"━━━━━━━━━━━━━━━━━━━━━━━━━━━━";
         setLiveResult(txt);
-        show("Inicio");
         org.json.JSONObject r=new org.json.JSONObject();
         r.put("ok",true);
         r.put("ventas_hoy",money(hoy));
@@ -1925,6 +1948,17 @@ public class MainActivity extends AppCompatActivity {
             File f=pendingPhotoPath!=null?new File(pendingPhotoPath):null;
             boolean hasData=f!=null&&f.exists()&&f.length()>0;
             if(result.getResultCode()==RESULT_OK||hasData){
+                if("manual_product".equals(photoPurpose)){
+                    Bitmap bmp=null;
+                    if(pendingPhotoUri!=null)bmp=loadSafeBitmap(pendingPhotoUri);
+                    else if(f!=null&&hasData)bmp=loadSafeBitmap(Uri.fromFile(f));
+                    if(bmp!=null){
+                        handleManualProductPhoto(bmp);
+                    }else{
+                        toast("No se pudo obtener la foto");
+                    }
+                    return;
+                }
                 if(pendingPhotoUri!=null){
                     handleNoteUri(pendingPhotoUri);
                 }else if(f!=null&&hasData){
@@ -1939,9 +1973,27 @@ public class MainActivity extends AppCompatActivity {
         galleryLauncher=registerForActivityResult(new ActivityResultContracts.GetContent(),uri->{
             if(uri!=null){
                 restoreCameraState();
+                if("manual_product".equals(photoPurpose)){
+                    Bitmap bmp=loadSafeBitmap(uri);
+                    if(bmp!=null){
+                        handleManualProductPhoto(bmp);
+                    }else{
+                        toast("No se pudo abrir la imagen");
+                    }
+                    return;
+                }
                 handleNoteUri(uri);
             }
         });
+    }
+
+    private void handleManualProductPhoto(Bitmap bmp){
+        currentManualProductBitmap=bmp;
+        if(currentManualProductImageView!=null){
+            currentManualProductImageView.setImageBitmap(bmp);
+            currentManualProductImageView.setVisibility(View.VISIBLE);
+        }
+        toast("📸 Foto seleccionada para el producto");
     }
 
     private void openNoteReader(){
@@ -2572,6 +2624,65 @@ public class MainActivity extends AppCompatActivity {
         dictBtn.setElevation(dp(4));
         panel.addView(dictBtn,params(-1,-2,0,0,0,dp(14)));
 
+        // Selector de foto del producto (Galería y Cámara)
+        final ImageView photoPreview=new ImageView(this);
+        photoPreview.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        photoPreview.setBackground(Glass.roundedBadge(this,Color.WHITE,LINE,16));
+        photoPreview.setClipToOutline(true);
+
+        Bitmap existingBmp=(edit!=null)?edit.displayBitmap():null;
+        if(existingBmp!=null){
+            currentManualProductBitmap=existingBmp;
+            photoPreview.setImageBitmap(existingBmp);
+            photoPreview.setVisibility(View.VISIBLE);
+        }else{
+            currentManualProductBitmap=null;
+            photoPreview.setVisibility(View.GONE);
+        }
+        currentManualProductImageView=photoPreview;
+
+        LinearLayout photoRow=new LinearLayout(this);
+        photoRow.setOrientation(LinearLayout.HORIZONTAL);
+        photoRow.setGravity(Gravity.CENTER_VERTICAL);
+
+        TextView pickGal=label("🖼  Elegir de galería",15,INK,true);
+        pickGal.setGravity(Gravity.CENTER);
+        pickGal.setPadding(dp(8),dp(12),dp(8),dp(12));
+        pickGal.setBackground(Glass.glassGold(this,14));
+        pickGal.setElevation(dp(3));
+        LinearLayout.LayoutParams pLp1=new LinearLayout.LayoutParams(0,dp(48),1f);
+        pLp1.rightMargin=dp(6);
+        photoRow.addView(pickGal,pLp1);
+
+        TextView pickCam=label("📷  Tomar foto",15,WHITE,true);
+        pickCam.setGravity(Gravity.CENTER);
+        pickCam.setPadding(dp(8),dp(12),dp(8),dp(12));
+        pickCam.setBackground(Glass.corpBlueButton(this,14));
+        pickCam.setElevation(dp(3));
+        LinearLayout.LayoutParams pLp2=new LinearLayout.LayoutParams(0,dp(48),1f);
+        pLp2.leftMargin=dp(6);
+        photoRow.addView(pickCam,pLp2);
+
+        pickGal.setOnClickListener(v->{
+            Glass.pressBounce(v);
+            currentManualProductImageView=photoPreview;
+            photoPurpose="manual_product";
+            saveCameraState();
+            galleryLauncher.launch("image/*");
+        });
+
+        pickCam.setOnClickListener(v->{
+            Glass.pressBounce(v);
+            currentManualProductImageView=photoPreview;
+            photoPurpose="manual_product";
+            saveCameraState();
+            launchCamera();
+        });
+
+        panel.addView(label("Foto del producto (opcional)",15,MUTED,true),params(-1,-2,0,0,0,dp(6)));
+        panel.addView(photoPreview,params(-1,dp(150),0,0,0,dp(8)));
+        panel.addView(photoRow,params(-1,-2,0,0,0,dp(14)));
+
         final EditText name=new EditText(this);
         final EditText price=new EditText(this);
         price.setInputType(android.text.InputType.TYPE_CLASS_NUMBER|android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL);
@@ -2594,6 +2705,7 @@ public class MainActivity extends AppCompatActivity {
                 .setNegativeButton("Cancelar",null);
         if(edit!=null)b.setNeutralButton("🗑 Eliminar",null);
         final android.app.AlertDialog d=b.create();
+        d.setOnDismissListener(dd->{currentManualProductImageView=null;});
         d.setOnShowListener(dd->{
             dictBtn.setOnClickListener(v->{
                 Glass.pressBounce(dictBtn);
@@ -2606,8 +2718,35 @@ public class MainActivity extends AppCompatActivity {
                 int s=0;try{s=Integer.parseInt(stock.getText().toString().trim());}catch(Exception ignored){}
                 String c=cat.getText().toString().trim();if(c.isEmpty())c="Herramientas";
                 String ds=desc.getText().toString().trim();
-                if(edit==null)saveManualProduct(n,c,p,Math.max(0,s),ds);
-                else{edit.name=n;edit.price=p;edit.stock=Math.max(0,s);edit.category=c;edit.desc=ds;saveData();show("Inventario");toast("✅ Cambios guardados");}
+
+                Bitmap photoToSave=currentManualProductBitmap;
+                String photoSavedPath=null;
+                if(photoToSave!=null){
+                    try{photoSavedPath=saveInternalBitmap(photoToSave,"manual_prod_"+System.currentTimeMillis()+".jpg");}
+                    catch(Exception ignored){}
+                }
+
+                if(edit==null){
+                    int id=1;for(Product x:products)id=Math.max(id,x.id+1);
+                    Product np=new Product(id,n,c,p,Math.max(0,s),R.drawable.product_hammer);
+                    np.desc=ds;
+                    if(photoToSave!=null){
+                        np.photo=photoToSave;
+                        np.photoPath=photoSavedPath;
+                    }
+                    products.add(0,np);
+                    saveData();show("Inventario");
+                    toast("✅ "+n+" añadido con "+s+" en inventario");
+                }else{
+                    edit.name=n;edit.price=p;edit.stock=Math.max(0,s);edit.category=c;edit.desc=ds;
+                    if(photoToSave!=null){
+                        edit.photo=photoToSave;
+                        edit.photoPath=photoSavedPath;
+                    }
+                    saveData();show("Inventario");toast("✅ Cambios guardados");
+                }
+                currentManualProductBitmap=null;
+                currentManualProductImageView=null;
                 d.dismiss();
             });
             if(edit!=null)d.getButton(android.app.AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v->{
@@ -3367,29 +3506,74 @@ public class MainActivity extends AppCompatActivity {
         body.addView(label("Comparte tu reporte",19,INK,true),params(-1,-2,0,dp(10),0,dp(10)));
         LinearLayout row=new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
-        String[][] b={{"📄","PDF"},{"🖨","Imprimir"},{"📤","WhatsApp"}};
-        for(int i=0;i<b.length;i++){
-            final int k=i;
-            boolean isGold=(k==2);
-            TextView btn=label(b[i][0]+"  "+b[i][1],16,isGold?INK:WHITE,true);
-            btn.setGravity(Gravity.CENTER);
-            btn.setPadding(dp(8),dp(12),dp(8),dp(12));
-            btn.setBackground(isGold
-                    ? Glass.goldButton(this,16)
-                    : (k==1 ? Glass.roundedBadge(this,ROYAL_BLUE,GOLD,16) : Glass.corpBlueButton(this,16)));
-            btn.setElevation(dp(4));
-            btn.setClipToOutline(true);
-            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(54),1);
-            if(i>0)lp.leftMargin=dp(8);
-            row.addView(btn,lp);
-            btn.setOnClickListener(v->{
-                Glass.pressBounce(v);
-                if(k==0)exportPdf(false);
-                else if(k==1)printReport();
-                else exportPdf(true);
-            });
-        }
+
+        // 1) Compartir en general (WhatsApp, correo, apps instaladas)
+        TextView btnShare=label("📤  Compartir",16,WHITE,true);
+        btnShare.setGravity(Gravity.CENTER);
+        btnShare.setPadding(dp(8),dp(12),dp(8),dp(12));
+        btnShare.setBackground(Glass.corpBlueButton(this,16));
+        btnShare.setElevation(dp(4));
+        btnShare.setClipToOutline(true);
+        LinearLayout.LayoutParams lp1=new LinearLayout.LayoutParams(0,dp(54),1f);
+        lp1.rightMargin=dp(6);
+        row.addView(btnShare,lp1);
+        btnShare.setOnClickListener(v->{
+            Glass.pressBounce(v);
+            exportPdf(false);
+        });
+
+        // 2) Exportar en PDF (generar y abrir archivo)
+        TextView btnPdf=label("📄  Exportar en PDF",16,INK,true);
+        btnPdf.setGravity(Gravity.CENTER);
+        btnPdf.setPadding(dp(8),dp(12),dp(8),dp(12));
+        btnPdf.setBackground(Glass.goldButton(this,16));
+        btnPdf.setElevation(dp(4));
+        btnPdf.setClipToOutline(true);
+        LinearLayout.LayoutParams lp2=new LinearLayout.LayoutParams(0,dp(54),1f);
+        lp2.leftMargin=dp(6);
+        row.addView(btnPdf,lp2);
+        btnPdf.setOnClickListener(v->{
+            Glass.pressBounce(v);
+            exportAndOpenPdf();
+        });
+
         body.addView(row,params(-1,-2,0,0,0,dp(6)));
+    }
+
+    private void exportAndOpenPdf(){
+        UIUtils.showLoading(this,"Generando archivo PDF…");
+        new Thread(()->{
+            final java.util.List<Sale> week=new java.util.ArrayList<>();
+            long now=System.currentTimeMillis();
+            for(Sale s:sales)if(now-s.when<7L*86400000L)week.add(s);
+            ReportPdf.build(week,salesWeekTotal(),new ReportPdf.Done(){
+                @Override public void onOk(final java.io.File file){
+                    runOnUiThread(()->{
+                        UIUtils.hideLoading(MainActivity.this);
+                        openPdfFile(file);
+                    });
+                }
+                @Override public void onError(final String message){
+                    runOnUiThread(()->{
+                        UIUtils.hideLoading(MainActivity.this);
+                        toast("No pude crear el PDF: "+message);
+                    });
+                }
+            });
+        }).start();
+    }
+
+    private void openPdfFile(java.io.File file){
+        try{
+            android.net.Uri uri=FileProvider.getUriForFile(this,getPackageName()+".fileprovider",file);
+            Intent viewIntent=new Intent(Intent.ACTION_VIEW);
+            viewIntent.setDataAndType(uri,"application/pdf");
+            viewIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(Intent.createChooser(viewIntent,"Abrir reporte en PDF"));
+            toast("📄 PDF generado con éxito");
+        }catch(Exception e){
+            sharePdf(file,false);
+        }
     }
 
     /* ---------- Reporte semanal + exportar / imprimir / WhatsApp ---------- */
