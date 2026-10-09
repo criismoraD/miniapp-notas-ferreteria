@@ -148,6 +148,11 @@ public class MainActivity extends AppCompatActivity {
 
         applyDebugVisibility();
 
+        // El botón de debug (🧪) está oculto de fábrica: solo se ve si el
+        // gesto secreto lo desbloquea. Así nunca flota sobre el encabezado.
+        View hdrDebugPost=findViewById(R.id.hdr_debug);
+        if(hdrDebugPost!=null)hdrDebugPost.post(()->hdrDebugPost.setVisibility(debugUnlocked?View.VISIBLE:View.GONE));
+
         updateCart();
 
         // Primer render de la pantalla de Inicio.
@@ -226,7 +231,7 @@ public class MainActivity extends AppCompatActivity {
         if(debugTapCount>=4)toast("Faltan "+faltan+" toques…");
     }
     /** Encabezado compartido; {@code host} es el contenedor donde se dibuja. */
-    private void headerTo(LinearLayout host){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);TextView mark=label("⌁",25,LIME,true);mark.setGravity(Gravity.CENTER);mark.setBackground(Glass.circle(this,GREEN,15));row.addView(mark,new LinearLayout.LayoutParams(dp(43),dp(43)));LinearLayout names=new LinearLayout(this);names.setOrientation(LinearLayout.VERTICAL);names.setPadding(dp(10),0,0,0);names.addView(label("Manos a la Obra",17,INK,true));names.addView(label("Tu ferretería · Chiclayo",13,MUTED,false));row.addView(names,new LinearLayout.LayoutParams(0,-2,1));TextView avatar=label("👨🏽‍🔧",23,INK,false);avatar.setGravity(Gravity.CENTER);avatar.setBackground(Glass.circle(this,Color.rgb(244,223,189),25));row.addView(avatar,new LinearLayout.LayoutParams(dp(43),dp(43)));TextView gear=label("🧪",20,WHITE,true);gear.setGravity(Gravity.CENTER);gear.setBackground(Glass.circle(this,Color.rgb(210,120,60),25));LinearLayout.LayoutParams gearLp=new LinearLayout.LayoutParams(dp(43),dp(43));gearLp.leftMargin=dp(8);row.addView(gear,gearLp);gear.setVisibility(debugUnlocked?View.VISIBLE:View.GONE);gear.setOnClickListener(v->{Glass.pressBounce(gear);AiLog.show(this);});avatar.setOnClickListener(v->{Glass.pressBounce(avatar);openVoicePicker();});host.addView(row,params(-1,dp(52),0,0,0,dp(18)));}
+    private void headerTo(LinearLayout host){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);TextView mark=label("⌁",25,LIME,true);mark.setGravity(Gravity.CENTER);mark.setBackground(Glass.circle(this,GREEN,15));mark.setOnClickListener(v->onLogoTapped());row.addView(mark,new LinearLayout.LayoutParams(dp(43),dp(43)));LinearLayout names=new LinearLayout(this);names.setOrientation(LinearLayout.VERTICAL);names.setPadding(dp(10),0,0,0);names.addView(label("Manos a la Obra",17,INK,true));names.addView(label("Tu ferretería · Chiclayo",13,MUTED,false));row.addView(names,new LinearLayout.LayoutParams(0,-2,1));TextView avatar=label("👨🏽‍🔧",23,INK,false);avatar.setGravity(Gravity.CENTER);avatar.setBackground(Glass.circle(this,Color.rgb(244,223,189),25));row.addView(avatar,new LinearLayout.LayoutParams(dp(43),dp(43)));TextView gear=label("🧪",20,WHITE,true);gear.setGravity(Gravity.CENTER);gear.setBackground(Glass.circle(this,Color.rgb(210,120,60),25));LinearLayout.LayoutParams gearLp=new LinearLayout.LayoutParams(dp(43),dp(43));gearLp.leftMargin=dp(8);row.addView(gear,gearLp);gear.setVisibility(debugUnlocked?View.VISIBLE:View.GONE);gear.setOnClickListener(v->{Glass.pressBounce(gear);AiLog.show(this);});avatar.setOnClickListener(v->{Glass.pressBounce(avatar);openVoicePicker();});host.addView(row,params(-1,dp(52),0,0,0,dp(18)));}
     private void summaryCard(){summaryCard(body);}
     /**
      * Tarjeta principal de KPIs. Usa DATOS REALES de ventas (antes tenía

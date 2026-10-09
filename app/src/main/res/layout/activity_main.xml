@@ -90,6 +90,8 @@
                         android:text="👨🏽‍🔧"
                         android:textSize="22sp" />
 
+                    <!-- El botón de debug nace oculto: solo aparece si se
+                         desbloquea con el gesto secreto sobre el logo. -->
                     <TextView
                         android:id="@+id/hdr_debug"
                         android:layout_width="43dp"
@@ -98,7 +100,8 @@
                         android:background="@drawable/bg_debug_btn"
                         android:gravity="center"
                         android:text="🧪"
-                        android:textSize="20sp" />
+                        android:textSize="20sp"
+                        android:visibility="gone" />
                 </LinearLayout>
 
                 <!-- Saludo -->
