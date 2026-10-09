@@ -1,0 +1,514 @@
+package com.example.miniapp;
+
+import android.graphics.Bitmap;
+import android.util.Base64;
+import android.util.Log;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+
+/**
+ * Cliente REST mínimo para la API de Gemini usando HttpURLConnection.
+ * No requiere librerías externas. Todas las llamadas son de red, por lo que
+ * deben ejecutarse fuera del hilo principal (ver los métodos async).
+ */
+public final class GeminiClient {
+    private static final String TAG = "GeminiClient";
+    private static final int TIMEOUT_MS = 60000;
+
+    public interface Callback {
+        void onSuccess(String text);
+        void onError(String message);
+    }
+
+    public interface ImageCallback {
+        void onSuccess(Bitmap bitmap);
+        void onError(String message);
+    }
+
+    private GeminiClient() {}
+
+    /* ----------------------- Texto / Visión (clave GRATIS) ----------------------- */
+
+    /**
+     * Envía una imagen (nota escrita a mano) junto a un prompt al modelo de
+     * visión y devuelve el texto reconocido. Usa la clave gratuita.
+     */
+    public static void readHandwriting(final Bitmap image, final String prompt, final Callback cb) {
+        try {
+            JSONArray parts = new JSONArray();
+            // Buenas prácticas Gemini: primero la imagen, luego la instrucción.
+            JSONObject inlineData = new JSONObject();
+            inlineData.put("mime_type", "image/jpeg");
+            inlineData.put("data", bitmapToBase64(image));
+            parts.put(new JSONObject().put("inlineData", inlineData));
+            parts.put(new JSONObject().put("text", prompt));
+
+            JSONObject content = new JSONObject();
+            content.put("role", "user");
+            content.put("parts", parts);
+
+            JSONObject body = new JSONObject();
+            body.put("contents", new JSONArray().put(content));
+
+            String url = GeminiConfig.BASE_URL + GeminiConfig.VISION_MODEL + ":generateContent";
+            postJsonAsync(url, GeminiConfig.FREE_API_KEY, body, cb, "OCR");
+        } catch (Exception e) {
+            Log.e(TAG, "readHandwriting build error", e);
+            cb.onError("No pude preparar la imagen: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Igual que {@link #readHandwriting} pero con SALIDA ESTRUCTURADA (JSON) y
+     * tolerante al rechazo: sirve para clasificar la imagen ANTES de intentar
+     * leerla como nota. Si la imagen no es una nota/lista de ferretería, el
+     * modelo debe decirlo en vez de inventar productos.
+     */
+    public static void analyzeNoteStructured(final Bitmap image, final String prompt, final Callback cb) {
+        try {
+            JSONArray parts = new JSONArray();
+            JSONObject inlineData = new JSONObject();
+            inlineData.put("mime_type", "image/jpeg");
+            inlineData.put("data", bitmapToBase64(image));
+            parts.put(new JSONObject().put("inlineData", inlineData));
+            parts.put(new JSONObject().put("text", prompt));
+
+            JSONObject content = new JSONObject().put("parts", parts);
+            JSONObject body = new JSONObject();
+            body.put("contents", new JSONArray().put(content));
+            body.put("generationConfig", new JSONObject().put("responseMimeType", "application/json"));
+
+            String url = GeminiConfig.BASE_URL + GeminiConfig.VISION_MODEL + ":generateContent";
+            postJsonAsync(url, GeminiConfig.FREE_API_KEY, body, cb, "OCR-JSON");
+        } catch (Exception e) {
+            Log.e(TAG, "analyzeNoteStructured build error", e);
+            cb.onError("No pude preparar la imagen: " + e.getMessage());
+        }
+    }
+
+    /** Generación de texto simple con la clave gratuita. */
+    public static void generateText(final String prompt, final Callback cb) {        try {
+            JSONObject part = new JSONObject().put("text", prompt);
+            JSONObject content = new JSONObject().put("parts", new JSONArray().put(part));
+            JSONObject body = new JSONObject()
+                    .put("contents", new JSONArray().put(content));
+            String url = GeminiConfig.BASE_URL + GeminiConfig.VISION_MODEL + ":generateContent";
+            postJsonAsync(url, GeminiConfig.FREE_API_KEY, body, cb, "TEXTO");
+        } catch (Exception e) {
+            Log.e(TAG, "generateText build error", e);
+            cb.onError("No pude preparar la petición: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Igual que generateText pero forzando una clave concreta.
+     * Útil para diagnosticar (p. ej. probar solo la clave de pago).
+     * No hace fallback: usa exactamente la clave indicada.
+     */
+    public static void generateTextWithKey(final String prompt, final String apiKey, final Callback cb) {
+        try {
+            JSONObject part = new JSONObject().put("text", prompt);
+            JSONObject content = new JSONObject().put("parts", new JSONArray().put(part));
+            JSONObject body = new JSONObject()
+                    .put("contents", new JSONArray().put(content));
+            String url = GeminiConfig.BASE_URL + GeminiConfig.VISION_MODEL + ":generateContent";
+            postJsonSingleKey(url, apiKey, body, cb, "TEXTO");
+        } catch (Exception e) {
+            Log.e(TAG, "generateTextWithKey build error", e);
+            cb.onError("No pude preparar la petición: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Llamada con SALIDA ESTRUCTURADA (JSON) usando la clave GRATIS.
+     * Si pasas un Bitmap, la analiza (visión); si es null, solo procesa texto.
+     * El modelo devuelve JSON garantizado gracias a responseMimeType=application/json.
+     */
+    public static void generateStructured(final String prompt, final Bitmap image, final Callback cb) {
+        try {
+            JSONArray parts = new JSONArray();
+            if (image != null) {
+                JSONObject inlineData = new JSONObject();
+                inlineData.put("mime_type", "image/jpeg");
+                inlineData.put("data", bitmapToBase64(image));
+                parts.put(new JSONObject().put("inlineData", inlineData));
+            }
+            parts.put(new JSONObject().put("text", prompt));
+
+            JSONObject content = new JSONObject().put("parts", parts);
+            JSONObject body = new JSONObject();
+            body.put("contents", new JSONArray().put(content));
+            // Salida estructurada: el modelo DEBE responder JSON válido.
+            body.put("generationConfig", new JSONObject().put("responseMimeType", "application/json"));
+
+            String url = GeminiConfig.BASE_URL + GeminiConfig.VISION_MODEL + ":generateContent";
+            postJsonAsync(url, GeminiConfig.FREE_API_KEY, body, cb, "JSON");
+        } catch (Exception e) {
+            Log.e(TAG, "generateStructured build error", e);
+            cb.onError("No pude preparar la petición: " + e.getMessage());
+        }
+    }
+
+    /* ------------------- Generación de imágenes (clave de PAGO) ------------------- */
+
+    /**
+     * Genera una imagen a partir de un prompt de texto (gemini-3.1-flash-lite-image).
+     * Usa la clave de PAGO. Devuelve un Bitmap.
+     */
+    public static void generateImage(final String prompt, final ImageCallback cb) {
+        try {
+            JSONObject part = new JSONObject().put("text", prompt);
+            JSONObject content = new JSONObject().put("parts", new JSONArray().put(part));
+            JSONObject body = new JSONObject();
+            body.put("contents", new JSONArray().put(content));
+            body.put("generationConfig", imageGenConfig());
+            String url = GeminiConfig.BASE_URL + GeminiConfig.IMAGE_MODEL + ":generateContent";
+            postImageAsync(url, GeminiConfig.PAID_API_KEY, body, cb, "IMG");
+        } catch (Exception e) {
+            Log.e(TAG, "generateImage build error", e);
+            cb.onError("No pude preparar la petición: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Genera una IMAGEN DE CATÁLOGO a partir de una foto del producto + un prompt.
+     * Envía la foto como referencia y pide al modelo de imagen (clave de PAGO) una
+     * versión limpia, de estudio, con fondo uniforme. Devuelve un Bitmap.
+     */
+    public static void generateImageFromImage(final Bitmap reference, final String prompt, final ImageCallback cb) {
+        try {
+            JSONObject textPart = new JSONObject().put("text", prompt);
+            JSONObject inlineData = new JSONObject();
+            inlineData.put("mime_type", "image/jpeg");
+            inlineData.put("data", bitmapToBase64(reference));
+            JSONObject imagePart = new JSONObject().put("inlineData", inlineData);
+
+            JSONArray parts = new JSONArray();
+            parts.put(imagePart);   // primero la imagen de referencia
+            parts.put(textPart);    // luego la instrucción
+
+            JSONObject content = new JSONObject().put("parts", parts);
+            JSONObject body = new JSONObject();
+            body.put("contents", new JSONArray().put(content));
+            body.put("generationConfig", imageGenConfig());
+
+            String url = GeminiConfig.BASE_URL + GeminiConfig.IMAGE_MODEL + ":generateContent";
+            postImageAsync(url, GeminiConfig.PAID_API_KEY, body, cb, "IMG_CAT");
+        } catch (Exception e) {
+            Log.e(TAG, "generateImageFromImage build error", e);
+            cb.onError("No pude preparar la imagen: " + e.getMessage());
+        }
+    }
+
+    /** Configuración de generación de imágenes (según la API de Gemini). */
+    private static JSONObject imageGenConfig() throws Exception {
+        JSONObject imageCfg = new JSONObject();
+        imageCfg.put("aspectRatio", "1:1");
+        imageCfg.put("imageSize", "1K");
+
+        JSONObject cfg = new JSONObject();
+        // responseModalities DEBE ir dentro de generationConfig (no en la raíz).
+        cfg.put("responseModalities", new JSONArray().put("IMAGE").put("TEXT"));
+        cfg.put("imageConfig", imageCfg);
+        return cfg;
+    }
+
+    private static void postImageAsync(final String url, final String apiKey,
+                                       final JSONObject body, final ImageCallback cb, String op) {
+        AiLog.request(op, url, body.toString());
+        new Thread(() -> {
+            final int attempts = 2;
+            String lastError = "Error desconocido";
+            for (int attempt = 1; attempt <= attempts; attempt++) {
+                HttpURLConnection conn = null;
+                try {
+                    conn = (HttpURLConnection) new URL(url).openConnection();
+                    long start = System.currentTimeMillis();
+                    conn.setRequestMethod("POST");
+                    conn.setConnectTimeout(TIMEOUT_MS);
+                    conn.setReadTimeout(TIMEOUT_MS);
+                    conn.setDoOutput(true);
+                    conn.setRequestProperty("Content-Type", "application/json");
+                    applyAuth(conn, apiKey);
+                    byte[] out = body.toString().getBytes(StandardCharsets.UTF_8);
+                    OutputStream os = conn.getOutputStream();
+                    os.write(out);
+                    os.close();
+
+                    int code = conn.getResponseCode();
+                    InputStream is = (code >= 200 && code < 300)
+                            ? conn.getInputStream() : conn.getErrorStream();
+                    String resp = readAll(is);
+                    if (code < 200 || code >= 300) {
+                        lastError = "Error " + code + ": " + resp;
+                        AiLog.error(op, "HTTP " + code + " (intento " + attempt + "): " + resp);
+                        if (recoverable(code) && attempt < attempts) {
+                            try { Thread.sleep(1500L * attempt); } catch (InterruptedException ignored) {}
+                            continue;
+                        }
+                        cb.onError(lastError);
+                        return;
+                    }
+                    Bitmap bmp = extractInlineImage(resp);
+                    AiLog.response(op, code, System.currentTimeMillis() - start, resp);
+                    if (bmp != null) cb.onSuccess(bmp);
+                    else cb.onError("La respuesta no traía imagen. " + resp);
+                    return;
+                } catch (final Exception e) {
+                    lastError = "Error de red: " + e.getMessage();
+                    Log.e(TAG, "generateImage error", e);
+                    AiLog.error(op, lastError + " (intento " + attempt + ")");
+                    if (attempt < attempts) {
+                        try { Thread.sleep(1500L * attempt); } catch (InterruptedException ignored) {}
+                        continue;
+                    }
+                    cb.onError(lastError);
+                    return;
+                } finally {
+                    if (conn != null) conn.disconnect();
+                }
+            }
+        }).start();
+    }
+
+
+    /* --------------------------------- Internos --------------------------------- */
+
+    /**
+     * Aplica el header de autenticación. Probado con claves reales (Python):
+     * TANTO las claves "AIza" COMO las nuevas "AQ." funcionan con x-goog-api-key.
+     * El formato "AQ." NO debe ir como Authorization: Bearer (da 401).
+     */
+    private static void applyAuth(HttpURLConnection conn, String apiKey) {
+        if (apiKey == null) return;
+        conn.setRequestProperty("x-goog-api-key", apiKey.trim());
+    }
+
+    /** Códigos HTTP que justifican reintentar o pasar a la clave de pago. */
+    private static boolean recoverable(int code) {
+        return code == 429 || code == 500 || code == 502 || code == 503 || code == 504;
+    }
+
+    /**
+     * ¿Debemos pasar de la clave GRATIS a la de PAGO con este código?
+     *  - 401/403: la clave no es válida / no autorizada.
+     *  - 429: cuota agotada.
+     *  - 5xx: saturación del servicio.
+     */
+    private static boolean shouldFallbackToPaid(int code) {
+        return code == 401 || code == 403 || code == 429 || code >= 500;
+    }
+
+    /** Envía una petición JSON usando UNA sola clave, sin fallback (diagnóstico). */
+    private static void postJsonSingleKey(final String url, final String apiKey,
+                                          final JSONObject body, final Callback cb, final String op) {
+        AiLog.request(op, url, body.toString());
+        new Thread(() -> {
+            HttpURLConnection conn = null;
+            try {
+                conn = (HttpURLConnection) new URL(url).openConnection();
+                long start = System.currentTimeMillis();
+                conn.setRequestMethod("POST");
+                conn.setConnectTimeout(TIMEOUT_MS);
+                conn.setReadTimeout(TIMEOUT_MS);
+                conn.setDoOutput(true);
+                conn.setRequestProperty("Content-Type", "application/json");
+                applyAuth(conn, apiKey);
+                byte[] out = body.toString().getBytes(StandardCharsets.UTF_8);
+                OutputStream os = conn.getOutputStream();
+                os.write(out);
+                os.close();
+
+                int code = conn.getResponseCode();
+                InputStream is = (code >= 200 && code < 300)
+                        ? conn.getInputStream() : conn.getErrorStream();
+                String resp = readAll(is);
+                if (code < 200 || code >= 300) {
+                    AiLog.error(op, "HTTP " + code + ": " + resp);
+                    cb.onError("Error " + code + ": " + resp);
+                    return;
+                }
+                String text = extractText(resp);
+                AiLog.response(op, code, System.currentTimeMillis() - start, resp);
+                if (text != null) cb.onSuccess(text);
+                else cb.onError("Respuesta vacía. " + resp);
+            } catch (final Exception e) {
+                Log.e(TAG, "postJsonSingleKey error", e);
+                AiLog.error(op, e.getMessage());
+                cb.onError("Error de red: " + e.getMessage());
+            } finally {
+                if (conn != null) conn.disconnect();
+            }
+        }).start();
+    }
+
+    private static void postJsonAsync(final String url, final String apiKey,
+                                      final JSONObject body, final Callback cb, final String op) {
+        AiLog.request(op, url, body.toString());
+
+        new Thread(() -> {
+            // Lista de claves a probar: la recibida y, si es la gratis, también la de pago.
+            java.util.List<String> keys = new java.util.ArrayList<>();
+            keys.add(apiKey);
+            if (apiKey != null && apiKey.equals(GeminiConfig.FREE_API_KEY)
+                    && !GeminiConfig.PAID_API_KEY.equals(GeminiConfig.FREE_API_KEY)) {
+                keys.add(GeminiConfig.PAID_API_KEY);
+            }
+
+            String lastError = "Error desconocido";
+            for (int ki = 0; ki < keys.size(); ki++) {
+                String key = keys.get(ki);
+                String tag = (ki == 0) ? "gratis" : "pago";
+                // Hasta 2 intentos por clave ante saturación (503/429).
+                int attempts = 2;
+                for (int attempt = 1; attempt <= attempts; attempt++) {
+                    HttpURLConnection conn = null;
+                    try {
+                        conn = (HttpURLConnection) new URL(url).openConnection();
+                        long start = System.currentTimeMillis();
+                        conn.setRequestMethod("POST");
+                        conn.setConnectTimeout(TIMEOUT_MS);
+                        conn.setReadTimeout(TIMEOUT_MS);
+                        conn.setDoOutput(true);
+                        conn.setRequestProperty("Content-Type", "application/json");
+                        applyAuth(conn, key);
+                        byte[] out = body.toString().getBytes(StandardCharsets.UTF_8);
+                        OutputStream os = conn.getOutputStream();
+                        os.write(out);
+                        os.close();
+
+                        int code = conn.getResponseCode();
+                        InputStream is = (code >= 200 && code < 300)
+                                ? conn.getInputStream() : conn.getErrorStream();
+                        String resp = readAll(is);
+
+                        if (code >= 200 && code < 300) {
+                            String text = extractText(resp);
+                            AiLog.response(op, code, System.currentTimeMillis() - start, resp);
+                            if (text != null) {
+                                if (ki > 0) AiLog.add(op, "OK", "Respondió con la clave de PAGO (la gratis falló).");
+                                cb.onSuccess(text);
+                            } else {
+                                cb.onError("Respuesta vacía. " + resp);
+                            }
+                            return;
+                        }
+
+                        lastError = "Error " + code + ": " + resp;
+                        AiLog.error(op, "HTTP " + code + " (clave " + tag + ", intento " + attempt + "): " + resp);
+
+                        if (recoverable(code) && attempt < attempts) {
+                            try { Thread.sleep(1200L * attempt); } catch (InterruptedException ignored) {}
+                            continue; // reintenta la MISMA clave
+                        }
+                        if (ki == 0 && shouldFallbackToPaid(code) && keys.size() > 1) {
+                            AiLog.add(op, "INFO", "La clave gratis falló (" + code + "). Probando la de PAGO…");
+                            break; // sale del bucle de intentos y pasa a la clave de pago
+                        }
+                        cb.onError(lastError);
+                        return;
+                    } catch (final Exception e) {
+                        lastError = "Error de red: " + e.getMessage();
+                        Log.e(TAG, "postJson error", e);
+                        AiLog.error(op, lastError + " (clave " + tag + ", intento " + attempt + ")");
+                        if (attempt < attempts) {
+                            try { Thread.sleep(1200L * attempt); } catch (InterruptedException ignored) {}
+                            continue;
+                        }
+                        // Error de red con la clave gratis -> intenta la de pago si existe.
+                        if (ki == 0 && keys.size() > 1) {
+                            AiLog.add(op, "INFO", "Error de red con la clave gratis. Probando la de PAGO…");
+                            break;
+                        }
+                        cb.onError(lastError);
+                        return;
+                    } finally {
+                        if (conn != null) conn.disconnect();
+                    }
+                }
+            }
+            cb.onError(lastError);
+        }).start();
+    }
+
+    private static String extractText(String resp) {
+        try {
+            JSONObject root = new JSONObject(resp);
+            JSONArray candidates = root.optJSONArray("candidates");
+            if (candidates == null || candidates.length() == 0) return null;
+            JSONObject content = candidates.getJSONObject(0).optJSONObject("content");
+            if (content == null) return null;
+            JSONArray parts = content.optJSONArray("parts");
+            if (parts == null) return null;
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < parts.length(); i++) {
+                JSONObject p = parts.getJSONObject(i);
+                if (p.has("text")) sb.append(p.getString("text"));
+            }
+            return sb.length() == 0 ? null : sb.toString();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static Bitmap extractInlineImage(String resp) {
+        try {
+            JSONObject root = new JSONObject(resp);
+            JSONArray candidates = root.optJSONArray("candidates");
+            if (candidates == null || candidates.length() == 0) return null;
+            JSONObject content = candidates.getJSONObject(0).optJSONObject("content");
+            if (content == null) return null;
+            JSONArray parts = content.optJSONArray("parts");
+            if (parts == null) return null;
+            for (int i = 0; i < parts.length(); i++) {
+                JSONObject p = parts.getJSONObject(i);
+                JSONObject inline = p.optJSONObject("inlineData");
+                if (inline != null && inline.has("data")) {
+                    byte[] bytes = Base64.decode(inline.getString("data"), Base64.DEFAULT);
+                    return android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+                }
+            }
+            return null;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static String bitmapToBase64(Bitmap image) {
+        Bitmap scaled = image;
+        // Limitamos el tamaño para no exceder el límite de la petición inline.
+        int max = 1280;
+        if (Math.max(image.getWidth(), image.getHeight()) > max) {
+            float ratio = max / (float) Math.max(image.getWidth(), image.getHeight());
+            scaled = Bitmap.createScaledBitmap(image,
+                    Math.round(image.getWidth() * ratio),
+                    Math.round(image.getHeight() * ratio), true);
+        }
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        scaled.compress(Bitmap.CompressFormat.JPEG, 90, bos);
+        return Base64.encodeToString(bos.toByteArray(), Base64.NO_WRAP);
+    }
+
+    private static String readAll(InputStream is) throws Exception {
+        if (is == null) return "";
+        java.io.BufferedReader r = new java.io.BufferedReader(
+                new java.io.InputStreamReader(is, StandardCharsets.UTF_8));
+        StringBuilder sb = new StringBuilder();
+        String line;
+        while ((line = r.readLine()) != null) sb.append(line);
+        r.close();
+        return sb.toString();
+    }
+}
+
+
+
+

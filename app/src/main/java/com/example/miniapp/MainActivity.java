@@ -1,0 +1,2290 @@
+package com.example.miniapp;
+
+import android.Manifest;
+import android.animation.ObjectAnimator;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
+import android.os.Bundle;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
+import android.view.Gravity;
+import android.view.View;
+import android.view.animation.AccelerateDecelerateInterpolator;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+
+import java.io.File;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+public class MainActivity extends AppCompatActivity {
+    private final int GREEN=Color.rgb(24,76,58), INK=Color.rgb(30,48,38), MUTED=Color.rgb(118,128,120), PAPER=Color.rgb(246,247,244), LINE=Color.rgb(232,235,229), LIME=Color.rgb(216,240,120), WHITE=Color.WHITE;
+    private LinearLayout root, body, bottomNav, cartPanel, homeXml;
+    private String current="Inicio", activeCategory="Todos", searchText="";
+    private EditText searchField;
+    private final List<Product> products=new ArrayList<>();
+    private final List<Sale> sales=new ArrayList<>();
+    private final Map<Integer,Integer> cart=new HashMap<>();
+    private final Map<Integer,Double> cartPrice=new HashMap<>();
+    private SpeechRecognizer recognizer;
+    private TextView voiceTranscript, voiceButton;
+    private View voiceOrb;
+    private android.app.AlertDialog voiceDialog;
+    private ObjectAnimator pulse;
+    private ActivityResultLauncher<Uri> cameraLauncher;
+    private ActivityResultLauncher<String> galleryLauncher;
+    private android.net.Uri pendingPhotoUri;
+    private String noteFlow="venta", photoPurpose="nota";
+    private Bitmap pendingCatRef, pendingCatImage;
+    private LoadingOverlay noteOverlay, catOverlay;
+    /* ---- Dictado con IA: HUD de grabación + análisis de la foto ---- */
+    private android.app.AlertDialog recHud;
+    private TextView recHudText;
+    private ObjectAnimator recPulse;
+    private View recOrb;
+    private String pendingCatInfo;   // JSON de la foto (nombre/categoría/descripción)
+    private android.speech.tts.TextToSpeech tts;   // lectura por voz / vista previa de voces
+    /** Día seleccionado en la pestaña Ventas (clave "yyyy-MM-dd"); null = hoy. */
+    private String selectedDay=null;
+    /** Cliente de la Gemini Live API para el modo conversación por voz. */
+    private GeminiLiveClient liveClient;
+    private android.app.AlertDialog liveDialog;
+    private TextView liveStatus, liveUserText, liveModelText, liveOrb;
+
+    @Override protected void onCreate(Bundle saved){super.onCreate(saved);getWindow().setStatusBarColor(PAPER);getWindow().setNavigationBarColor(PAPER);getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);WindowCompat.setDecorFitsSystemWindows(getWindow(),false);registerNoteReaders();seed();buildShell();applySafeInsets();show("Inicio");warnIfKeysMissing();}
+
+    /** Avisa si no se configuraron las claves de Gemini (local.properties). */
+    private void warnIfKeysMissing(){
+        if(GeminiConfig.hasKeys())return;
+        AiLog.add("Config","WARN","Sin claves de Gemini configuradas");
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("🔑 Faltan tus claves de Gemini")
+                .setMessage(GeminiConfig.missingKeysMessage()
+                        +"\n\nBloque de ejemplo para local.properties:\n\n"
+                        +"GEMINI_FREE_KEY=AQ....\nGEMINI_PAID_KEY=AQ....\n\n"
+                        +"La app abre igual, pero las funciones de IA no responderán.")
+                .setPositiveButton("Entendido",null)
+                .setNeutralButton("¿Cómo funciona?",null)
+                .show();
+    }
+    private void applySafeInsets(){ViewCompat.setOnApplyWindowInsetsListener(root,(view,windowInsets)->{Insets safe=windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()|WindowInsetsCompat.Type.displayCutout());view.setPadding(safe.left,safe.top,safe.right,safe.bottom);return windowInsets;});ViewCompat.requestApplyInsets(root);}
+    private void seed(){products.add(new Product(1,"Martillo de uña","Herramientas",28.5,8,R.drawable.product_hammer));products.add(new Product(2,"Taladro percutor","Eléctricos",189,4,R.drawable.product_drill));products.add(new Product(3,"Clavos 2 pulgadas","Fijaciones",5,35,R.drawable.product_nails));products.add(new Product(4,"Cinta métrica 5 m","Herramientas",18,12,R.drawable.product_tape));products.add(new Product(5,"Pintura blanca 1 gal","Pinturas",48,6,R.drawable.product_paint));products.add(new Product(6,"Destornillador plano","Herramientas",12,2,R.drawable.product_pliers));products.add(new Product(7,"Foco LED 12 W","Eléctricos",9.5,24,R.drawable.product_bulb));products.add(new Product(8,"Tubo PVC ½ pulgada","Plomería",7,16,R.drawable.product_pvc));products.add(new Product(9,"Alicate universal","Herramientas",32,7,R.drawable.product_pliers));products.add(new Product(10,"Llave inglesa","Herramientas",22,3,R.drawable.product_pliers));products.add(new Product(11,"Tornillos surtidos","Fijaciones",3,30,R.drawable.product_nails));products.add(new Product(12,"Llave de paso ½","Plomería",16,9,R.drawable.product_pvc));android.content.SharedPreferences pref=getSharedPreferences("ferreteria",MODE_PRIVATE);if(pref.getString("sales",null)==null)seedWeekSales();String storedStock=pref.getString("stock",null);String storedSales=pref.getString("sales",null);try{if(storedStock!=null){org.json.JSONArray a=new org.json.JSONArray(storedStock);for(int i=0;i<a.length();i++){org.json.JSONObject o=a.getJSONObject(i);for(Product p:products)if(p.id==o.getInt("id"))p.stock=o.getInt("stock");}}String storedProds=pref.getString("products",null);if(storedProds!=null){org.json.JSONArray a=new org.json.JSONArray(storedProds);for(int i=0;i<a.length();i++){org.json.JSONObject o=a.getJSONObject(i);Product foundP=null;for(Product p:products)if(p.id==o.optInt("id",-1)){foundP=p;break;}if(foundP==null){foundP=new Product(o.optInt("id",1),o.optString("name","Producto"),o.optString("cat","Herramientas"),o.optDouble("price",0),o.optInt("stock",0),R.drawable.product_hammer);products.add(foundP);}foundP.desc=o.optString("desc","");String ph=o.optString("photo","");String ci=o.optString("catimg","");if(!ph.isEmpty()){foundP.photoPath=ph;foundP.photo=BitmapFactory.decodeFile(ph);}if(!ci.isEmpty()){foundP.catalogPath=ci;foundP.catalogImage=BitmapFactory.decodeFile(ci);}}}if(storedSales!=null){sales.clear();org.json.JSONArray a=new org.json.JSONArray(storedSales);for(int i=0;i<a.length();i++){org.json.JSONObject o=a.getJSONObject(i);sales.add(new Sale(o.getString("name"),o.getInt("qty"),o.getDouble("total"),o.getString("time"),o.optLong("when",System.currentTimeMillis())));}}}catch(Exception ignored){}}
+    private void buildShell(){
+        setContentView(R.layout.activity_main);
+        root=findViewById(R.id.root);
+        homeXml=findViewById(R.id.home_xml);
+        body=findViewById(R.id.dynamic_content);
+        cartPanel=findViewById(R.id.cart_panel);
+        bottomNav=findViewById(R.id.bottom_nav);
+
+        // El fondo, las tarjetas y los bordes ya vienen definidos en el XML
+        // (se ven en el preview de Android Studio). Aquí solo añadimos lo que
+        // el XML no puede: elevación real, clip y animaciones.
+
+        // --- Tarjetas del Inicio (definidas en XML) ---
+        View voiceCardV=findViewById(R.id.voice_card_xml);
+        View noteCardV=findViewById(R.id.note_card_xml);
+        View openInv=findViewById(R.id.open_inventory);
+        View openSales=findViewById(R.id.open_sales);
+        View hdrDebug=findViewById(R.id.hdr_debug);
+        View hdrAvatar=findViewById(R.id.hdr_avatar);
+
+        if(voiceCardV!=null)voiceCardV.setOnClickListener(v->{Glass.pressBounce(v);openVoice();});
+        if(noteCardV!=null)noteCardV.setOnClickListener(v->{Glass.pressBounce(v);openNoteMenu();});
+        if(openInv!=null)openInv.setOnClickListener(v->{Glass.pressBounce(v);show("Inventario");});
+        if(openSales!=null)openSales.setOnClickListener(v->{Glass.pressBounce(v);show("Ventas");});
+        if(hdrDebug!=null)hdrDebug.setOnClickListener(v->{Glass.pressBounce(v);AiLog.show(this);});
+        if(hdrAvatar!=null)hdrAvatar.setOnClickListener(v->{Glass.pressBounce(v);openVoicePicker();});
+
+        // --- Barra inferior ---
+        findViewById(R.id.nav_home).setOnClickListener(v->show("Inicio"));
+        findViewById(R.id.nav_inventory).setOnClickListener(v->show("Inventario"));
+        findViewById(R.id.nav_sales).setOnClickListener(v->show("Ventas"));
+        findViewById(R.id.nav_more).setOnClickListener(v->show("Debug IA"));
+
+        updateCart();
+
+        // Primer render de la pantalla de Inicio.
+        refreshHomeKpis();
+        Glass.animateIn(findViewById(R.id.kpi_card),120);
+        Glass.animateInStaggered(voiceCardV,2);
+        Glass.animateInStaggered(noteCardV,3);
+    }
+
+    /**
+     * Rellena la tarjeta de KPIs del XML con DATOS REALES.
+     * (Antes tenía "S/ 286.50", "12", "24" y "S/ 45" escritos a mano.)
+     */
+    private void refreshHomeKpis(){
+        TextView total=findViewById(R.id.kpi_total);
+        TextView count=findViewById(R.id.kpi_count);
+        TextView stock=findViewById(R.id.kpi_stock);
+        TextView week=findViewById(R.id.kpi_week);
+        if(total==null)return;
+
+        total.setText("S/ "+money(salesDayTotal(new java.util.Date())));
+        count.setText(String.valueOf(salesDayCount()));
+        int nProd=0;for(Product p:products)nProd+=p.stock;
+        stock.setText(String.valueOf(nProd));
+        week.setText("S/ "+money(salesWeekTotal()));
+    }
+    private void show(String page){current=page;String[] tabs={"Inicio","Inventario","Ventas","Debug IA"};for(int i=0;i<bottomNav.getChildCount()&&i<tabs.length;i++){LinearLayout item=(LinearLayout)bottomNav.getChildAt(i);boolean active=page.equals(tabs[i]);int color=active?GREEN:MUTED;for(int j=0;j<item.getChildCount();j++)((TextView)item.getChildAt(j)).setTextColor(color);item.setBackground(active?Glass.glassCard(this,Color.rgb(226,238,220),dp(16),0.95f):null);item.animate().scaleX(active?1.04f:1f).scaleY(active?1.04f:1f).setDuration(220).start();}searchField=null;if(page.equals("Inicio")){homeXml.setVisibility(View.VISIBLE);body.setVisibility(View.GONE);refreshHomeKpis();updateCart();Glass.screenEnter(homeXml);return;}homeXml.setVisibility(View.GONE);body.setVisibility(View.VISIBLE);body.removeAllViews();if(page.equals("Inventario"))inventoryPage();else if(page.equals("Debug IA")||page.equals("Ajustes"))morePage();else salesPage();Glass.screenEnter(body);updateCart();}
+    private void header(){headerTo(body);}
+    /** Encabezado compartido; {@code host} es el contenedor donde se dibuja. */
+    private void headerTo(LinearLayout host){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);TextView mark=label("⌁",25,LIME,true);mark.setGravity(Gravity.CENTER);mark.setBackground(Glass.circle(this,GREEN,15));row.addView(mark,new LinearLayout.LayoutParams(dp(43),dp(43)));LinearLayout names=new LinearLayout(this);names.setOrientation(LinearLayout.VERTICAL);names.setPadding(dp(10),0,0,0);names.addView(label("Manos a la Obra",17,INK,true));names.addView(label("Tu ferretería · Chiclayo",13,MUTED,false));row.addView(names,new LinearLayout.LayoutParams(0,-2,1));TextView avatar=label("👨🏽‍🔧",23,INK,false);avatar.setGravity(Gravity.CENTER);avatar.setBackground(Glass.circle(this,Color.rgb(244,223,189),25));row.addView(avatar,new LinearLayout.LayoutParams(dp(43),dp(43)));TextView gear=label("🧪",20,WHITE,true);gear.setGravity(Gravity.CENTER);gear.setBackground(Glass.circle(this,Color.rgb(210,120,60),25));LinearLayout.LayoutParams gearLp=new LinearLayout.LayoutParams(dp(43),dp(43));gearLp.leftMargin=dp(8);row.addView(gear,gearLp);gear.setOnClickListener(v->{Glass.pressBounce(gear);AiLog.show(this);});avatar.setOnClickListener(v->{Glass.pressBounce(avatar);openVoicePicker();});host.addView(row,params(-1,dp(52),0,0,0,dp(18)));}
+    private void summaryCard(){summaryCard(body);}
+    /**
+     * Tarjeta principal de KPIs. Usa DATOS REALES de ventas (antes tenía
+     * "S/ 286.50", "12" y "24" escritos a mano, lo que no coincidía con la
+     * pestaña Ventas).
+     */
+    private void summaryCard(LinearLayout host){
+        double hoy=salesDayTotal(new java.util.Date());
+        int nVentas=salesDayCount();
+        int nProductos=0;
+        for(Product p:products)nProductos+=p.stock;
+        double porCobrar=salesWeekTotal();
+
+        LinearLayout card=new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dp(19),dp(18),dp(19),dp(16));
+        card.setBackground(Glass.glassDark(this,24));
+        card.setElevation(dp(8));
+        card.setClipToOutline(true);
+
+        LinearLayout row=new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(label("Ventas de hoy",14,Color.rgb(211,226,216),false),new LinearLayout.LayoutParams(0,-2,1));
+        TextView live=label("●  Al día",12,LIME,true);
+        live.setPadding(dp(10),dp(7),dp(10),dp(7));
+        live.setBackground(round(Color.rgb(54,105,77),dp(18)));
+        row.addView(live);
+        card.addView(row);
+
+        // Cifra real del día (coincide con la pestaña Ventas).
+        card.addView(label("S/ "+money(hoy),34,WHITE,true),params(-1,-2,0,dp(9),0,dp(15)));
+
+        View line=new View(this);
+        line.setBackgroundColor(Color.rgb(69,111,87));
+        card.addView(line,new LinearLayout.LayoutParams(-1,dp(1)));
+
+        LinearLayout stats=new LinearLayout(this);
+        String[][] values={
+                {"Ventas",String.valueOf(nVentas)},
+                {"Stock",String.valueOf(nProductos)},
+                {"Semana","S/ "+money(porCobrar)}};
+        for(String[] val:values){
+            LinearLayout col=new LinearLayout(this);
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.addView(label(val[0],13,Color.rgb(200,215,205),false));
+            col.addView(label(val[1],16,WHITE,true),params(-1,-2,0,dp(3),0,0));
+            stats.addView(col,new LinearLayout.LayoutParams(0,-2,1));
+        }
+        stats.setPadding(0,dp(12),0,0);
+        card.addView(stats);
+        host.addView(card,params(-1,-2,0,0,0,dp(4)));
+        Glass.animateInStaggered(card,2);
+    }
+    private void voiceCard(){voiceCard(body);}
+    private void voiceCard(LinearLayout host){LinearLayout card=new LinearLayout(this);card.setGravity(Gravity.CENTER_VERTICAL);card.setPadding(dp(14),dp(12),dp(15),dp(12));card.setBackground(Glass.glassCard(this,Color.rgb(233,240,223),21,0.9f));card.setElevation(dp(4));card.setClipToOutline(true);TextView mic=label("🎙",23,WHITE,true);mic.setGravity(Gravity.CENTER);mic.setBackground(Glass.circle(this,GREEN,16));card.addView(mic,new LinearLayout.LayoutParams(dp(50),dp(50)));LinearLayout copy=new LinearLayout(this);copy.setOrientation(LinearLayout.VERTICAL);copy.setPadding(dp(12),0,0,0);copy.addView(label("Registra hablando",16,INK,true));copy.addView(label("“Vendí dos martillos y un clavo”",14,MUTED,false),params(-1,-2,0,dp(3),0,0));card.addView(copy,new LinearLayout.LayoutParams(0,-2,1));card.addView(label("›",27,GREEN,true));card.setOnClickListener(v->{Glass.pressBounce(card);openVoice();});host.addView(card,params(-1,-2,0,dp(18),0,dp(4)));Glass.animateInStaggered(card,3);}
+    private View shortcut(String emoji,String title,String target){LinearLayout card=new LinearLayout(this);card.setOrientation(LinearLayout.VERTICAL);card.setGravity(Gravity.CENTER_VERTICAL);card.setPadding(dp(15),dp(12),dp(15),dp(12));card.setBackground(Glass.glassCard(this,Color.WHITE,19,0.85f));card.setElevation(dp(3));card.addView(label(emoji,22,INK,false));card.addView(label(title,16,INK,true),params(-1,-2,0,dp(7),0,0));card.setOnClickListener(v->{Glass.pressBounce(card);show(target);});return card;}
+    private void inventoryPage(){header();title("Inventario","Todo lo que tienes en tu tienda");LinearLayout addRow=new LinearLayout(this);addRow.setOrientation(LinearLayout.HORIZONTAL);TextView addBtn=label("➕  Añadir producto",16,WHITE,true);addBtn.setGravity(Gravity.CENTER);addBtn.setPadding(dp(10),dp(12),dp(10),dp(12));addBtn.setBackground(round(GREEN,dp(15)));addRow.addView(addBtn,new LinearLayout.LayoutParams(0,dp(50),1));TextView aiBtn=label("✨  Con foto e IA",16,GREEN,true);aiBtn.setGravity(Gravity.CENTER);aiBtn.setPadding(dp(10),dp(12),dp(10),dp(12));aiBtn.setBackground(round(Color.rgb(233,240,223),dp(15)));LinearLayout.LayoutParams aiLp=new LinearLayout.LayoutParams(0,dp(50),1);aiLp.leftMargin=dp(8);addRow.addView(aiBtn,aiLp);body.addView(addRow,params(-1,-2,0,dp(14),0,dp(4)));addBtn.setOnClickListener(v->openProductForm(null));aiBtn.setOnClickListener(v->openAddProduct());searchField=new EditText(this);searchField.setSingleLine(true);searchField.setTextSize(16);searchField.setHint("⌕  Busca un producto…");searchField.setHintTextColor(MUTED);searchField.setPadding(dp(14),0,dp(14),0);searchField.setBackground(Glass.glassCard(this,Color.WHITE,15,0.92f));body.addView(searchField,params(-1,dp(52),0,dp(16),0,dp(12)));searchField.addTextChangedListener(new android.text.TextWatcher(){public void beforeTextChanged(CharSequence s,int st,int c,int a){}public void onTextChanged(CharSequence s,int st,int before,int count){searchText=s.toString();renderInventoryList();}public void afterTextChanged(android.text.Editable e){}});LinearLayout filters=new LinearLayout(this);filters.setOrientation(LinearLayout.HORIZONTAL);ScrollView horizontal=new ScrollView(this);horizontal.setHorizontalScrollBarEnabled(false);horizontal.addView(filters);body.addView(horizontal,new LinearLayout.LayoutParams(-1,dp(48)));String[] cats={"Todos","Herramientas","Eléctricos","Fijaciones","Pinturas","Plomería"};for(String c:cats){TextView chip=label(c,14,c.equals(activeCategory)?WHITE:MUTED,true);chip.setGravity(Gravity.CENTER);chip.setPadding(dp(14),0,dp(14),0);chip.setBackground(round(c.equals(activeCategory)?GREEN:WHITE,dp(22)));LinearLayout.LayoutParams cp=params(-2,dp(39),0,0,dp(8),0);filters.addView(chip,cp);chip.setOnClickListener(v->{activeCategory=c;body.removeAllViews();inventoryPage();});}LinearLayout list=new LinearLayout(this);list.setOrientation(LinearLayout.VERTICAL);list.setTag("inventory-list");body.addView(list);renderInventoryList();}
+    private void renderInventoryList(){View found=body.findViewWithTag("inventory-list");if(found==null)return;LinearLayout list=(LinearLayout)found;list.removeAllViews();for(Product p:products){if(!activeCategory.equals("Todos")&&!p.category.equals(activeCategory))continue;if(!p.name.toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT)))continue;list.addView(productRow(p,false));}if(list.getChildCount()==0)list.addView(label("No encontramos ese producto",16,MUTED,false),params(-1,dp(80),0,0,0,0));}
+    private View productRow(Product p,boolean compact){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(10),dp(10),dp(12),dp(10));row.setBackground(Glass.glassCard(this,Color.WHITE,18,0.9f));ImageView image=new ImageView(this);Bitmap disp=p.displayBitmap();if(disp!=null)image.setImageBitmap(disp);else image.setImageResource(p.image);image.setScaleType(ImageView.ScaleType.CENTER_CROP);image.setBackground(round(PAPER,dp(14)));image.setClipToOutline(true);row.addView(image,new LinearLayout.LayoutParams(dp(compact?74:86),dp(compact?74:86)));LinearLayout info=new LinearLayout(this);info.setOrientation(LinearLayout.VERTICAL);info.setPadding(dp(12),0,dp(5),0);info.addView(label(p.name,16,INK,true));if(p.desc!=null&&!p.desc.trim().isEmpty()){TextView dv=label(p.desc,12,MUTED,false);dv.setMaxLines(2);info.addView(dv,params(-1,-2,0,dp(2),0,0));}info.addView(label(p.category+" · "+p.stock+" disponibles",13,p.stock<=3?Color.rgb(199,111,64):MUTED,false),params(-1,-2,0,dp(4),0,0));info.addView(label("S/ "+money(p.price),17,GREEN,true),params(-1,-2,0,dp(5),0,0));row.addView(info,new LinearLayout.LayoutParams(0,-2,1));TextView add=label("+",26,WHITE,true);add.setGravity(Gravity.CENTER);add.setBackground(Glass.circle(this,GREEN,13));row.addView(add,new LinearLayout.LayoutParams(dp(42),dp(42)));add.setOnClickListener(v->{Glass.pressBounce(add);add(p);});row.setOnClickListener(v->openProductForm(p));LinearLayout.LayoutParams rp=params(-1,-2,0,dp(5),0,dp(7));row.setElevation(dp(2));Glass.animateInStaggered(row,0);return row;}
+    private void salesPage(){
+        header();
+        java.util.Date ref = selectedDay==null ? new java.util.Date() : parseDayKey(selectedDay);
+        boolean isToday = selectedDay==null;
+        java.text.SimpleDateFormat full=new java.text.SimpleDateFormat("EEEE d 'de' MMMM",new Locale("es","PE"));
+
+        title(isToday?"Tus ventas":"Ventas del día",isToday?"Hoy y tu última semana":full.format(ref));
+
+        double total=salesDayTotal(ref);
+        int n=salesDayCount(ref);
+
+        LinearLayout balance=new LinearLayout(this);
+        balance.setOrientation(LinearLayout.VERTICAL);
+        balance.setPadding(dp(20),dp(17),dp(20),dp(17));
+        balance.setBackground(Glass.glassCard(this,Color.WHITE,21,0.92f));
+        balance.setElevation(dp(5));
+        balance.setClipToOutline(true);
+        balance.addView(label(isToday?"Ingresos de hoy":"Ingresos de ese día",14,MUTED,false));
+        balance.addView(label("S/ "+money(total),31,INK,true),params(-1,-2,0,dp(5),0,dp(3)));
+        balance.addView(label("●  "+n+" venta"+(n==1?"":"s")+"   ·   Semana S/ "+money(salesWeekTotal()),14,Color.rgb(83,129,92),true));
+        body.addView(balance,params(-1,-2,0,dp(17),0,dp(12)));
+        Glass.animateInStaggered(balance,1);
+
+        section("Elige un día",null);
+        weeklyStrip();
+        reportButtons();
+        section("Movimientos recientes",null);
+
+        // Solo las ventas del día elegido.
+        int shown=0;
+        for(Sale s:sales){
+            if(!sameDay(s.when,ref))continue;
+            body.addView(saleRow(s));
+            shown++;
+        }
+        if(shown==0){
+            TextView empty=label("Sin ventas registradas ese día.",14,MUTED,false);
+            empty.setGravity(Gravity.CENTER);
+            empty.setPadding(dp(14),dp(22),dp(14),dp(22));
+            empty.setBackground(Glass.glassCard(this,Color.WHITE,18,0.8f));
+            body.addView(empty,params(-1,-2,0,0,0,dp(8)));
+        }
+    }
+
+    /** ¿El timestamp cae dentro del día indicado? */
+    private boolean sameDay(long when, java.util.Date day){
+        java.util.Calendar c=java.util.Calendar.getInstance();
+        c.setTime(day);c.set(java.util.Calendar.HOUR_OF_DAY,0);
+        c.set(java.util.Calendar.MINUTE,0);c.set(java.util.Calendar.SECOND,0);
+        c.set(java.util.Calendar.MILLISECOND,0);
+        long from=c.getTimeInMillis();
+        return when>=from && when<from+86400000L;
+    }
+    private View saleRow(Sale s){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.setPadding(dp(14),dp(14),dp(14),dp(14));row.setBackground(Glass.glassCard(this,Color.WHITE,17,0.9f));row.setElevation(dp(2));TextView icon=label("🧾",22,INK,false);icon.setGravity(Gravity.CENTER);icon.setBackground(Glass.circle(this,Color.rgb(237,242,230),14));row.addView(icon,new LinearLayout.LayoutParams(dp(46),dp(46)));LinearLayout txt=new LinearLayout(this);txt.setOrientation(LinearLayout.VERTICAL);txt.setPadding(dp(11),0,0,0);txt.addView(label(s.name,15,INK,true));txt.addView(label(s.time+" · "+s.qty+" producto"+(s.qty==1?"":"s"),13,MUTED,false),params(-1,-2,0,dp(4),0,0));row.addView(txt,new LinearLayout.LayoutParams(0,-2,1));row.addView(label("S/ "+money(s.total),16,INK,true));return row;}
+    /* ---------- Módulo de DEBUG de IA (reemplaza a "Configuración") ---------- */
+    private void morePage(){
+        header();
+        title("Debug de IA","Herramientas para probar la IA");
+        // Prueba 1: texto
+        debugAction("💬","Probar TEXTO","Envía una frase al modelo de texto y muestra la respuesta.",()->debugText());
+        // Prueba 2: OCR
+        debugAction("📷","Probar OCR (foto)","Toma una foto o elige una imagen y extrae el texto.",()->openNoteReader());
+        // Prueba 3: JSON estructurado
+        debugAction("🧾","Probar JSON estructurado","Pide al modelo un JSON de prueba (salida estructurada).",()->debugJson());
+        // Prueba 4: generación de imagen
+        debugAction("🎨","Probar IMAGEN (clave de pago)","Genera una imagen de prueba con el modelo de pago.",()->openImageGenerator());
+        // Prueba 5: dictado
+        debugAction("🎙","Probar DICTADO","Abre el formulario con dictado por voz y log en vivo.",()->openCatalogDataForm());
+        // Ver / compartir log
+        debugAction("📜","Ver y compartir LOG","Historial completo de llamadas a la IA (comparte por WhatsApp/correo).",()->AiLog.show(this));
+        // Limpiar log
+        debugAction("🗑","Limpiar LOG","Borra el historial de llamadas a la IA.",()->{AiLog.clear();toast("Log de IA limpiado");});
+        // Diálogo rápido para enviar texto libre a la IA
+        debugAction("⌨️","Chat rápido con la IA","Escribe algo y mira la respuesta del modelo.",()->quickAiChat());
+        // Diagnóstico de claves
+        debugAction("🔑","Estado de claves (gratis/pago)","Muestra si las claves están cargadas y prueba la de pago.",()->debugKeys());
+        // Voz del asistente (Live)
+        debugAction("🗣","Voz del asistente","Elige y escucha la voz para el modo conversacional (Live).",()->openVoicePicker());
+        // Conversación en vivo con la Live API real (WebSocket)
+        debugAction("🎧","Hablar con el asistente (Live)","Conversa por voz con gemini-3.8-live usando la voz elegida.",()->openLiveConversation());
+        // Detalle técnico de la configuración Live
+        debugAction("ℹ️","Configuración del Live","Modelo, endpoint, voz y formato de audio que usa la sesión.",()->showLiveInfo());
+        // Cómo funciona el dictado (¿se manda mi audio?)
+        debugAction("🎤","¿Cómo funciona el dictado?","Explica qué motor transcribe tu voz y qué se envía a la IA.",()->showDictationInfo());
+    }
+
+    /** Aclara el flujo del dictado: qué es local y qué llega a Gemini. */
+    private void showDictationInfo(){
+        String info=
+                "DICTADO DE PRODUCTOS\n\n"
+                + "1) Tu voz la captura y transcribe el RECONOCEDOR DE VOZ DE ANDROID\n"
+                + "   (SpeechRecognizer), que corre EN TU TELÉFONO.\n"
+                + "   → El audio NO se envía a Gemini.\n\n"
+                + "2) Android devuelve TEXTO (ej.: «martillo de uña, precio 28.5, stock 10»).\n"
+                + "   → SOLO ese texto viaja a Gemini.\n\n"
+                + "3) Gemini (" + GeminiConfig.VISION_MODEL + ") lo convierte a JSON con\n"
+                + "   salida estructurada y rellena los campos.\n\n"
+                + "4) Si Gemini falla, hay un parser LOCAL de respaldo (no pierdes el dictado).\n\n"
+                + "MODO CONTINUO\n"
+                + "• Botón ▶ Iniciar / ⏸ Pausar.\n"
+                + "• Al detectar una pausa, el reconocedor se REINICIA solo y sigue\n"
+                + "  escuchando: la pausa ya NO cierra la grabación.\n"
+                + "• Todo lo dicho se acumula en «Lo que vas diciendo».\n"
+                + "• Tocas «Aplicar a los campos» y la IA reparte los datos.\n\n"
+                + "PARA CONVERSACIÓN REAL (audio a audio) usa 🎧 Hablar con el asistente\n"
+                + "en el módulo Debug: ahí sí se manda tu voz a gemini-3.8-live.";
+
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(20),dp(16),dp(20),dp(16));
+        panel.setBackground(Glass.glassCard(this,Color.WHITE,24,1f));
+        TextView tv=label(info,12,INK,false);
+        tv.setTextIsSelectable(true);
+        panel.addView(tv);
+
+        android.app.AlertDialog d=new android.app.AlertDialog.Builder(this)
+                .setView(panel).setPositiveButton("Entendido",null).create();
+        d.show();
+        if(d.getWindow()!=null){
+            d.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),
+                    (int)(getResources().getDisplayMetrics().heightPixels*0.80));
+        }
+    }
+
+    /* ================== MODO CONVERSACIÓN (Gemini Live API) ================== */
+
+    /**
+     * Abre una sesión conversacional bidireccional por WebSocket contra
+     * gemini-3.8-live usando la voz elegida (NO una voz predefinida).
+     * Muestra transcripciones en pantalla mientras se conversa.
+     */
+    private void openLiveConversation(){
+        if(!hasMicPermission()){requestMicPermission();return;}
+        if(liveClient!=null&&liveClient.isConnected()){toast("Ya hay una sesión de voz abierta");return;}
+
+        final VoiceOption voice=VoiceOption.byId(selectedVoiceId());
+
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(20),dp(18),dp(20),dp(18));
+        panel.setBackground(Glass.glassCard(this,Color.WHITE,26,1f));
+
+        // Encabezado con el orbe animado.
+        LinearLayout head=new LinearLayout(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        liveOrb=label("🎧",24,WHITE,true);
+        liveOrb.setGravity(Gravity.CENTER);
+        liveOrb.setBackground(Glass.circle(this,GREEN,26));
+        head.addView(liveOrb,new LinearLayout.LayoutParams(dp(52),dp(52)));
+        LinearLayout headTxt=new LinearLayout(this);
+        headTxt.setOrientation(LinearLayout.VERTICAL);
+        headTxt.setPadding(dp(12),0,0,0);
+        headTxt.addView(label("Asistente en vivo",19,INK,true));
+        headTxt.addView(label("Voz "+voice.id+" · "+voice.style,12,MUTED,false),params(-1,-2,0,dp(2),0,0));
+        head.addView(headTxt,new LinearLayout.LayoutParams(0,-2,1));
+        panel.addView(head,params(-1,-2,0,0,0,dp(14)));
+
+        // Estado.
+        liveStatus=label("Conectando…",13,Color.rgb(83,129,92),true);
+        liveStatus.setPadding(dp(12),dp(9),dp(12),dp(9));
+        liveStatus.setBackground(Glass.glassCard(this,Color.rgb(233,240,223),14,0.95f));
+        panel.addView(liveStatus,params(-1,-2,0,0,0,dp(12)));
+
+        // Transcripción del usuario y del modelo.
+        panel.addView(label("Tú dices",12,MUTED,true),params(-1,-2,0,0,0,dp(4)));
+        liveUserText=label("—",14,INK,false);
+        liveUserText.setPadding(dp(12),dp(10),dp(12),dp(10));
+        liveUserText.setBackground(Glass.glassCard(this,Color.rgb(240,244,238),14,0.9f));
+        panel.addView(liveUserText,params(-1,-2,0,0,0,dp(12)));
+
+        panel.addView(label("El asistente dice",12,MUTED,true),params(-1,-2,0,0,0,dp(4)));
+        liveModelText=label("—",14,INK,false);
+        liveModelText.setPadding(dp(12),dp(10),dp(12),dp(10));
+        liveModelText.setBackground(Glass.glassCard(this,Color.rgb(226,238,220),14,0.95f));
+        panel.addView(liveModelText,params(-1,-2,0,0,0,dp(12)));
+
+        panel.addView(label("Habla con naturalidad. El asistente te responde en voz alta "
+                +"y puedes interrumpirlo diciendo algo.",12,MUTED,false),
+                params(-1,-2,0,dp(6),0,0));
+
+        liveDialog=new android.app.AlertDialog.Builder(this)
+                .setView(panel)
+                .setNegativeButton("Terminar",(d,w)->stopLiveConversation())
+                .setPositiveButton("Reiniciar",null)
+                .create();
+        liveDialog.setOnDismissListener(d->stopLiveConversation());
+        liveDialog.show();
+        if(liveDialog.getWindow()!=null){
+            liveDialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            liveDialog.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),
+                    (int)(getResources().getDisplayMetrics().heightPixels*0.74));
+        }
+        liveDialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+            stopLiveConversation();
+            startLiveConversation(voice);
+        });
+
+        startLiveConversation(voice);
+    }
+
+    private void startLiveConversation(VoiceOption voice){
+        final StringBuilder modelBuf=new StringBuilder();
+        liveClient=new GeminiLiveClient(GeminiConfig.FREE_API_KEY,voice.id,new GeminiLiveClient.Listener(){
+            @Override public void onReady(){runOnUiThread(()->{
+                setLiveStatus("🟢 Conectado · Escuchando…");
+                if(liveOrb!=null){Glass.pulse(liveOrb,1400);}
+            });}
+
+            @Override public void onUserSaid(String text){runOnUiThread(()->{
+                if(liveUserText!=null)liveUserText.setText(text);
+            });}
+
+            @Override public void onModelSaid(String text){runOnUiThread(()->{
+                modelBuf.append(text);
+                if(liveModelText!=null)liveModelText.setText(modelBuf.toString());
+            });}
+
+            @Override public void onStatus(String status){runOnUiThread(()->setLiveStatus(status));}
+
+            @Override public void onInterrupted(){runOnUiThread(()->{
+                modelBuf.setLength(0);
+                setLiveStatus("✋ Interrumpido · Escuchando…");
+            });}
+
+            @Override public void onError(String message){runOnUiThread(()->{
+                setLiveStatus("🔴 "+message);
+                toast(message);
+            });}
+
+            @Override public void onClosed(){runOnUiThread(()->{
+                if(liveOrb!=null)liveOrb.animate().cancel();
+                setLiveStatus("Sesión finalizada");
+            });}
+        });
+        liveClient.connect();
+    }
+
+    private void setLiveStatus(String s){
+        if(liveStatus!=null)liveStatus.setText(s);
+    }
+
+    private void stopLiveConversation(){
+        try{if(liveClient!=null){liveClient.close();liveClient=null;}}catch(Exception ignored){}
+        liveOrb=null;liveStatus=null;liveUserText=null;liveModelText=null;
+    }
+
+    /** Ficha técnica de la configuración que usa el modo Live. */
+    private void showLiveInfo(){
+        VoiceOption v=VoiceOption.byId(selectedVoiceId());
+        String info=
+                "Modelo real:  " + GeminiConfig.LIVE_MODEL + "\n"
+                + "Endpoint:\n" + GeminiConfig.LIVE_WS_URL + "\n\n"
+                + "Voz elegida:  " + v.id + "  (" + v.style + ", " + (v.gender.equals("F")?"femenina":"masculina") + ")\n"
+                + "Se envía en setup.generationConfig.speechConfig.\n"
+                + "  voiceConfig.prebuiltVoiceConfig.voiceName\n\n"
+                + "Modalidad de respuesta:  AUDIO\n"
+                + "Idioma de síntesis:  es-US\n"
+                + "Micrófono:  PCM 16 bits · " + GeminiLiveClient.SEND_SAMPLE_RATE + " Hz · mono\n"
+                + "Reproducción:  PCM 16 bits · " + GeminiLiveClient.RECEIVE_SAMPLE_RATE + " Hz · mono\n"
+                + "Transcripciones:  entrada + salida activadas\n"
+                + "Voces oficiales disponibles:  " + VoiceOption.all().size();
+
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(20),dp(16),dp(20),dp(16));
+        panel.setBackground(Glass.glassCard(this,Color.WHITE,24,1f));
+        TextView tv=label(info,12,INK,false);
+        tv.setTypeface(android.graphics.Typeface.MONOSPACE);
+        tv.setTextIsSelectable(true);
+        panel.addView(tv);
+        TextView list=label("Voces oficiales: "+voiceNamesSummary(),12,MUTED,false);
+        panel.addView(list,params(-1,-2,0,dp(12),0,0));
+
+        android.app.AlertDialog d=new android.app.AlertDialog.Builder(this)
+                .setView(panel).setPositiveButton("Cerrar",null).create();
+        d.show();
+        if(d.getWindow()!=null){
+            d.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),
+                    (int)(getResources().getDisplayMetrics().heightPixels*0.78));
+        }
+    }
+
+    private String voiceNamesSummary(){
+        StringBuilder sb=new StringBuilder();
+        int i=0;
+        for(VoiceOption o:VoiceOption.all()){
+            if(i>0)sb.append(", ");
+            sb.append(o.id);
+            i++;
+        }
+        return sb.toString();
+    }
+
+    /* ---------- Selector de voz (Live) ---------- */
+
+    /** Preferencias para guardar la voz elegida. */
+    private android.content.SharedPreferences prefs(){return getSharedPreferences("ferreteria",MODE_PRIVATE);}
+    private String selectedVoiceId(){return prefs().getString("voiceId",VoiceOption.DEFAULT_ID);}
+
+    /**
+     * Selector de voz: lista las 30 voces OFICIALES prediseñadas de Gemini.
+     * La elegida se envía literalmente en el setup de la Live API.
+     */
+    private void openVoicePicker(){
+        final java.util.List<VoiceOption> voices=VoiceOption.all();
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(18),dp(16),dp(18),dp(16));
+        panel.setBackground(Glass.glassCard(this,Color.WHITE,26,1f));
+
+        TextView head=label("🗣  Voz del asistente",20,INK,true);
+        panel.addView(head);
+        panel.addView(label("30 voces oficiales de Gemini Live. La elegida se envía al modelo "
+                +"gemini-3.8-live. Toca ▶ para oír una muestra.",12,MUTED,false),params(-1,-2,0,dp(3),0,dp(12)));
+
+        String current=selectedVoiceId();
+
+        ScrollView sc=new ScrollView(this);
+        LinearLayout list=new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        for(int i=0;i<voices.size();i++){
+            final VoiceOption vo=voices.get(i);
+            LinearLayout row=new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setPadding(dp(12),dp(12),dp(12),dp(12));
+            boolean isSel=vo.id.equals(current);
+            row.setBackground(Glass.glassCard(this,isSel?Color.rgb(226,238,220):Color.WHITE,16,isSel?1f:0.9f));
+            TextView play=label("▶",15,GREEN,true);
+            play.setGravity(Gravity.CENTER);
+            play.setBackground(Glass.circle(this,Color.rgb(238,243,236),13));
+            row.addView(play,new LinearLayout.LayoutParams(dp(38),dp(38)));
+            LinearLayout copy=new LinearLayout(this);
+            copy.setOrientation(LinearLayout.VERTICAL);
+            copy.setPadding(dp(12),0,0,0);
+            copy.addView(label(vo.emoji+"  "+vo.id,16,INK,true));
+            copy.addView(label(vo.style+(vo.id.equals(current)?"   ·  EN USO":""),12,isSel?GREEN:MUTED,false),params(-1,-2,0,dp(2),0,0));
+            row.addView(copy,new LinearLayout.LayoutParams(0,-2,1));
+            final TextView check=label(isSel?"●":"○",18,isSel?GREEN:LINE,true);
+            row.addView(check);
+            LinearLayout.LayoutParams rp=params(-1,-2,0,0,0,dp(8));
+            list.addView(row,rp);
+            Glass.animateInStaggered(row,i);
+            play.setOnClickListener(v->{Glass.pressBounce(play);speakPreview(vo);});
+            row.setOnClickListener(v->{
+                prefs().edit().putString("voiceId",vo.id).apply();
+                AiLog.add("Voz","OK","Voz seleccionada: "+vo.id+" ("+vo.style+")");
+                check.setText("●");check.setTextColor(GREEN);
+                row.setBackground(Glass.glassCard(this,Color.rgb(226,238,220),16,1f));
+                for(int k=0;k<list.getChildCount();k++){
+                    if(k==list.indexOfChild(row))continue;
+                    LinearLayout other=(LinearLayout)list.getChildAt(k);
+                    if(other.getChildCount()<3)continue;
+                    TextView c=(TextView)other.getChildAt(other.getChildCount()-1);
+                    c.setText("○");c.setTextColor(LINE);
+                    other.setBackground(Glass.glassCard(this,Color.WHITE,16,0.9f));
+                }
+                toast("Voz: "+vo.id+" · "+vo.style);
+            });
+        }
+        sc.addView(list);
+        panel.addView(sc,new LinearLayout.LayoutParams(-1,0,1));
+
+        android.app.AlertDialog d=new android.app.AlertDialog.Builder(this).setView(panel)
+                .setPositiveButton("Listo",null).create();
+        d.show();
+        if(d.getWindow()!=null){
+            d.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.93),
+                    (int)(getResources().getDisplayMetrics().heightPixels*0.82));
+        }
+    }
+
+    /**
+     * Muestra una aproximación de la voz con el TTS del sistema.
+     * Aclara que la voz real la pone Gemini en la sesión Live.
+     */
+    private void speakPreview(VoiceOption vo){
+        try{
+            if(tts==null){
+                tts=new android.speech.tts.TextToSpeech(this,status->{
+                    if(status==android.speech.tts.TextToSpeech.SUCCESS&&tts!=null)
+                        tts.setLanguage(new Locale("es","US"));
+                });
+            }
+            tts.setOnUtteranceProgressListener(null);
+            // Aproximación local: el modelo real aplica el timbre exacto.
+            float pitch=1.0f, rate=1.0f;
+            switch(vo.id){
+                case "Zephyr":        pitch=1.35f; rate=1.05f; break;
+                case "Puck":          pitch=1.12f; rate=1.15f; break;
+                case "Charon":        pitch=0.70f; rate=0.92f; break;
+                case "Kore":          pitch=1.00f; rate=1.00f; break;
+                case "Fenrir":        pitch=0.62f; rate=1.06f; break;
+                case "Leda":          pitch=1.42f; rate=0.96f; break;
+                case "Orus":          pitch=0.74f; rate=0.90f; break;
+                case "Aoede":         pitch=1.20f; rate=0.98f; break;
+                case "Callirrhoe":    pitch=1.18f; rate=0.88f; break;
+                case "Autonoe":       pitch=1.30f; rate=1.00f; break;
+                case "Enceladus":     pitch=0.78f; rate=0.94f; break;
+                case "Iapetus":       pitch=0.90f; rate=1.02f; break;
+                case "Umbriel":       pitch=0.82f; rate=0.95f; break;
+                case "Algieba":       pitch=0.86f; rate=0.97f; break;
+                case "Despina":       pitch=1.22f; rate=0.96f; break;
+                case "Erinome":       pitch=1.25f; rate=1.02f; break;
+                case "Algenib":       pitch=0.68f; rate=0.93f; break;
+                case "Rasalgethi":    pitch=0.80f; rate=1.08f; break;
+                case "Laomedeia":     pitch=1.28f; rate=1.06f; break;
+                case "Achernar":      pitch=1.32f; rate=0.94f; break;
+                case "Alnilam":       pitch=0.72f; rate=0.95f; break;
+                case "Schedar":       pitch=0.95f; rate=1.00f; break;
+                case "Gacrux":        pitch=1.05f; rate=0.90f; break;
+                case "Pulcherrima":   pitch=1.15f; rate=1.12f; break;
+                case "Achird":        pitch=1.00f; rate=1.05f; break;
+                case "Zubenelgenubi": pitch=0.88f; rate=1.10f; break;
+                case "Vindemiatrix":  pitch=1.26f; rate=0.92f; break;
+                case "Sadachbia":     pitch=0.84f; rate=1.12f; break;
+                case "Sadaltager":    pitch=0.76f; rate=1.00f; break;
+                case "Sulafat":       pitch=1.16f; rate=0.96f; break;
+            }
+            tts.setPitch(pitch);
+            tts.setSpeechRate(rate);
+            tts.speak("Hola, soy la voz "+vo.id+". Así sueno.",
+                    android.speech.tts.TextToSpeech.QUEUE_FLUSH,null,"voz");
+        }catch(Exception e){toast("Este teléfono no puede reproducir la muestra.");}
+    }
+
+    /** Muestra el estado de las claves y prueba explícitamente la de pago. */
+    private void debugKeys(){
+        String free=GeminiConfig.FREE_API_KEY, paid=GeminiConfig.PAID_API_KEY;
+        String info="Clave GRATIS: "+mask(free)+"\nClave PAGO:   "+mask(paid)
+                +"\n\nLa gratis se usa para texto/OCR/dictado.\nSi falla, se reintenta con la de PAGO.\n"
+                +"\n¿Probar ahora la clave de PAGO con un texto?";
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("🔑 Claves de Gemini")
+                .setMessage(info)
+                .setPositiveButton("Probar PAGO",(d,w)->{
+                    AiLog.add("Prueba PAGO","INFO","Enviando con la clave de pago…");
+                    UIUtils.showLoading(this,"Probando la clave de pago…");
+                    GeminiClient.generateTextWithKey("Responde en una frase: ¿funciona la clave de pago?",GeminiConfig.PAID_API_KEY,new GeminiClient.Callback(){
+                        @Override public void onSuccess(String text){runOnUiThread(()->{
+                            UIUtils.hideLoading(MainActivity.this);
+                            AiLog.add("Prueba PAGO","OK",text);
+                            toast("✅ La clave de pago funciona: "+text);
+                        });}
+                        @Override public void onError(String message){runOnUiThread(()->{
+                            UIUtils.hideLoading(MainActivity.this);
+                            AiLog.add("Prueba PAGO","ERROR",message);
+                            toast("❌ Error con la clave de pago: "+message);
+                        });}
+                    });
+                })
+                .setNegativeButton("Cerrar",null)
+                .show();
+    }
+
+    /** Enmascara una clave para mostrarla sin exponerla entera. */
+    private String mask(String k){
+        if(k==null||k.isEmpty())return "(vacía)";
+        if(k.length()<=12)return k;
+        return k.substring(0,8)+"…"+k.substring(k.length()-4);
+    }
+
+    /** Fila de acción dentro del módulo de debug. */
+    private void debugAction(String emoji,String title,String desc,Runnable onClick){
+        LinearLayout card=new LinearLayout(this);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(14),dp(14),dp(12),dp(14));
+        card.setBackground(Glass.glassCard(this,Color.WHITE,18,0.85f));
+        card.setElevation(dp(3));
+        TextView ic=label(emoji,22,INK,true);
+        ic.setGravity(Gravity.CENTER);
+        ic.setBackground(Glass.circle(this,Color.rgb(236,242,234),14));
+        card.addView(ic,new LinearLayout.LayoutParams(dp(46),dp(46)));
+        LinearLayout copy=new LinearLayout(this);
+        copy.setOrientation(LinearLayout.VERTICAL);
+        copy.setPadding(dp(12),0,0,0);
+        copy.addView(label(title,16,INK,true));
+        copy.addView(label(desc,12,MUTED,false),params(-1,-2,0,dp(2),0,0));
+        card.addView(copy,new LinearLayout.LayoutParams(0,-2,1));
+        card.addView(label("›",24,MUTED,true));
+        card.setOnClickListener(v->{Glass.pressBounce(card);onClick.run();});
+        body.addView(card,params(-1,-2,0,0,0,dp(10)));
+        Glass.animateInStaggered(card,body.getChildCount());
+    }
+
+    /** Prueba de texto: envía una frase fija al modelo y muestra la respuesta. */
+    private void debugText(){
+        String prompt="Responde en una sola frase corta: ¿estás funcionando?";
+        AiLog.add("Prueba TEXTO","INFO","Enviando: "+prompt);
+        UIUtils.showLoading(this,"Probando el modelo de texto…");
+        GeminiClient.generateText(prompt,new GeminiClient.Callback(){
+            @Override public void onSuccess(String text){runOnUiThread(()->{
+                UIUtils.hideLoading(MainActivity.this);
+                AiLog.add("Prueba TEXTO","OK",text);
+                new android.app.AlertDialog.Builder(MainActivity.this)
+                        .setTitle("✅ El modelo responde")
+                        .setMessage(text)
+                        .setPositiveButton("Cerrar",null).show();
+            });}
+            @Override public void onError(String message){runOnUiThread(()->{
+                UIUtils.hideLoading(MainActivity.this);
+                AiLog.add("Prueba TEXTO","ERROR",message);
+                toast("Falló: "+message);
+            });}
+        });
+    }
+
+    /** Prueba de salida estructurada (JSON garantizado). */
+    private void debugJson(){
+        String prompt="Devuelve un JSON con los campos: ok (booleano true) y mensaje (texto corto).";
+        AiLog.add("Prueba JSON","INFO","Enviando: "+prompt);
+        UIUtils.showLoading(this,"Probando salida JSON…");
+        GeminiClient.generateStructured(prompt,null,new GeminiClient.Callback(){
+            @Override public void onSuccess(String text){runOnUiThread(()->{
+                UIUtils.hideLoading(MainActivity.this);
+                AiLog.add("Prueba JSON","OK",text);
+                new android.app.AlertDialog.Builder(MainActivity.this)
+                        .setTitle("✅ JSON recibido")
+                        .setMessage(text)
+                        .setPositiveButton("Cerrar",null).show();
+            });}
+            @Override public void onError(String message){runOnUiThread(()->{
+                UIUtils.hideLoading(MainActivity.this);
+                AiLog.add("Prueba JSON","ERROR",message);
+                toast("Falló: "+message);
+            });}
+        });
+    }
+
+    /** Chat rápido: envía lo que escriba el usuario y muestra la respuesta. */
+    private void quickAiChat(){
+        final EditText input=new EditText(this);
+        input.setHint("Escribe tu pregunta para la IA…");
+        input.setTextSize(15);
+        input.setPadding(dp(14),dp(12),dp(14),dp(12));
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("⌨️ Chat con la IA")
+                .setView(input)
+                .setPositiveButton("Enviar",(d,w)->{
+                    String q=input.getText().toString().trim();
+                    if(q.isEmpty()){toast("Escribe algo");return;}
+                    AiLog.add("Chat IA","INFO","Tú: "+q);
+                    UIUtils.showLoading(this,"Pensando…");
+                    GeminiClient.generateText(q,new GeminiClient.Callback(){
+                        @Override public void onSuccess(String text){runOnUiThread(()->{
+                            UIUtils.hideLoading(MainActivity.this);
+                            AiLog.add("Chat IA","OK",text);
+                            new android.app.AlertDialog.Builder(MainActivity.this)
+                                    .setTitle("🤖 Respuesta")
+                                    .setMessage(text)
+                                    .setPositiveButton("Cerrar",null).show();
+                        });}
+                        @Override public void onError(String message){runOnUiThread(()->{
+                            UIUtils.hideLoading(MainActivity.this);
+                            AiLog.add("Chat IA","ERROR",message);
+                            toast("Falló: "+message);
+                        });}
+                    });
+                })
+                .setNegativeButton("Cancelar",null)
+                .show();
+    }
+    private void title(String a,String b){View t1=label(a,27,INK,true);body.addView(t1,params(-1,-2,0,dp(8),0,dp(3)));View t2=label(b,15,MUTED,false);body.addView(t2,params(-1,-2,0,0,0,dp(7)));Glass.animateIn(t1,0);Glass.animateIn(t2,60);}
+    private void section(String text,String action){sectionTo(body,text,action);}
+    /** Título de sección; {@code host} es el contenedor destino. */
+    private void sectionTo(LinearLayout host,String text,String action){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.addView(label(text,20,INK,true),new LinearLayout.LayoutParams(0,-2,1));if(action!=null){TextView btn=label(action,15,GREEN,true);row.addView(btn);btn.setOnClickListener(v->show("Inventario"));}host.addView(row,params(-1,-2,0,dp(20),0,dp(11)));}
+    private void add(Product p){if(p.stock<=0){toast("Ya no queda stock");return;}int count=cart.containsKey(p.id)?cart.get(p.id):0;if(count>=p.stock){toast("No queda más stock de este producto");return;}cart.put(p.id,count+1);updateCart();toast(p.name+" agregado");}
+    private void updateCart(){refreshHomeKpis();if(cartPanel==null)return;cartPanel.removeAllViews();int qty=0;double total=0;for(Map.Entry<Integer,Integer> e:cart.entrySet()){qty+=e.getValue();double unit=cartPrice.containsKey(e.getKey())?cartPrice.get(e.getKey()):0;boolean hasUnit=unit>0;for(Product p:products)if(p.id==e.getKey())total+=hasUnit?unit*e.getValue():p.price*e.getValue();}cartPanel.setVisibility(qty==0?View.GONE:View.VISIBLE);if(qty==0)return;LinearLayout text=new LinearLayout(this);text.setOrientation(LinearLayout.VERTICAL);TextView q=label(qty+" producto"+(qty==1?"":"s"),16,WHITE,true);TextView amount=label("S/ "+money(total),14,Color.rgb(215,227,218),false);text.addView(q);text.addView(amount);cartPanel.addView(text,new LinearLayout.LayoutParams(0,-2,1));Button charge=new Button(this);charge.setText("Cobrar  →");charge.setTextColor(INK);charge.setTextSize(15);charge.setTypeface(null,Typeface.BOLD);charge.setAllCaps(false);charge.setBackground(round(LIME,dp(13)));cartPanel.addView(charge,new LinearLayout.LayoutParams(-2,dp(46)));charge.setOnClickListener(v->checkout());}
+    private void checkout(){if(cart.isEmpty())return;int qty=0;double total=0;ArrayList<String> names=new ArrayList<>();for(Map.Entry<Integer,Integer> e:cart.entrySet()){for(Product p:products)if(p.id==e.getKey()){p.stock-=e.getValue();qty+=e.getValue();double unit=cartPrice.containsKey(e.getKey())?cartPrice.get(e.getKey()):p.price;total+=unit*e.getValue();names.add(e.getValue()+" "+p.name.toLowerCase(Locale.ROOT)+(cartPrice.containsKey(e.getKey())?" por S/ "+money(unit*e.getValue()):""));}}String time=new SimpleDateFormat("h:mm a",new Locale("es","PE")).format(new Date());sales.add(0,new Sale(android.text.TextUtils.join(", ",names),qty,total,time));cart.clear();cartPrice.clear();saveData();updateCart();show(current);toast("¡Venta anotada! S/ "+money(total));}
+    private void saveData(){try{org.json.JSONArray stock=new org.json.JSONArray(),sold=new org.json.JSONArray(),prods=new org.json.JSONArray();for(Product p:products){org.json.JSONObject o=new org.json.JSONObject();o.put("id",p.id);o.put("stock",p.stock);stock.put(o);org.json.JSONObject q=new org.json.JSONObject();q.put("id",p.id);q.put("name",p.name);q.put("cat",p.category);q.put("price",p.price);q.put("stock",p.stock);q.put("desc",p.desc==null?"":p.desc);if(p.photoPath!=null)q.put("photo",p.photoPath);if(p.catalogPath!=null)q.put("catimg",p.catalogPath);prods.put(q);}for(Sale s:sales){org.json.JSONObject o=new org.json.JSONObject();o.put("name",s.name);o.put("qty",s.qty);o.put("total",s.total);o.put("time",s.time);o.put("when",s.when);sold.put(o);}getSharedPreferences("ferreteria",MODE_PRIVATE).edit().putString("stock",stock.toString()).putString("sales",sold.toString()).putString("products",prods.toString()).apply();}catch(Exception ignored){}}
+    /* ---------- "Registrar hablando": dos caminos ---------- */
+    // 1) Dictado por voz  → el teléfono transcribe y la IA arma los datos.
+    // 2) Hablar con el modelo (Live) → conversación de audio en tiempo real.
+    private void openVoice(){
+        if(!SpeechRecognizer.isRecognitionAvailable(this)){
+            toast("Este teléfono no tiene reconocimiento de voz");
+        }
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(24),dp(14),dp(24),dp(22));
+        panel.setBackground(Glass.glassCard(this,Color.WHITE,28,0.98f));
+
+        TextView handle=label("━━━━",13,Color.rgb(213,219,210),true);
+        handle.setGravity(Gravity.CENTER);
+        panel.addView(handle,params(-1,-2,0,0,0,dp(6)));
+
+        panel.addView(label("Registrar hablando",24,INK,true),params(-1,-2,0,0,0,dp(5)));
+        TextView hint=label("Elige cómo quieres hacerlo.",15,MUTED,false);
+        hint.setGravity(Gravity.CENTER);
+        panel.addView(hint,params(-1,-2,0,0,0,dp(17)));
+
+        // --- Opción 1: dictado por voz ---
+        panel.addView(voiceOptionCard("🎙","Dictado por voz",
+                "Dices los datos y la IA los ordena en los campos. Puedes pausar sin perder nada.",
+                Color.rgb(233,240,223),GREEN,true),params(-1,-2,0,0,0,dp(12)));
+
+        // --- Opción 2: conversación en vivo con el modelo ---
+        panel.addView(voiceOptionCard("🎧","Hablar con el modelo",
+                "Conversación de ida y vuelta en tiempo real, como una llamada. Puedes interrumpirlo.",
+                Color.rgb(226,239,249),Color.rgb(38,90,140),false),params(-1,-2,0,0,0,dp(12)));
+
+        TextView cancel=label("Ahora no",15,MUTED,true);
+        cancel.setGravity(Gravity.CENTER);
+        panel.addView(cancel,new LinearLayout.LayoutParams(-1,dp(48)));
+
+        voiceDialog=new android.app.AlertDialog.Builder(this).setView(panel).create();
+        cancel.setOnClickListener(v->voiceDialog.dismiss());
+        voiceDialog.setOnDismissListener(d->stopListening());
+        voiceDialog.show();
+        if(voiceDialog.getWindow()!=null){
+            voiceDialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            voiceDialog.getWindow().setLayout(getResources().getDisplayMetrics().widthPixels,-2);
+        }
+        Glass.animateIn(panel,0);
+    }
+
+    /** Tarjeta pulsable para cada opción del menú "Registrar hablando". */
+    private LinearLayout voiceOptionCard(String emoji,String title,String detail,
+                                         int bg,int accent,boolean dictation){
+        LinearLayout card=new LinearLayout(this);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(14),dp(14),dp(14),dp(14));
+        card.setBackground(Glass.glassCard(this,bg,20,1f));
+        card.setElevation(dp(4));
+        card.setClipToOutline(true);
+
+        TextView ic=label(emoji,24,accent,true);
+        ic.setGravity(Gravity.CENTER);
+        ic.setBackground(Glass.circle(this,Color.WHITE,18));
+        card.addView(ic,new LinearLayout.LayoutParams(dp(54),dp(54)));
+
+        LinearLayout copy=new LinearLayout(this);
+        copy.setOrientation(LinearLayout.VERTICAL);
+        copy.setPadding(dp(12),0,dp(8),0);
+        copy.addView(label(title,17,INK,true));
+        copy.addView(label(detail,13,MUTED,false),params(-1,-2,0,dp(3),0,0));
+        card.addView(copy,new LinearLayout.LayoutParams(0,-2,1));
+
+        card.addView(label("›",26,accent,true));
+
+        card.setOnClickListener(v->{
+            Glass.pressBounce(card);
+            if(voiceDialog!=null)voiceDialog.dismiss();
+            if(dictation)openSoldByVoice();       // flujo clásico: vender dictando
+            else openLiveConversation();          // conversación con gemini-3.8-live
+        });
+        return card;
+    }
+
+    /** Flujo clásico: dictas la venta y se llena el carrito. */
+    private void openSoldByVoice(){
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setGravity(Gravity.CENTER);
+        panel.setPadding(dp(25),dp(15),dp(25),dp(22));
+        panel.setBackground(Glass.glassCard(this,Color.WHITE,28,0.98f));
+        panel.addView(label("━━━━",13,Color.rgb(213,219,210),true));
+        panel.addView(label("Cuéntame tu venta",24,INK,true),params(-1,-2,0,dp(19),0,dp(5)));
+        TextView hint=label("Habla como siempre. Ej.: “Vendí dos martillos y un taladro”.",15,MUTED,false);
+        hint.setGravity(Gravity.CENTER);
+        panel.addView(hint,params(-1,-2,0,0,0,dp(19)));
+        voiceOrb=new TextView(this);
+        ((TextView)voiceOrb).setText("🎙");
+        ((TextView)voiceOrb).setTextSize(35);
+        ((TextView)voiceOrb).setGravity(Gravity.CENTER);
+        voiceOrb.setBackground(Glass.circle(this,GREEN,100));
+        voiceOrb.setElevation(dp(10));
+        LinearLayout.LayoutParams orbP=new LinearLayout.LayoutParams(dp(124),dp(124));
+        orbP.bottomMargin=dp(20);
+        panel.addView(voiceOrb,orbP);
+        voiceTranscript=label("Toca el botón y comienza",15,GREEN,true);
+        voiceTranscript.setGravity(Gravity.CENTER);
+        panel.addView(voiceTranscript,params(-1,dp(34),0,0,0,dp(12)));
+        voiceButton=label("🎙  Empezar a hablar",17,WHITE,true);
+        voiceButton.setGravity(Gravity.CENTER);
+        voiceButton.setBackground(Glass.gradientButton(this,Color.rgb(32,104,78),GREEN,17));
+        voiceButton.setElevation(dp(6));
+        panel.addView(voiceButton,new LinearLayout.LayoutParams(-1,dp(56)));
+        TextView cancel=label("Ahora no",15,MUTED,true);
+        cancel.setGravity(Gravity.CENTER);
+        panel.addView(cancel,new LinearLayout.LayoutParams(-1,dp(48)));
+        voiceDialog=new android.app.AlertDialog.Builder(this).setView(panel).create();
+        voiceButton.setOnClickListener(v->{Glass.pressBounce(voiceButton);startListening();});
+        cancel.setOnClickListener(v->voiceDialog.dismiss());
+        voiceDialog.setOnDismissListener(d->stopListening());
+        voiceDialog.show();
+        if(voiceDialog.getWindow()!=null){
+            voiceDialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            voiceDialog.getWindow().setLayout(getResources().getDisplayMetrics().widthPixels,-2);
+        }
+        Glass.animateIn(panel,0);
+    }
+
+
+    private void startListening(){if(ContextCompat.checkSelfPermission(this,Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){ActivityCompat.requestPermissions(this,new String[]{Manifest.permission.RECORD_AUDIO},41);voiceTranscript.setText("Permite el micrófono y vuelve a intentarlo");return;}stopListening();recognizer=SpeechRecognizer.createSpeechRecognizer(this);recognizer.setRecognitionListener(new RecognitionListener(){public void onReadyForSpeech(Bundle b){voiceTranscript.setText("Te escucho…");pulse=ObjectAnimator.ofFloat(voiceOrb,"scaleX",1f,1.12f,1f);pulse.setDuration(950);pulse.setRepeatCount(ObjectAnimator.INFINITE);pulse.setInterpolator(new AccelerateDecelerateInterpolator());pulse.start();}public void onBeginningOfSpeech(){}public void onRmsChanged(float r){}public void onBufferReceived(byte[] b){}public void onEndOfSpeech(){voiceButton.setText("Procesando…");}public void onError(int e){stopListening();voiceTranscript.setText("No te escuché bien. Inténtalo otra vez.");voiceButton.setText("🎙  Intentar de nuevo");}public void onResults(Bundle b){ArrayList<String> r=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);if(r!=null&&!r.isEmpty())processVoice(r.get(0));stopListening();}public void onPartialResults(Bundle b){ArrayList<String> r=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);if(r!=null&&!r.isEmpty())voiceTranscript.setText("“"+r.get(0)+"”");}public void onEvent(int t,Bundle b){}});Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE,"es-PE");i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE,"es-PE");i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,true);recognizer.startListening(i);voiceButton.setText("Escuchando… toca para terminar");voiceButton.setOnClickListener(v->{stopListening();voiceButton.setText("🎙  Empezar a hablar");});}
+    private void processVoice(String raw){ArrayList<String> found=matchProducts(raw);if(found.isEmpty()){voiceTranscript.setText("No encontré el producto. Prueba con su nombre del inventario.");voiceButton.setText("🎙  Intentar de nuevo");voiceButton.setOnClickListener(v->startListening());return;}voiceTranscript.setText("Anoté: "+android.text.TextUtils.join(", ",found));voiceButton.setText("Cobrar venta · "+cartTotal());voiceButton.setOnClickListener(v->{checkout();if(voiceDialog!=null)voiceDialog.dismiss();show("Ventas");});}
+    private ArrayList<String> matchProducts(String raw){String text=raw.toLowerCase(new Locale("es","PE"));double forcedTotal=parseSpokenTotal(text);boolean byKilo=text.matches(".*\\b(kilo|kilos|kilogramo|medio kilo|medios? kilos?)\\b.*");int quantity=parseSpokenQty(text,byKilo?1:10);ArrayList<String> found=new ArrayList<>();for(Product p:products){String key=p.name.toLowerCase(Locale.ROOT);String first=key.split(" ")[0];if(text.contains(key)||text.contains(first)&&first.length()>4){int added=0;for(int i=0;i<quantity&&p.stock>(cart.containsKey(p.id)?cart.get(p.id):0);i++){add(p);added++;}if(added>0){if(forcedTotal>0)cartPrice.put(p.id,forcedTotal/added);found.add(added+" "+p.name.toLowerCase(Locale.ROOT)+(forcedTotal>0?" por S/ "+money(forcedTotal):""));}}}return found;}
+    private int parseSpokenQty(String text,int cap){String[] words={"diez","nueve","ocho","siete","seis","cinco","cuatro","tres","dos","una","uno","un"};int[] values={10,9,8,7,6,5,4,3,2,1,1,1};for(int i=0;i<words.length;i++)if(text.matches(".*\\b"+words[i]+"\\b.*"))return values[i];java.util.regex.Matcher m=java.util.regex.Pattern.compile("\\b(\\d+)\\b").matcher(text);if(m.find())try{return Math.max(1,Math.min(cap,Integer.parseInt(m.group(1))));}catch(Exception ignored){}return 1;}
+    private double parseSpokenTotal(String text){java.util.regex.Matcher m=java.util.regex.Pattern.compile("(\\d+(?:[.,]\\d+)?)\\s*(sol|soles|s\\/\\s*\\.?|luca|lucas)").matcher(text);double best=0;while(m.find()){try{double v=Double.parseDouble(m.group(1).replace(",","."));if(v>best)best=v;}catch(Exception ignored){}}if(best>0)return best;String[] words={"diez","nueve","ocho","siete","seis","cinco","cuatro","tres","dos","una","uno","un"};int[] values={10,9,8,7,6,5,4,3,2,1,1,1};for(int i=0;i<words.length;i++){if(text.matches(".*\\b"+words[i]+"\\b\\s*(sol|soles|s\\/\\s*\\.?|luca|lucas)\\b.*"))return values[i];}if(text.matches(".*\\bun\\s+sol\\b.*"))return 1;return 0;}
+    private String cartTotal(){double total=0;for(Map.Entry<Integer,Integer> e:cart.entrySet()){double unit=cartPrice.containsKey(e.getKey())?cartPrice.get(e.getKey()):0;boolean hasUnit=unit>0;for(Product p:products)if(p.id==e.getKey())total+=hasUnit?unit*e.getValue():p.price*e.getValue();}return "S/ "+money(total);}
+    private double cartTotalValue(){double total=0;for(Map.Entry<Integer,Integer> e:cart.entrySet()){double unit=cartPrice.containsKey(e.getKey())?cartPrice.get(e.getKey()):0;boolean hasUnit=unit>0;for(Product p:products)if(p.id==e.getKey())total+=hasUnit?unit*e.getValue():p.price*e.getValue();}return total;}
+    private void stopListening(){if(pulse!=null){pulse.cancel();pulse=null;}if(recognizer!=null){try{recognizer.cancel();recognizer.destroy();}catch(Exception ignored){}recognizer=null;}if(voiceOrb!=null){voiceOrb.setScaleX(1f);voiceOrb.setScaleY(1f);}}
+    private TextView label(String text,int size,int color,boolean bold){TextView v=new TextView(this);v.setText(text);v.setTextSize(size);v.setTextColor(color);v.setFontFeatureSettings("kern");if(bold)v.setTypeface(Typeface.create("sans-serif",Typeface.BOLD));else v.setTypeface(Typeface.create("sans-serif",Typeface.NORMAL));return v;}
+    private GradientDrawable round(int color,int radius){GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(radius);return d;}
+    private LinearLayout.LayoutParams params(int w,int h,int l,int t,int r,int b){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(w,h);p.setMargins(l,t,r,b);return p;}
+    private int dp(float n){return (int)(n*getResources().getDisplayMetrics().density+.5f);}private String money(double n){return String.format(Locale.US,"%.2f",n);}private void toast(String m){Toast.makeText(this,m,Toast.LENGTH_SHORT).show();}
+    /** ¿Tenemos permiso de micrófono? */
+    private boolean hasMicPermission(){
+        return ContextCompat.checkSelfPermission(this,Manifest.permission.RECORD_AUDIO)
+                ==PackageManager.PERMISSION_GRANTED;
+    }
+
+    /** Pide el permiso de micrófono (requestCode 43 = modo Live). */
+    private void requestMicPermission(){
+        ActivityCompat.requestPermissions(this,new String[]{Manifest.permission.RECORD_AUDIO},43);
+    }
+
+    @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] grantResults){super.onRequestPermissionsResult(requestCode,permissions,grantResults);if(grantResults.length==0||grantResults[0]!=PackageManager.PERMISSION_GRANTED){if(requestCode==42)toast("Sin permiso de cámara no puedo tomar la foto");if(requestCode==43)toast("Sin permiso de micrófono no puedo hablar contigo");return;}if(requestCode==41)startListening();else if(requestCode==42)launchCamera();else if(requestCode==43)openLiveConversation();}
+    /* ---------- Leer notas escritas a mano con Gemini (clave GRATIS) ---------- */
+
+    private void registerNoteReaders(){
+        cameraLauncher=registerForActivityResult(new ActivityResultContracts.TakePicture(),ok->{
+            if(ok!=null&&ok&&pendingPhotoUri!=null)handleNoteUri(pendingPhotoUri);
+        });
+        galleryLauncher=registerForActivityResult(new ActivityResultContracts.GetContent(),uri->{
+            if(uri!=null)handleNoteUri(uri);
+        });
+    }
+
+    private void openNoteReader(){
+        final String[] opts={"📷  Tomar foto de la nota","🖼  Elegir de la galería"};
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("Leer nota escrita a mano")
+                .setItems(opts,(d,w)->{if(w==0)launchCamera();else galleryLauncher.launch("image/*");}).show();
+    }
+
+    private void launchCamera(){
+        if(ContextCompat.checkSelfPermission(this,Manifest.permission.CAMERA)!=PackageManager.PERMISSION_GRANTED){
+            ActivityCompat.requestPermissions(this,new String[]{Manifest.permission.CAMERA},42);
+            toast("Permite la cámara para tomar la foto");
+            return;
+        }
+        try{
+            File dir=new File(getCacheDir(),"notas");
+            if(!dir.exists())dir.mkdirs();
+            File photo=new File(dir,"nota_"+System.currentTimeMillis()+".jpg");
+            pendingPhotoUri=FileProvider.getUriForFile(this,getPackageName()+".fileprovider",photo);
+            cameraLauncher.launch(pendingPhotoUri);
+        }catch(Exception e){
+            toast("No pude abrir la cámara: "+e.getMessage());
+        }
+    }
+
+    private void handleNoteUri(android.net.Uri uri){
+        Bitmap bmp;
+        try{
+            bmp=android.provider.MediaStore.Images.Media.getBitmap(getContentResolver(),uri);
+        }catch(Exception e){toast("No pude abrir la imagen");return;}
+        if(bmp==null){toast("Imagen vacía");return;}
+        if(photoPurpose.equals("producto")){handleCatalogPhoto(bmp);return;}
+        readHandwrittenNote(bmp);
+    }
+    private void readHandwrittenNote(Bitmap bmp){
+        noteOverlay=new LoadingOverlay(this);
+        noteOverlay.show("Foto recibida. Preparando…");
+        noteOverlay.update("La IA está mirando la imagen…");
+        if(voiceTranscript!=null)voiceTranscript.setText("Analizando la imagen…");
+
+        // 1) Primero CLASIFICAMOS la imagen. Sin esto, el modelo se veía obligado
+        //    a "leer una nota" y terminaba inventando productos de una captura
+        //    de Yape o de cualquier foto que no fuera una proforma.
+        String inventario=inventoryListForPrompt();
+        String catalogo=inventoryNamesCsv();
+        String tipo=noteFlow.equals("cliente")
+                ? "una lista de compras escrita por un cliente"
+                : "una proforma o apunte de ventas de la ferretería";
+        String prompt="Analiza esta imagen para una ferretería en Perú. "
+                +"Responde SOLO con JSON, sin texto extra, con esta forma exacta:\n"
+                +"{\"es_nota\":true|false,"
+                +"\"tipo_detectado\":\"proforma|lista_cliente|boleta|yape|otro\","
+                +"\"confianza\":0.0-1.0,"
+                +"\"motivo\":\"por qué sí o por qué no\","
+                +"\"texto_visible\":\"el texto que logras leer en la imagen\","
+                +"\"lineas\":[{\"cantidad\":1,\"producto\":\"nombre tal como aparece\"}]}\n\n"
+                +"REGLAS IMPORTANTES:\n"
+                +"- es_nota = true SOLO si la imagen es realmente "+tipo+", "
+                +"con productos de ferretería escritos (a mano o impresos).\n"
+                +"- Si es un comprobante de pago (Yape, Plin, transferencia), un ticket, "
+                +"una boleta, una factura, una captura de pantalla, un meme, un paisaje, "
+                +"un rostro o cualquier cosa sin productos de ferretería, entonces "
+                +"es_nota = false y lineas = []. NO inventes productos.\n"
+                +"- En lineas pon SOLO lo que aparece escrito en la imagen, sin agregar nada. "
+                +"Si no hay productos, deja el arreglo vacío.\n"
+                +"- Si un producto de la imagen no está en el inventario, escríbelo igual "
+                +"tal como aparece: nosotros lo comparamos después.\n"
+                +"- texto_visible: transcribe todo el texto que alcances a leer.\n\n"
+                +"Productos que SÍ existen hoy en el inventario (referencia, no obligación): "
+                +catalogo+".";
+        GeminiClient.analyzeNoteStructured(bmp,prompt,new GeminiClient.Callback(){
+            @Override public void onSuccess(String json){runOnUiThread(()->{
+                AiLog.add("OCR","OK","Análisis: "+json.replace("\n"," "));
+                if(noteOverlay!=null){noteOverlay.update("Listo. Revisando resultados…");noteOverlay.dismiss();}
+                handleNoteAnalysis(json);
+            });}
+            @Override public void onError(final String message){runOnUiThread(()->{
+                // Si el modelo no soporta JSON estructurado, caemos al modo antiguo.
+                AiLog.add("OCR","FALLBACK","Sin estructura ("+message+"). Lectura directa.");
+                if(noteOverlay!=null){noteOverlay.update("Reintentando sin clasificar…");}
+                readHandwrittenNoteLegacy(bmp,inventario);
+            });}
+        });
+    }
+
+    /** Lista del inventario en formato "nombre (stock)" para el prompt. */
+    private String inventoryListForPrompt(){
+        if(products.isEmpty())return "(inventario vacío)";
+        StringBuilder sb=new StringBuilder();
+        for(Product p:products){
+            if(sb.length()>420)break;
+            if(sb.length()>0)sb.append(", ");
+            sb.append(p.name).append(" (stock ").append(p.stock).append(")");
+        }
+        return sb.toString();
+    }
+
+    /** Solo nombres, separados por coma (referencia corta para el modelo). */
+    private String inventoryNamesCsv(){
+        if(products.isEmpty())return "ninguno";
+        StringBuilder sb=new StringBuilder();
+        for(Product p:products){
+            if(sb.length()>300)break;
+            if(sb.length()>0)sb.append(", ");
+            sb.append(p.name);
+        }
+        return sb.toString();
+    }
+
+    /** Decide qué hacer con el JSON de análisis de la imagen. */
+    private void handleNoteAnalysis(String json){
+        String motivo="",tipo="otro",visible="";
+        boolean esNota=false;
+        org.json.JSONArray lineas=null;
+        try{
+            String s=json.trim();
+            int a=s.indexOf("{"),b=s.lastIndexOf("}");
+            if(a>=0&&b>a){
+                org.json.JSONObject o=new org.json.JSONObject(s.substring(a,b+1));
+                esNota=o.optBoolean("es_nota",false);
+                tipo=o.optString("tipo_detectado","otro");
+                motivo=o.optString("motivo","");
+                visible=o.optString("texto_visible","");
+                lineas=o.optJSONArray("lineas");
+            }
+        }catch(Exception e){
+            AiLog.add("OCR","WARN","JSON de análisis ilegible: "+e.getMessage());
+        }
+
+        // ---- Caso 1: la imagen NO es una nota/lista de ferretería ----
+        if(!esNota||lineas==null||lineas.length()==0){
+            showNotANoteDialog(tipo,motivo,visible);
+            return;
+        }
+
+        // ---- Caso 2: sí es una nota. Extraemos productos y los cruzamos. ----
+        java.util.ArrayList<String> pedidos=new java.util.ArrayList<>();
+        for(int i=0;i<lineas.length();i++){
+            org.json.JSONObject l=lineas.optJSONObject(i);
+            if(l==null)continue;
+            String nombre=l.optString("producto","").trim();
+            if(nombre.isEmpty())continue;
+            int qty=Math.max(1,l.optInt("cantidad",1));
+            pedidos.add(qty+"|"+nombre);
+        }
+        if(pedidos.isEmpty()){showNotANoteDialog(tipo,motivo,visible);return;}
+
+        if(noteFlow.equals("cliente"))reportClientList(pedidos,visible);
+        else reportProforma(pedidos,visible);
+    }
+
+    /** Avisa que la imagen no es lo que se esperaba y muestra lo poco que se leyó. */
+    private void showNotANoteDialog(String tipo,String motivo,String visible){
+        String nombreTipo;
+        switch(tipo==null?"":tipo){
+            case "yape": case "plin": nombreTipo="un comprobante de pago (Yape/Plin)";break;
+            case "boleta": nombreTipo="una boleta o factura";break;
+            case "proforma": nombreTipo="una proforma, pero no pude leer productos claros";break;
+            case "lista_cliente": nombreTipo="una lista, pero no tiene productos de ferretería";break;
+            default: nombreTipo="una imagen sin productos de ferretería";break;
+        }
+        StringBuilder sb=new StringBuilder();
+        sb.append("Esta imagen parece ").append(nombreTipo).append(".\n\n");
+        sb.append("Para leerla necesito una foto de ").append(
+                noteFlow.equals("cliente")
+                        ? "la lista de compras del cliente escrita a mano."
+                        : "tus apuntes de ventas (una proforma escrita a mano).");
+        if(motivo!=null&&!motivo.trim().isEmpty())sb.append("\n\nQué vi: ").append(motivo.trim());
+        if(visible!=null&&!visible.trim().isEmpty()){
+            String v=visible.trim();
+            if(v.length()>220)v=v.substring(0,220)+"…";
+            sb.append("\n\nTexto que alcancé a leer: ").append(v);
+        }else{
+            sb.append("\n\nNo encontré ningún producto de ferretería en la imagen.");
+        }
+        AiLog.add("OCR","RECHAZO","tipo="+tipo+" motivo="+motivo);
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("⚠️  Esa imagen no es "+(noteFlow.equals("cliente")?"una lista":"una proforma"))
+                .setMessage(sb.toString())
+                .setPositiveButton("Elegir otra imagen",(d,w)->{
+                    if(noteFlow.equals("cliente"))openClientListReader();else openSalesNoteReader();
+                })
+                .setNegativeButton("Cerrar",null)
+                .show();
+    }
+    private void readHandwrittenNoteLegacy(Bitmap bmp,String inventario){
+        noteOverlay=new LoadingOverlay(this);
+        noteOverlay.show(noteFlow.equals("cliente")?"Foto recibida. Preparando…":"Foto recibida. Preparando…");
+        noteOverlay.update(noteFlow.equals("cliente")?"La IA está leyendo la lista del cliente…":"La IA está leyendo tu proforma…");
+        if(voiceTranscript!=null)voiceTranscript.setText("Leyendo tu nota con IA…");
+        String names="martillo, taladro, clavos, cinta métrica, pintura, destornillador, foco, tubo pvc, alicate, llave inglesa, tornillos, llave de paso";
+        for(Product p:products)names+=", "+p.name;
+        String prompt="Eres un asistente de una ferretería en Perú. Lee esta nota ESCRITA A MANO. "
+                +"Devuelve SOLO una lista con una línea por producto en el formato 'cantidad|nombre', "
+                +"por ejemplo: '3|martillo de uña' o '2|clavos'. Si no hay cantidad, usa 1. "
+                +"No agregues texto extra ni encabezados. Nombres de productos disponibles: "+names+".";
+        GeminiClient.readHandwriting(bmp,prompt,new GeminiClient.Callback(){
+            @Override public void onSuccess(String text){runOnUiThread(()->{
+                AiLog.add("OCR","OK","Nota leída: "+text.replace("\n"," | "));
+                if(noteOverlay!=null){noteOverlay.update("¡Listo! Procesando resultados…");noteOverlay.dismiss();}
+                if(noteFlow.equals("cliente"))compareClientList(text);else applyNoteLines(text);
+            });}
+            @Override public void onError(final String message){runOnUiThread(()->{
+                AiLog.add("OCR","ERROR",message);
+                if(noteOverlay!=null)noteOverlay.dismiss();
+                if(voiceTranscript!=null)voiceTranscript.setText("No pude leer la nota. "+message);
+                else toast("No pude leer la nota. "+message);});}
+        });
+    }
+
+    /* ---------- Reportes de lectura: proforma y lista del cliente ---------- */
+
+    /**
+     * Cruza cada producto pedido contra el inventario real y devuelve:
+     * exactos, similares (con el nombre del producto que sí tienes) y faltantes.
+     */
+    private void reportProforma(java.util.ArrayList<String> pedidos,String visible){
+        java.util.ArrayList<String> exact=new java.util.ArrayList<>();
+        java.util.ArrayList<String> similar=new java.util.ArrayList<>();
+        java.util.ArrayList<String> falta=new java.util.ArrayList<>();
+        for(String ped:pedidos){
+            String[] parts=ped.split("\\|",2);
+            int qty=1;String nombre=parts.length>1?parts[1].trim():parts[0].trim();
+            try{qty=Math.max(1,Integer.parseInt(parts[0].replaceAll("[^0-9]","")));}catch(Exception ignored){}
+            if(nombre.isEmpty())continue;
+            Match m=bestMatch(nombre);
+            if(m==null){falta.add("• "+qty+" "+nombre+"  →  no lo tenemos");continue;}
+            if(m.exact){
+                exact.add("• "+qty+" "+m.product.name+"  →  hay "+m.product.stock
+                        +(m.product.stock<qty?"  ⚠️ falta "+(qty-m.product.stock):""));
+            }else{
+                similar.add("• Pediste: "+qty+" "+nombre+"\n   ¿Era: "+m.product.name+"? (hay "
+                        +m.product.stock+")");
+            }
+        }
+        StringBuilder sb=new StringBuilder();
+        sb.append("✅ Lo tenemos tal cual (").append(exact.size()).append(")\n");
+        for(String s:exact)sb.append(s).append("\n");
+        if(!similar.isEmpty()){
+            sb.append("\n🔁 Parecidos en tu inventario (").append(similar.size()).append(")\n");
+            for(String s:similar)sb.append(s).append("\n");
+        }
+        if(!falta.isEmpty()){
+            sb.append("\n❌ No lo tenemos (").append(falta.size()).append(")\n");
+            for(String s:falta)sb.append(s).append("\n");
+        }
+        if(exact.isEmpty()&&similar.isEmpty()&&falta.isEmpty()){
+            sb.append("\nNo reconocí productos en la nota.");
+        }
+        if(visible!=null&&!visible.trim().isEmpty()){
+            String v=visible.trim();
+            if(v.length()>160)v=v.substring(0,160)+"…";
+            sb.append("\n\n📄 Leí: ").append(v);
+        }
+        AiLog.add("OCR","RESUMEN","exactos="+exact.size()+" similares="+similar.size()+" faltan="+falta.size());
+        String titulo=similar.isEmpty()?"🧾  Nota leída":"🧾  Nota leída · revisa los parecidos";
+        showNoteResultDialog(titulo,sb.toString().trim(),exact);
+    }
+
+    /** Igual que reportProforma pero para la lista de un cliente. */
+    private void reportClientList(java.util.ArrayList<String> pedidos,String visible){
+        java.util.ArrayList<String> ok=new java.util.ArrayList<>();
+        java.util.ArrayList<String> similar=new java.util.ArrayList<>();
+        java.util.ArrayList<String> miss=new java.util.ArrayList<>();
+        for(String ped:pedidos){
+            String[] parts=ped.split("\\|",2);
+            int qty=1;String nombre=parts.length>1?parts[1].trim():parts[0].trim();
+            try{qty=Math.max(1,Integer.parseInt(parts[0].replaceAll("[^0-9]","")));}catch(Exception ignored){}
+            if(nombre.isEmpty())continue;
+            Match m=bestMatch(nombre);
+            if(m==null){miss.add("• "+qty+" "+nombre+"  →  no lo tenemos");continue;}
+            if(m.exact&&m.product.stock>0){
+                ok.add("• "+qty+" "+m.product.name+"  →  hay "+m.product.stock);
+            }else if(m.exact){
+                miss.add("• "+qty+" "+m.product.name+"  →  sin stock");
+            }else{
+                similar.add("• Pidió: "+qty+" "+nombre+"\n   ¿Ofrecer: "+m.product.name+"? (hay "
+                        +m.product.stock+")");
+            }
+        }
+        StringBuilder sb=new StringBuilder();
+        sb.append("✅ Podemos darle (").append(ok.size()).append(")\n");
+        for(String s:ok)sb.append(s).append("\n");
+        if(!similar.isEmpty()){
+            sb.append("\n🔁 Podemos ofrecerle algo parecido (").append(similar.size()).append(")\n");
+            for(String s:similar)sb.append(s).append("\n");
+        }
+        if(!miss.isEmpty()){
+            sb.append("\n❌ No tenemos (").append(miss.size()).append(")\n");
+            for(String s:miss)sb.append(s).append("\n");
+        }
+        if(visible!=null&&!visible.trim().isEmpty()){
+            String v=visible.trim();
+            if(v.length()>160)v=v.substring(0,160)+"…";
+            sb.append("\n\n📄 Leí: ").append(v);
+        }
+        AiLog.add("OCR","RESUMEN-CLIENTE","ok="+ok.size()+" similares="+similar.size()+" faltan="+miss.size());
+        showNoteResultDialog("🛒  Lista del cliente",sb.toString().trim(),ok);
+    }
+
+    /** Diálogo común de resultados: permite pasar lo disponible al carrito. */
+    private void showNoteResultDialog(String titulo,String cuerpo,java.util.ArrayList<String> okLines){
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(22),dp(16),dp(22),dp(18));
+        panel.setBackground(round(PAPER,dp(22)));
+        panel.addView(label(titulo,20,INK,true),params(-1,-2,0,0,0,dp(4)));
+        panel.addView(label("Comparado con tu inventario ahora mismo.",13,MUTED,false),params(-1,-2,0,0,0,dp(12)));
+        final android.widget.ScrollView sv=new android.widget.ScrollView(this);
+        TextView r=label(cuerpo,15,INK,false);
+        sv.addView(r,new android.widget.FrameLayout.LayoutParams(-1,-2));
+        panel.addView(sv,params(-1,dp(300),0,0,0,0));
+        android.app.AlertDialog.Builder b=new android.app.AlertDialog.Builder(this).setView(panel)
+                .setNegativeButton("Cerrar",null);
+        if(!okLines.isEmpty()){
+            b.setPositiveButton("Pasar lo disponible",(d,w)->{
+                for(String s:okLines){
+                    String limpio=s.replace("• ","").split("→")[0].trim();
+                    matchProducts(limpio);
+                }
+                toast("Pasé lo disponible al carrito. Revisa y cobra.");
+                updateCart();
+            });
+        }
+        b.show();
+    }
+
+    /** Resultado de la comparación con una pista de por qué se eligió. */
+    private static class Match{
+        Product product; boolean exact;
+        Match(Product p,boolean e){product=p;exact=e;}
+    }
+
+    /**
+     * Busca el mejor producto del inventario para un nombre dictado/leído.
+     * Devuelve null si de verdad no hay nada parecido (no inventa coincidencias).
+     */
+    private Match bestMatch(String nombre){
+        String q=norm(nombre);
+        if(q.isEmpty())return null;
+        // 1) Coincidencia exacta por nombre completo.
+        for(Product p:products){
+            if(norm(p.name).equals(q))return new Match(p,true);
+        }
+        // 2) Contención clara en cualquiera de los dos sentidos.
+        for(Product p:products){
+            String k=norm(p.name);
+            if(k.length()>3&&(q.contains(k)||k.contains(q)))return new Match(p,true);
+        }
+        // 3) Palabra principal con longitud suficiente (tool-word matching).
+        Product best=null;int bestScore=0;
+        for(Product p:products){
+            for(String w:q.split(" ")){
+                if(w.length()<4)continue;
+                for(String pw:norm(p.name).split(" ")){
+                    if(pw.length()<3)continue;
+                    if(pw.startsWith(w)||w.startsWith(pw)){
+                        int score=Math.min(w.length(),pw.length());
+                        if(score>bestScore){bestScore=score;best=p;}
+                    }
+                }
+            }
+        }
+        if(best!=null&&bestScore>=5)return new Match(best,false);
+        return null;
+    }
+
+    /** Normaliza para comparar: minúsculas, sin tildes ni signos. */
+    private String norm(String s){
+        if(s==null)return "";
+        String t=java.text.Normalizer.normalize(s.toLowerCase(new Locale("es","PE")),java.text.Normalizer.Form.NFD);
+        t=t.replaceAll("\\p{InCombiningDiacriticalMarks}+","");
+        return t.replaceAll("[^a-z0-9\\s]"," ").replaceAll("\\s+"," ").trim();
+    }
+
+    private void applyNoteLines(String text){
+        // Camino de respaldo (cuando el modelo no soporta JSON estructurado):
+        // sigue pasando por el cruce con inventario, nunca agrega a ciegas.
+        java.util.ArrayList<String> pedidos=new java.util.ArrayList<>();
+        for(String line:text.split("\\r?\\n")){
+            String l=line.trim();
+            if(l.isEmpty())continue;
+            String[] parts=l.split("\\|");
+            if(parts.length>=2&&!parts[1].trim().isEmpty()){
+                pedidos.add(parts[0].trim()+"|"+parts[1].trim());
+            }else{
+                pedidos.add("1|"+l);
+            }
+        }
+        if(pedidos.isEmpty()){
+            if(voiceTranscript!=null)voiceTranscript.setText("No encontré productos en la nota. Intenta con otra foto.");
+            else toast("No encontré productos en la nota");
+            return;
+        }
+        reportProforma(pedidos,"");
+    }
+
+    /* ---------- Generador de imágenes con Nano Banana (clave de PAGO) ---------- */
+
+    private void openImageGenerator(){
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(20),dp(18),dp(20),dp(18));
+        panel.setBackground(round(PAPER,dp(22)));
+        panel.addView(label("🎨  Generar imagen (IA)",20,INK,true),params(-1,-2,0,0,0,dp(4)));
+        panel.addView(label("Prueba del modelo de pago. Describe lo que quieres ver.",13,MUTED,false),params(-1,-2,0,0,0,dp(12)));
+        final EditText input=new EditText(this);
+        input.setHint("Ej.: un taladro percutor naranja sobre un banco de madera");
+        input.setTextSize(15);
+        input.setTextColor(INK);
+        input.setHintTextColor(MUTED);
+        input.setPadding(dp(12),dp(10),dp(12),dp(10));
+        input.setBackground(round(WHITE,dp(12)));
+        panel.addView(input,params(-1,-2,0,0,0,dp(12)));
+        ScrollView scroll=new ScrollView(this);
+        final ImageView preview=new ImageView(this);
+        preview.setAdjustViewBounds(true);
+        preview.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        preview.setContentDescription("Imagen generada por IA");
+        scroll.addView(preview,new FrameLayout.LayoutParams(-1,dp(240)));
+        panel.addView(scroll,params(-1,dp(240),0,0,0,0));
+        final android.app.AlertDialog dlg=new android.app.AlertDialog.Builder(this).setView(panel)
+                .setPositiveButton("Generar",null)
+                .setNegativeButton("Cerrar",null).create();
+        dlg.setOnShowListener(d->dlg.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+            String prompt=input.getText().toString().trim();
+            if(prompt.isEmpty()){toast("Escribe una descripción");return;}
+            toast("Generando imagen… (clave de pago)");
+            GeminiClient.generateImage(prompt,new GeminiClient.ImageCallback(){
+                @Override public void onSuccess(Bitmap bitmap){runOnUiThread(()->preview.setImageBitmap(bitmap));}
+                @Override public void onError(String message){runOnUiThread(()->toast("No se pudo generar. "+message));}
+            });
+        }));
+        dlg.show();
+    }
+ 
+    /* ---------- Ventas de ejemplo repartidas en la semana (solo 1ª vez) ---------- */
+ 
+    private void seedWeekSales(){
+        sales.clear();
+        long now=System.currentTimeMillis();
+        long day=86400000L;
+        sales.add(new Sale("3 bolsas de cemento",3,75,"10:42 a. m.",now-1000L*60*20));
+        sales.add(new Sale("6 clavos 2 pulgadas por S/ 1.00",6,1,"10:18 a. m.",now-1000L*60*65));
+        sales.add(new Sale("2 tornillos surtidos",2,18,"9:56 a. m.",now-1000L*60*120));
+        sales.add(new Sale("1 foco LED 12 W",1,9.5,"6:12 p. m.",now-1*day));
+        sales.add(new Sale("2 tubos PVC ½ pulgada",2,14,"11:05 a. m.",now-2*day));
+        sales.add(new Sale("1 pintura blanca 1 gal",1,48,"4:40 p. m.",now-3*day));
+        sales.add(new Sale("1 cinta métrica 5 m",1,18,"9:20 a. m.",now-4*day));
+        sales.add(new Sale("4 clavos 2 pulgadas por S/ 1.00",4,1,"5:15 p. m.",now-5*day));
+        sales.add(new Sale("1 llave inglesa",1,22,"12:30 p. m.",now-6*day));
+        saveData();
+    }
+ 
+    /* ---------- CRUD de producto: alta manual y edición ---------- */
+ 
+    private void openProductForm(final Product edit){
+        ScrollView sc=new ScrollView(this);
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(22),dp(16),dp(22),dp(18));
+        panel.setBackground(round(PAPER,dp(22)));
+        panel.addView(label(edit==null?"➕  Nuevo producto":"✏️  Editar producto",20,INK,true),params(-1,-2,0,0,0,dp(4)));
+        panel.addView(label(edit==null?"Llena los datos a mano o dictalos por voz.":"Cambia lo que necesites o dicta los nuevos datos.",13,MUTED,false),params(-1,-2,0,0,0,dp(10)));
+        // Atajo de dictado también en el CRUD básico (antes solo existía en el formulario por IA).
+        TextView dictBtn=label("🎙  Dictar datos por voz",15,Color.rgb(38,90,140),true);
+        dictBtn.setGravity(Gravity.CENTER);
+        dictBtn.setPadding(dp(14),dp(12),dp(14),dp(12));
+        dictBtn.setBackground(Glass.glassCard(this,Color.rgb(234,243,250),14,1f));
+        dictBtn.setElevation(dp(3));
+        panel.addView(dictBtn,params(-1,-2,0,0,0,dp(14)));
+        final EditText name=new EditText(this);
+        final EditText price=new EditText(this);
+        price.setInputType(android.text.InputType.TYPE_CLASS_NUMBER|android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        final EditText stock=new EditText(this);
+        stock.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        final EditText cat=new EditText(this);
+        final EditText desc=new EditText(this);
+        desc.setMinLines(2);desc.setSingleLine(false);
+        if(edit!=null){name.setText(edit.name);price.setText(String.valueOf(edit.price));stock.setText(String.valueOf(edit.stock));cat.setText(edit.category);if(edit.desc!=null)desc.setText(edit.desc);}
+        // Etiquetas fijas: el hint desaparecía al escribir y se perdía la referencia.
+        addLabeledField(panel,"Nombre del producto","Ej.: Cemento Sol 42.5 kg",name);
+        addLabeledField(panel,"Precio en soles (S/)","Ej.: 28.5",price);
+        addLabeledField(panel,"Stock","Ej.: 10",stock);
+        addLabeledField(panel,"Categoría","Ej.: Construcción",cat);
+        addLabeledField(panel,"Descripción corta (opcional)","Cómo es el producto",desc);
+
+        sc.addView(panel);
+        android.app.AlertDialog.Builder b=new android.app.AlertDialog.Builder(this).setView(sc)
+                .setPositiveButton(edit==null?"Guardar":"Guardar cambios",null)
+                .setNegativeButton("Cancelar",null);
+        if(edit!=null)b.setNeutralButton("🗑 Eliminar",null);
+        final android.app.AlertDialog d=b.create();
+        d.show();
+        if(d.getWindow()!=null){
+            d.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),
+                    (int)(getResources().getDisplayMetrics().heightPixels*0.88));
+        }
+        d.setOnShowListener(dd->{
+            dictBtn.setOnClickListener(v->{
+                Glass.pressBounce(dictBtn);
+                fillCatalogFormByVoice(name,price,stock,cat,desc);
+            });
+            d.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+                String n=name.getText().toString().trim();
+                if(n.isEmpty()){toast("Ponle un nombre");return;}
+                double p=0;try{p=Double.parseDouble(price.getText().toString().trim().replace(",","."));}catch(Exception ignored){}
+                int s=0;try{s=Integer.parseInt(stock.getText().toString().trim());}catch(Exception ignored){}
+                String c=cat.getText().toString().trim();if(c.isEmpty())c="Herramientas";
+                String ds=desc.getText().toString().trim();
+                if(edit==null)saveManualProduct(n,c,p,Math.max(0,s),ds);
+                else{edit.name=n;edit.price=p;edit.stock=Math.max(0,s);edit.category=c;edit.desc=ds;saveData();show("Inventario");toast("✅ Cambios guardados");}
+                d.dismiss();
+            });
+            if(edit!=null)d.getButton(android.app.AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v->{
+                products.remove(edit);saveData();show("Inventario");d.dismiss();toast("🗑 Producto eliminado");
+            });
+        });
+        d.show();
+    }
+ 
+    private void saveManualProduct(String n,String c,double p,int s,String ds){
+        int id=1;for(Product x:products)id=Math.max(id,x.id+1);
+        Product np=new Product(id,n,c,p,s,R.drawable.product_hammer);
+        np.desc=ds;
+        products.add(0,np);
+        saveData();show("Inventario");
+        toast("✅ "+n+" añadido con "+s+" en inventario");
+    }
+ 
+    /* ---------- Botón de foto de notas en el Inicio ---------- */
+    private void notePhotoCard(){notePhotoCard(body);}
+    private void notePhotoCard(LinearLayout host){LinearLayout card=new LinearLayout(this);card.setGravity(Gravity.CENTER_VERTICAL);card.setPadding(dp(15),dp(14),dp(15),dp(14));card.setBackground(Glass.glassCard(this,Color.rgb(227,238,247),21,0.9f));card.setElevation(dp(4));card.setClipToOutline(true);TextView cam=label("📷",22,INK,true);cam.setGravity(Gravity.CENTER);cam.setBackground(Glass.circle(this,Color.WHITE,16));card.addView(cam,new LinearLayout.LayoutParams(dp(50),dp(50)));LinearLayout copy=new LinearLayout(this);copy.setOrientation(LinearLayout.VERTICAL);copy.setPadding(dp(12),0,0,0);copy.addView(label("Leer apuntes o listas",16,INK,true));copy.addView(label("Pasa tus notas de ventas o la lista del cliente a la app",13,MUTED,false),params(-1,-2,0,dp(3),0,0));card.addView(copy,new LinearLayout.LayoutParams(0,-2,1));card.addView(label("›",27,Color.rgb(38,90,140),true));card.setOnClickListener(v->{Glass.pressBounce(card);openNoteMenu();});host.addView(card,params(-1,-2,0,dp(12),0,dp(4)));Glass.animateInStaggered(card,4);}
+
+    /* ---------- Menú: proforma de ventas o lista de cliente ---------- */
+    private void openNoteMenu(){final String[] opts={"🧾  Mis apuntes de ventas (proforma)","🛒  Lista de un cliente"};new android.app.AlertDialog.Builder(this).setTitle("¿Qué foto vamos a leer?").setItems(opts,(d,w)->{if(w==0)openSalesNoteReader();else openClientListReader();}).show();}
+
+    private void openSalesNoteReader(){final String[] opts={"📷  Tomar foto","🖼  Elegir de la galería"};new android.app.AlertDialog.Builder(this).setTitle("Leer proforma de ventas").setItems(opts,(d,w)->{noteFlow="venta";if(w==0)launchCamera();else galleryLauncher.launch("image/*");}).show();}
+    private void openClientListReader(){final String[] opts={"📷  Tomar foto","🖼  Elegir de la galería"};new android.app.AlertDialog.Builder(this).setTitle("Leer lista del cliente").setItems(opts,(d,w)->{noteFlow="cliente";if(w==0)launchCamera();else galleryLauncher.launch("image/*");}).show();}
+    /* ---------- HUD de grabación: señal visual de que estás hablando ---------- */
+
+    private void showRecHud(String msg){
+        if(recHud!=null)return;
+        LinearLayout card=new LinearLayout(this);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(20),dp(13),dp(20),dp(13));
+        card.setBackground(round(Color.rgb(24,76,58),dp(22)));
+        recOrb=new TextView(this);
+        ((TextView)recOrb).setText("🎙");
+        ((TextView)recOrb).setTextSize(22);
+        ((TextView)recOrb).setGravity(Gravity.CENTER);
+        recOrb.setBackground(round(Color.rgb(54,105,77),dp(30)));
+        card.addView(recOrb,new LinearLayout.LayoutParams(dp(46),dp(46)));
+        recHudText=label(msg,14,WHITE,true);
+        recHudText.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams textLp=new LinearLayout.LayoutParams(0,-2,1);
+        textLp.leftMargin=dp(12);
+        card.addView(recHudText,textLp);
+        TextView stop=label("Detener",12,Color.rgb(216,240,120),true);
+        stop.setGravity(Gravity.CENTER);
+        stop.setPadding(dp(10),dp(8),dp(10),dp(8));
+        card.addView(stop,new LinearLayout.LayoutParams(-2,-2));
+        recHud=new android.app.AlertDialog.Builder(this).setView(card).setCancelable(false).create();
+        recHud.show();
+        recHud.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        // Ocupa solo la franja inferior, dejando visible el formulario detrás.
+        android.view.Window w=recHud.getWindow();
+        if(w!=null){
+            w.setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.92),
+                       android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+            w.setGravity(Gravity.BOTTOM);
+            android.view.WindowManager.LayoutParams lp=w.getAttributes();
+            lp.y=dp(34);
+            w.setAttributes(lp);
+        }
+        recPulse=ObjectAnimator.ofFloat(recOrb,"scaleX",1f,1.15f,1f);
+        recPulse.setDuration(700);
+        recPulse.setRepeatCount(ObjectAnimator.INFINITE);
+        recPulse.setInterpolator(new AccelerateDecelerateInterpolator());
+        recPulse.start();
+        ObjectAnimator pulseY=ObjectAnimator.ofFloat(recOrb,"scaleY",1f,1.15f,1f);
+        pulseY.setDuration(700);
+        pulseY.setRepeatCount(ObjectAnimator.INFINITE);
+        pulseY.setInterpolator(new AccelerateDecelerateInterpolator());
+        pulseY.start();
+        // Tocar la tarjeta o "Detener" termina la grabación.
+        View.OnClickListener stopClick=v->{
+            AiLog.add("Dictado","INFO","Grabación detenida por el usuario");
+            if(recognizer!=null)recognizer.stopListening();
+        };
+        card.setOnClickListener(stopClick);
+        stop.setOnClickListener(stopClick);
+    }
+
+    private void updateRecHud(String msg){
+        if(recHudText!=null&&msg!=null)recHudText.setText(msg);
+    }
+
+    private void hideRecHud(){
+        if(recPulse!=null){recPulse.cancel();recPulse=null;}
+        if(recHud!=null){
+            try{if(recHud.isShowing())recHud.dismiss();}catch(Exception ignored){}
+            recHud=null;recHudText=null;recOrb=null;
+        }
+    }
+
+    /**
+     * Dictado de datos del producto en MODO CONTINUO.
+     *
+     * Antes se llamaba a SpeechRecognizer una sola vez: Android cerraba la sesión
+     * en la primera pausa y había que volver a empezar. Ahora se muestra un panel
+     * con botón Iniciar/Pausar que REINICIA el reconocedor tras cada pausa y va
+     * ACUMULANDO todo lo dicho, hasta que el usuario pausa y toca "Aplicar".
+     *
+     * Nota: el audio NO se manda a Gemini. Lo transcribe el reconocedor de Android
+     * (en el teléfono); SOLO el texto resultante viaja a Gemini para estructurarlo.
+     */
+    private void fillCatalogFormByVoice(final EditText name,final EditText price,
+                                        final EditText stock,final EditText cat,final EditText desc){
+        if(!SpeechRecognizer.isRecognitionAvailable(this)){toast("Este teléfono no tiene voz disponible");return;}
+        if(ContextCompat.checkSelfPermission(this,Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){
+            ActivityCompat.requestPermissions(this,new String[]{Manifest.permission.RECORD_AUDIO},41);
+            toast("Permite el micrófono y vuelve a dictar");return;
+        }
+        stopListening();
+
+        final StringBuilder acumulado=new StringBuilder();
+
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(22),dp(18),dp(22),dp(18));
+        panel.setBackground(Glass.glassCard(this,Color.WHITE,26,1f));
+        panel.addView(label("🎙  Dictar datos",21,INK,true),params(-1,-2,0,0,0,dp(4)));
+        panel.addView(label("Habla con calma. Puedes hacer pausas: seguiré escuchando hasta que toques Pausar.",
+                13,MUTED,false),params(-1,-2,0,0,0,dp(14)));
+
+        final TextView estado=label("Listo para empezar",14,GREEN,true);
+        estado.setPadding(dp(12),dp(10),dp(12),dp(10));
+        estado.setBackground(Glass.glassCard(this,Color.rgb(233,240,223),14,0.95f));
+        panel.addView(estado,params(-1,-2,0,0,0,dp(12)));
+
+        panel.addView(label("Lo que vas diciendo",12,MUTED,true),params(-1,-2,0,0,0,dp(5)));
+        final TextView transcripcion=label("—",14,INK,false);
+        transcripcion.setPadding(dp(12),dp(10),dp(12),dp(10));
+        transcripcion.setBackground(Glass.glassCard(this,Color.rgb(240,244,238),14,0.9f));
+        transcripcion.setMinLines(3);
+        panel.addView(transcripcion,params(-1,-2,0,0,0,dp(10)));
+
+        panel.addView(label("Ej.: «martillo de uña, precio veintiocho cincuenta, "
+                +"stock diez, categoría herramientas»",12,MUTED,false),params(-1,-2,0,0,0,dp(12)));
+
+        final TextView toggle=label("▶  Iniciar dictado",16,WHITE,true);
+        toggle.setGravity(Gravity.CENTER);
+        toggle.setBackground(Glass.gradientButton(this,Color.rgb(32,104,78),GREEN,16));
+        toggle.setElevation(dp(5));
+        panel.addView(toggle,new LinearLayout.LayoutParams(-1,dp(54)));
+
+        final android.app.AlertDialog[] holder=new android.app.AlertDialog[1];
+
+        final android.app.AlertDialog d=new android.app.AlertDialog.Builder(this)
+                .setView(panel)
+                .setPositiveButton("Aplicar a los campos",null)
+                .setNegativeButton("Cerrar",null)
+                .create();
+
+        // ---- Motor de dictado continuo ----
+        final boolean[] grabando={false};
+        final Runnable[] reiniciar={null};
+
+        reiniciar[0]=()->{
+            if(!grabando[0])return;
+            if(recognizer!=null){try{recognizer.cancel();recognizer.destroy();}catch(Exception ignored){}recognizer=null;}
+            recognizer=SpeechRecognizer.createSpeechRecognizer(this);
+            recognizer.setRecognitionListener(new RecognitionListener(){
+                public void onReadyForSpeech(Bundle b){estado.setText("🔴 Grabando… habla con calma");}
+                public void onBeginningOfSpeech(){}
+                public void onRmsChanged(float r){}
+                public void onBufferReceived(byte[] b){}
+                public void onEndOfSpeech(){estado.setText("⏳ Procesando…");}
+                public void onError(int e){
+                    // 6=SPEECH_TIMEOUT, 7=NO_MATCH: son pausas normales, no errores.
+                    if(!grabando[0])return;
+                    if(e==SpeechRecognizer.ERROR_NO_MATCH||e==SpeechRecognizer.ERROR_SPEECH_TIMEOUT){
+                        estado.setText("⏸ Pausa detectada · sigo escuchando…");
+                    }else{
+                        estado.setText("⚠️ Reintentando… ("+e+")");
+                    }
+                    // Reintenta automáticamente: así una pausa NO termina la grabación.
+                    new android.os.Handler(android.os.Looper.getMainLooper())
+                            .postDelayed(()->{if(grabando[0])reiniciar[0].run();},350);
+                }
+                public void onResults(Bundle b){
+                    java.util.ArrayList<String> r=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                    if(r!=null&&!r.isEmpty()){
+                        String trozo=r.get(0).trim();
+                        if(!trozo.isEmpty()){
+                            if(acumulado.length()>0)acumulado.append(", ");
+                            acumulado.append(trozo);
+                            transcripcion.setText(acumulado.toString());
+                        }
+                    }
+                    // Sigue escuchando: el usuario decide cuándo pausar.
+                    if(grabando[0])reiniciar[0].run();
+                }
+                public void onPartialResults(Bundle b){
+                    java.util.ArrayList<String> r=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                    if(r!=null&&!r.isEmpty()){
+                        String parcial=r.get(0).trim();
+                        String base=acumulado.length()>0?acumulado+" ":"";
+                        transcripcion.setText(base+parcial);
+                    }
+                }
+                public void onEvent(int t,Bundle b){}
+            });
+            Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+            i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+            i.putExtra(RecognizerIntent.EXTRA_LANGUAGE,"es-PE");
+            i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE,"es-PE");
+            i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,true);
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS,3000L);
+            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS,3000L);
+            i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS,3);
+            try{recognizer.startListening(i);}catch(Exception ignored){}
+        };
+
+        toggle.setOnClickListener(v->{
+            Glass.pressBounce(toggle);
+            if(grabando[0]){
+                // ----- PAUSAR -----
+                grabando[0]=false;
+                if(recognizer!=null){try{recognizer.stopListening();}catch(Exception ignored){}}
+                toggle.setText("▶  Reanudar");
+                estado.setText("⏸ En pausa · lo dicho se conserva");
+            }else{
+                // ----- INICIAR / REANUDAR -----
+                grabando[0]=true;
+                toggle.setText("⏸  Pausar");
+                estado.setText("Conectando el micrófono…");
+                reiniciar[0].run();
+            }
+        });
+
+        d.setOnDismissListener(dd->{grabando[0]=false;stopListening();});
+        holder[0]=d;
+        d.show();
+        if(d.getWindow()!=null){
+            d.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),
+                    (int)(getResources().getDisplayMetrics().heightPixels*0.82));
+        }
+        d.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+            grabando[0]=false;
+            stopListening();
+            String texto=acumulado.toString().trim();
+            if(texto.isEmpty()){toast("No dijiste nada todavía");return;}
+            AiLog.add("Dictado","INFO","Texto acumulado: \""+texto+"\"");
+            estado.setText("La IA está entendiendo tus datos…");
+            parseDictationWithAI(texto,name,price,stock,cat,desc,()->{
+                d.dismiss();
+                toast("✅ Datos aplicados. Revisa cada campo antes de guardar.");
+            });
+        });
+    }
+
+    private void applyCatalogVoice(String raw,EditText name,EditText price,EditText stock,
+                                     EditText cat,EditText desc){
+        String t=raw.toLowerCase(new Locale("es","PE")).trim();
+        String[] words={"diez","nueve","ocho","siete","seis","cinco","cuatro","tres","dos","una","uno","un"};
+        int[] values={10,9,8,7,6,5,4,3,2,1,1,1};
+        for(int i=0;i<words.length;i++)t=t.replaceAll("\\b"+words[i]+"\\b",String.valueOf(values[i]));
+        java.util.regex.Matcher m=java.util.regex.Pattern.compile("\\b(\\d+(?:[.,]\\d+)?)\\b").matcher(t);
+        java.util.ArrayList<String> nums=new java.util.ArrayList<>();
+        while(m.find())nums.add(m.group(1).replace(",","."));
+        if(nums.size()>=1)price.setText(nums.get(0));
+        if(nums.size()>=2)stock.setText(nums.get(nums.size()-1).split("\\.")[0]);
+        String n=t.replaceAll("\\b\\d+(?:[.,]\\d+)?\\b"," ").replaceAll("soles|sol|s\\/\\s*|nuevos|unidad(es)?|producto(s)?|precio|stock|de|el|la|con|y|llamado|se llama"," ").replaceAll("\\s+"," ").trim();
+        if(!n.isEmpty()){
+            StringBuilder sb=new StringBuilder();
+            for(String w:n.split(" ")){
+                if(w.isEmpty())continue;
+                sb.append(Character.toUpperCase(w.charAt(0)));
+                if(w.length()>1)sb.append(w.substring(1));
+                sb.append(" ");
+            }
+            name.setText(sb.toString().trim());
+        }
+        toast("Escuché: \""+raw+"\" · Revisa y guarda");
+    }
+    /* ---- El LLM convierte tu dictado en datos (salida estructurada JSON) ---- */
+
+    private void parseDictationWithAI(final String raw,final EditText name,final EditText price,
+                                       final EditText stock,final EditText cat,final EditText desc){
+        parseDictationWithAI(raw,name,price,stock,cat,desc,null);
+    }
+
+    /** Versión con callback: avisa cuando ya escribió los datos en los campos. */
+    private void parseDictationWithAI(final String raw,final EditText name,final EditText price,
+                                       final EditText stock,final EditText cat,final EditText desc,
+                                       final Runnable onDone){
+        AiLog.add("Dictado","INFO","Texto reconocido: \""+raw+"\"");
+        String prompt="Convierte este dictado de un producto de ferretería en JSON. "
+                +"Devuelve SOLO el JSON con estas claves: "
+                +"{\"nombre\":\"\",\"precio\":0,\"stock\":0,\"categoria\":\"\",\"descripcion\":\"\"}. "
+                +"Reglas: precio y stock deben ser NÚMEROS (usa punto decimal; si el dictado "
+                +"dice letras como \"veintiocho soles\", conviértelas a número). "
+                +"categoria debe ser una de: Herramientas, Eléctricos, Fijaciones, Pinturas, Plomería. "
+                +"descripcion es una frase corta (máx 90 caracteres) para la ficha del producto. "
+                +"Si algo no se menciona, usa cadena vacía o 0. Dictado: \""+raw+"\"";
+        GeminiClient.generateStructured(prompt,null,new GeminiClient.Callback(){
+            @Override public void onSuccess(String jsonText){runOnUiThread(()->{
+                boolean ok=applyStructuredDictation(jsonText,name,price,stock,cat,desc);
+                AiLog.add("Dictado",ok?"OK":"FALLBACK","JSON: "+jsonText);
+                if(!ok)applyCatalogVoice(raw,name,price,stock,cat,desc);
+                hideRecHud();
+                if(onDone!=null)onDone.run();
+            });}
+            @Override public void onError(final String message){runOnUiThread(()->{
+                AiLog.add("Dictado","FALLBACK","Sin IA ("+message+"). Parseo local.");
+                applyCatalogVoice(raw,name,price,stock,cat,desc);
+                hideRecHud();
+                if(onDone!=null)onDone.run();
+            });}
+        });
+    }
+
+    private boolean applyStructuredDictation(String jsonText,EditText name,EditText price,
+                                             EditText stock,EditText cat,EditText desc){
+        try{
+            String s=jsonText.trim();
+            int a=s.indexOf("{"),b=s.lastIndexOf("}");
+            if(a<0||b<a)return false;
+            s=s.substring(a,b+1);
+            org.json.JSONObject o=new org.json.JSONObject(s);
+            String n=o.optString("nombre","").trim();
+            String c=o.optString("categoria","").trim();
+            String d=o.optString("descripcion","").trim();
+            if(!n.isEmpty())name.setText(n);
+            if(!c.isEmpty())cat.setText(c);
+            if(!d.isEmpty()&&desc!=null)desc.setText(d);
+            if(o.has("precio")&&!o.isNull("precio")){
+                double p=o.optDouble("precio",-1);
+                if(p>=0)price.setText(String.valueOf(p));
+            }
+            if(o.has("stock")&&!o.isNull("stock")){
+                int st=o.optInt("stock",-1);
+                if(st>=0)stock.setText(String.valueOf(st));
+            }
+            toast("✅ La IA completó tus datos. Revisa y guarda.");
+            return true;
+        }catch(Exception e){return false;}
+    }
+
+
+
+    private void saveCatalogProduct(String n,String c,double p,int s,String ds){
+        int id=1;for(Product x:products)id=Math.max(id,x.id+1);
+        Product np=new Product(id,n,c,p,s,R.drawable.product_hammer);
+        np.desc=ds;
+        np.photo=pendingCatRef;np.catalogImage=pendingCatImage;
+        try{
+            if(pendingCatRef!=null)np.photoPath=saveInternalBitmap(pendingCatRef,"foto_"+id+".jpg");
+            if(pendingCatImage!=null)np.catalogPath=saveInternalBitmap(pendingCatImage,"catalogo_"+id+".jpg");
+        }catch(Exception e){toast("Guardé el producto, pero no las fotos: "+e.getMessage());}
+        products.add(0,np);
+        saveData();show("Inventario");
+        pendingCatRef=null;pendingCatImage=null;
+        toast("✅ "+n+" añadido con "+s+" en inventario");
+    }
+
+    private String saveInternalBitmap(Bitmap b,String file) throws Exception{
+        File dir=new File(getFilesDir(),"catalogo");
+        if(!dir.exists())dir.mkdirs();
+        File f=new File(dir,file);
+        java.io.FileOutputStream o=new java.io.FileOutputStream(f);
+        b.compress(Bitmap.CompressFormat.JPEG,88,o);
+        o.close();
+        return f.getAbsolutePath();
+    }
+
+    /* ---- Rellena el formulario con lo que la IA detectó en la foto ---- */
+
+    private void precacheCatalogInfo(EditText name,EditText price,EditText stock,
+                                     EditText cat,EditText desc){
+        if(pendingCatInfo==null||pendingCatInfo.isEmpty())return;
+        try{
+            String s=pendingCatInfo.trim();
+            int a=s.indexOf("{"),b=s.lastIndexOf("}");
+            if(a<0||b<a)return;
+            org.json.JSONObject o=new org.json.JSONObject(s.substring(a,b+1));
+            String n=o.optString("nombre","").trim();
+            String c=o.optString("categoria","").trim();
+            String d=o.optString("descripcion","").trim();
+            if(!n.isEmpty())name.setText(n);
+            if(!c.isEmpty())cat.setText(c);
+            if(!d.isEmpty())desc.setText(d);
+            if(o.has("precio")&&!o.isNull("precio")){
+                double p=o.optDouble("precio",-1);
+                if(p>0)price.setText(String.valueOf(p));
+            }
+        }catch(Exception ignored){}
+    }
+
+    private void openCatalogDataForm(){
+        ScrollView sc=new ScrollView(this);
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(22),dp(16),dp(22),dp(18));
+        panel.setBackground(round(PAPER,dp(22)));
+        panel.addView(label("📦  Nuevo producto",20,INK,true),params(-1,-2,0,0,0,dp(4)));
+        panel.addView(label("Revisa la imagen de catálogo y completa los datos. Puedes dictarlos por voz.",13,MUTED,false),params(-1,-2,0,0,0,dp(12)));
+        final ImageView prev=new ImageView(this);
+        prev.setAdjustViewBounds(true);
+        prev.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        if(pendingCatImage!=null)prev.setImageBitmap(pendingCatImage);
+        else if(pendingCatRef!=null)prev.setImageBitmap(pendingCatRef);
+        panel.addView(prev,params(-1,dp(180),0,0,0,dp(14)));
+
+        final EditText name=new EditText(this);
+        final EditText price=new EditText(this);
+        price.setInputType(android.text.InputType.TYPE_CLASS_NUMBER|android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        final EditText stock=new EditText(this);
+        stock.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        final EditText cat=new EditText(this);
+        final EditText desc=new EditText(this);
+        desc.setMinLines(2);
+        desc.setSingleLine(false);
+
+        // Etiqueta FIJA encima de cada campo: el "hint" desaparecía al escribir
+        // y ya no se sabía a qué dato pertenecía cada casilla.
+        addLabeledField(panel,"Nombre del producto","Ej.: Martillo de uña",name);
+        addLabeledField(panel,"Precio en soles (S/)","Ej.: 28.5",price);
+        addLabeledField(panel,"Stock inicial","Ej.: 10",stock);
+        addLabeledField(panel,"Categoría","Ej.: Herramientas",cat);
+        addLabeledField(panel,"Descripción corta (opcional)","Ej.: Martillo con mango de fibra",desc);
+
+        sc.addView(panel);
+        precacheCatalogInfo(name,price,stock,cat,desc);
+        final android.app.AlertDialog d=new android.app.AlertDialog.Builder(this).setView(sc)
+                .setPositiveButton("Guardar producto",null)
+                .setNeutralButton("🎙 Dictar datos",null)
+                .setNegativeButton("Cancelar",null).create();
+        d.setOnShowListener(dd->{
+            d.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+                String n=name.getText().toString().trim();
+                if(n.isEmpty()){toast("Ponle un nombre al producto");return;}
+                double p=0;try{p=Double.parseDouble(price.getText().toString().trim().replace(",","."));}catch(Exception ignored){}
+                int s=0;try{s=Integer.parseInt(stock.getText().toString().trim());}catch(Exception ignored){}
+                String c=cat.getText().toString().trim();
+                if(c.isEmpty())c="Herramientas";
+                String ds=desc.getText().toString().trim();
+                saveCatalogProduct(n,c,p,Math.max(0,s),ds);
+                d.dismiss();
+            });
+            d.getButton(android.app.AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v->{
+                fillCatalogFormByVoice(name,price,stock,cat,desc);
+            });
+        });
+        d.show();
+        if(d.getWindow()!=null){
+            d.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),
+                    (int)(getResources().getDisplayMetrics().heightPixels*0.88));
+        }
+    }
+
+    /**
+     * Añade al panel una etiqueta fija + su campo. La etiqueta indica siempre
+     * a qué dato corresponde la casilla, aunque ya tenga texto escrito.
+     */
+    private void addLabeledField(LinearLayout panel,String labelText,String hint,EditText field){
+        TextView lb=label(labelText,13,GREEN,true);
+        panel.addView(lb,params(-1,-2,0,dp(6),0,dp(5)));
+        field.setHint(hint);
+        field.setTextSize(15);
+        field.setTextColor(INK);
+        field.setHintTextColor(Color.rgb(160,168,160));
+        field.setPadding(dp(12),dp(11),dp(12),dp(11));
+        field.setBackground(Glass.glassCard(this,Color.WHITE,12,1f));
+        panel.addView(field,params(-1,-2,0,0,0,dp(4)));
+    }
+
+    /* ---------- Añadir producto nuevo con foto → imagen de catálogo ---------- */
+
+    private void openAddProduct(){
+        photoPurpose="producto";
+        final String[] opts={"📷  Tomar foto del producto","🖼  Elegir de la galería"};
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("Nuevo producto: foto primero")
+                .setItems(opts,(d,w)->{if(w==0)launchCamera();else galleryLauncher.launch("image/*");}).show();
+    }
+
+    private void handleCatalogPhoto(Bitmap bmp){
+        photoPurpose="nota";
+        pendingCatRef=bmp;
+        pendingCatImage=null;
+        pendingCatInfo=null;
+        catOverlay=new LoadingOverlay(this);
+        catOverlay.show("Foto recibida. Preparando…");
+        catOverlay.update("La IA está leyendo tu producto…");
+ 
+        // Coordinamos las dos tareas: analizar datos (key gratis) + imagen catálogo (key paga).
+        final boolean[] done=new boolean[2];
+        final Runnable[] check={null};
+        check[0]=()->{
+            if(done[0]&&done[1]){
+                runOnUiThread(()->{
+                    if(catOverlay!=null){
+                        catOverlay.update("¡Listo! Revisa los datos.");
+                        catOverlay.dismiss();
+                    }
+                    openCatalogDataForm();
+                });
+            }
+        };
+ 
+        // 1) Análisis de la foto -> JSON estructurado (clave GRATIS).
+        String analysisPrompt="Analiza esta FOTO de un producto de ferretería. "+
+                "Devuelve SOLO un JSON con estas claves: "+
+                "{\"nombre\":\"\",\"categoria\":\"\",\"precio\":0,\"descripcion\":\"\"}. "+
+                "Reglas: nombre = nombre corto del producto en español. "+
+                "categoria = una de: Herramientas, Eléctricos, Fijaciones, Pinturas, Plomería. "+
+                "precio = precio de mercado sugerido en soles (número, sin S/). "+
+                "descripcion = una frase corta (máx 90 caracteres) describiendo el producto para el catálogo.";
+        GeminiClient.generateStructured(analysisPrompt,bmp,new GeminiClient.Callback(){
+            @Override public void onSuccess(String jsonText){
+                pendingCatInfo=jsonText;
+                done[0]=true;
+                runOnUiThread(()->{if(catOverlay!=null)catOverlay.update("Datos detectados. Creando la imagen de catálogo…");});
+                check[0].run();
+            }
+            @Override public void onError(final String message){
+                done[0]=true;
+                check[0].run();
+            }
+        });
+ 
+        // 2) Imagen de catálogo (clave de PAGO).
+        String imgPrompt="Foto de producto para catálogo de ferretería en Perú. "+
+                "Genera una imagen de estudio limpia del MISMO producto de la foto de referencia: "+
+                "fondo claro uniforme, buena luz, encuadre centrado, aspecto profesional de tienda. "+
+                "No agregues texto ni marcas de agua.";
+        GeminiClient.generateImageFromImage(bmp,imgPrompt,new GeminiClient.ImageCallback(){
+            @Override public void onSuccess(Bitmap bitmap){
+                pendingCatImage=bitmap;
+                done[1]=true;
+                check[0].run();
+            }
+            @Override public void onError(final String message){
+                pendingCatImage=null;
+                done[1]=true;
+                runOnUiThread(()->toast("No pude generar la imagen. Puedes usar la foto original."));
+                check[0].run();
+            }
+        });
+    }
+ 
+    /* ---------- Comparar lista del cliente con el inventario ---------- */
+
+    private void compareClientList(String text){
+        // Camino de respaldo: reusa el cruce con inventario (exactos/similares/faltan).
+        java.util.ArrayList<String> pedidos=new java.util.ArrayList<>();
+        for(String line:text.split("\\r?\\n")){
+            String l=line.trim();
+            if(l.isEmpty())continue;
+            String[] parts=l.split("\\|");
+            if(parts.length>=2&&!parts[1].trim().isEmpty()){
+                pedidos.add(parts[0].trim()+"|"+parts[1].trim());
+            }else{
+                pedidos.add("1|"+l);
+            }
+        }
+        if(pedidos.isEmpty()){toast("No entendí la lista. Intenta con otra foto.");return;}
+        reportClientList(pedidos,"");
+    }
+
+    private void printReport(){
+        UIUtils.showLoading(this,"Preparando impresión…");
+        new Thread(()->{
+            final java.util.List<Sale> week=new java.util.ArrayList<>();
+            long now=System.currentTimeMillis();
+            for(Sale s:sales)if(now-s.when<7L*86400000L)week.add(s);
+            ReportPdf.build(week,salesWeekTotal(),new ReportPdf.Done(){
+                @Override public void onOk(final java.io.File file){
+                    runOnUiThread(()->{
+                        UIUtils.hideLoading(MainActivity.this);
+                        doPrintPdf(file);
+                    });
+                }
+                @Override public void onError(final String message){
+                    runOnUiThread(()->{UIUtils.hideLoading(MainActivity.this);toast("No pude crear el PDF. "+message);});
+                }
+            });
+        }).start();
+    }
+
+    private void doPrintPdf(final java.io.File file){
+        android.print.PrintManager pm=(android.print.PrintManager)getSystemService(PRINT_SERVICE);
+        if(pm==null){toast("Este teléfono no soporta impresión");return;}
+        try{
+            pm.print("Reporte de ventas",new FilePdfAdapter(file),null);
+        }catch(Exception e){toast("No pude imprimir: "+e.getMessage());}
+    }
+
+    private void exportPdf(final boolean toWhatsApp){
+        UIUtils.showLoading(this,toWhatsApp?"Preparando PDF para WhatsApp…":"Generando tu PDF…");
+        new Thread(()->{
+            final java.util.List<Sale> week=new java.util.ArrayList<>();
+            long now=System.currentTimeMillis();
+            for(Sale s:sales)if(now-s.when<7L*86400000L)week.add(s);
+            ReportPdf.build(week,salesWeekTotal(),new ReportPdf.Done(){
+                @Override public void onOk(final java.io.File file){
+                    runOnUiThread(()->{
+                        UIUtils.hideLoading(MainActivity.this);
+                        sharePdf(file,toWhatsApp);
+                    });
+                }
+                @Override public void onError(final String message){
+                    runOnUiThread(()->{
+                        UIUtils.hideLoading(MainActivity.this);
+                        toast("No pude crear el PDF. "+message);
+                    });
+                }
+            });
+        }).start();
+    }
+
+    private void sharePdf(java.io.File file,boolean toWhatsApp){
+        try{
+            android.net.Uri uri=FileProvider.getUriForFile(this,getPackageName()+".fileprovider",file);
+            Intent i=new Intent(Intent.ACTION_SEND);
+            i.setType("application/pdf");
+            i.putExtra(Intent.EXTRA_STREAM,uri);
+            i.putExtra(Intent.EXTRA_SUBJECT,"Reporte de ventas · Manos a la Obra");
+            i.putExtra(Intent.EXTRA_TEXT,"Te comparto el reporte de la última semana. Total: S/ "+money(salesWeekTotal()));
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            if(toWhatsApp)i.setPackage("com.whatsapp");
+            try{startActivity(toWhatsApp?i:Intent.createChooser(i,"Compartir reporte"));}
+            catch(Exception e){toast("No encontré WhatsApp. Te muestro opciones.");startActivity(Intent.createChooser(i,"Compartir reporte"));}
+        }catch(Exception e){toast("No pude compartir: "+e.getMessage());}
+    }
+
+    /**
+     * Últimos 7 días con SELECTOR: al tocar un día se superpone la selección
+     * sobre el día actual. El día de hoy queda siempre marcado con un punto
+     * para no perder de vista cuál es.
+     */
+    private void weeklyStrip(){
+        final java.util.Calendar hoy=java.util.Calendar.getInstance();
+        java.text.SimpleDateFormat f=new java.text.SimpleDateFormat("EEE",new Locale("es","PE"));
+        java.text.SimpleDateFormat full=new java.text.SimpleDateFormat("EEEE d 'de' MMMM",new Locale("es","PE"));
+
+        LinearLayout head=new LinearLayout(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.addView(label(selectedDay==null?"Últimos 7 días":"Día seleccionado",15,INK,true),
+                new LinearLayout.LayoutParams(0,-2,1));
+        if(selectedDay!=null){
+            TextView clear=label("✕  Ver hoy",12,GREEN,true);
+            clear.setPadding(dp(10),dp(6),dp(10),dp(6));
+            clear.setBackground(round(Color.rgb(233,240,223),dp(14)));
+            clear.setOnClickListener(v->{Glass.pressBounce(v);selectedDay=null;body.removeAllViews();salesPage();});
+            head.addView(clear);
+        }
+        body.addView(head,params(-1,-2,0,dp(4),0,dp(8)));
+
+        LinearLayout strip=new LinearLayout(this);
+        strip.setOrientation(LinearLayout.HORIZONTAL);
+        for(int i=6;i>=0;i--){
+            final java.util.Calendar d=(java.util.Calendar)hoy.clone();
+            d.add(java.util.Calendar.DAY_OF_YEAR,-i);
+            String key=dayKey(d);
+            double t=salesDayTotal(d.getTime());
+            boolean isToday=(i==0);
+            boolean isSel=key.equals(selectedDay);
+
+            LinearLayout col=new LinearLayout(this);
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.setGravity(Gravity.CENTER);
+            col.setPadding(dp(3),dp(9),dp(3),dp(9));
+            // La selección manual manda; si no hay, se resalta el día actual.
+            int bg = isSel ? GREEN : (isToday ? Color.rgb(233,240,223) : Color.WHITE);
+            col.setBackground(round(bg,dp(14)));
+            col.setClipToOutline(true);
+            if(isSel)col.setElevation(dp(4));
+
+            col.addView(label(f.format(d.getTime()).replace(".",""),11,isSel?WHITE:MUTED,true));
+            col.addView(label("S/ "+money(t),12,isSel?WHITE:INK,true),params(-1,-2,0,dp(4),0,0));
+            col.addView(label(isToday?"●":"",9,isSel?LIME:GREEN,true));
+
+            strip.addView(col,new LinearLayout.LayoutParams(0,-2,1));
+            Glass.animateInStaggered(col,6-i);
+            col.setOnClickListener(v->{
+                Glass.pressBounce(col);
+                selectedDay=key;
+                body.removeAllViews();
+                salesPage();
+                toast(full.format(d.getTime()));
+            });
+        }
+        body.addView(strip,params(-1,-2,0,0,0,dp(6)));
+
+        // Resumen del periodo mostrado.
+        String note;
+        if(selectedDay==null){
+            note="Últimos 7 días · Total S/ "+money(salesWeekTotal())+"   ·   Toca un día para filtrar";
+        }else{
+            java.util.Date sel=parseDayKey(selectedDay);
+            int cnt=salesDayCount(sel);
+            note=full.format(sel)+" · Total S/ "+money(salesDayTotal(sel))
+                    +"   ·   "+cnt+" venta"+(cnt==1?"":"s");
+        }
+        body.addView(label(note,12,MUTED,false),params(-1,-2,0,0,0,dp(10)));
+    }
+
+    /* ---------- Selección de día ---------- */
+
+    private String dayKey(java.util.Calendar c){
+        return new java.text.SimpleDateFormat("yyyy-MM-dd",Locale.US).format(c.getTime());
+    }
+
+    private java.util.Date parseDayKey(String key){
+        try{
+            return new java.text.SimpleDateFormat("yyyy-MM-dd",Locale.US).parse(key);
+        }catch(Exception e){return new java.util.Date();}
+    }
+
+    private void reportButtons(){
+        body.addView(label("Comparte tu reporte",16,INK,true),params(-1,-2,0,dp(10),0,dp(8)));
+        LinearLayout row=new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        String[][] b={{"📄","PDF"},{"🖨","Imprimir"},{"📤","Compartir"}};
+        for(int i=0;i<b.length;i++){
+            final int k=i;
+            TextView btn=label(b[i][0]+"  "+b[i][1],15,WHITE,true);
+            btn.setGravity(Gravity.CENTER);
+            btn.setPadding(dp(8),dp(11),dp(8),dp(11));
+            btn.setBackground(round(k==2?Color.rgb(37,120,80):GREEN,dp(14)));
+            btn.setClipToOutline(true);
+            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,dp(48),1);
+            if(i>0)lp.leftMargin=dp(8);
+            row.addView(btn,lp);
+            btn.setOnClickListener(v->{
+                Glass.pressBounce(v);
+                if(k==0)exportPdf(false);
+                else if(k==1)printReport();
+                else exportPdf(false);
+            });
+        }
+        body.addView(row,params(-1,-2,0,0,0,dp(4)));
+    }
+
+    /* ---------- Reporte semanal + exportar / imprimir / WhatsApp ---------- */
+
+    private double salesDayTotal(java.util.Date day){
+        java.util.Calendar c=java.util.Calendar.getInstance();
+        c.setTime(day);c.set(java.util.Calendar.HOUR_OF_DAY,0);
+        c.set(java.util.Calendar.MINUTE,0);c.set(java.util.Calendar.SECOND,0);
+        c.set(java.util.Calendar.MILLISECOND,0);
+        long from=c.getTimeInMillis();long to=from+86400000L;
+        double t=0;for(Sale s:sales)if(s.when>=from&&s.when<to)t+=s.total;
+        return t;
+    }
+
+    private double salesWeekTotal(){
+        double t=0;long now=System.currentTimeMillis();
+        for(Sale s:sales)if(now-s.when<7L*86400000L)t+=s.total;
+        return t;
+    }
+
+    private int salesDayCount(){
+        return salesDayCount(new java.util.Date());
+    }
+
+    /** Ventas de un día concreto (misma lógica de franja que salesDayTotal). */
+    private int salesDayCount(java.util.Date day){
+        java.util.Calendar c=java.util.Calendar.getInstance();
+        c.setTime(day);c.set(java.util.Calendar.HOUR_OF_DAY,0);
+        c.set(java.util.Calendar.MINUTE,0);c.set(java.util.Calendar.SECOND,0);
+        c.set(java.util.Calendar.MILLISECOND,0);
+        long from=c.getTimeInMillis();long to=from+86400000L;
+        int n=0;for(Sale s:sales)if(s.when>=from&&s.when<to)n++;
+        return n;
+    }
+
+
+    /* ---------- Registrar venta por texto ---------- */
+    private void openTextSale(){
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(22),dp(16),dp(22),dp(18));
+        panel.setBackground(round(PAPER,dp(22)));
+        panel.addView(label("Escribe tu venta",21,INK,true),params(-1,-2,0,0,0,dp(4)));
+        panel.addView(label("Ej.: 3 martillos, 2 clavos y un foco",13,MUTED,false),params(-1,-2,0,0,0,dp(12)));
+        final EditText input=new EditText(this);
+        input.setTextSize(16);
+        input.setTextColor(INK);
+        input.setHintTextColor(MUTED);
+        input.setHint("cantidad y producto…");
+        input.setSingleLine(false);
+        input.setMinLines(2);
+        input.setPadding(dp(14),dp(10),dp(14),dp(10));
+        input.setBackground(round(WHITE,dp(12)));
+        panel.addView(input,params(-1,-2,0,0,0,dp(8)));
+        // Sugerencias del asistente: se reemplazan en su sitio, sin acumularse.
+        final TextView assistant=label("✍️ Escribe lo que vendiste y toca 「Anotar」.",13,Color.rgb(83,129,92),true);
+        assistant.setPadding(dp(2),dp(4),dp(2),dp(4));
+        panel.addView(assistant,params(-1,-2,0,0,0,dp(6)));
+        final android.app.AlertDialog d=new android.app.AlertDialog.Builder(this)
+                .setView(panel)
+                .setPositiveButton("Anotar",null)
+                .setNegativeButton("Cancelar",null)
+                .create();
+        d.setOnShowListener(dd->{
+            d.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+                String t=input.getText().toString().trim();
+                if(t.isEmpty()){assistant.setText("✍️ Escribe algo primero.");return;}
+                java.util.ArrayList<String> found=matchProducts(t);
+                if(found.isEmpty()){
+                    assistant.setText("🔎 No encontré esos productos. Usa los nombres del inventario.");
+                    return;
+                }
+                AiLog.add("Texto","OK","Venta escrita: "+android.text.TextUtils.join(", ",found));
+                assistant.setText("✅ Anoté: "+android.text.TextUtils.join(", ",found)+"  ·  Toca 「Anotar」 para terminar.");
+                updateCart();
+                d.dismiss();
+                toast("Anoté: "+android.text.TextUtils.join(", ",found));
+            });
+        });
+        d.show();
+    }
+
+
+    @Override public void onDestroy(){stopListening();stopLiveConversation();try{if(tts!=null){tts.stop();tts.shutdown();tts=null;}}catch(Exception ignored){}super.onDestroy();}
+    @Override public void onPause(){super.onPause();if(liveClient!=null&&liveClient.isConnected()){/* la sesión sigue si el diálogo está visible */}}
+    @Override protected void onStop(){super.onStop();if(isFinishing())stopLiveConversation();}
+}

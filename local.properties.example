@@ -1,0 +1,12 @@
+# Copia este archivo como "local.properties" en la raíz del proyecto
+# y completa tus propias claves. local.properties NO se sube a Git.
+
+# Ruta del SDK de Android (ajústala a tu equipo).
+sdk.dir=C\:\\Users\\TU_USUARIO\\AppData\\Local\\Android\\Sdk
+
+# --- Claves de Gemini (https://aistudio.google.com/apikey) ---
+# Clave gratuita: se usa para texto, OCR (leer notas), dictado y voz en vivo.
+GEMINI_FREE_KEY=
+
+# Clave de pago: generación de imágenes y respaldo de la gratuita.
+GEMINI_PAID_KEY=

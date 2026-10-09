@@ -1,0 +1,82 @@
+package com.example.miniapp;
+
+/**
+ * Configuración de las claves de Gemini.
+ *
+ * LAS CLAVES NO VIVEN AQUÍ. Se leen de BuildConfig, que Gradle genera al
+ * compilar a partir de local.properties (ignorado por Git) o de variables
+ * de entorno. Así este archivo se puede subir al repositorio sin filtrar nada.
+ *
+ * Cómo configurar tus claves en local.properties (raíz del proyecto):
+ *   GEMINI_FREE_KEY=AQ....
+ *   GEMINI_PAID_KEY=AQ....
+ *
+ * Alternativa por variables de entorno (útil en CI):
+ *   GEMINI_FREE_KEY y GEMINI_PAID_KEY
+ *
+ *  - FREE_API_KEY: clave gratuita. Se usa para texto, OCR (visión) y dictado.
+ *      Si falla (401/403/429/503), GeminiClient reintenta automáticamente con
+ *      PAID_API_KEY antes de dar error.
+ *  - PAID_API_KEY: clave de pago (con facturación). Se usa para la generación
+ *      de imágenes y como respaldo de la gratuita.
+ *
+ * Formato de claves (2026): Google migró de "AIza..." (Standard Key) a "AQ...."
+ * (Authorization Key). AMBAS funcionan con el header x-goog-api-key (probado).
+ */
+public final class GeminiConfig {
+    private GeminiConfig() {}
+
+    /** Clave GRATIS: texto, OCR/dictado. Con respaldo automático a la de pago. */
+    public static final String FREE_API_KEY = BuildConfig.GEMINI_FREE_KEY;
+
+    /** Clave de PAGO: generación de imágenes y respaldo de la gratuita. */
+    public static final String PAID_API_KEY = BuildConfig.GEMINI_PAID_KEY;
+
+    /** ¿Hay al menos una clave configurada? */
+    public static boolean hasKeys() {
+        return !FREE_API_KEY.isEmpty() || !PAID_API_KEY.isEmpty();
+    }
+
+    /** Mensaje de ayuda cuando faltan las claves. */
+    public static String missingKeysMessage() {
+        return "Faltan tus claves de Gemini. Agrega GEMINI_FREE_KEY y "
+                + "GEMINI_PAID_KEY en local.properties (raíz del proyecto) y "
+                + "vuelve a compilar.";
+    }
+
+    /** URL base de la API REST de Gemini (endpoint generateContent). */
+    public static final String BASE_URL =
+            "https://generativelanguage.googleapis.com/v1beta/models/";
+
+    /**
+     * Modelo de TEXTO + VISIÓN (OCR de notas, lectura de imágenes, dictado a JSON).
+     * Verificado con las claves reales: responde 200 OK.
+     */
+    public static final String VISION_MODEL = "gemini-3.5-flash-lite";
+
+    /**
+     * Modelo generador de IMÁGENES (catálogo). Requiere la clave de PAGO.
+     */
+    public static final String IMAGE_MODEL = "gemini-3.1-flash-lite-image";
+
+    /**
+     * Modelo de VOZ en vivo (Live API bidireccional por WebSocket).
+     *
+     * Es el modelo REAL y estable de la familia Live, según la documentación
+     * oficial: https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live
+     *
+     * Entradas: texto, imágenes, audio y video. Salida: texto y audio.
+     * NO admite thinking_level / thinking_config (omitirlos en el setup).
+     *
+     * Se usa desde {@link GeminiLiveClient}, que abre el WebSocket
+     *   wss://generativelanguage.googleapis.com/ws/
+     *   google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent
+     * y manda el mensaje "setup" con este nombre de modelo (prefijo "models/").
+     */
+    public static final String LIVE_MODEL = "gemini-3.8-live";
+
+    /** Endpoint WebSocket de la Live API (BidiGenerateContent). */
+    public static final String LIVE_WS_URL =
+            "wss://generativelanguage.googleapis.com/ws/"
+            + "google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
+}

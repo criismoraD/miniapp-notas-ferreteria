@@ -1,0 +1,31 @@
+# --- Android / Gradle ---
+*.iml
+.gradle
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# --- Android Studio / IntelliJ ---
+/.idea/
+*.hprof
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+
+# --- Secretos: claves de Gemini en cualquier formato ---
+# (local.properties ya está arriba, pero reforzamos por si acaso)
+*.keystore
+*.jks
+secrets.properties
+keystore.properties
+
+# --- Archivos temporales de build/diagnóstico ---
+build_diag.txt
+build_err.txt
+build_log.txt
+build_out.txt
+gradle_out.txt
