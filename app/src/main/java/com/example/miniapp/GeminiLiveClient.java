@@ -56,9 +56,113 @@ public final class GeminiLiveClient {
     private static final String SYSTEM_INSTRUCTION =
             "Eres el asistente de voz de 'Manos a la Obra', una ferretería en Chiclayo, Perú. "
             + "Hablas en español neutro, cálido y breve (máximo 2 frases por respuesta). "
-            + "Ayudas a Don José a registrar ventas, consultar inventario y entender sus reportes. "
-            + "Si te dictan una venta, repite el resumen en voz alta para confirmar. "
+            + "Ayudas a Don José a manejar su tienda: inventario, ventas, productos y reportes. "
+            + "TIENES HERRAMIENTAS para controlar la app: úsalas SIEMPRE que el usuario pida "
+            + "ver, mostrar, abrir, registrar, buscar o escanear algo. Por ejemplo, si dice "
+            + "'muéstrame el inventario', llama a ver_inventario; si dice 'abre la cámara', "
+            + "llama a abrir_camara. Cuando una herramienta devuelva datos, RESUME en voz alta "
+            + "lo importante (no leas listas larguísimas) y di que ya se muestra en pantalla. "
             + "Usa soles peruanos (S/) y sé directo.";
+
+    /** Declaración de las herramientas (function calling) que puede invocar el modelo. */
+    private static JSONArray buildTools() {
+        JSONArray tools = new JSONArray();
+        try {
+            JSONArray decls = new JSONArray();
+
+            decls.put(new JSONObject()
+                    .put("name", "ver_inventario")
+                    .put("description", "Muestra en pantalla la lista de productos del inventario "
+                            + "con su precio y stock. Úsala cuando el usuario pida ver, consultar, "
+                            + "mostrar o listar el inventario o los productos.")
+                    .put("parameters", new JSONObject()
+                            .put("type", "object")
+                            .put("properties", new JSONObject()
+                                    .put("filtro", new JSONObject()
+                                            .put("type", "string")
+                                            .put("description", "Texto opcional para filtrar productos por nombre o categoría. Vacío para ver todos.")))
+                            .put("required", new JSONArray())));
+
+            decls.put(new JSONObject()
+                    .put("name", "ver_ventas")
+                    .put("description", "Muestra en pantalla el historial de ventas registradas. "
+                            + "Úsala cuando el usuario pida ver las ventas, el historial, "
+                            + "los registros o el reporte del día o de la semana.")
+                    .put("parameters", new JSONObject()
+                            .put("type", "object")
+                            .put("properties", new JSONObject()
+                                    .put("periodo", new JSONObject()
+                                            .put("type", "string")
+                                            .put("description", "Puede ser 'hoy' o 'semana'. Por defecto 'hoy'.")))
+                            .put("required", new JSONArray())));
+
+            decls.put(new JSONObject()
+                    .put("name", "abrir_camara")
+                    .put("description", "Abre la cámara para tomar una foto. Úsala cuando el usuario "
+                            + "pida abrir la cámara, escanear, tomar una foto, leer una nota "
+                            + "o leer la lista del cliente.")
+                    .put("parameters", new JSONObject()
+                            .put("type", "object")
+                            .put("properties", new JSONObject()
+                                    .put("modo", new JSONObject()
+                                            .put("type", "string")
+                                            .put("description", "'producto' para escanear un producto, 'proforma' para leer apuntes de ventas, 'cliente' para leer la lista de un cliente.")))
+                            .put("required", new JSONArray())));
+
+            decls.put(new JSONObject()
+                    .put("name", "buscar_producto")
+                    .put("description", "Busca un producto concreto en el inventario y devuelve su "
+                            + "precio y stock. Úsala cuando el usuario pregunte por un producto, "
+                            + "su precio o cuánto stock queda.")
+                    .put("parameters", new JSONObject()
+                            .put("type", "object")
+                            .put("properties", new JSONObject()
+                                    .put("nombre", new JSONObject()
+                                            .put("type", "string")
+                                            .put("description", "Nombre del producto a buscar.")))
+                            .put("required", new JSONArray().put("nombre"))));
+
+            decls.put(new JSONObject()
+                    .put("name", "registrar_producto")
+                    .put("description", "Registra un producto nuevo en el inventario. Úsala cuando el "
+                            + "usuario diga que registres, agregues o crees un producto.")
+                    .put("parameters", new JSONObject()
+                            .put("type", "object")
+                            .put("properties", new JSONObject()
+                                    .put("nombre", new JSONObject().put("type", "string").put("description", "Nombre del producto."))
+                                    .put("precio", new JSONObject().put("type", "number").put("description", "Precio en soles."))
+                                    .put("stock", new JSONObject().put("type", "integer").put("description", "Cantidad en inventario."))
+                                    .put("categoria", new JSONObject().put("type", "string").put("description", "Categoría del producto.")))
+                            .put("required", new JSONArray().put("nombre"))));
+
+            decls.put(new JSONObject()
+                    .put("name", "ver_resumen")
+                    .put("description", "Muestra en pantalla el resumen del negocio: ventas del día, "
+                            + "cantidad de productos y stock total. Úsala cuando el usuario pida "
+                            + "el resumen, cómo va el día o los números.")
+                    .put("parameters", new JSONObject()
+                            .put("type", "object")
+                            .put("properties", new JSONObject())
+                            .put("required", new JSONArray())));
+
+            decls.put(new JSONObject()
+                    .put("name", "abrir_pantalla")
+                    .put("description", "Abre una sección de la app. Úsala cuando el usuario pida "
+                            + "ir a, abrir o mostrar una pantalla concreta.")
+                    .put("parameters", new JSONObject()
+                            .put("type", "object")
+                            .put("properties", new JSONObject()
+                                    .put("seccion", new JSONObject()
+                                            .put("type", "string")
+                                            .put("description", "Una de: Inicio, Inventario, Ventas, Mas.")))
+                            .put("required", new JSONArray().put("seccion"))));
+
+            JSONObject tool = new JSONObject();
+            tool.put("functionDeclarations", decls);
+            tools.put(tool);
+        } catch (Exception ignored) {}
+        return tools;
+    }
 
     /** Callbacks hacia la UI (se invocan en el hilo que llama a runOnUiThread). */
     public interface Listener {
@@ -82,6 +186,14 @@ public final class GeminiLiveClient {
 
         /** La sesión se cerró. */
         void onClosed();
+
+        /**
+         * El modelo pidió ejecutar una herramienta.
+         * Debe devolver un JSONObject con el resultado; el cliente lo envía de
+         * vuelta al modelo automáticamente para que siga conversando.
+         * Si devuelve null se envía un resultado vacío.
+         */
+        JSONObject onToolCall(String name, JSONObject args);
     }
 
     private final Listener listener;
@@ -223,6 +335,8 @@ public final class GeminiLiveClient {
             setup.put("model", "models/" + GeminiConfig.LIVE_MODEL);
             setup.put("generationConfig", cfg);
             setup.put("systemInstruction", systemInstruction);
+            // Herramientas: permiten controlar la app (inventario, ventas, cámara…).
+            setup.put("tools", buildTools());
             // Transcripciones: permiten mostrar en pantalla lo que se dice y se responde.
             setup.put("inputAudioTranscription", new JSONObject().put("languageCodes",
                     new JSONArray().put("es-US")));
@@ -298,9 +412,7 @@ public final class GeminiLiveClient {
             }
 
             if (msg.has("toolCall")) {
-                // No usamos herramientas en esta versión: respondemos vacío para no cortar.
-                AiLog.add("LIVE", "INFO", "toolCall recibido (no implementado): "
-                        + truncate(msg.optJSONObject("toolCall").toString(), 300));
+                handleToolCall(msg.optJSONObject("toolCall"));
                 return;
             }
 
@@ -311,6 +423,68 @@ public final class GeminiLiveClient {
             }
         } catch (Exception e) {
             AiLog.error("LIVE", "Mensaje ilegible: " + truncate(raw, 300));
+        }
+    }
+
+    /* ============================ Function calling ============================ */
+
+    /**
+     * El modelo pidió ejecutar herramientas. Se las pasamos a la app, que hace
+     * el trabajo real (mostrar inventario, abrir la cámara, registrar, etc.), y
+     * le devolvemos los resultados para que continúe hablando.
+     *
+     * Es obligatorio responder SIEMPRE: si no contestamos, la sesión se queda
+     * esperando y la conversación se corta.
+     */
+    private void handleToolCall(JSONObject toolCall) {
+        if (toolCall == null) return;
+        JSONArray functionCalls = toolCall.optJSONArray("functionCalls");
+        if (functionCalls == null || functionCalls.length() == 0) return;
+
+        JSONArray responses = new JSONArray();
+        StringBuilder resumenLog = new StringBuilder();
+
+        for (int i = 0; i < functionCalls.length(); i++) {
+            JSONObject fc = functionCalls.optJSONObject(i);
+            if (fc == null) continue;
+            String id = fc.optString("id", "");
+            String name = fc.optString("name", "");
+            JSONObject args = fc.optJSONObject("args");
+            if (args == null) args = new JSONObject();
+
+            AiLog.add("LIVE", "TOOL", "El modelo pidió: " + name + " " + truncate(args.toString(), 200));
+            if (resumenLog.length() > 0) resumenLog.append(", ");
+            resumenLog.append(name);
+
+            JSONObject result;
+            try {
+                result = listener.onToolCall(name, args);
+            } catch (Exception e) {
+                result = new JSONObject();
+                try { result.put("error", "No pude ejecutar " + name + ": " + e.getMessage()); }
+                catch (Exception ignored) {}
+            }
+            if (result == null) result = new JSONObject();
+
+            try {
+                // El id es obligatorio para que el modelo sepa a qué llamada responde.
+                responses.put(new JSONObject()
+                        .put("id", id)
+                        .put("name", name)
+                        .put("response", result));
+            } catch (Exception ignored) {}
+        }
+
+        if (responses.length() == 0) return;
+
+        try {
+            JSONObject msg = new JSONObject().put("toolResponse",
+                    new JSONObject().put("functionResponses", responses));
+            boolean ok = ws != null && ws.send(msg.toString());
+            AiLog.add("LIVE", ok ? "OK" : "ERROR",
+                    "Resultado enviado al modelo (" + resumenLog + ")");
+        } catch (Exception e) {
+            AiLog.error("LIVE", "No pude devolver el resultado de las herramientas: " + e.getMessage());
         }
     }
 

@@ -79,6 +79,8 @@ public class MainActivity extends AppCompatActivity {
     private GeminiLiveClient liveClient;
     private android.app.AlertDialog liveDialog;
     private TextView liveStatus, liveUserText, liveModelText, liveOrb;
+    /** Panel "En pantalla": muestra lo que el asistente trae a la vista. */
+    private TextView liveResultBox;
 
     @Override protected void onCreate(Bundle saved){super.onCreate(saved);getWindow().setStatusBarColor(PAPER);getWindow().setNavigationBarColor(PAPER);getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);WindowCompat.setDecorFitsSystemWindows(getWindow(),false);registerNoteReaders();seed();buildShell();applySafeInsets();show("Inicio");warnIfKeysMissing();}
 
@@ -395,11 +397,22 @@ public class MainActivity extends AppCompatActivity {
         liveModelText=label("—",14,INK,false);
         liveModelText.setPadding(dp(12),dp(10),dp(12),dp(10));
         liveModelText.setBackground(Glass.glassCard(this,Color.rgb(226,238,220),14,0.95f));
-        panel.addView(liveModelText,params(-1,-2,0,0,0,dp(12)));
+        panel.addView(liveModelText,params(-1,-2,0,0,0,dp(10)));
 
-        panel.addView(label("Habla con naturalidad. El asistente te responde en voz alta "
-                +"y puedes interrumpirlo diciendo algo.",12,MUTED,false),
-                params(-1,-2,0,dp(6),0,0));
+        // --- Resultados que el asistente trae a la pantalla (inventario, ventas…) ---
+        panel.addView(label("En pantalla",12,MUTED,true),params(-1,-2,0,0,0,dp(4)));
+        liveResultBox=label("Cuando pidas ver el inventario, las ventas o el resumen, "
+                +"aparecerá aquí.",13,Color.rgb(96,108,100),false);
+        liveResultBox.setPadding(dp(12),dp(10),dp(12),dp(10));
+        liveResultBox.setBackground(Glass.glassCard(this,Color.WHITE,14,1f));
+        liveResultBox.setMinLines(4);
+        ScrollView resultScroll=new ScrollView(this);
+        resultScroll.addView(liveResultBox,new android.widget.FrameLayout.LayoutParams(-1,-2));
+        panel.addView(resultScroll,params(-1,0,0,0,0,dp(10)));
+
+        panel.addView(label("Habla con naturalidad. Pídele «muéstrame el inventario», "
+                +"«abre la cámara» o «regístrame un martillo a 25 soles».",12,MUTED,false),
+                params(-1,-2,0,dp(2),0,0));
 
         liveDialog=new android.app.AlertDialog.Builder(this)
                 .setView(panel)
@@ -411,7 +424,7 @@ public class MainActivity extends AppCompatActivity {
         if(liveDialog.getWindow()!=null){
             liveDialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
             liveDialog.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),
-                    (int)(getResources().getDisplayMetrics().heightPixels*0.74));
+                    (int)(getResources().getDisplayMetrics().heightPixels*0.90));
         }
         liveDialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
             stopLiveConversation();
@@ -454,6 +467,23 @@ public class MainActivity extends AppCompatActivity {
                 if(liveOrb!=null)liveOrb.animate().cancel();
                 setLiveStatus("Sesión finalizada");
             });}
+
+            @Override public org.json.JSONObject onToolCall(String name,org.json.JSONObject args){
+                // El modelo pide controlar la app. Ejecutamos en el hilo principal
+                // y devolvemos el resultado para que siga hablando.
+                final org.json.JSONObject[] out={new org.json.JSONObject()};
+                final java.util.concurrent.CountDownLatch latch=new java.util.concurrent.CountDownLatch(1);
+                runOnUiThread(()->{
+                    try{out[0]=executeLiveTool(name,args);}
+                    catch(Exception e){
+                        try{out[0].put("error","No se pudo ejecutar "+name+": "+e.getMessage());}
+                        catch(Exception ignored){}
+                    }
+                    latch.countDown();
+                });
+                try{latch.await(8,java.util.concurrent.TimeUnit.SECONDS);}catch(Exception ignored){}
+                return out[0];
+            }
         });
         liveClient.connect();
     }
@@ -462,9 +492,234 @@ public class MainActivity extends AppCompatActivity {
         if(liveStatus!=null)liveStatus.setText(s);
     }
 
+    /** Muestra texto en el panel "En pantalla" del asistente en vivo. */
+    private void setLiveResult(String s){
+        if(liveResultBox!=null)liveResultBox.setText(s);
+    }
+
+    /**
+     * Ejecuta una herramienta pedida por voz y devuelve el resultado al modelo.
+     * Aquí es donde la conversación se convierte en acciones reales de la app.
+     */
+    private org.json.JSONObject executeLiveTool(String name,org.json.JSONObject args){
+        org.json.JSONObject r=new org.json.JSONObject();
+        AiLog.add("LIVE","TOOL","Ejecutando "+name);
+        try{
+            switch(name==null?"":name){
+                case "ver_inventario":    return toolVerInventario(args);
+                case "ver_ventas":        return toolVerVentas(args);
+                case "abrir_camara":      return toolAbrirCamara(args);
+                case "buscar_producto":   return toolBuscarProducto(args);
+                case "registrar_producto":return toolRegistrarProducto(args);
+                case "ver_resumen":       return toolVerResumen(args);
+                case "abrir_pantalla":    return toolAbrirPantalla(args);
+                default:
+                    r.put("ok",false);
+                    r.put("mensaje","No conozco la herramienta "+name);
+                    return r;
+            }
+        }catch(Exception e){
+            try{r.put("ok",false);r.put("mensaje","Error: "+e.getMessage());}catch(Exception ignored){}
+            return r;
+        }
+    }
+
+    /** 📋 Muestra el inventario en el panel del asistente. */
+    private org.json.JSONObject toolVerInventario(org.json.JSONObject args) throws Exception{
+        String filtro=args==null?"":args.optString("filtro","").trim();
+        String f=norm(filtro);
+        java.util.ArrayList<Product> visibles=new java.util.ArrayList<>();
+        for(Product p:products){
+            if(f.isEmpty()||norm(p.name).contains(f)||norm(p.category).contains(f))visibles.add(p);
+        }
+        StringBuilder sb=new StringBuilder();
+        sb.append("📋  Inventario");
+        if(!filtro.isEmpty())sb.append(" · \"").append(filtro).append("\"");
+        sb.append("  (").append(visibles.size()).append(" productos)\n\n");
+        int shown=0;
+        for(Product p:visibles){
+            if(shown>=40){sb.append("\n… y ").append(visibles.size()-shown).append(" más.");break;}
+            sb.append("• ").append(p.name).append("  —  S/ ").append(money(p.price))
+              .append("  ·  stock ").append(p.stock).append("\n");
+            shown++;
+        }
+        if(visibles.isEmpty())sb.append("No encontré productos con ese filtro.");
+        setLiveResult(sb.toString().trim());
+        // Abrimos la pantalla real de inventario detrás del diálogo.
+        show("Inventario");
+
+        org.json.JSONObject r=new org.json.JSONObject();
+        r.put("ok",true);
+        r.put("cantidad",visibles.size());
+        r.put("mostrado_en_pantalla",true);
+        StringBuilder corto=new StringBuilder();
+        int c=0;
+        for(Product p:visibles){
+            if(c>=12)break;
+            if(corto.length()>0)corto.append("; ");
+            corto.append(p.name).append(" S/").append(money(p.price)).append(" stock ").append(p.stock);
+            c++;
+        }
+        r.put("productos",corto.toString());
+        return r;
+    }
+
+    /** 🧾 Muestra el historial de ventas en el panel del asistente. */
+    private org.json.JSONObject toolVerVentas(org.json.JSONObject args) throws Exception{
+        String periodo=args==null?"hoy":args.optString("periodo","hoy").trim().toLowerCase(new Locale("es","PE"));
+        boolean semana=periodo.contains("seman");
+        java.util.ArrayList<Sale> lista=new java.util.ArrayList<>();
+        long lim=System.currentTimeMillis()-(semana?7L*86400000L:86400000L);
+        for(Sale s:sales)if(s.when>=lim)lista.add(s);
+
+        StringBuilder sb=new StringBuilder();
+        sb.append(semana?"📊  Ventas de la semana":"🧾  Ventas de hoy")
+          .append("  (").append(lista.size()).append(" registros)\n\n");
+        double total=0;
+        int shown=0;
+        for(Sale s:lista){
+            if(shown>=40){sb.append("\n… y ").append(lista.size()-shown).append(" más.");break;}
+            total+=s.total;
+            sb.append("• ").append(s.name).append(" · ").append(s.time)
+              .append("  —  S/ ").append(money(s.total)).append("\n");
+            shown++;
+        }
+        if(lista.isEmpty())sb.append("Todavía no hay ventas registradas en ese periodo.");
+        else sb.append("\nTotal: S/ ").append(money(total));
+        setLiveResult(sb.toString().trim());
+        show("Ventas");
+
+        org.json.JSONObject r=new org.json.JSONObject();
+        r.put("ok",true);
+        r.put("periodo",semana?"semana":"hoy");
+        r.put("cantidad",lista.size());
+        r.put("total",money(total));
+        r.put("mostrado_en_pantalla",true);
+        return r;
+    }
+
+    /** 📷 Abre la cámara en el modo que pidió el usuario. */
+    private org.json.JSONObject toolAbrirCamara(org.json.JSONObject args) throws Exception{
+        String modo=args==null?"producto":args.optString("modo","producto").trim().toLowerCase(new Locale("es","PE"));
+        String etiqueta;
+        if(modo.contains("cliente")){
+            noteFlow="cliente";photoPurpose="nota";etiqueta="lista del cliente";
+        }else if(modo.contains("prof")||modo.contains("venta")||modo.contains("apunte")){
+            noteFlow="venta";photoPurpose="nota";etiqueta="apuntes de ventas";
+        }else{
+            photoPurpose="producto";etiqueta="catálogo de producto";
+        }
+        setLiveResult("📷  Abriendo la cámara para "+etiqueta+"…\n\n"
+                +"Cuando tomes la foto, el asistente la leerá.");
+        // Cerramos el diálogo de voz para que la cámara quede libre.
+        if(liveDialog!=null){try{liveDialog.dismiss();}catch(Exception ignored){}}
+        launchCamera();
+
+        org.json.JSONObject r=new org.json.JSONObject();
+        r.put("ok",true);
+        r.put("modo",etiqueta);
+        r.put("mensaje","La cámara está abierta en modo "+etiqueta+".");
+        return r;
+    }
+
+    /** 🔍 Busca un producto concreto y responde su precio y stock. */
+    private org.json.JSONObject toolBuscarProducto(org.json.JSONObject args) throws Exception{
+        String nombre=args==null?"":args.optString("nombre","").trim();
+        Match m=bestMatch(nombre);
+        org.json.JSONObject r=new org.json.JSONObject();
+        if(m==null){
+            setLiveResult("🔍  Busqué \""+nombre+"\" y no lo encontré en el inventario.");
+            r.put("ok",false);
+            r.put("mensaje","No tengo \""+nombre+"\" en el inventario.");
+            return r;
+        }
+        String pantalla="🔍  \""+nombre+"\"\n\n• "+m.product.name
+                +"  —  S/ "+money(m.product.price)+"  ·  stock "+m.product.stock
+                +(m.exact?"":"\n\n(El más parecido que tienes.)");
+        setLiveResult(pantalla);
+        r.put("ok",true);
+        r.put("producto",m.product.name);
+        r.put("precio",money(m.product.price));
+        r.put("stock",m.product.stock);
+        r.put("coincidencia_exacta",m.exact);
+        return r;
+    }
+
+    /** ➕ Registra un producto nuevo y lo muestra en pantalla. */
+    private org.json.JSONObject toolRegistrarProducto(org.json.JSONObject args) throws Exception{
+        String nombre=args==null?"":args.optString("nombre","").trim();
+        double precio=args==null?0:args.optDouble("precio",0);
+        int stock=args==null?0:args.optInt("stock",0);
+        String cat=args==null?"":args.optString("categoria","").trim();
+        org.json.JSONObject r=new org.json.JSONObject();
+        if(nombre.isEmpty()){
+            r.put("ok",false);
+            r.put("mensaje","Necesito al menos el nombre del producto.");
+            return r;
+        }
+        if(precio<0)precio=0;
+        if(stock<0)stock=0;
+        if(cat.isEmpty())cat="Herramientas";
+        saveManualProduct(nombre,cat,precio,stock,"Registrado por voz con el asistente.");
+
+        setLiveResult("✅  Producto registrado\n\n• "+nombre
+                +"\n• Precio: S/ "+money(precio)
+                +"\n• Stock: "+stock
+                +"\n• Categoría: "+cat);
+        r.put("ok",true);
+        r.put("mensaje","Registré \""+nombre+"\" con precio "+money(precio)+" soles y stock "+stock+".");
+        r.put("producto",nombre);
+        r.put("precio",money(precio));
+        r.put("stock",stock);
+        r.put("categoria",cat);
+        return r;
+    }
+
+    /** 📊 Muestra el resumen del negocio. */
+    private org.json.JSONObject toolVerResumen(org.json.JSONObject args) throws Exception{
+        double hoy=salesDayTotal(new Date());
+        int nHoy=salesDayCount(new Date());
+        double semana=salesWeekTotal();
+        int stockTotal=0;
+        for(Product p:products)stockTotal+=p.stock;
+        String txt="📊  Resumen de hoy\n\n"
+                +"• Ventas: S/ "+money(hoy)+"\n"
+                +"• Operaciones: "+nHoy+"\n"
+                +"• Esta semana: S/ "+money(semana)+"\n"
+                +"• Productos: "+products.size()+"\n"
+                +"• Stock total: "+stockTotal+" unidades";
+        setLiveResult(txt);
+        show("Inicio");
+        org.json.JSONObject r=new org.json.JSONObject();
+        r.put("ok",true);
+        r.put("ventas_hoy",money(hoy));
+        r.put("operaciones_hoy",nHoy);
+        r.put("ventas_semana",money(semana));
+        r.put("productos",products.size());
+        r.put("stock_total",stockTotal);
+        return r;
+    }
+
+    /** 🧭 Abre una sección concreta de la app. */
+    private org.json.JSONObject toolAbrirPantalla(org.json.JSONObject args) throws Exception{
+        String sec=args==null?"":args.optString("seccion","").trim().toLowerCase(new Locale("es","PE"));
+        String destino;
+        if(sec.contains("invent")||sec.contains("producto"))destino="Inventario";
+        else if(sec.contains("venta")||sec.contains("registro"))destino="Ventas";
+        else if(sec.contains("mas")||sec.contains("más")||sec.contains("ajuste")||sec.contains("debug"))destino="Más";
+        else destino="Inicio";
+        show(destino);
+        setLiveResult("🧭  Abrí la pantalla de "+destino+".");
+        org.json.JSONObject r=new org.json.JSONObject();
+        r.put("ok",true);
+        r.put("pantalla",destino);
+        r.put("mensaje","Abrí la pantalla de "+destino+".");
+        return r;
+    }
+
     private void stopLiveConversation(){
         try{if(liveClient!=null){liveClient.close();liveClient=null;}}catch(Exception ignored){}
-        liveOrb=null;liveStatus=null;liveUserText=null;liveModelText=null;
+        liveOrb=null;liveStatus=null;liveUserText=null;liveModelText=null;liveResultBox=null;
     }
 
     /** Ficha técnica de la configuración que usa el modo Live. */
@@ -874,51 +1129,39 @@ public class MainActivity extends AppCompatActivity {
 
     /** Flujo clásico: dictas la venta y se llena el carrito. */
     private void openSoldByVoice(){
-        LinearLayout panel=new LinearLayout(this);
-        panel.setOrientation(LinearLayout.VERTICAL);
-        panel.setGravity(Gravity.CENTER);
-        panel.setPadding(dp(25),dp(15),dp(25),dp(22));
-        panel.setBackground(Glass.glassCard(this,Color.WHITE,28,0.98f));
-        panel.addView(label("━━━━",13,Color.rgb(213,219,210),true));
-        panel.addView(label("Cuéntame tu venta",24,INK,true),params(-1,-2,0,dp(19),0,dp(5)));
-        TextView hint=label("Habla como siempre. Ej.: “Vendí dos martillos y un taladro”.",15,MUTED,false);
-        hint.setGravity(Gravity.CENTER);
-        panel.addView(hint,params(-1,-2,0,0,0,dp(19)));
-        voiceOrb=new TextView(this);
-        ((TextView)voiceOrb).setText("🎙");
-        ((TextView)voiceOrb).setTextSize(35);
-        ((TextView)voiceOrb).setGravity(Gravity.CENTER);
-        voiceOrb.setBackground(Glass.circle(this,GREEN,100));
-        voiceOrb.setElevation(dp(10));
-        LinearLayout.LayoutParams orbP=new LinearLayout.LayoutParams(dp(124),dp(124));
-        orbP.bottomMargin=dp(20);
-        panel.addView(voiceOrb,orbP);
-        voiceTranscript=label("Toca el botón y comienza",15,GREEN,true);
-        voiceTranscript.setGravity(Gravity.CENTER);
-        panel.addView(voiceTranscript,params(-1,dp(34),0,0,0,dp(12)));
-        voiceButton=label("🎙  Empezar a hablar",17,WHITE,true);
-        voiceButton.setGravity(Gravity.CENTER);
-        voiceButton.setBackground(Glass.gradientButton(this,Color.rgb(32,104,78),GREEN,17));
-        voiceButton.setElevation(dp(6));
-        panel.addView(voiceButton,new LinearLayout.LayoutParams(-1,dp(56)));
-        TextView cancel=label("Ahora no",15,MUTED,true);
-        cancel.setGravity(Gravity.CENTER);
-        panel.addView(cancel,new LinearLayout.LayoutParams(-1,dp(48)));
-        voiceDialog=new android.app.AlertDialog.Builder(this).setView(panel).create();
-        voiceButton.setOnClickListener(v->{Glass.pressBounce(voiceButton);startListening();});
-        cancel.setOnClickListener(v->voiceDialog.dismiss());
-        voiceDialog.setOnDismissListener(d->stopListening());
-        voiceDialog.show();
-        if(voiceDialog.getWindow()!=null){
-            voiceDialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-            voiceDialog.getWindow().setLayout(getResources().getDisplayMetrics().widthPixels,-2);
-        }
-        Glass.animateIn(panel,0);
+        openDictationDialog(
+                "🎙  Cuéntame tu venta",
+                "Habla como siempre. Puedes hacer pausas: el dictado sigue hasta que toques Pausar.",
+                "Ej.: «Vendí dos martillos y un taladro»",
+                texto->{
+                    java.util.ArrayList<String> found=matchProducts(texto);
+                    if(found.isEmpty()){
+                        new android.app.AlertDialog.Builder(this)
+                                .setTitle("🤔  No reconocí productos")
+                                .setMessage("Dijiste:\n«"+texto+"»\n\n"
+                                        +"No encontré esos productos en tu inventario. "
+                                        +"Revisa la lista o vuelve a intentarlo con el nombre exacto.")
+                                .setPositiveButton("Revisar inventario",(d,w)->show("Inventario"))
+                                .setNegativeButton("Cerrar",null)
+                                .show();
+                        return;
+                    }
+                    String resumen=android.text.TextUtils.join(", ",found);
+                    AiLog.add("Dictado","OK","Venta por voz: "+resumen);
+                    new android.app.AlertDialog.Builder(this)
+                            .setTitle("✅  Anoté tu venta")
+                            .setMessage("Productos:\n• "+android.text.TextUtils.join("\n• ",found)
+                                    +"\n\nTotal: "+cartTotal())
+                            .setPositiveButton("Cobrar ahora",(d,w)->{
+                                checkout();show("Ventas");
+                            })
+                            .setNeutralButton("Seguir vendiendo",(d,w)->openSoldByVoice())
+                            .setNegativeButton("Cerrar",null)
+                            .show();
+                });
     }
 
 
-    private void startListening(){if(ContextCompat.checkSelfPermission(this,Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){ActivityCompat.requestPermissions(this,new String[]{Manifest.permission.RECORD_AUDIO},41);voiceTranscript.setText("Permite el micrófono y vuelve a intentarlo");return;}stopListening();recognizer=SpeechRecognizer.createSpeechRecognizer(this);recognizer.setRecognitionListener(new RecognitionListener(){public void onReadyForSpeech(Bundle b){voiceTranscript.setText("Te escucho…");pulse=ObjectAnimator.ofFloat(voiceOrb,"scaleX",1f,1.12f,1f);pulse.setDuration(950);pulse.setRepeatCount(ObjectAnimator.INFINITE);pulse.setInterpolator(new AccelerateDecelerateInterpolator());pulse.start();}public void onBeginningOfSpeech(){}public void onRmsChanged(float r){}public void onBufferReceived(byte[] b){}public void onEndOfSpeech(){voiceButton.setText("Procesando…");}public void onError(int e){stopListening();voiceTranscript.setText("No te escuché bien. Inténtalo otra vez.");voiceButton.setText("🎙  Intentar de nuevo");}public void onResults(Bundle b){ArrayList<String> r=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);if(r!=null&&!r.isEmpty())processVoice(r.get(0));stopListening();}public void onPartialResults(Bundle b){ArrayList<String> r=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);if(r!=null&&!r.isEmpty())voiceTranscript.setText("“"+r.get(0)+"”");}public void onEvent(int t,Bundle b){}});Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);i.putExtra(RecognizerIntent.EXTRA_LANGUAGE,"es-PE");i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE,"es-PE");i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,true);recognizer.startListening(i);voiceButton.setText("Escuchando… toca para terminar");voiceButton.setOnClickListener(v->{stopListening();voiceButton.setText("🎙  Empezar a hablar");});}
-    private void processVoice(String raw){ArrayList<String> found=matchProducts(raw);if(found.isEmpty()){voiceTranscript.setText("No encontré el producto. Prueba con su nombre del inventario.");voiceButton.setText("🎙  Intentar de nuevo");voiceButton.setOnClickListener(v->startListening());return;}voiceTranscript.setText("Anoté: "+android.text.TextUtils.join(", ",found));voiceButton.setText("Cobrar venta · "+cartTotal());voiceButton.setOnClickListener(v->{checkout();if(voiceDialog!=null)voiceDialog.dismiss();show("Ventas");});}
     private ArrayList<String> matchProducts(String raw){String text=raw.toLowerCase(new Locale("es","PE"));double forcedTotal=parseSpokenTotal(text);boolean byKilo=text.matches(".*\\b(kilo|kilos|kilogramo|medio kilo|medios? kilos?)\\b.*");int quantity=parseSpokenQty(text,byKilo?1:10);ArrayList<String> found=new ArrayList<>();for(Product p:products){String key=p.name.toLowerCase(Locale.ROOT);String first=key.split(" ")[0];if(text.contains(key)||text.contains(first)&&first.length()>4){int added=0;for(int i=0;i<quantity&&p.stock>(cart.containsKey(p.id)?cart.get(p.id):0);i++){add(p);added++;}if(added>0){if(forcedTotal>0)cartPrice.put(p.id,forcedTotal/added);found.add(added+" "+p.name.toLowerCase(Locale.ROOT)+(forcedTotal>0?" por S/ "+money(forcedTotal):""));}}}return found;}
     private int parseSpokenQty(String text,int cap){String[] words={"diez","nueve","ocho","siete","seis","cinco","cuatro","tres","dos","una","uno","un"};int[] values={10,9,8,7,6,5,4,3,2,1,1,1};for(int i=0;i<words.length;i++)if(text.matches(".*\\b"+words[i]+"\\b.*"))return values[i];java.util.regex.Matcher m=java.util.regex.Pattern.compile("\\b(\\d+)\\b").matcher(text);if(m.find())try{return Math.max(1,Math.min(cap,Integer.parseInt(m.group(1))));}catch(Exception ignored){}return 1;}
     private double parseSpokenTotal(String text){java.util.regex.Matcher m=java.util.regex.Pattern.compile("(\\d+(?:[.,]\\d+)?)\\s*(sol|soles|s\\/\\s*\\.?|luca|lucas)").matcher(text);double best=0;while(m.find()){try{double v=Double.parseDouble(m.group(1).replace(",","."));if(v>best)best=v;}catch(Exception ignored){}}if(best>0)return best;String[] words={"diez","nueve","ocho","siete","seis","cinco","cuatro","tres","dos","una","uno","un"};int[] values={10,9,8,7,6,5,4,3,2,1,1,1};for(int i=0;i<words.length;i++){if(text.matches(".*\\b"+words[i]+"\\b\\s*(sol|soles|s\\/\\s*\\.?|luca|lucas)\\b.*"))return values[i];}if(text.matches(".*\\bun\\s+sol\\b.*"))return 1;return 0;}
@@ -940,7 +1183,7 @@ public class MainActivity extends AppCompatActivity {
         ActivityCompat.requestPermissions(this,new String[]{Manifest.permission.RECORD_AUDIO},43);
     }
 
-    @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] grantResults){super.onRequestPermissionsResult(requestCode,permissions,grantResults);if(grantResults.length==0||grantResults[0]!=PackageManager.PERMISSION_GRANTED){if(requestCode==42)toast("Sin permiso de cámara no puedo tomar la foto");if(requestCode==43)toast("Sin permiso de micrófono no puedo hablar contigo");return;}if(requestCode==41)startListening();else if(requestCode==42)launchCamera();else if(requestCode==43)openLiveConversation();}
+    @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] grantResults){super.onRequestPermissionsResult(requestCode,permissions,grantResults);if(grantResults.length==0||grantResults[0]!=PackageManager.PERMISSION_GRANTED){if(requestCode==42)toast("Sin permiso de cámara no puedo tomar la foto");if(requestCode==41||requestCode==43)toast("Sin permiso de micrófono no puedo escucharte");return;}if(requestCode==42)launchCamera();else if(requestCode==43)openLiveConversation();else if(requestCode==41)toast("✅ Micrófono listo. Toca otra vez el botón para dictar.");}
     /* ---------- Leer notas escritas a mano con Gemini (clave GRATIS) ---------- */
 
     private void registerNoteReaders(){
@@ -1570,26 +1813,32 @@ public class MainActivity extends AppCompatActivity {
      * Nota: el audio NO se manda a Gemini. Lo transcribe el reconocedor de Android
      * (en el teléfono); SOLO el texto resultante viaja a Gemini para estructurarlo.
      */
-    private void fillCatalogFormByVoice(final EditText name,final EditText price,
-                                        final EditText stock,final EditText cat,final EditText desc){
-        if(!SpeechRecognizer.isRecognitionAvailable(this)){toast("Este teléfono no tiene voz disponible");return;}
-        if(ContextCompat.checkSelfPermission(this,Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){
+    /**
+     * Motor de dictado reutilizable con controles explícitos de ▶ Play y
+     * ➤ Enviar. Usa DictationEngine, que relanza el reconocedor solo: por eso
+     * una pausa de unos segundos NO corta el dictado.
+     *
+     * @param title    Título del diálogo.
+     * @param hint     Texto de ayuda bajo el título.
+     * @param example  Ejemplo de lo que se puede decir.
+     * @param onSend   Se ejecuta al tocar Enviar, con el texto dictado.
+     */
+    private void openDictationDialog(String title,String hint,String example,
+                                     final java.util.function.Consumer<String> onSend){
+        if(!DictationEngine.isAvailable(this)){toast("Este teléfono no tiene reconocimiento de voz");return;}
+        if(!DictationEngine.hasPermission(this)){
             ActivityCompat.requestPermissions(this,new String[]{Manifest.permission.RECORD_AUDIO},41);
-            toast("Permite el micrófono y vuelve a dictar");return;
+            toast("Permite el micrófono y vuelve a intentar");return;
         }
-        stopListening();
-
-        final StringBuilder acumulado=new StringBuilder();
 
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setPadding(dp(22),dp(18),dp(22),dp(18));
         panel.setBackground(Glass.glassCard(this,Color.WHITE,26,1f));
-        panel.addView(label("🎙  Dictar datos",21,INK,true),params(-1,-2,0,0,0,dp(4)));
-        panel.addView(label("Habla con calma. Puedes hacer pausas: seguiré escuchando hasta que toques Pausar.",
-                13,MUTED,false),params(-1,-2,0,0,0,dp(14)));
+        panel.addView(label(title,21,INK,true),params(-1,-2,0,0,0,dp(4)));
+        panel.addView(label(hint,13,MUTED,false),params(-1,-2,0,0,0,dp(12)));
 
-        final TextView estado=label("Listo para empezar",14,GREEN,true);
+        final TextView estado=label("Toca ▶ para empezar",14,GREEN,true);
         estado.setPadding(dp(12),dp(10),dp(12),dp(10));
         estado.setBackground(Glass.glassCard(this,Color.rgb(233,240,223),14,0.95f));
         panel.addView(estado,params(-1,-2,0,0,0,dp(12)));
@@ -1601,120 +1850,131 @@ public class MainActivity extends AppCompatActivity {
         transcripcion.setMinLines(3);
         panel.addView(transcripcion,params(-1,-2,0,0,0,dp(10)));
 
-        panel.addView(label("Ej.: «martillo de uña, precio veintiocho cincuenta, "
-                +"stock diez, categoría herramientas»",12,MUTED,false),params(-1,-2,0,0,0,dp(12)));
+        if(example!=null&&!example.isEmpty()){
+            panel.addView(label(example,12,MUTED,false),params(-1,-2,0,0,0,dp(12)));
+        }
 
-        final TextView toggle=label("▶  Iniciar dictado",16,WHITE,true);
-        toggle.setGravity(Gravity.CENTER);
-        toggle.setBackground(Glass.gradientButton(this,Color.rgb(32,104,78),GREEN,16));
-        toggle.setElevation(dp(5));
-        panel.addView(toggle,new LinearLayout.LayoutParams(-1,dp(54)));
+        // Fila de controles: ▶ Play  ·  🗑  ·  ➤ Enviar
+        LinearLayout row=new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+
+        final TextView play=label("▶  Play",16,WHITE,true);
+        play.setGravity(Gravity.CENTER);
+        play.setBackground(Glass.gradientButton(this,Color.rgb(32,104,78),GREEN,16));
+        play.setElevation(dp(5));
+        row.addView(play,new LinearLayout.LayoutParams(0,dp(54),1.4f));
+
+        final TextView clearBtn=label("🗑",18,INK,true);
+        clearBtn.setGravity(Gravity.CENTER);
+        clearBtn.setBackground(Glass.glassCard(this,Color.rgb(240,244,238),16,1f));
+        LinearLayout.LayoutParams cb=new LinearLayout.LayoutParams(0,dp(54),0.5f);
+        cb.leftMargin=dp(8);
+        row.addView(clearBtn,cb);
+
+        final TextView send=label("➤  Enviar",16,WHITE,true);
+        send.setGravity(Gravity.CENTER);
+        send.setBackground(Glass.gradientButton(this,Color.rgb(38,90,140),Color.rgb(38,90,140),16));
+        send.setElevation(dp(5));
+        send.setAlpha(0.45f);
+        LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(0,dp(54),1.1f);
+        sp.leftMargin=dp(8);
+        row.addView(send,sp);
+        panel.addView(row,params(-1,-2,0,0,0,0));
 
         final android.app.AlertDialog[] holder=new android.app.AlertDialog[1];
+        final DictationEngine[] engine={null};
 
-        final android.app.AlertDialog d=new android.app.AlertDialog.Builder(this)
-                .setView(panel)
-                .setPositiveButton("Aplicar a los campos",null)
-                .setNegativeButton("Cerrar",null)
-                .create();
-
-        // ---- Motor de dictado continuo ----
-        final boolean[] grabando={false};
-        final Runnable[] reiniciar={null};
-
-        reiniciar[0]=()->{
-            if(!grabando[0])return;
-            if(recognizer!=null){try{recognizer.cancel();recognizer.destroy();}catch(Exception ignored){}recognizer=null;}
-            recognizer=SpeechRecognizer.createSpeechRecognizer(this);
-            recognizer.setRecognitionListener(new RecognitionListener(){
-                public void onReadyForSpeech(Bundle b){estado.setText("🔴 Grabando… habla con calma");}
-                public void onBeginningOfSpeech(){}
-                public void onRmsChanged(float r){}
-                public void onBufferReceived(byte[] b){}
-                public void onEndOfSpeech(){estado.setText("⏳ Procesando…");}
-                public void onError(int e){
-                    // 6=SPEECH_TIMEOUT, 7=NO_MATCH: son pausas normales, no errores.
-                    if(!grabando[0])return;
-                    if(e==SpeechRecognizer.ERROR_NO_MATCH||e==SpeechRecognizer.ERROR_SPEECH_TIMEOUT){
-                        estado.setText("⏸ Pausa detectada · sigo escuchando…");
-                    }else{
-                        estado.setText("⚠️ Reintentando… ("+e+")");
-                    }
-                    // Reintenta automáticamente: así una pausa NO termina la grabación.
-                    new android.os.Handler(android.os.Looper.getMainLooper())
-                            .postDelayed(()->{if(grabando[0])reiniciar[0].run();},350);
+        engine[0]=new DictationEngine(this,new DictationEngine.Listener(){
+            @Override public void onPartial(String accumulated){
+                transcripcion.setText(accumulated.isEmpty()?"—":accumulated);
+                send.setAlpha(accumulated.isEmpty()?0.45f:1f);
+            }
+            @Override public void onSentence(String accumulated){
+                transcripcion.setText(accumulated.isEmpty()?"—":accumulated);
+                send.setAlpha(accumulated.isEmpty()?0.45f:1f);
+            }
+            @Override public void onState(int state,String message){
+                estado.setText(message);
+                switch(state){
+                    case DictationEngine.STATE_LISTENING:
+                        play.setText("⏸  Pausar");
+                        break;
+                    case DictationEngine.STATE_PAUSED:
+                        play.setText("▶  Reanudar");
+                        break;
+                    case DictationEngine.STATE_PROCESSING:
+                        play.setText("⏸  Pausar");
+                        break;
+                    case DictationEngine.STATE_ERROR:
+                        play.setText("▶  Reintentar");
+                        break;
+                    default:
+                        play.setText("▶  Play");
+                        break;
                 }
-                public void onResults(Bundle b){
-                    java.util.ArrayList<String> r=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
-                    if(r!=null&&!r.isEmpty()){
-                        String trozo=r.get(0).trim();
-                        if(!trozo.isEmpty()){
-                            if(acumulado.length()>0)acumulado.append(", ");
-                            acumulado.append(trozo);
-                            transcripcion.setText(acumulado.toString());
-                        }
-                    }
-                    // Sigue escuchando: el usuario decide cuándo pausar.
-                    if(grabando[0])reiniciar[0].run();
-                }
-                public void onPartialResults(Bundle b){
-                    java.util.ArrayList<String> r=b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
-                    if(r!=null&&!r.isEmpty()){
-                        String parcial=r.get(0).trim();
-                        String base=acumulado.length()>0?acumulado+" ":"";
-                        transcripcion.setText(base+parcial);
-                    }
-                }
-                public void onEvent(int t,Bundle b){}
-            });
-            Intent i=new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-            i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-            i.putExtra(RecognizerIntent.EXTRA_LANGUAGE,"es-PE");
-            i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE,"es-PE");
-            i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,true);
-            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS,3000L);
-            i.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS,3000L);
-            i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS,3);
-            try{recognizer.startListening(i);}catch(Exception ignored){}
-        };
-
-        toggle.setOnClickListener(v->{
-            Glass.pressBounce(toggle);
-            if(grabando[0]){
-                // ----- PAUSAR -----
-                grabando[0]=false;
-                if(recognizer!=null){try{recognizer.stopListening();}catch(Exception ignored){}}
-                toggle.setText("▶  Reanudar");
-                estado.setText("⏸ En pausa · lo dicho se conserva");
-            }else{
-                // ----- INICIAR / REANUDAR -----
-                grabando[0]=true;
-                toggle.setText("⏸  Pausar");
-                estado.setText("Conectando el micrófono…");
-                reiniciar[0].run();
             }
         });
 
-        d.setOnDismissListener(dd->{grabando[0]=false;stopListening();});
+        play.setOnClickListener(v->{
+            Glass.pressBounce(play);
+            if(engine[0].isListening())engine[0].pause();else engine[0].start();
+        });
+
+        clearBtn.setOnClickListener(v->{
+            Glass.pressBounce(clearBtn);
+            engine[0].clear();
+            transcripcion.setText("—");
+            send.setAlpha(0.45f);
+            estado.setText("Listo para empezar de nuevo");
+        });
+
+        send.setOnClickListener(v->{
+            Glass.pressBounce(send);
+            String texto=engine[0].text();
+            if(texto.isEmpty()){toast("Primero dicta algo con el botón ▶");return;}
+            engine[0].stop();
+            AiLog.add("Dictado","INFO","Texto enviado: \""+texto+"\"");
+            estado.setText("Enviando…");
+            if(holder[0]!=null)holder[0].dismiss();
+            onSend.accept(texto);
+        });
+
+        final android.app.AlertDialog d=new android.app.AlertDialog.Builder(this)
+                .setView(panel)
+                .setNegativeButton("Cerrar",null)
+                .create();
         holder[0]=d;
+        d.setOnDismissListener(dd->engine[0].stop());
         d.show();
         if(d.getWindow()!=null){
             d.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
             d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),
-                    (int)(getResources().getDisplayMetrics().heightPixels*0.82));
+                    (int)(getResources().getDisplayMetrics().heightPixels*0.72));
         }
-        d.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
-            grabando[0]=false;
-            stopListening();
-            String texto=acumulado.toString().trim();
-            if(texto.isEmpty()){toast("No dijiste nada todavía");return;}
-            AiLog.add("Dictado","INFO","Texto acumulado: \""+texto+"\"");
-            estado.setText("La IA está entendiendo tus datos…");
-            parseDictationWithAI(texto,name,price,stock,cat,desc,()->{
-                d.dismiss();
-                toast("✅ Datos aplicados. Revisa cada campo antes de guardar.");
-            });
-        });
+    }
+
+    /** Dictado para rellenar los campos de un producto (CRUD y formulario por IA). */
+    private void fillCatalogFormByVoice(final EditText name,final EditText price,
+                                        final EditText stock,final EditText cat,final EditText desc){
+        openDictationDialog(
+                "🎙  Dictar datos",
+                "Habla con calma. Puedes hacer pausas: el dictado sigue hasta que toques Pausar.",
+                "Ej.: «martillo de uña, precio veintiocho cincuenta, stock diez, categoría herramientas»",
+                texto->{
+                    LinearLayout panel=new LinearLayout(this);
+                    panel.setOrientation(LinearLayout.VERTICAL);
+                    panel.setPadding(dp(22),dp(18),dp(22),dp(18));
+                    panel.setBackground(Glass.glassCard(this,Color.WHITE,26,1f));
+                    TextView msg=label("La IA está entendiendo tus datos…",15,INK,true);
+                    panel.addView(msg);
+                    android.app.AlertDialog busy=new android.app.AlertDialog.Builder(this)
+                            .setView(panel).setCancelable(false).create();
+                    busy.show();
+                    parseDictationWithAI(texto,name,price,stock,cat,desc,()->{
+                        busy.dismiss();
+                        toast("✅ Datos aplicados. Revisa cada campo antes de guardar.");
+                    });
+                });
     }
 
     private void applyCatalogVoice(String raw,EditText name,EditText price,EditText stock,
