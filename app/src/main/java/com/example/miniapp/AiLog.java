@@ -6,6 +6,7 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.text.Html;
 import android.text.method.ScrollingMovementMethod;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.text.SimpleDateFormat;
@@ -16,8 +17,8 @@ import java.util.Locale;
 
 /**
  * Log central de todas las llamadas a la IA (texto, OCR, dictado JSON e imagen).
- * Guarda las últimas entradas en memoria y las muestra en un diálogo de debug.
- * También espeja cada entrada a Logcat con el tag "AiLog".
+ * Guarda las últimas entradas en memoria y las muestra en un diálogo de debug
+ * con estética Azul Corporativo y Dorado y tipografía grande.
  */
 public final class AiLog {
     public static final String TAG = "AiLog";
@@ -41,9 +42,8 @@ public final class AiLog {
     /** Registra una petición saliente (recorta imágenes base64 para no llenar la vista). */
     public static synchronized void request(String op, String url, String body) {
         String b = body == null ? "" : body;
-        // Corta los bloques base64 para que el log sea legible.
         b = b.replaceAll("\"data\"\\s*:\\s*\"[A-Za-z0-9+/=]{80,}\"",
-                "\"data\":\"<base64 \" + ... + \">\"");
+                "\"data\":\"<base64>\"");
         if (b.length() > 700) b = b.substring(0, 700) + "…";
         add(op, "REQ", shortUrl(url) + "\n      " + b);
     }
@@ -89,30 +89,42 @@ public final class AiLog {
         act.startActivity(android.content.Intent.createChooser(i, "Compartir log de IA"));
     }
 
-    /** Diálogo de debug con el log, scroll y botones. */
+    /** Diálogo de debug con el log, scroll, tipografía amplia y estética ejecutiva. */
     public static void show(Activity act) {
+        int p = Glass.dp(act, 22);
+        LinearLayout panel = new LinearLayout(act);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(p, p, p, p);
+        panel.setBackground(Glass.glassCard(act, Color.WHITE, 26, 1f));
+
+        TextView title = new TextView(act);
+        title.setText("🧪  Registro de llamadas a la IA");
+        title.setTextColor(Glass.CORP_BLUE);
+        title.setTextSize(21);
+        title.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        panel.addView(title);
+
         TextView tv = new TextView(act);
-        tv.setText(Html.fromHtml("<b>Registro de llamadas a la IA</b><br><br>"
-                + escape(dump())));
-        tv.setTextColor(Color.rgb(30, 48, 38));
-        tv.setTextSize(12);
+        tv.setText(Html.fromHtml(escape(dump())));
+        tv.setTextColor(Glass.INK);
+        tv.setTextSize(15);
         tv.setTypeface(Typeface.MONOSPACE);
-        tv.setPadding(32, 24, 32, 24);
+        tv.setPadding(0, Glass.dp(act, 14), 0, Glass.dp(act, 10));
         tv.setMovementMethod(new ScrollingMovementMethod());
+        panel.addView(tv);
 
         AlertDialog d = new AlertDialog.Builder(act)
-                .setTitle("🧪 Log de IA")
-                .setView(tv)
+                .setView(panel)
                 .setPositiveButton("Cerrar", null)
                 .setNeutralButton("Compartir", (x, y) -> share(act))
                 .setNegativeButton("Limpiar", (x, y) -> clear())
                 .create();
         d.show();
-        // Alto máximo para que no ocupe toda la pantalla.
+        Glass.dialogEnter(panel);
         if (d.getWindow() != null) {
             d.getWindow().setLayout(
                     (int) (act.getResources().getDisplayMetrics().widthPixels * 0.94),
-                    (int) (act.getResources().getDisplayMetrics().heightPixels * 0.7));
+                    (int) (act.getResources().getDisplayMetrics().heightPixels * 0.76));
         }
     }
 
