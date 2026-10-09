@@ -215,8 +215,8 @@ public final class GeminiClient {
         imageCfg.put("imageSize", "1K");
 
         JSONObject cfg = new JSONObject();
-        // responseModalities DEBE ir dentro de generationConfig (no en la raíz).
-        cfg.put("responseModalities", new JSONArray().put("IMAGE").put("TEXT"));
+        // Solo imagen, sin texto para agilizar y evitar texto innecesario.
+        cfg.put("responseModalities", new JSONArray().put("IMAGE"));
         cfg.put("imageConfig", imageCfg);
         return cfg;
     }
@@ -473,7 +473,15 @@ public final class GeminiClient {
                 JSONObject inline = p.optJSONObject("inlineData");
                 if (inline != null && inline.has("data")) {
                     byte[] bytes = Base64.decode(inline.getString("data"), Base64.DEFAULT);
-                    return android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+                    Bitmap bmp = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
+                    if (bmp != null && (bmp.getWidth() > 512 || bmp.getHeight() > 512)) {
+                        Bitmap scaled = Bitmap.createScaledBitmap(bmp, 512, 512, true);
+                        if (scaled != bmp) {
+                            bmp.recycle();
+                            bmp = scaled;
+                        }
+                    }
+                    return bmp;
                 }
             }
             return null;

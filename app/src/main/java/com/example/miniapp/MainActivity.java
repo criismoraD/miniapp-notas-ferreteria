@@ -2,15 +2,19 @@ package com.example.miniapp;
 
 import android.Manifest;
 import android.animation.ObjectAnimator;
+import android.content.ClipData;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.graphics.Matrix;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
@@ -38,6 +42,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.io.File;
+import java.io.InputStream;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -60,9 +65,10 @@ public class MainActivity extends AppCompatActivity {
     private View voiceOrb;
     private android.app.AlertDialog voiceDialog;
     private ObjectAnimator pulse;
-    private ActivityResultLauncher<Uri> cameraLauncher;
+    private ActivityResultLauncher<Intent> cameraLauncher;
     private ActivityResultLauncher<String> galleryLauncher;
     private android.net.Uri pendingPhotoUri;
+    private String pendingPhotoPath;
     private String noteFlow="venta", photoPurpose="nota";
     private Bitmap pendingCatRef, pendingCatImage;
     private LoadingOverlay noteOverlay, catOverlay;
@@ -90,7 +96,7 @@ public class MainActivity extends AppCompatActivity {
     private int debugTapCount = 0;
     private long firstDebugTap = 0L;
 
-    @Override protected void onCreate(Bundle saved){super.onCreate(saved);debugUnlocked=getPreferences(MODE_PRIVATE).getBoolean(PREF_DEBUG,false);getWindow().setStatusBarColor(PAPER);getWindow().setNavigationBarColor(PAPER);getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);WindowCompat.setDecorFitsSystemWindows(getWindow(),false);registerNoteReaders();seed();buildShell();applySafeInsets();show("Inicio");warnIfKeysMissing();}
+    @Override protected void onCreate(Bundle saved){super.onCreate(saved);debugUnlocked=getPreferences(MODE_PRIVATE).getBoolean(PREF_DEBUG,false);getWindow().setStatusBarColor(PAPER);getWindow().setNavigationBarColor(PAPER);getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);WindowCompat.setDecorFitsSystemWindows(getWindow(),false);restoreCameraState();registerNoteReaders();seed();buildShell();applySafeInsets();show("Inicio");warnIfKeysMissing();}
 
     /** Avisa si no se configuraron las claves de Gemini (local.properties). */
     private void warnIfKeysMissing(){
@@ -1114,7 +1120,248 @@ public class MainActivity extends AppCompatActivity {
     /** Título de sección; {@code host} es el contenedor destino. */
     private void sectionTo(LinearLayout host,String text,String action){LinearLayout row=new LinearLayout(this);row.setGravity(Gravity.CENTER_VERTICAL);row.addView(label(text,20,INK,true),new LinearLayout.LayoutParams(0,-2,1));if(action!=null){TextView btn=label(action,15,GREEN,true);row.addView(btn);btn.setOnClickListener(v->show("Inventario"));}host.addView(row,params(-1,-2,0,dp(20),0,dp(11)));}
     private void add(Product p){if(p.stock<=0){toast("Ya no queda stock");return;}int count=cart.containsKey(p.id)?cart.get(p.id):0;if(count>=p.stock){toast("No queda más stock de este producto");return;}cart.put(p.id,count+1);updateCart();toast(p.name+" agregado");}
-    private void updateCart(){refreshHomeKpis();if(cartPanel==null)return;cartPanel.removeAllViews();int qty=0;double total=0;for(Map.Entry<Integer,Integer> e:cart.entrySet()){qty+=e.getValue();double unit=cartPrice.containsKey(e.getKey())?cartPrice.get(e.getKey()):0;boolean hasUnit=unit>0;for(Product p:products)if(p.id==e.getKey())total+=hasUnit?unit*e.getValue():p.price*e.getValue();}cartPanel.setVisibility(qty==0?View.GONE:View.VISIBLE);if(qty==0)return;LinearLayout text=new LinearLayout(this);text.setOrientation(LinearLayout.VERTICAL);TextView q=label(qty+" producto"+(qty==1?"":"s"),16,WHITE,true);TextView amount=label("S/ "+money(total),14,Color.rgb(215,227,218),false);text.addView(q);text.addView(amount);cartPanel.addView(text,new LinearLayout.LayoutParams(0,-2,1));Button charge=new Button(this);charge.setText("Cobrar  →");charge.setTextColor(INK);charge.setTextSize(15);charge.setTypeface(null,Typeface.BOLD);charge.setAllCaps(false);charge.setBackground(round(LIME,dp(13)));cartPanel.addView(charge,new LinearLayout.LayoutParams(-2,dp(46)));charge.setOnClickListener(v->checkout());}
+    private void openCartDialog(){
+        if(cart.isEmpty()){toast("El carrito está vacío");return;}
+        final android.app.AlertDialog[] dialogHolder=new android.app.AlertDialog[1];
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(20),dp(16),dp(20),dp(18));
+        panel.setBackground(round(PAPER,dp(22)));
+
+        LinearLayout headerRow=new LinearLayout(this);
+        headerRow.setGravity(Gravity.CENTER_VERTICAL);
+        TextView titleTv=label("🛒 Lista de venta actual",20,INK,true);
+        headerRow.addView(titleTv,new LinearLayout.LayoutParams(0,-2,1));
+
+        TextView emptyBtn=label("🗑 Vaciar lista",13,Color.rgb(190,50,50),true);
+        emptyBtn.setPadding(dp(10),dp(6),dp(10),dp(6));
+        emptyBtn.setBackground(round(Color.rgb(254,235,235),dp(10)));
+        headerRow.addView(emptyBtn);
+        panel.addView(headerRow,params(-1,-2,0,0,0,dp(4)));
+
+        TextView subtitleTv=label("Revisa lo que agregaste, ajusta cantidades o quita productos.",13,MUTED,false);
+        panel.addView(subtitleTv,params(-1,-2,0,0,0,dp(12)));
+
+        ScrollView sv=new ScrollView(this);
+        final LinearLayout itemsList=new LinearLayout(this);
+        itemsList.setOrientation(LinearLayout.VERTICAL);
+        sv.addView(itemsList,new FrameLayout.LayoutParams(-1,-2));
+        panel.addView(sv,params(-1,dp(260),0,0,0,dp(10)));
+
+        LinearLayout totalRow=new LinearLayout(this);
+        totalRow.setGravity(Gravity.CENTER_VERTICAL);
+        totalRow.setPadding(dp(14),dp(12),dp(14),dp(12));
+        totalRow.setBackground(round(Color.rgb(238,244,236),dp(14)));
+        TextView totalLabel=label("Total a cobrar:",15,INK,true);
+        final TextView totalVal=label(cartTotal(),19,GREEN,true);
+        totalVal.setGravity(Gravity.END);
+        totalRow.addView(totalLabel,new LinearLayout.LayoutParams(0,-2,1));
+        totalRow.addView(totalVal);
+        panel.addView(totalRow,params(-1,-2,0,0,0,dp(14)));
+
+        LinearLayout actionsRow=new LinearLayout(this);
+        actionsRow.setOrientation(LinearLayout.HORIZONTAL);
+
+        Button closeBtn=new Button(this);
+        closeBtn.setText("Seguir agregando");
+        closeBtn.setTextColor(INK);
+        closeBtn.setTextSize(14);
+        closeBtn.setAllCaps(false);
+        closeBtn.setBackground(round(Color.rgb(230,233,230),dp(12)));
+
+        final Button payBtn=new Button(this);
+        payBtn.setText("Cobrar "+cartTotal()+" →");
+        payBtn.setTextColor(INK);
+        payBtn.setTextSize(14);
+        payBtn.setTypeface(null,Typeface.BOLD);
+        payBtn.setAllCaps(false);
+        payBtn.setBackground(round(LIME,dp(12)));
+
+        actionsRow.addView(closeBtn,new LinearLayout.LayoutParams(0,dp(48),1));
+        LinearLayout.LayoutParams payLp=new LinearLayout.LayoutParams(0,dp(48),1);
+        payLp.leftMargin=dp(8);
+        actionsRow.addView(payBtn,payLp);
+        panel.addView(actionsRow,params(-1,-2,0,0,0,0));
+
+        final Runnable refreshContent=new Runnable(){
+            @Override public void run(){
+                if(cart.isEmpty()){
+                    if(dialogHolder[0]!=null)dialogHolder[0].dismiss();
+                    updateCart();
+                    return;
+                }
+                itemsList.removeAllViews();
+                for(Map.Entry<Integer,Integer> entry:new HashMap<>(cart).entrySet()){
+                    final int prodId=entry.getKey();
+                    final int currentQty=entry.getValue();
+                    Product prod=null;
+                    for(Product p:products){if(p.id==prodId){prod=p;break;}}
+                    if(prod==null)continue;
+                    final Product p=prod;
+
+                    double unitPrice=cartPrice.containsKey(prodId)?cartPrice.get(prodId):p.price;
+                    double subtotal=unitPrice*currentQty;
+
+                    LinearLayout card=new LinearLayout(MainActivity.this);
+                    card.setOrientation(LinearLayout.VERTICAL);
+                    card.setPadding(dp(12),dp(10),dp(12),dp(10));
+                    card.setBackground(round(WHITE,dp(14)));
+                    card.setElevation(dp(1));
+
+                    LinearLayout topRow=new LinearLayout(MainActivity.this);
+                    topRow.setGravity(Gravity.CENTER_VERTICAL);
+
+                    LinearLayout infoCol=new LinearLayout(MainActivity.this);
+                    infoCol.setOrientation(LinearLayout.VERTICAL);
+                    infoCol.addView(label(p.name,15,INK,true));
+                    TextView priceTv=label("S/ "+money(unitPrice)+" c/u · Subtotal: S/ "+money(subtotal),12,MUTED,false);
+                    infoCol.addView(priceTv,params(-1,-2,0,dp(2),0,0));
+                    topRow.addView(infoCol,new LinearLayout.LayoutParams(0,-2,1));
+
+                    TextView delBtn=label("🗑",16,Color.rgb(180,60,60),true);
+                    delBtn.setGravity(Gravity.CENTER);
+                    delBtn.setPadding(dp(8),dp(6),dp(8),dp(6));
+                    delBtn.setBackground(round(Color.rgb(254,238,238),dp(8)));
+                    delBtn.setOnClickListener(v->{
+                        cart.remove(prodId);
+                        cartPrice.remove(prodId);
+                        updateCart();
+                        toast(p.name+" eliminado");
+                        this.run();
+                    });
+                    topRow.addView(delBtn);
+                    card.addView(topRow);
+
+                    LinearLayout bottomRow=new LinearLayout(MainActivity.this);
+                    bottomRow.setGravity(Gravity.CENTER_VERTICAL);
+                    bottomRow.setPadding(0,dp(8),0,0);
+
+                    TextView stockHint=label("Stock disponible: "+p.stock,11,p.stock<=3?Color.rgb(199,111,64):MUTED,false);
+                    bottomRow.addView(stockHint,new LinearLayout.LayoutParams(0,-2,1));
+
+                    LinearLayout stepper=new LinearLayout(MainActivity.this);
+                    stepper.setGravity(Gravity.CENTER_VERTICAL);
+
+                    TextView minusBtn=label("−",18,INK,true);
+                    minusBtn.setGravity(Gravity.CENTER);
+                    minusBtn.setBackground(round(Color.rgb(238,241,237),dp(8)));
+                    stepper.addView(minusBtn,new LinearLayout.LayoutParams(dp(32),dp(32)));
+                    minusBtn.setOnClickListener(v->{
+                        if(currentQty>1){
+                            cart.put(prodId,currentQty-1);
+                        }else{
+                            cart.remove(prodId);
+                            cartPrice.remove(prodId);
+                            toast(p.name+" eliminado");
+                        }
+                        updateCart();
+                        this.run();
+                    });
+
+                    TextView qtyTv=label(""+currentQty,15,INK,true);
+                    qtyTv.setGravity(Gravity.CENTER);
+                    stepper.addView(qtyTv,new LinearLayout.LayoutParams(dp(36),-2));
+
+                    TextView plusBtn=label("+",18,INK,true);
+                    plusBtn.setGravity(Gravity.CENTER);
+                    plusBtn.setBackground(round(Color.rgb(238,241,237),dp(8)));
+                    stepper.addView(plusBtn,new LinearLayout.LayoutParams(dp(32),dp(32)));
+                    plusBtn.setOnClickListener(v->{
+                        if(currentQty<p.stock){
+                            cart.put(prodId,currentQty+1);
+                            updateCart();
+                            this.run();
+                        }else{
+                            toast("Máximo stock alcanzado ("+p.stock+")");
+                        }
+                    });
+
+                    bottomRow.addView(stepper);
+                    card.addView(bottomRow);
+
+                    itemsList.addView(card,params(-1,-2,0,0,0,dp(8)));
+                }
+                totalVal.setText(cartTotal());
+                payBtn.setText("Cobrar "+cartTotal()+" →");
+            }
+        };
+
+        emptyBtn.setOnClickListener(v->{
+            new android.app.AlertDialog.Builder(this)
+                    .setTitle("¿Vaciar lista de venta?")
+                    .setMessage("Se quitarán todos los productos que agregaste a la venta actual.")
+                    .setPositiveButton("Sí, vaciar",(d,w)->{
+                        cart.clear();
+                        cartPrice.clear();
+                        updateCart();
+                        if(dialogHolder[0]!=null)dialogHolder[0].dismiss();
+                        toast("Lista vaciada");
+                    })
+                    .setNegativeButton("Cancelar",null)
+                    .show();
+        });
+
+        closeBtn.setOnClickListener(v->{
+            if(dialogHolder[0]!=null)dialogHolder[0].dismiss();
+        });
+
+        payBtn.setOnClickListener(v->{
+            if(dialogHolder[0]!=null)dialogHolder[0].dismiss();
+            checkout();
+        });
+
+        refreshContent.run();
+
+        android.app.AlertDialog d=new android.app.AlertDialog.Builder(this)
+                .setView(panel)
+                .create();
+        dialogHolder[0]=d;
+        d.show();
+    }
+
+    private void updateCart(){
+        refreshHomeKpis();
+        if(cartPanel==null)return;
+        cartPanel.removeAllViews();
+        int qty=0;double total=0;
+        for(Map.Entry<Integer,Integer> e:cart.entrySet()){
+            qty+=e.getValue();
+            double unit=cartPrice.containsKey(e.getKey())?cartPrice.get(e.getKey()):0;
+            boolean hasUnit=unit>0;
+            for(Product p:products)if(p.id==e.getKey())total+=hasUnit?unit*e.getValue():p.price*e.getValue();
+        }
+        cartPanel.setVisibility(qty==0?View.GONE:View.VISIBLE);
+        if(qty==0)return;
+
+        LinearLayout info=new LinearLayout(this);
+        info.setOrientation(LinearLayout.VERTICAL);
+        info.setGravity(Gravity.CENTER_VERTICAL);
+        TextView q=label("🛒 "+qty+" producto"+(qty==1?"":"s")+" · S/ "+money(total),15,WHITE,true);
+        TextView hint=label("Toca para ver lista, quitar o vaciar",11,Color.rgb(215,227,218),false);
+        info.addView(q);
+        info.addView(hint);
+        cartPanel.addView(info,new LinearLayout.LayoutParams(0,-2,1));
+
+        TextView viewListBtn=label("Ver lista 📋",13,Color.rgb(22,48,34),true);
+        viewListBtn.setGravity(Gravity.CENTER);
+        viewListBtn.setPadding(dp(10),dp(8),dp(10),dp(8));
+        viewListBtn.setBackground(round(Color.rgb(238,244,236),dp(10)));
+        cartPanel.addView(viewListBtn,params(-2,-2,0,0,dp(8),0));
+
+        Button charge=new Button(this);
+        charge.setText("Cobrar →");
+        charge.setTextColor(INK);
+        charge.setTextSize(14);
+        charge.setTypeface(null,Typeface.BOLD);
+        charge.setAllCaps(false);
+        charge.setBackground(round(LIME,dp(13)));
+        cartPanel.addView(charge,new LinearLayout.LayoutParams(-2,dp(44)));
+
+        info.setOnClickListener(v->openCartDialog());
+        viewListBtn.setOnClickListener(v->openCartDialog());
+        charge.setOnClickListener(v->checkout());
+        cartPanel.setOnClickListener(v->openCartDialog());
+    }
     private void checkout(){if(cart.isEmpty())return;int qty=0;double total=0;ArrayList<String> names=new ArrayList<>();for(Map.Entry<Integer,Integer> e:cart.entrySet()){for(Product p:products)if(p.id==e.getKey()){p.stock-=e.getValue();qty+=e.getValue();double unit=cartPrice.containsKey(e.getKey())?cartPrice.get(e.getKey()):p.price;total+=unit*e.getValue();names.add(e.getValue()+" "+p.name.toLowerCase(Locale.ROOT)+(cartPrice.containsKey(e.getKey())?" por S/ "+money(unit*e.getValue()):""));}}String time=new SimpleDateFormat("h:mm a",new Locale("es","PE")).format(new Date());sales.add(0,new Sale(android.text.TextUtils.join(", ",names),qty,total,time));cart.clear();cartPrice.clear();saveData();updateCart();show(current);toast("¡Venta anotada! S/ "+money(total));}
     private void saveData(){try{org.json.JSONArray stock=new org.json.JSONArray(),sold=new org.json.JSONArray(),prods=new org.json.JSONArray();for(Product p:products){org.json.JSONObject o=new org.json.JSONObject();o.put("id",p.id);o.put("stock",p.stock);stock.put(o);org.json.JSONObject q=new org.json.JSONObject();q.put("id",p.id);q.put("name",p.name);q.put("cat",p.category);q.put("price",p.price);q.put("stock",p.stock);q.put("desc",p.desc==null?"":p.desc);if(p.photoPath!=null)q.put("photo",p.photoPath);if(p.catalogPath!=null)q.put("catimg",p.catalogPath);prods.put(q);}for(Sale s:sales){org.json.JSONObject o=new org.json.JSONObject();o.put("name",s.name);o.put("qty",s.qty);o.put("total",s.total);o.put("time",s.time);o.put("when",s.when);sold.put(o);}getSharedPreferences("ferreteria",MODE_PRIVATE).edit().putString("stock",stock.toString()).putString("sales",sold.toString()).putString("products",prods.toString()).apply();}catch(Exception ignored){}}
     /* ---------- "Registrar hablando": dos caminos ---------- */
@@ -1255,12 +1502,110 @@ public class MainActivity extends AppCompatActivity {
     @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] grantResults){super.onRequestPermissionsResult(requestCode,permissions,grantResults);if(grantResults.length==0||grantResults[0]!=PackageManager.PERMISSION_GRANTED){if(requestCode==42)toast("Sin permiso de cámara no puedo tomar la foto");if(requestCode==41||requestCode==43)toast("Sin permiso de micrófono no puedo escucharte");return;}if(requestCode==42)launchCamera();else if(requestCode==43)openLiveConversation();else if(requestCode==41)toast("✅ Micrófono listo. Toca otra vez el botón para dictar.");}
     /* ---------- Leer notas escritas a mano con Gemini (clave GRATIS) ---------- */
 
+    private void saveCameraState(){
+        try{
+            getSharedPreferences("camera_state",MODE_PRIVATE).edit()
+                    .putString("photo_path",pendingPhotoPath)
+                    .putString("photo_uri",pendingPhotoUri!=null?pendingPhotoUri.toString():"")
+                    .putString("photo_purpose",photoPurpose)
+                    .putString("note_flow",noteFlow)
+                    .apply();
+        }catch(Exception ignored){}
+    }
+
+    private void restoreCameraState(){
+        try{
+            android.content.SharedPreferences sp=getSharedPreferences("camera_state",MODE_PRIVATE);
+            if(pendingPhotoPath==null||pendingPhotoPath.isEmpty()){
+                pendingPhotoPath=sp.getString("photo_path",null);
+            }
+            if(pendingPhotoUri==null){
+                String u=sp.getString("photo_uri",null);
+                if(u!=null&&!u.isEmpty())pendingPhotoUri=Uri.parse(u);
+            }
+            String p=sp.getString("photo_purpose",null);
+            if(p!=null&&!p.isEmpty())photoPurpose=p;
+            String f=sp.getString("note_flow",null);
+            if(f!=null&&!f.isEmpty())noteFlow=f;
+        }catch(Exception ignored){}
+    }
+
+    private Bitmap loadSafeBitmap(Uri uri){
+        try{
+            BitmapFactory.Options boundsOpts=new BitmapFactory.Options();
+            boundsOpts.inJustDecodeBounds=true;
+            InputStream is1=getContentResolver().openInputStream(uri);
+            if(is1==null)return null;
+            BitmapFactory.decodeStream(is1,null,boundsOpts);
+            is1.close();
+            if(boundsOpts.outWidth<=0||boundsOpts.outHeight<=0)return null;
+
+            int maxDim=Math.max(boundsOpts.outWidth,boundsOpts.outHeight);
+            int sampleSize=1;
+            while(maxDim/sampleSize>2048){sampleSize*=2;}
+
+            BitmapFactory.Options opts=new BitmapFactory.Options();
+            opts.inSampleSize=sampleSize;
+            opts.inPreferredConfig=Bitmap.Config.ARGB_8888;
+            InputStream is2=getContentResolver().openInputStream(uri);
+            if(is2==null)return null;
+            Bitmap bmp=BitmapFactory.decodeStream(is2,null,opts);
+            is2.close();
+            if(bmp==null)return null;
+
+            try{
+                InputStream is3=getContentResolver().openInputStream(uri);
+                if(is3!=null){
+                    android.media.ExifInterface exif=new android.media.ExifInterface(is3);
+                    int orientation=exif.getAttributeInt(
+                            android.media.ExifInterface.TAG_ORIENTATION,
+                            android.media.ExifInterface.ORIENTATION_NORMAL);
+                    is3.close();
+                    int rotation=0;
+                    if(orientation==android.media.ExifInterface.ORIENTATION_ROTATE_90)rotation=90;
+                    else if(orientation==android.media.ExifInterface.ORIENTATION_ROTATE_180)rotation=180;
+                    else if(orientation==android.media.ExifInterface.ORIENTATION_ROTATE_270)rotation=270;
+
+                    if(rotation!=0){
+                        Matrix matrix=new Matrix();
+                        matrix.postRotate(rotation);
+                        Bitmap rotated=Bitmap.createBitmap(bmp,0,0,bmp.getWidth(),bmp.getHeight(),matrix,true);
+                        if(rotated!=bmp){
+                            bmp.recycle();
+                            bmp=rotated;
+                        }
+                    }
+                }
+            }catch(Throwable ignored){}
+            return bmp;
+        }catch(Throwable t){
+            android.util.Log.e("MainActivity","Error decoding image safely",t);
+            return null;
+        }
+    }
+
     private void registerNoteReaders(){
-        cameraLauncher=registerForActivityResult(new ActivityResultContracts.TakePicture(),ok->{
-            if(ok!=null&&ok&&pendingPhotoUri!=null)handleNoteUri(pendingPhotoUri);
+        cameraLauncher=registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),result->{
+            restoreCameraState();
+            File f=pendingPhotoPath!=null?new File(pendingPhotoPath):null;
+            boolean hasData=f!=null&&f.exists()&&f.length()>0;
+            if(result.getResultCode()==RESULT_OK||hasData){
+                if(pendingPhotoUri!=null){
+                    handleNoteUri(pendingPhotoUri);
+                }else if(f!=null&&hasData){
+                    handleNoteUri(Uri.fromFile(f));
+                }else{
+                    toast("No se pudo obtener la foto de la cámara");
+                }
+            }else{
+                toast("No se tomó ninguna foto");
+            }
         });
         galleryLauncher=registerForActivityResult(new ActivityResultContracts.GetContent(),uri->{
-            if(uri!=null)handleNoteUri(uri);
+            if(uri!=null){
+                restoreCameraState();
+                handleNoteUri(uri);
+            }
         });
     }
 
@@ -1281,20 +1626,31 @@ public class MainActivity extends AppCompatActivity {
             File dir=new File(getCacheDir(),"notas");
             if(!dir.exists())dir.mkdirs();
             File photo=new File(dir,"nota_"+System.currentTimeMillis()+".jpg");
+            if(!photo.exists())photo.createNewFile();
+            pendingPhotoPath=photo.getAbsolutePath();
             pendingPhotoUri=FileProvider.getUriForFile(this,getPackageName()+".fileprovider",photo);
-            cameraLauncher.launch(pendingPhotoUri);
+            saveCameraState();
+
+            Intent intent=new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            intent.putExtra(MediaStore.EXTRA_OUTPUT,pendingPhotoUri);
+            intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION|Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            intent.setClipData(ClipData.newRawUri("",pendingPhotoUri));
+            List<ResolveInfo> resInfoList=getPackageManager().queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY);
+            for(ResolveInfo resolveInfo:resInfoList){
+                grantUriPermission(resolveInfo.activityInfo.packageName,pendingPhotoUri,
+                        Intent.FLAG_GRANT_WRITE_URI_PERMISSION|Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            }
+            cameraLauncher.launch(intent);
         }catch(Exception e){
             toast("No pude abrir la cámara: "+e.getMessage());
         }
     }
 
     private void handleNoteUri(android.net.Uri uri){
-        Bitmap bmp;
-        try{
-            bmp=android.provider.MediaStore.Images.Media.getBitmap(getContentResolver(),uri);
-        }catch(Exception e){toast("No pude abrir la imagen");return;}
-        if(bmp==null){toast("Imagen vacía");return;}
-        if(photoPurpose.equals("producto")){handleCatalogPhoto(bmp);return;}
+        restoreCameraState();
+        Bitmap bmp=loadSafeBitmap(uri);
+        if(bmp==null){toast("No pude abrir la imagen");return;}
+        if("producto".equals(photoPurpose)){handleCatalogPhoto(bmp);return;}
         readHandwrittenNote(bmp);
     }
     private void readHandwrittenNote(Bitmap bmp){
@@ -1475,13 +1831,48 @@ public class MainActivity extends AppCompatActivity {
 
     /* ---------- Reportes de lectura: proforma y lista del cliente ---------- */
 
+    public static class ScannedItem {
+        public final Product product;
+        public final int qty;
+        public final String requestedName;
+        public final boolean exact;
+        public ScannedItem(Product product, int qty, String requestedName, boolean exact) {
+            this.product = product;
+            this.qty = qty;
+            this.requestedName = requestedName;
+            this.exact = exact;
+        }
+    }
+
+    private void addScannedItemsToCart(java.util.List<ScannedItem> items, String tipo){
+        int countAdded=0;
+        for(ScannedItem item:items){
+            if(item.product==null)continue;
+            Product p=item.product;
+            if(p.stock<=0)continue;
+            int currentInCart=cart.containsKey(p.id)?cart.get(p.id):0;
+            int canAdd=Math.min(item.qty,p.stock-currentInCart);
+            if(canAdd>0){
+                cart.put(p.id,currentInCart+canAdd);
+                countAdded+=canAdd;
+            }
+        }
+        updateCart();
+        if(countAdded>0){
+            toast("Añadidas "+countAdded+" unidades ("+tipo+") a la lista");
+            openCartDialog();
+        }else{
+            toast("No hay stock suficiente para añadir esos productos");
+        }
+    }
+
     /**
      * Cruza cada producto pedido contra el inventario real y devuelve:
      * exactos, similares (con el nombre del producto que sí tienes) y faltantes.
      */
     private void reportProforma(java.util.ArrayList<String> pedidos,String visible){
-        java.util.ArrayList<String> exact=new java.util.ArrayList<>();
-        java.util.ArrayList<String> similar=new java.util.ArrayList<>();
+        java.util.ArrayList<ScannedItem> exact=new java.util.ArrayList<>();
+        java.util.ArrayList<ScannedItem> similar=new java.util.ArrayList<>();
         java.util.ArrayList<String> falta=new java.util.ArrayList<>();
         for(String ped:pedidos){
             String[] parts=ped.split("\\|",2);
@@ -1491,19 +1882,24 @@ public class MainActivity extends AppCompatActivity {
             Match m=bestMatch(nombre);
             if(m==null){falta.add("• "+qty+" "+nombre+"  →  no lo tenemos");continue;}
             if(m.exact){
-                exact.add("• "+qty+" "+m.product.name+"  →  hay "+m.product.stock
-                        +(m.product.stock<qty?"  ⚠️ falta "+(qty-m.product.stock):""));
+                exact.add(new ScannedItem(m.product,qty,nombre,true));
             }else{
-                similar.add("• Pediste: "+qty+" "+nombre+"\n   ¿Era: "+m.product.name+"? (hay "
-                        +m.product.stock+")");
+                similar.add(new ScannedItem(m.product,qty,nombre,false));
             }
         }
         StringBuilder sb=new StringBuilder();
         sb.append("✅ Lo tenemos tal cual (").append(exact.size()).append(")\n");
-        for(String s:exact)sb.append(s).append("\n");
+        for(ScannedItem it:exact){
+            sb.append("• ").append(it.qty).append(" ").append(it.product.name).append("  →  hay ").append(it.product.stock);
+            if(it.product.stock<it.qty) sb.append("  ⚠️ falta ").append(it.qty-it.product.stock);
+            sb.append("\n");
+        }
         if(!similar.isEmpty()){
             sb.append("\n🔁 Parecidos en tu inventario (").append(similar.size()).append(")\n");
-            for(String s:similar)sb.append(s).append("\n");
+            for(ScannedItem it:similar){
+                sb.append("• Pediste: ").append(it.qty).append(" ").append(it.requestedName)
+                  .append("\n   ¿Era: ").append(it.product.name).append("? (hay ").append(it.product.stock).append(")\n");
+            }
         }
         if(!falta.isEmpty()){
             sb.append("\n❌ No lo tenemos (").append(falta.size()).append(")\n");
@@ -1519,13 +1915,13 @@ public class MainActivity extends AppCompatActivity {
         }
         AiLog.add("OCR","RESUMEN","exactos="+exact.size()+" similares="+similar.size()+" faltan="+falta.size());
         String titulo=similar.isEmpty()?"🧾  Nota leída":"🧾  Nota leída · revisa los parecidos";
-        showNoteResultDialog(titulo,sb.toString().trim(),exact);
+        showNoteResultDialog(titulo,sb.toString().trim(),exact,similar);
     }
 
     /** Igual que reportProforma pero para la lista de un cliente. */
     private void reportClientList(java.util.ArrayList<String> pedidos,String visible){
-        java.util.ArrayList<String> ok=new java.util.ArrayList<>();
-        java.util.ArrayList<String> similar=new java.util.ArrayList<>();
+        java.util.ArrayList<ScannedItem> ok=new java.util.ArrayList<>();
+        java.util.ArrayList<ScannedItem> similar=new java.util.ArrayList<>();
         java.util.ArrayList<String> miss=new java.util.ArrayList<>();
         for(String ped:pedidos){
             String[] parts=ped.split("\\|",2);
@@ -1535,20 +1931,24 @@ public class MainActivity extends AppCompatActivity {
             Match m=bestMatch(nombre);
             if(m==null){miss.add("• "+qty+" "+nombre+"  →  no lo tenemos");continue;}
             if(m.exact&&m.product.stock>0){
-                ok.add("• "+qty+" "+m.product.name+"  →  hay "+m.product.stock);
+                ok.add(new ScannedItem(m.product,qty,nombre,true));
             }else if(m.exact){
                 miss.add("• "+qty+" "+m.product.name+"  →  sin stock");
             }else{
-                similar.add("• Pidió: "+qty+" "+nombre+"\n   ¿Ofrecer: "+m.product.name+"? (hay "
-                        +m.product.stock+")");
+                similar.add(new ScannedItem(m.product,qty,nombre,false));
             }
         }
         StringBuilder sb=new StringBuilder();
         sb.append("✅ Podemos darle (").append(ok.size()).append(")\n");
-        for(String s:ok)sb.append(s).append("\n");
+        for(ScannedItem it:ok){
+            sb.append("• ").append(it.qty).append(" ").append(it.product.name).append("  →  hay ").append(it.product.stock).append("\n");
+        }
         if(!similar.isEmpty()){
             sb.append("\n🔁 Podemos ofrecerle algo parecido (").append(similar.size()).append(")\n");
-            for(String s:similar)sb.append(s).append("\n");
+            for(ScannedItem it:similar){
+                sb.append("• Pidió: ").append(it.qty).append(" ").append(it.requestedName)
+                  .append("\n   ¿Ofrecer: ").append(it.product.name).append("? (hay ").append(it.product.stock).append(")\n");
+            }
         }
         if(!miss.isEmpty()){
             sb.append("\n❌ No tenemos (").append(miss.size()).append(")\n");
@@ -1560,33 +1960,120 @@ public class MainActivity extends AppCompatActivity {
             sb.append("\n\n📄 Leí: ").append(v);
         }
         AiLog.add("OCR","RESUMEN-CLIENTE","ok="+ok.size()+" similares="+similar.size()+" faltan="+miss.size());
-        showNoteResultDialog("🛒  Lista del cliente",sb.toString().trim(),ok);
+        showNoteResultDialog("🛒  Lista del cliente",sb.toString().trim(),ok,similar);
     }
 
-    /** Diálogo común de resultados: permite pasar lo disponible al carrito. */
-    private void showNoteResultDialog(String titulo,String cuerpo,java.util.ArrayList<String> okLines){
+    /** Diálogo común de resultados: permite pasar lo disponible o lo sugerido al carrito. */
+    private void showNoteResultDialog(String titulo,String cuerpo,
+                                      java.util.ArrayList<ScannedItem> exactItems,
+                                      java.util.ArrayList<ScannedItem> similarItems){
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setPadding(dp(22),dp(16),dp(22),dp(18));
         panel.setBackground(round(PAPER,dp(22)));
         panel.addView(label(titulo,20,INK,true),params(-1,-2,0,0,0,dp(4)));
-        panel.addView(label("Comparado con tu inventario ahora mismo.",13,MUTED,false),params(-1,-2,0,0,0,dp(12)));
+        panel.addView(label("Comparado con tu inventario actual.",13,MUTED,false),params(-1,-2,0,0,0,dp(12)));
+
         final android.widget.ScrollView sv=new android.widget.ScrollView(this);
         TextView r=label(cuerpo,15,INK,false);
         sv.addView(r,new android.widget.FrameLayout.LayoutParams(-1,-2));
-        panel.addView(sv,params(-1,dp(300),0,0,0,0));
-        android.app.AlertDialog.Builder b=new android.app.AlertDialog.Builder(this).setView(panel)
-                .setNegativeButton("Cerrar",null);
-        if(!okLines.isEmpty()){
-            b.setPositiveButton("Pasar lo disponible",(d,w)->{
-                for(String s:okLines){
-                    String limpio=s.replace("• ","").split("→")[0].trim();
-                    matchProducts(limpio);
-                }
-                toast("Pasé lo disponible al carrito. Revisa y cobra.");
-                updateCart();
+        panel.addView(sv,params(-1,dp(260),0,0,0,dp(12)));
+
+        final android.app.AlertDialog[] dlg=new android.app.AlertDialog[1];
+        LinearLayout btnBar=new LinearLayout(this);
+        btnBar.setOrientation(LinearLayout.VERTICAL);
+
+        if(!exactItems.isEmpty()&&!similarItems.isEmpty()){
+            Button allBtn=new Button(this);
+            allBtn.setText("🛒 Añadir TODO (exactas + sugeridas)");
+            allBtn.setTextColor(INK);
+            allBtn.setTextSize(14);
+            allBtn.setTypeface(null,Typeface.BOLD);
+            allBtn.setAllCaps(false);
+            allBtn.setBackground(round(LIME,dp(12)));
+            btnBar.addView(allBtn,params(-1,dp(44),0,0,0,dp(6)));
+            allBtn.setOnClickListener(v->{
+                if(dlg[0]!=null)dlg[0].dismiss();
+                java.util.ArrayList<ScannedItem> all=new java.util.ArrayList<>(exactItems);
+                all.addAll(similarItems);
+                addScannedItemsToCart(all,"todas");
+            });
+
+            LinearLayout row2=new LinearLayout(this);
+            row2.setOrientation(LinearLayout.HORIZONTAL);
+
+            Button exactBtn=new Button(this);
+            exactBtn.setText("Solo exactas ("+exactItems.size()+")");
+            exactBtn.setTextColor(INK);
+            exactBtn.setTextSize(13);
+            exactBtn.setAllCaps(false);
+            exactBtn.setBackground(round(Color.rgb(226,238,220),dp(12)));
+            row2.addView(exactBtn,new LinearLayout.LayoutParams(0,dp(42),1));
+            exactBtn.setOnClickListener(v->{
+                if(dlg[0]!=null)dlg[0].dismiss();
+                addScannedItemsToCart(exactItems,"exactas");
+            });
+
+            Button simBtn=new Button(this);
+            simBtn.setText("Sugeridas ("+similarItems.size()+")");
+            simBtn.setTextColor(INK);
+            simBtn.setTextSize(13);
+            simBtn.setAllCaps(false);
+            simBtn.setBackground(round(Color.rgb(238,241,237),dp(12)));
+            LinearLayout.LayoutParams simLp=new LinearLayout.LayoutParams(0,dp(42),1);
+            simLp.leftMargin=dp(6);
+            row2.addView(simBtn,simLp);
+            simBtn.setOnClickListener(v->{
+                if(dlg[0]!=null)dlg[0].dismiss();
+                addScannedItemsToCart(similarItems,"sugeridas");
+            });
+
+            btnBar.addView(row2,params(-1,-2,0,0,0,dp(6)));
+        }else if(!exactItems.isEmpty()){
+            Button exactBtn=new Button(this);
+            exactBtn.setText("🛒 Añadir al carrito ("+exactItems.size()+")");
+            exactBtn.setTextColor(INK);
+            exactBtn.setTextSize(14);
+            exactBtn.setTypeface(null,Typeface.BOLD);
+            exactBtn.setAllCaps(false);
+            exactBtn.setBackground(round(LIME,dp(12)));
+            btnBar.addView(exactBtn,params(-1,dp(44),0,0,0,dp(6)));
+            exactBtn.setOnClickListener(v->{
+                if(dlg[0]!=null)dlg[0].dismiss();
+                addScannedItemsToCart(exactItems,"exactas");
+            });
+        }else if(!similarItems.isEmpty()){
+            Button simBtn=new Button(this);
+            simBtn.setText("🔁 Añadir sugeridas al carrito ("+similarItems.size()+")");
+            simBtn.setTextColor(INK);
+            simBtn.setTextSize(14);
+            simBtn.setTypeface(null,Typeface.BOLD);
+            simBtn.setAllCaps(false);
+            simBtn.setBackground(round(LIME,dp(12)));
+            btnBar.addView(simBtn,params(-1,dp(44),0,0,0,dp(6)));
+            simBtn.setOnClickListener(v->{
+                if(dlg[0]!=null)dlg[0].dismiss();
+                addScannedItemsToCart(similarItems,"sugeridas");
             });
         }
+
+        Button closeBtn=new Button(this);
+        closeBtn.setText("Cerrar");
+        closeBtn.setTextColor(MUTED);
+        closeBtn.setTextSize(13);
+        closeBtn.setAllCaps(false);
+        closeBtn.setBackground(round(Color.rgb(240,242,239),dp(10)));
+        btnBar.addView(closeBtn,params(-1,dp(38),0,0,0,0));
+        closeBtn.setOnClickListener(v->{
+            if(dlg[0]!=null)dlg[0].dismiss();
+        });
+
+        panel.addView(btnBar,params(-1,-2,0,0,0,0));
+
+        android.app.AlertDialog b=new android.app.AlertDialog.Builder(this)
+                .setView(panel)
+                .create();
+        dlg[0]=b;
         b.show();
     }
 
@@ -1801,8 +2288,8 @@ public class MainActivity extends AppCompatActivity {
     /* ---------- Menú: proforma de ventas o lista de cliente ---------- */
     private void openNoteMenu(){final String[] opts={"🧾  Mis apuntes de ventas (proforma)","🛒  Lista de un cliente"};new android.app.AlertDialog.Builder(this).setTitle("¿Qué foto vamos a leer?").setItems(opts,(d,w)->{if(w==0)openSalesNoteReader();else openClientListReader();}).show();}
 
-    private void openSalesNoteReader(){final String[] opts={"📷  Tomar foto","🖼  Elegir de la galería"};new android.app.AlertDialog.Builder(this).setTitle("Leer proforma de ventas").setItems(opts,(d,w)->{noteFlow="venta";if(w==0)launchCamera();else galleryLauncher.launch("image/*");}).show();}
-    private void openClientListReader(){final String[] opts={"📷  Tomar foto","🖼  Elegir de la galería"};new android.app.AlertDialog.Builder(this).setTitle("Leer lista del cliente").setItems(opts,(d,w)->{noteFlow="cliente";if(w==0)launchCamera();else galleryLauncher.launch("image/*");}).show();}
+    private void openSalesNoteReader(){final String[] opts={"📷  Tomar foto","🖼  Elegir de la galería"};new android.app.AlertDialog.Builder(this).setTitle("Leer proforma de ventas").setItems(opts,(d,w)->{noteFlow="venta";photoPurpose="nota";saveCameraState();if(w==0)launchCamera();else galleryLauncher.launch("image/*");}).show();}
+    private void openClientListReader(){final String[] opts={"📷  Tomar foto","🖼  Elegir de la galería"};new android.app.AlertDialog.Builder(this).setTitle("Leer lista del cliente").setItems(opts,(d,w)->{noteFlow="cliente";photoPurpose="nota";saveCameraState();if(w==0)launchCamera();else galleryLauncher.launch("image/*");}).show();}
     /* ---------- HUD de grabación: señal visual de que estás hablando ---------- */
 
     private void showRecHud(String msg){
@@ -2267,6 +2754,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void openAddProduct(){
         photoPurpose="producto";
+        saveCameraState();
         final String[] opts={"📷  Tomar foto del producto","🖼  Elegir de la galería"};
         new android.app.AlertDialog.Builder(this)
                 .setTitle("Nuevo producto: foto primero")
@@ -2275,6 +2763,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void handleCatalogPhoto(Bitmap bmp){
         photoPurpose="nota";
+        saveCameraState();
         pendingCatRef=bmp;
         pendingCatImage=null;
         pendingCatInfo=null;
