@@ -14,33 +14,82 @@ import android.view.animation.DecelerateInterpolator;
 
 /**
  * Compatibilidad visual para las pantallas creadas programáticamente.
- * Paleta CAT: amarillo maquinaria, negro de chasis y blanco de taller,
- * con placas remachadas en las tarjetas.
+ * Paleta Material 3 "Terracota & Crema": terracota, cacao y crema con
+ * radios amplios y elevación suave (sin remaches ni bordes).
  */
 public final class Glass {
 
     private Glass() {}
 
-    /* Roles de marca CAT. Los nombres antiguos se conservan para no tocar la lógica. */
-    public static final int CAT_YELLOW  = Color.rgb(255, 205, 17);     // #FFCD11
-    public static final int CAT_BLACK   = Color.rgb(17, 17, 17);       // #111111
+    public static final int SKIN_TERRACOTA = 0;
+    public static final int SKIN_CLASICO = 1;
+    public static int skin = SKIN_TERRACOTA;
 
-    public static final int CORP_BLUE   = CAT_BLACK;                   // placas y texto de alto contraste
-    public static final int ROYAL_BLUE  = Color.rgb(42, 42, 42);
-    public static final int NAVY_DEEP   = CAT_BLACK;
-    public static final int BLUE_SOFT   = Color.rgb(255, 243, 176);    // contenedor amarillo pálido
+    /* Roles de color mutables por skin (los nombres antiguos se conservan
+       para no tocar la lógica). Se fijan con applySkin(). */
+    public static int CAT_YELLOW, CAT_BLACK, CORP_BLUE, ROYAL_BLUE, NAVY_DEEP, BLUE_SOFT;
+    public static int GOLD, GOLD_BRIGHT, GOLD_DEEP, GOLD_SOFT, GREEN, INK, MUTED, PAPER, LINE, LIME;
+    public static int ON_ACCENT, PLATE_ACCENT, ON_SECONDARY, SURFACE_WHITE, SURFACE_CONTAINER;
+    public static int OUTLINE_VARIANT, PRIMARY_DEEP, PRIMARY_CONTAINER, LABEL_ON_DARK,
+            MUTED_ON_DARK, SCRIM;
 
-    public static final int GOLD        = CAT_YELLOW;
-    public static final int GOLD_BRIGHT = CAT_YELLOW;
-    public static final int GOLD_DEEP   = CAT_BLACK;                   // texto sobre amarillo
-    public static final int GOLD_SOFT   = CAT_YELLOW;
+    static { applySkin(SKIN_TERRACOTA); }
 
-    public static final int GREEN       = CORP_BLUE;
-    public static final int INK         = CAT_BLACK;
-    public static final int MUTED       = Color.rgb(74, 74, 74);
-    public static final int PAPER       = Color.rgb(239, 236, 227);    // taller crema
-    public static final int LINE        = Color.rgb(42, 42, 42);
-    public static final int LIME        = GOLD_BRIGHT;
+    /** Aplica la paleta de un skin a todos los roles. Llamar antes de inflar
+        la UI (App.onCreate); después, recreate() la actividad. */
+    public static void applySkin(int which) {
+        skin = which;
+        if (which == SKIN_CLASICO) {
+            // Paleta CAT original: amarillo maquinaria + negro chasis.
+            CAT_YELLOW = Color.rgb(255, 205, 17);
+            CAT_BLACK  = Color.rgb(17, 17, 17);
+            ROYAL_BLUE = Color.rgb(28, 28, 28);
+            BLUE_SOFT  = Color.rgb(255, 243, 176);
+            MUTED      = Color.rgb(74, 74, 74);
+            PAPER      = Color.rgb(239, 236, 227);
+            LINE       = Color.rgb(42, 42, 42);
+            ON_ACCENT  = Color.rgb(17, 17, 17);
+            PLATE_ACCENT = Color.rgb(255, 205, 17);
+            ON_SECONDARY = Color.rgb(255, 205, 17);
+            SURFACE_WHITE = Color.rgb(255, 254, 250);
+            SURFACE_CONTAINER = Color.rgb(228, 224, 212);
+            OUTLINE_VARIANT = Color.rgb(196, 192, 180);
+            PRIMARY_DEEP = Color.rgb(17, 17, 17);
+            PRIMARY_CONTAINER = Color.rgb(255, 229, 102);
+            LABEL_ON_DARK = Color.rgb(184, 184, 184);
+            MUTED_ON_DARK = Color.rgb(208, 208, 208);
+            SCRIM = Color.rgb(17, 17, 17);
+        } else {
+            // Terracota & Crema (por defecto).
+            CAT_YELLOW = Color.rgb(192, 91, 54);
+            CAT_BLACK  = Color.rgb(70, 51, 43);
+            ROYAL_BLUE = Color.rgb(92, 70, 60);
+            BLUE_SOFT  = Color.rgb(246, 220, 207);
+            MUTED      = Color.rgb(107, 93, 84);
+            PAPER      = Color.rgb(247, 243, 238);
+            LINE       = Color.rgb(160, 141, 128);
+            ON_ACCENT  = Color.rgb(255, 246, 240);
+            PLATE_ACCENT = Color.rgb(240, 169, 135);
+            ON_SECONDARY = Color.rgb(246, 237, 231);
+            SURFACE_WHITE = Color.rgb(255, 255, 255);
+            SURFACE_CONTAINER = Color.rgb(238, 231, 224);
+            OUTLINE_VARIANT = Color.rgb(226, 216, 207);
+            PRIMARY_DEEP = Color.rgb(164, 74, 42);
+            PRIMARY_CONTAINER = Color.rgb(246, 220, 207);
+            LABEL_ON_DARK = Color.rgb(203, 182, 171);
+            MUTED_ON_DARK = Color.rgb(232, 221, 214);
+            SCRIM = Color.rgb(58, 44, 38);
+        }
+        CORP_BLUE = CAT_BLACK;
+        NAVY_DEEP = CAT_BLACK;
+        GOLD = CAT_YELLOW;
+        GOLD_BRIGHT = CAT_YELLOW;
+        GOLD_DEEP = CAT_BLACK;
+        GOLD_SOFT = CAT_YELLOW;
+        GREEN = CORP_BLUE;
+        INK = CAT_BLACK;
+        LIME = GOLD_BRIGHT;
+    }
 
     /** Fondo liso de superficie, sin degradados que compitan con el contenido. */
     public static Drawable screenBackground(Context c) {
@@ -54,7 +103,7 @@ public final class Glass {
         return new RivetPlateDrawable(c, base, plateStroke(base), radiusDp);
     }
 
-    /** Placa amarillo CAT con tornillos y borde negro. */
+    /** Placa terracota sin borde (M3). */
     public static Drawable glassGold(Context c, int radiusDp) {
         return new RivetPlateDrawable(c, GOLD_SOFT, INK, radiusDp);
     }
@@ -64,7 +113,7 @@ public final class Glass {
         return new RivetPlateDrawable(c, BLUE_SOFT, INK, radiusDp);
     }
 
-    /** Placa negra CAT con borde amarillo y remaches. */
+    /** Placa cacao con acento terracota claro. */
     public static Drawable glassDark(Context c, int radiusDp) {
         return new RivetPlateDrawable(c, CORP_BLUE, GOLD_BRIGHT, radiusDp);
     }
@@ -74,19 +123,18 @@ public final class Glass {
         return solid(c, c1, radiusDp, plateStroke(c1));
     }
 
-    /** Botón amarillo CAT; se usa con texto negro. */
+    /** Botón terracota; se usa con texto crema. */
     public static Drawable goldButton(Context c, int radiusDp) {
         return solid(c, GOLD_BRIGHT, radiusDp, INK);
     }
 
-    /** Botón negro CAT con borde amarillo. */
+    /** Botón cacao con acento claro. */
     public static Drawable corpBlueButton(Context c, int radiusDp) {
         return solid(c, CORP_BLUE, radiusDp, GOLD_BRIGHT);
     }
 
     private static int plateStroke(int fill) {
-        float lum = (0.299f * Color.red(fill) + 0.587f * Color.green(fill) + 0.114f * Color.blue(fill)) / 255f;
-        return lum < 0.4f ? GOLD_BRIGHT : INK;
+        return 0; // M3: sin borde; la separación la da la elevación/tono.
     }
 
     /** Insignia simple de marca. */
@@ -124,9 +172,8 @@ public final class Glass {
     private static GradientDrawable solid(Context c, int fill, int radiusDp, int strokeColor) {
         GradientDrawable shape = new GradientDrawable();
         shape.setColor(fill);
-        shape.setCornerRadius(dp(c, Math.min(Math.max(radiusDp, 8), 16)));
-        if (strokeColor != 0) shape.setStroke(Math.max(2, dp(c, 2)), strokeColor);
-        return shape;
+        shape.setCornerRadius(dp(c, Math.min(Math.max(radiusDp, 12), 28)));
+        return shape; // M3: botones llenos sin contorno.
     }
 
     /* ----------------------------- Animaciones ----------------------------- */

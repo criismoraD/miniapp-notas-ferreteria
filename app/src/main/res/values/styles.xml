@@ -5,7 +5,7 @@
         el color y el tamano del indicador se personalizan mediante el estilo.
     -->
     <style name="CatBottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/md_primary</item>
+        <item name="android:color">@color/md_primary_container</item>
         <item name="android:width">56dp</item>
         <item name="android:height">28dp</item>
     </style>

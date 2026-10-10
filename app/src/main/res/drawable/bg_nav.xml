@@ -4,8 +4,8 @@
         <color android:color="@color/md_surface_white" />
     </item>
     <item
-        android:height="3dp"
+        android:height="1dp"
         android:gravity="top">
-        <color android:color="@color/md_primary" />
+        <color android:color="@color/md_outline_variant" />
     </item>
 </layer-list>
