@@ -1,15 +1,26 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Tema Ejecutivo Premium: Azul Corporativo y Dorado -->
+<resources>
     <style name="Base.Theme.MiniApp" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/corp_blue</item>
-        <item name="colorPrimaryVariant">@color/corp_navy_deep</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/corp_gold</item>
-        <item name="colorSecondaryVariant">@color/corp_gold_deep</item>
-        <item name="colorOnSecondary">@color/corp_navy_deep</item>
-        <item name="android:statusBarColor">@color/corp_paper</item>
-        <item name="android:navigationBarColor">@color/corp_paper</item>
+        <item name="colorPrimary">@color/md_primary</item>
+        <item name="colorOnPrimary">@color/md_on_primary</item>
+        <item name="colorPrimaryContainer">@color/md_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/md_on_primary_container</item>
+        <item name="colorSecondary">@color/md_secondary</item>
+        <item name="colorOnSecondary">@color/md_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/md_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/md_on_secondary_container</item>
+        <item name="colorSurface">@color/md_surface</item>
+        <item name="colorOnSurface">@color/md_on_surface</item>
+        <item name="colorSurfaceVariant">@color/md_surface_container</item>
+        <item name="colorOnSurfaceVariant">@color/md_on_surface_variant</item>
+        <item name="colorOutline">@color/md_outline</item>
+        <item name="colorError">@color/md_error</item>
+        <item name="android:colorAccent">@color/md_primary</item>
+        <item name="android:windowBackground">@color/md_surface</item>
+        <item name="android:statusBarColor">@color/md_surface</item>
+        <item name="android:navigationBarColor">@color/md_surface</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
     </style>
 
     <style name="Theme.MiniApp" parent="Base.Theme.MiniApp" />

@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">Manos a la Obra</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_inventory">Inventario</string>
+    <string name="nav_sales">Ventas</string>
+    <string name="nav_debug">IA</string>
+    <string name="content_description_logo">Manos a la Obra, inicio</string>
+    <string name="content_description_profile">Elegir voz del asistente</string>
 </resources>
