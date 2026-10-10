@@ -1,10 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Botón de debug: Dorado metálico circular -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="oval">
-    <gradient
-        android:angle="315"
-        android:startColor="#F3C64D"
-        android:endColor="#B68B1E" />
-    <stroke android:width="1.5dp" android:color="#0F2C59" />
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/md_secondary_container" />
 </shape>

@@ -3,288 +3,220 @@ package com.example.miniapp;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.view.View;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
-import android.view.animation.OvershootInterpolator;
 
 /**
- * Sistema de diseño "Executive Premium Glass": paleta Azul Corporativo y Dorado,
- * tarjetas translúcidas con bordes metálicos/especulares y micro-animaciones fluidas.
+ * Compatibilidad visual para las pantallas creadas programáticamente.
+ * Los nombres antiguos se conservan para no tocar la lógica: ahora dibujan
+ * superficies sólidas, contornos sutiles y estados de interacción de Material 3.
  */
 public final class Glass {
 
     private Glass() {}
 
-    /* ------------ Paleta Ejecutiva: Azul Corporativo y Dorado ------------ */
-    public static final int CORP_BLUE   = Color.rgb(15, 44, 89);     // #0F2C59 Azul corporativo principal
-    public static final int ROYAL_BLUE  = Color.rgb(27, 73, 138);    // #1B498A Azul real luminoso
-    public static final int NAVY_DEEP   = Color.rgb(10, 25, 47);     // #0A192F Azul marino profundo (texto)
-    public static final int BLUE_SOFT   = Color.rgb(235, 242, 250);  // #EBF2FA Superficie azul hielo
+    /* Roles de marca equivalentes a la paleta tonal de Material 3. */
+    public static final int CORP_BLUE   = Color.rgb(0, 87, 255);       // electric-blue primary
+    public static final int ROYAL_BLUE  = Color.rgb(24, 94, 255);
+    public static final int NAVY_DEEP   = Color.rgb(8, 42, 80);        // high-contrast text
+    public static final int BLUE_SOFT   = Color.rgb(207, 219, 255);    // restrained blue container
 
-    public static final int GOLD        = Color.rgb(212, 175, 55);   // #D4AF37 Dorado metálico clásico
-    public static final int GOLD_BRIGHT = Color.rgb(243, 198, 77);   // #F3C64D Dorado brillante (acentos/CTAs)
-    public static final int GOLD_DEEP   = Color.rgb(182, 139, 30);   // #B68B1E Dorado bruñido (alto contraste)
-    public static final int GOLD_SOFT   = Color.rgb(253, 246, 226);  // #FDF6E2 Superficie champagne dorado
+    public static final int GOLD        = Color.rgb(255, 77, 0);        // safety orange
+    public static final int GOLD_BRIGHT = Color.rgb(255, 234, 0);      // signal yellow
+    public static final int GOLD_DEEP   = Color.rgb(122, 41, 0);       // readable orange-brown text
+    public static final int GOLD_SOFT   = Color.rgb(255, 214, 0);      // vivid yellow container
 
-    /* Alias semánticos para mantener compatibilidad total en toda la app */
     public static final int GREEN       = CORP_BLUE;
-    public static final int INK         = NAVY_DEEP;
-    public static final int MUTED       = Color.rgb(71, 85, 105);    // #475569 Pizarra de alto contraste
-    public static final int PAPER       = Color.rgb(242, 246, 252);  // #F2F6FC Fondo perlado ejecutivo
-    public static final int LINE        = Color.rgb(203, 213, 225);  // #CBD5E1 Borde nítido
+    public static final int INK         = Color.rgb(17, 21, 28);       // near-black onSurface
+    public static final int MUTED       = Color.rgb(66, 75, 87);       // onSurfaceVariant
+    public static final int PAPER       = Color.rgb(244, 240, 231);    // warm workbench surface
+    public static final int LINE        = Color.rgb(200, 192, 177);    // neutral outline
     public static final int LIME        = GOLD_BRIGHT;
 
-    /**
-     * Fondo de pantalla con degradado perlado-azul muy sutil (aspecto premium).
-     */
+    /** Fondo liso de superficie, sin degradados que compitan con el contenido. */
     public static Drawable screenBackground(Context c) {
-        GradientDrawable g = new GradientDrawable(
-                GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{
-                        Color.rgb(236, 242, 250),
-                        Color.rgb(246, 249, 253),
-                        Color.rgb(230, 238, 248)
-                });
-        g.setCornerRadius(0f);
-        return g;
+        return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{PAPER, PAPER});
     }
 
-    /**
-     * Tarjeta glass: fondo translúcido con degradado, borde definido y esquinas suaves.
-     */
+    /** Tarjeta de superficie con borde fino; se mantienen intactas las llamadas antiguas. */
     public static Drawable glassCard(Context c, int tint, int radiusDp, float alpha) {
         int base = tint == 0 ? Color.WHITE : tint;
-        int top = withAlpha(lighten(base, 0.05f), alpha);
-        int bottom = withAlpha(base, alpha);
-
-        GradientDrawable grad = new GradientDrawable(
-                GradientDrawable.Orientation.TOP_BOTTOM, new int[]{ top, bottom });
-        grad.setCornerRadius(dp(c, radiusDp));
-
-        // Borde inteligente: dorado suave si el tinte es cálido, azul/plata si es frío o blanco
-        boolean warm = Color.red(base) > Color.blue(base) + 12;
-        int strokeColor = warm ? Color.rgb(229, 193, 88) : Color.rgb(203, 213, 225);
-        grad.setStroke(Math.max(1, dp(c, 1.4f)), strokeColor);
-        return grad;
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(base);
+        shape.setCornerRadius(dp(c, Math.min(Math.max(radiusDp, 12), 20)));
+        int edge = Color.red(base) > Color.blue(base) + 12 ? GOLD : LINE;
+        shape.setStroke(Math.max(1, dp(c, 1)), withAlpha(edge, 0.72f));
+        return shape;
     }
 
-    /** Tarjeta glass Champagne Dorado (para destacados y voz). */
+    /** Contenedor secundario cálido para estados y acciones complementarias. */
     public static Drawable glassGold(Context c, int radiusDp) {
-        GradientDrawable grad = new GradientDrawable(
-                GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{ Color.rgb(255, 253, 245), Color.rgb(251, 240, 206) });
-        grad.setCornerRadius(dp(c, radiusDp));
-        grad.setStroke(Math.max(1, dp(c, 1.5f)), Color.rgb(229, 193, 88));
-        return grad;
+        return solid(c, GOLD_SOFT, radiusDp, 0);
     }
 
-    /** Tarjeta glass Azul Corporativo suave. */
+    /** Contenedor primario tonal para iconos y filtros no seleccionados. */
     public static Drawable glassBlue(Context c, int radiusDp) {
-        GradientDrawable grad = new GradientDrawable(
-                GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{ Color.rgb(242, 247, 253), Color.rgb(223, 236, 250) });
-        grad.setCornerRadius(dp(c, radiusDp));
-        grad.setStroke(Math.max(1, dp(c, 1.5f)), Color.rgb(155, 187, 240));
-        return grad;
+        return solid(c, BLUE_SOFT, radiusDp, 0);
     }
 
-    /** Tarjeta glass oscura (Azul Corporativo profundo + borde Dorado metálico). */
+    /** Contenedor primario con contraste alto para totales y acciones principales. */
     public static Drawable glassDark(Context c, int radiusDp) {
-        GradientDrawable grad = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                new int[]{ ROYAL_BLUE, CORP_BLUE, Color.rgb(9, 27, 58) });
-        grad.setCornerRadius(dp(c, radiusDp));
-        grad.setStroke(Math.max(1, dp(c, 1.5f)), GOLD);
-        return grad;
+        return solid(c, CORP_BLUE, radiusDp, 0);
     }
 
-    /** Botón con degradado premium. */
+    /** Botón de color plano, coherente con las superficies Material. */
     public static Drawable gradientButton(Context c, int c1, int c2, int radiusDp) {
-        GradientDrawable grad = new GradientDrawable(
-                GradientDrawable.Orientation.LEFT_RIGHT, new int[]{ c1, c2 });
-        grad.setCornerRadius(dp(c, radiusDp));
-        return grad;
+        return solid(c, c1, radiusDp, 0);
     }
 
-    /** Botón Dorado ejecutivo con borde sutil. */
+    /** Botón tonal secundario; se usa con texto oscuro. */
     public static Drawable goldButton(Context c, int radiusDp) {
-        GradientDrawable grad = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                new int[]{ Color.rgb(247, 210, 94), GOLD });
-        grad.setCornerRadius(dp(c, radiusDp));
-        grad.setStroke(Math.max(1, dp(c, 1.2f)), GOLD_DEEP);
-        return grad;
+        return solid(c, GOLD_BRIGHT, radiusDp, GOLD);
     }
 
-    /** Botón Azul Corporativo con borde Dorado sutil. */
+    /** Botón primario. */
     public static Drawable corpBlueButton(Context c, int radiusDp) {
-        GradientDrawable grad = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                new int[]{ ROYAL_BLUE, CORP_BLUE });
-        grad.setCornerRadius(dp(c, radiusDp));
-        grad.setStroke(Math.max(1, dp(c, 1.2f)), GOLD);
-        return grad;
+        return solid(c, CORP_BLUE, radiusDp, 0);
     }
 
-    /** Insignia cuadrada redondeada con borde (como el logo del encabezado). */
+    /** Insignia simple de marca. */
     public static GradientDrawable roundedBadge(Context c, int fill, int strokeColor, int radiusDp) {
-        GradientDrawable g = new GradientDrawable(
-                GradientDrawable.Orientation.TL_BR,
-                new int[]{ lighten(fill, 0.06f), fill });
-        g.setShape(GradientDrawable.RECTANGLE);
-        g.setCornerRadius(dp(c, radiusDp));
-        if (strokeColor != 0) {
-            g.setStroke(Math.max(1, dp(c, 1.5f)), strokeColor);
-        }
-        return g;
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(fill);
+        shape.setCornerRadius(dp(c, radiusDp));
+        if (strokeColor != 0) shape.setStroke(Math.max(1, dp(c, 1)), strokeColor);
+        return shape;
     }
 
-    /** Círculo glass con tinte. */
+    /** Círculo de superficie. */
     public static GradientDrawable circle(Context c, int color, int radiusDp) {
-        GradientDrawable g = new GradientDrawable();
-        g.setShape(GradientDrawable.OVAL);
-        g.setColor(color);
-        g.setCornerRadius(dp(c, radiusDp));
-        return g;
+        GradientDrawable shape = new GradientDrawable();
+        shape.setShape(GradientDrawable.OVAL);
+        shape.setColor(color);
+        return shape;
     }
 
-    /** Círculo con borde metálico. */
+    /** Círculo con contorno de bajo énfasis. */
     public static GradientDrawable circleWithBorder(Context c, int fill, int strokeColor, int radiusDp) {
-        GradientDrawable g = new GradientDrawable();
-        g.setShape(GradientDrawable.OVAL);
-        g.setColor(fill);
-        g.setCornerRadius(dp(c, radiusDp));
-        g.setStroke(Math.max(1, dp(c, 1.5f)), strokeColor);
-        return g;
+        GradientDrawable shape = circle(c, fill, radiusDp);
+        shape.setStroke(Math.max(1, dp(c, 1)), strokeColor);
+        return shape;
+    }
+
+    /** Capa de ripple recortada al radio de una superficie pulsable. */
+    public static Drawable rippleForeground(Context c, int radiusDp) {
+        GradientDrawable mask = new GradientDrawable();
+        mask.setColor(Color.WHITE);
+        mask.setCornerRadius(dp(c, radiusDp));
+        return new RippleDrawable(ColorStateList.valueOf(withAlpha(CORP_BLUE, 0.14f)), null, mask);
+    }
+
+    private static GradientDrawable solid(Context c, int fill, int radiusDp, int strokeColor) {
+        GradientDrawable shape = new GradientDrawable();
+        shape.setColor(fill);
+        shape.setCornerRadius(dp(c, Math.min(Math.max(radiusDp, 8), 24)));
+        if (strokeColor != 0) shape.setStroke(Math.max(1, dp(c, 1)), strokeColor);
+        return shape;
     }
 
     /* ----------------------------- Animaciones ----------------------------- */
 
-    /** Entrada suave: fade + deslizamiento hacia arriba + leve escala. */
+    /** Aparición breve y discreta; evita movimientos o rebotes excesivos. */
     public static void animateIn(View v, int delayMs) {
         if (v == null) return;
         v.setAlpha(0f);
-        v.setTranslationY(dp(v.getContext(), 18));
-        v.setScaleX(0.97f);
-        v.setScaleY(0.97f);
+        v.setTranslationY(dp(v.getContext(), 8));
         v.animate()
                 .alpha(1f)
                 .translationY(0f)
-                .scaleX(1f)
-                .scaleY(1f)
-                .setStartDelay(delayMs)
-                .setDuration(420)
-                .setInterpolator(new DecelerateInterpolator(1.6f))
+                .setStartDelay(Math.max(0, Math.min(delayMs, 180)))
+                .setDuration(200)
+                .setInterpolator(new DecelerateInterpolator())
                 .start();
     }
 
-    /** Entrada en cascada para listas: retraso incremental por índice. */
+    /** Desfase corto para listas; no prolonga la entrada cuando hay muchos elementos. */
     public static void animateInStaggered(View v, int index) {
-        animateIn(v, Math.min(Math.max(index, 0), 12) * 55);
+        animateIn(v, Math.min(Math.max(index, 0), 6) * 30);
     }
 
-    /** Entrada elegante para diálogos y modales (efecto spring suave). */
+    /** Entrada modal sin efecto elástico. */
     public static void dialogEnter(View v) {
         if (v == null) return;
         v.setAlpha(0f);
-        v.setScaleX(0.92f);
-        v.setScaleY(0.92f);
-        v.setTranslationY(dp(v.getContext(), 14));
+        v.setTranslationY(dp(v.getContext(), 8));
         v.animate()
                 .alpha(1f)
-                .scaleX(1f)
-                .scaleY(1f)
                 .translationY(0f)
-                .setDuration(340)
-                .setInterpolator(new OvershootInterpolator(0.85f))
+                .setDuration(180)
+                .setInterpolator(new DecelerateInterpolator())
                 .start();
     }
 
-    /** Pulso infinito (para orbes / indicadores de escucha). */
+    /** Pulso muy sutil mientras el micrófono está escuchando. */
     public static ObjectAnimator pulse(View v, long periodMs) {
         if (v == null) return null;
-        ObjectAnimator a = ObjectAnimator.ofFloat(v, "scaleX", 1f, 1.12f, 1f);
-        a.setDuration(periodMs);
-        a.setRepeatCount(ValueAnimator.INFINITE);
-        a.setInterpolator(new AccelerateDecelerateInterpolator());
-        a.start();
-        ObjectAnimator b = ObjectAnimator.ofFloat(v, "scaleY", 1f, 1.12f, 1f);
-        b.setDuration(periodMs);
-        b.setRepeatCount(ValueAnimator.INFINITE);
-        b.setInterpolator(new AccelerateDecelerateInterpolator());
-        b.start();
-        return a;
+        ObjectAnimator animator = ObjectAnimator.ofFloat(v, "scaleX", 1f, 1.04f, 1f);
+        animator.setDuration(periodMs);
+        animator.setRepeatCount(ValueAnimator.INFINITE);
+        animator.setInterpolator(new AccelerateDecelerateInterpolator());
+        animator.start();
+        ObjectAnimator y = ObjectAnimator.ofFloat(v, "scaleY", 1f, 1.04f, 1f);
+        y.setDuration(periodMs);
+        y.setRepeatCount(ValueAnimator.INFINITE);
+        y.setInterpolator(new AccelerateDecelerateInterpolator());
+        y.start();
+        return animator;
     }
 
-    /** Brillo/latido suave para insignias en vivo ("● Al día"). */
+    /** Conservado por compatibilidad; el estado "al día" ahora es estático y no parpadea. */
     public static void shimmerPulse(View v, long periodMs) {
-        if (v == null) return;
-        ObjectAnimator a = ObjectAnimator.ofFloat(v, "alpha", 1f, 0.78f, 1f);
-        a.setDuration(periodMs);
-        a.setRepeatCount(ValueAnimator.INFINITE);
-        a.setInterpolator(new AccelerateDecelerateInterpolator());
-        a.start();
+        if (v != null) v.setAlpha(1f);
     }
 
-    /** Rebote al tocar (feedback táctil con retorno elástico). */
+    /** Feedback breve al tocar. */
     public static void pressBounce(View v) {
         if (v == null) return;
+        v.animate().cancel();
         v.animate()
-                .scaleX(0.95f)
-                .scaleY(0.95f)
-                .setDuration(85)
+                .scaleX(0.98f)
+                .scaleY(0.98f)
+                .setDuration(70)
                 .withEndAction(() -> v.animate()
                         .scaleX(1f)
                         .scaleY(1f)
-                        .setDuration(160)
-                        .setInterpolator(new OvershootInterpolator(1.4f))
+                        .setDuration(90)
                         .start())
                 .start();
     }
 
-    /** Animación elástica al seleccionar un filtro o chip. */
+    /** Selección de filtro con feedback sin rebote elástico. */
     public static void chipSelect(View v) {
         if (v == null) return;
-        v.setScaleX(0.90f);
-        v.setScaleY(0.90f);
-        v.animate()
-                .scaleX(1f)
-                .scaleY(1f)
-                .setDuration(240)
-                .setInterpolator(new OvershootInterpolator(1.6f))
-                .start();
+        v.setScaleX(0.98f);
+        v.setScaleY(0.98f);
+        v.animate().scaleX(1f).scaleY(1f).setDuration(100).start();
     }
 
-    /** Destello de escala al actualizar un número o KPI. */
+    /** Cambio de KPI con transición corta. */
     public static void animateTextPop(View v) {
         if (v == null) return;
-        v.setScaleX(0.94f);
-        v.setScaleY(0.94f);
-        v.animate()
-                .scaleX(1f)
-                .scaleY(1f)
-                .setDuration(280)
-                .setInterpolator(new OvershootInterpolator(1.3f))
-                .start();
+        v.setAlpha(0.78f);
+        v.animate().alpha(1f).setDuration(160).start();
     }
 
-    /** Aparición de la pantalla completa (fade + leve escala). */
+    /** Entrada de pantalla solo con transición de opacidad. */
     public static void screenEnter(View v) {
         if (v == null) return;
         v.setAlpha(0f);
-        v.setScaleX(0.985f);
-        v.setScaleY(0.985f);
-        v.animate()
-                .alpha(1f)
-                .scaleX(1f)
-                .scaleY(1f)
-                .setDuration(300)
-                .setInterpolator(new DecelerateInterpolator())
-                .start();
+        v.animate().alpha(1f).setDuration(180).start();
     }
 
     /* ------------------------------- Helpers ------------------------------- */
@@ -293,9 +225,9 @@ public final class Glass {
         return Math.round(n * c.getResources().getDisplayMetrics().density);
     }
 
-    public static int withAlpha(int color, float a) {
-        int alpha = Math.round(Color.alpha(color) * a);
-        return Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color));
+    public static int withAlpha(int color, float alpha) {
+        int a = Math.round(Color.alpha(color) * alpha);
+        return Color.argb(a, Color.red(color), Color.green(color), Color.blue(color));
     }
 
     public static int lighten(int color, float amount) {

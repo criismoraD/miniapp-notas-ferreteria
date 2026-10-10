@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Insignia del logo: Azul Corporativo con borde Dorado -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <gradient
-        android:angle="315"
-        android:startColor="#1B498A"
-        android:endColor="#0F2C59" />
-    <corners android:radius="16dp" />
-    <stroke android:width="1.5dp" android:color="#D4AF37" />
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/md_primary" />
+    <corners android:radius="14dp" />
 </shape>

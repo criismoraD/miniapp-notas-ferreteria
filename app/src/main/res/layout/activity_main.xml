@@ -1,59 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Diseño Ejecutivo Premium "Azul Corporativo y Dorado" hecho en XML + Java.
-  Tipografía amplia y legible en todos los módulos (sin textos pequeños),
-  jerarquía visual clara, alto contraste y micro-animaciones fluidas.
--->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@drawable/bg_screen">
+    android:background="@color/md_surface"
+    android:orientation="vertical">
 
     <ScrollView
         android:id="@+id/content_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:fillViewport="true"
         android:clipToPadding="false"
+        android:fillViewport="true"
         android:overScrollMode="never">
 
         <LinearLayout
             android:id="@+id/screen_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_tool_pattern"
             android:orientation="vertical"
             android:paddingStart="20dp"
-            android:paddingTop="10dp"
+            android:paddingTop="8dp"
             android:paddingEnd="20dp"
-            android:paddingBottom="26dp">
+            android:paddingBottom="24dp">
 
-            <!-- ================== PANTALLA DE INICIO ================== -->
+            <!-- Inicio -->
             <LinearLayout
                 android:id="@+id/home_xml"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <!-- Encabezado Corporativo Unificado -->
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="58dp"
+                    android:layout_height="56dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <TextView
                         android:id="@+id/hdr_logo"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
                         android:background="@drawable/bg_logo"
-                        android:elevation="4dp"
+                        android:contentDescription="@string/content_description_logo"
                         android:gravity="center"
-                        android:text="⌁"
-                        android:textColor="#F3C64D"
-                        android:textSize="26sp"
+                        android:text="M"
+                        android:textColor="@color/md_on_primary"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
 
                     <LinearLayout
@@ -67,361 +63,444 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Manos a la Obra"
-                            android:textColor="#0A192F"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Tu ferretería · Chiclayo"
-                            android:textColor="#475569"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/hdr_avatar"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:background="@drawable/bg_avatar"
-                        android:elevation="3dp"
-                        android:gravity="center"
-                        android:text="👨🏽‍🔧"
-                        android:textSize="24sp" />
-
-                    <TextView
-                        android:id="@+id/hdr_debug"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/bg_debug_btn"
-                        android:elevation="3dp"
-                        android:gravity="center"
-                        android:text="🧪"
-                        android:textSize="22sp"
-                        android:visibility="gone" />
-                </LinearLayout>
-
-                <!-- Saludo Ejecutivo -->
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:text="¡Hola, Don José! 👋"
-                    android:textColor="#0A192F"
-                    android:textSize="30sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:layout_marginBottom="18dp"
-                    android:text="Así va tu negocio hoy"
-                    android:textColor="#475569"
-                    android:textSize="18sp" />
-
-                <!-- Tarjeta KPI (Azul Corporativo + Dorado) -->
-                <LinearLayout
-                    android:id="@+id/kpi_card"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_glass_dark"
-                    android:elevation="10dp"
-                    android:orientation="vertical"
-                    android:paddingStart="22dp"
-                    android:paddingTop="20dp"
-                    android:paddingEnd="22dp"
-                    android:paddingBottom="20dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="Ventas de hoy"
-                            android:textColor="#DCE8F8"
+                            android:textColor="@color/md_on_surface"
                             android:textSize="17sp"
                             android:textStyle="bold" />
 
                         <TextView
-                            android:id="@+id/kpi_live_pill"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/bg_pill_live"
-                            android:paddingStart="14dp"
-                            android:paddingTop="7dp"
-                            android:paddingEnd="14dp"
-                            android:paddingBottom="7dp"
-                            android:text="●  Al día"
-                            android:textColor="#F3C64D"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
+                            android:text="Ferretería · Chiclayo"
+                            android:textColor="@color/md_on_surface_variant"
+                            android:textSize="12sp" />
                     </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/kpi_total"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:layout_marginBottom="16dp"
-                        android:text="S/ 0.00"
-                        android:textColor="#FFFFFF"
-                        android:textSize="38sp"
-                        android:textStyle="bold" />
+                    <ImageView
+                        android:id="@+id/hdr_avatar"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_avatar"
+                        android:clickable="true"
+                        android:contentDescription="@string/content_description_profile"
+                        android:focusable="true"
+                        android:foreground="@drawable/ripple_circle"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_person_24"
+                        android:tint="@color/md_primary" />
 
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1.5dp"
-                        android:background="#3B64A0" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingTop="14dp">
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Ventas"
-                                android:textColor="#C6D9F5"
-                                android:textSize="15sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/kpi_count"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:text="0"
-                                android:textColor="#FFFFFF"
-                                android:textSize="20sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Stock"
-                                android:textColor="#C6D9F5"
-                                android:textSize="15sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/kpi_stock"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:text="0"
-                                android:textColor="#FFFFFF"
-                                android:textSize="20sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Semana"
-                                android:textColor="#C6D9F5"
-                                android:textSize="15sp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/kpi_week"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:text="S/ 0.00"
-                                android:textColor="#F3C64D"
-                                android:textSize="20sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-                    </LinearLayout>
-                </LinearLayout>
-
-                <!-- Tarjeta "Registra hablando" (Dorado Champagne + Azul Corporativo) -->
-                <LinearLayout
-                    android:id="@+id/voice_card_xml"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:background="@drawable/bg_glass_mint"
-                    android:elevation="5dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        android:background="@drawable/bg_circle_green"
-                        android:gravity="center"
-                        android:text="🎙"
-                        android:textSize="25sp" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="8dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Registra hablando"
-                            android:textColor="#0A192F"
-                            android:textSize="19sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Dictado por voz o conversa con el modelo"
-                            android:textColor="#475569"
-                            android:textSize="16sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="›"
-                        android:textColor="#B68B1E"
-                        android:textSize="32sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- Tarjeta "Leer apuntes o listas" (Azul Corporativo Suave) -->
-                <LinearLayout
-                    android:id="@+id/note_card_xml"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:background="@drawable/bg_glass_sky"
-                    android:elevation="5dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
-
-                    <TextView
-                        android:layout_width="56dp"
-                        android:layout_height="56dp"
-                        android:background="@drawable/bg_circle_white"
-                        android:gravity="center"
-                        android:text="📷"
-                        android:textSize="25sp" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="8dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Leer apuntes o listas"
-                            android:textColor="#0A192F"
-                            android:textSize="19sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Pasa tus notas de ventas o la lista del cliente"
-                            android:textColor="#475569"
-                            android:textSize="16sp" />
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="›"
-                        android:textColor="#0F2C59"
-                        android:textSize="32sp"
-                        android:textStyle="bold" />
+                    <ImageView
+                        android:id="@+id/hdr_debug"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_debug_btn"
+                        android:clickable="true"
+                        android:contentDescription="Ver registro de IA"
+                        android:focusable="true"
+                        android:foreground="@drawable/ripple_circle"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_nav_debug"
+                        android:tint="@color/md_on_secondary_container"
+                        android:visibility="gone" />
                 </LinearLayout>
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="22dp"
-                    android:layout_marginBottom="12dp"
-                    android:text="¿Qué necesitas?"
-                    android:textColor="#0A192F"
-                    android:textSize="22sp"
+                    android:text="¡Hola, Don José!"
+                    android:textColor="@color/md_on_surface"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginBottom="18dp"
+                    android:text="Así va tu negocio hoy"
+                    android:textColor="@color/md_on_surface_variant"
+                    android:textSize="15sp" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/kpi_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="Resumen de ventas de hoy"
+                    app:cardBackgroundColor="@color/md_primary"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="2dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingStart="20dp"
+                        android:paddingTop="18dp"
+                        android:paddingEnd="20dp"
+                        android:paddingBottom="18dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Ventas de hoy"
+                                android:textColor="#E8F0F7"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/kpi_live_pill"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_pill_live"
+                                android:paddingStart="10dp"
+                                android:paddingTop="5dp"
+                                android:paddingEnd="10dp"
+                                android:paddingBottom="5dp"
+                                android:text="Hoy"
+                                android:textColor="@color/md_on_primary"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/kpi_total"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginBottom="14dp"
+                            android:text="S/ 94.00"
+                            android:textColor="@color/md_on_primary"
+                            android:textSize="34sp"
+                            android:textStyle="bold" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="#7EA6FF" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:paddingTop="13dp">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Ventas"
+                                    android:textColor="#D9E6F0"
+                                    android:textSize="12sp" />
+                                <TextView
+                                    android:id="@+id/kpi_count"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="3dp"
+                                    android:text="3"
+                                    android:textColor="@color/md_on_primary"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Unidades"
+                                    android:textColor="#D9E6F0"
+                                    android:textSize="12sp" />
+                                <TextView
+                                    android:id="@+id/kpi_stock"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="3dp"
+                                    android:text="156"
+                                    android:textColor="@color/md_on_primary"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1.15"
+                                android:orientation="vertical">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Esta semana"
+                                    android:textColor="#D9E6F0"
+                                    android:textSize="12sp" />
+                                <TextView
+                                    android:id="@+id/kpi_week"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="3dp"
+                                    android:text="S/ 206.50"
+                                    android:textColor="@color/md_secondary_highlight"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="10dp"
+                    android:text="Atajos"
+                    android:textColor="@color/md_on_surface"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/voice_card_xml"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:contentDescription="Registrar una venta usando la voz"
+                    android:focusable="true"
+                    android:minHeight="84dp"
+                    app:cardBackgroundColor="@color/md_secondary"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="1dp"
+                    app:rippleColor="#1F11151C"
+                    app:strokeColor="@color/md_secondary"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="84dp"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingTop="14dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="14dp">
+
+                        <ImageView
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/bg_circle_white"
+                            android:contentDescription=""
+                            android:padding="12dp"
+                            android:src="@drawable/ic_mic_24"
+                            android:tint="@color/md_secondary" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="8dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Registrar hablando"
+                                android:textColor="@color/md_on_surface"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="Anota una venta sin usar el teclado"
+                                android:textColor="@color/md_on_secondary"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:contentDescription="Abrir"
+                            android:src="@drawable/ic_chevron_right_24"
+                            android:tint="@color/md_on_secondary" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/note_card_xml"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:clickable="true"
+                    android:contentDescription="Leer una nota de venta o una lista de compras"
+                    android:focusable="true"
+                    android:minHeight="84dp"
+                    app:cardBackgroundColor="@color/md_primary"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="1dp"
+                    app:rippleColor="#1FFFFFFF"
+                    app:strokeColor="@color/md_primary"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="84dp"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingTop="14dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="14dp">
+
+                        <ImageView
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/bg_circle_white"
+                            android:contentDescription=""
+                            android:padding="12dp"
+                            android:src="@drawable/ic_camera_24"
+                            android:tint="@color/md_primary" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="8dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Leer notas o listas"
+                                android:textColor="@color/md_on_primary"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="Usa una foto para cargar los productos"
+                                android:textColor="@color/md_on_primary"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:contentDescription="Abrir"
+                            android:src="@drawable/ic_chevron_right_24"
+                            android:tint="@color/md_on_primary" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="10dp"
+                    android:text="Acceso rápido"
+                    android:textColor="@color/md_on_surface"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="108dp"
+                    android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
-                    <TextView
+                    <com.google.android.material.card.MaterialCardView
                         android:id="@+id/open_inventory"
                         android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_marginEnd="7dp"
+                        android:layout_height="100dp"
+                        android:layout_marginEnd="6dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_glass_white"
-                        android:elevation="4dp"
-                        android:gravity="center_vertical"
-                        android:lineSpacingExtra="4dp"
-                        android:padding="18dp"
-                        android:text="📦\nVer inventario"
-                        android:textColor="#0A192F"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
+                        android:clickable="true"
+                        android:contentDescription="Abrir inventario"
+                        android:focusable="true"
+                        app:cardBackgroundColor="@color/md_surface_white"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="1dp"
+                        app:rippleColor="#1F0057FF"
+                        app:strokeColor="@color/md_outline_variant"
+                        app:strokeWidth="1dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+                            <ImageView
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:contentDescription=""
+                                android:src="@drawable/ic_nav_inventory"
+                                android:tint="@color/md_primary" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="9dp"
+                                android:text="Inventario"
+                                android:textColor="@color/md_on_surface"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
 
-                    <TextView
+                    <com.google.android.material.card.MaterialCardView
                         android:id="@+id/open_sales"
                         android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_marginStart="7dp"
+                        android:layout_height="100dp"
+                        android:layout_marginStart="6dp"
                         android:layout_weight="1"
-                        android:background="@drawable/bg_glass_white"
-                        android:elevation="4dp"
-                        android:gravity="center_vertical"
-                        android:lineSpacingExtra="4dp"
-                        android:padding="18dp"
-                        android:text="🧾\nMis ventas"
-                        android:textColor="#0A192F"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
+                        android:clickable="true"
+                        android:contentDescription="Abrir ventas"
+                        android:focusable="true"
+                        app:cardBackgroundColor="@color/md_secondary_container"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="1dp"
+                        app:rippleColor="#1F11151C"
+                        app:strokeColor="@color/md_secondary_container"
+                        app:strokeWidth="0dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+                            <ImageView
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:contentDescription=""
+                                android:src="@drawable/ic_nav_sales"
+                                android:tint="@color/md_on_secondary_container" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="9dp"
+                                android:text="Mis ventas"
+                                android:textColor="@color/md_on_surface"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- ============ CONTENIDO DINÁMICO (otras pestañas) ============ -->
+            <!-- Contenido de Inventario, Ventas y Debug -->
             <LinearLayout
                 android:id="@+id/dynamic_content"
                 android:layout_width="match_parent"
@@ -434,77 +513,30 @@
     <LinearLayout
         android:id="@+id/cart_panel"
         android:layout_width="match_parent"
-        android:layout_height="76dp"
-        android:layout_marginStart="14dp"
-        android:layout_marginEnd="14dp"
+        android:layout_height="68dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         android:layout_marginBottom="8dp"
         android:background="@drawable/bg_glass_dark"
-        android:elevation="10dp"
+        android:elevation="2dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="18dp"
+        android:paddingStart="16dp"
         android:paddingEnd="14dp"
         android:visibility="gone" />
 
-    <LinearLayout
+    <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
-        android:layout_height="74dp"
-        android:layout_marginStart="14dp"
-        android:layout_marginEnd="14dp"
-        android:layout_marginBottom="12dp"
-        android:background="@drawable/bg_glass_white"
-        android:elevation="14dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp">
-
-        <LinearLayout
-            android:id="@+id/nav_home"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⌂" android:textColor="#0F2C59" android:textSize="24sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Inicio" android:textColor="#0F2C59" android:textSize="15sp" android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/nav_inventory"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="▦" android:textColor="#475569" android:textSize="24sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Inventario" android:textColor="#475569" android:textSize="15sp" android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/nav_sales"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="▤" android:textColor="#475569" android:textSize="24sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ventas" android:textColor="#475569" android:textSize="15sp" android:textStyle="bold" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/nav_more"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⚙" android:textColor="#475569" android:textSize="24sp" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Debug IA" android:textColor="#475569" android:textSize="15sp" android:textStyle="bold" />
-        </LinearLayout>
-    </LinearLayout>
+        android:layout_height="wrap_content"
+        android:background="@color/md_surface_white"
+        android:elevation="8dp"
+        android:minHeight="80dp"
+        app:itemActiveIndicatorColor="@color/md_primary_container"
+        app:itemIconSize="24dp"
+        app:itemPaddingBottom="8dp"
+        app:itemPaddingTop="8dp"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_navigation" />
 
 </LinearLayout>
