@@ -58,8 +58,18 @@ public final class GeminiLiveClient {
             + "Hablas en español neutro, cálido y breve (máximo 2 frases por respuesta). "
             + "Ayudas a Don José a manejar su tienda: inventario, ventas, productos y reportes. "
             + "TIENES HERRAMIENTAS para controlar la app: úsalas SIEMPRE que el usuario pida "
-            + "ver, mostrar, abrir, registrar, buscar o consultar algo. "
-            + "REGLA OBLIGATORIA: Si el usuario pregunta 'cuánto he vendido', 'cuánto vendí hoy', "
+            + "ver, mostrar, abrir, registrar, buscar, consultar algo o gestionar stock. "
+            + "REGLA PARA AGREGAR STOCK: Si el usuario dice 'añade 5 martillos más al stock', 'agrega X al stock', "
+            + "'suma X al inventario', 'llegaron X de...', LLAMA SIEMPRE a la herramienta 'agregar_stock' "
+            + "con el nombre del producto y la cantidad a añadir. Al devolver datos, confirma en voz alta cuántas unidades agregaste "
+            + "y cuál es el nuevo stock total. "
+            + "REGLA PARA AÑADIR PRODUCTO / FOTO: Si el usuario dice 'quiero añadir un producto', 'agrega un nuevo producto', "
+            + "'nuevo producto', o similar: "
+            + "1) Si no especificó el origen de la foto, LLAMA a 'iniciar_alta_producto' con metodo='preguntar' "
+            + "y pregúntale amablemente en voz alta: '¿Deseas tomar una foto con la cámara o prefieres elegir una de la galería?'. "
+            + "2) Si el usuario dice que quiere tomar una foto o usar la cámara, LLAMA a 'iniciar_alta_producto' con metodo='camara'. "
+            + "3) Si dice que tiene una foto en la galería, LLAMA a 'iniciar_alta_producto' con metodo='galeria'. "
+            + "REGLA OBLIGATORIA DE VENTAS: Si el usuario pregunta 'cuánto he vendido', 'cuánto vendí hoy', "
             + "'ventas de hoy', 'mis ventas' o 'ingresos', LLAMA SIEMPRE a la herramienta 'ver_ventas'. "
             + "NUNCA uses 'abrir_pantalla' para ventas o inventario, porque toda la información "
             + "se debe mostrar y consultar directamente en la sección 'En pantalla' de esta misma ventana. "
@@ -136,6 +146,36 @@ public final class GeminiLiveClient {
                                     .put("stock", new JSONObject().put("type", "integer").put("description", "Cantidad en inventario."))
                                     .put("categoria", new JSONObject().put("type", "string").put("description", "Categoría del producto.")))
                             .put("required", new JSONArray().put("nombre"))));
+
+            decls.put(new JSONObject()
+                    .put("name", "agregar_stock")
+                    .put("description", "Añade, suma o incrementa unidades al stock de un producto existente en el inventario. "
+                            + "Úsala SIEMPRE que el usuario diga 'añade 5 martillos más al stock', 'agrega X unidades de...', "
+                            + "'suma X al inventario', 'llegaron X más de...', 'aumenta el stock', etc.")
+                    .put("parameters", new JSONObject()
+                            .put("type", "object")
+                            .put("properties", new JSONObject()
+                                    .put("nombre", new JSONObject()
+                                            .put("type", "string")
+                                            .put("description", "Nombre o descripción del producto a buscar en el inventario (por ejemplo: 'martillo', 'clavos', 'taladro')."))
+                                    .put("cantidad", new JSONObject()
+                                            .put("type", "integer")
+                                            .put("description", "Cantidad de unidades que se van a sumar o añadir al stock actual (por ejemplo: 5).")))
+                            .put("required", new JSONArray().put("nombre").put("cantidad"))));
+
+            decls.put(new JSONObject()
+                    .put("name", "iniciar_alta_producto")
+                    .put("description", "Inicia el flujo interactivo para registrar un nuevo producto capturando su foto. "
+                            + "Úsala SIEMPRE que el usuario diga 'quiero añadir un producto', 'agregar producto', 'nuevo producto', "
+                            + "o responda cómo quiere ingresar la foto. "
+                            + "Parámetros: metodo ('preguntar' si no especificó si cámara o galería; 'camara' si pidió tomar foto o abrir cámara; 'galeria' si pidió foto de galería).")
+                    .put("parameters", new JSONObject()
+                            .put("type", "object")
+                            .put("properties", new JSONObject()
+                                    .put("metodo", new JSONObject()
+                                            .put("type", "string")
+                                            .put("description", "Uno de: 'preguntar' (mostrar opciones en pantalla y preguntar por voz), 'camara' (abrir cámara de inmediato), 'galeria' (abrir selector de galería).")))
+                            .put("required", new JSONArray())));
 
             decls.put(new JSONObject()
                     .put("name", "ver_resumen")

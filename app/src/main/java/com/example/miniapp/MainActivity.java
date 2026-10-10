@@ -90,6 +90,8 @@ public class MainActivity extends AppCompatActivity {
     private TextView liveStatus, liveUserText, liveModelText, liveOrb;
     /** Panel "En pantalla": muestra lo que el asistente trae a la vista. */
     private TextView liveResultBox;
+    /** Contenedor de acciones interactivas dentro del diálogo de voz. */
+    private LinearLayout liveActionContainer;
 
     /** Manejo de foto manual para producto nuevo o editado */
     private ImageView currentManualProductImageView;
@@ -784,8 +786,14 @@ public class MainActivity extends AppCompatActivity {
         scrollLp.setMargins(0,0,0,dp(10));
         panel.addView(resultScroll,scrollLp);
 
-        panel.addView(label("Habla con naturalidad. Pídele «muéstrame el inventario», "
-                +"«abre la cámara» o «regístrame un martillo a 25 soles».",15,MUTED,false),
+        // Contenedor para acciones interactivas dinámicas (ej.: Tomar foto / Galería)
+        liveActionContainer=new LinearLayout(this);
+        liveActionContainer.setOrientation(LinearLayout.VERTICAL);
+        liveActionContainer.setVisibility(View.GONE);
+        panel.addView(liveActionContainer,params(-1,-2,0,0,0,dp(8)));
+
+        panel.addView(label("Habla con naturalidad. Pídele «añade 5 martillos al stock», "
+                +"«quiero añadir un producto» o «muéstrame el inventario».",15,MUTED,false),
                 params(-1,-2,0,dp(2),0,0));
 
         liveDialog=new android.app.AlertDialog.Builder(this)
@@ -881,13 +889,15 @@ public class MainActivity extends AppCompatActivity {
         AiLog.add("LIVE","TOOL","Ejecutando "+name);
         try{
             switch(name==null?"":name){
-                case "ver_inventario":    return toolVerInventario(args);
-                case "ver_ventas":        return toolVerVentas(args);
-                case "abrir_camara":      return toolAbrirCamara(args);
-                case "buscar_producto":   return toolBuscarProducto(args);
-                case "registrar_producto":return toolRegistrarProducto(args);
-                case "ver_resumen":       return toolVerResumen(args);
-                case "abrir_pantalla":    return toolAbrirPantalla(args);
+                case "ver_inventario":        return toolVerInventario(args);
+                case "ver_ventas":            return toolVerVentas(args);
+                case "abrir_camara":          return toolAbrirCamara(args);
+                case "buscar_producto":       return toolBuscarProducto(args);
+                case "registrar_producto":    return toolRegistrarProducto(args);
+                case "agregar_stock":         return toolAgregarStock(args);
+                case "iniciar_alta_producto": return toolIniciarAltaProducto(args);
+                case "ver_resumen":           return toolVerResumen(args);
+                case "abrir_pantalla":        return toolAbrirPantalla(args);
                 default:
                     r.put("ok",false);
                     r.put("mensaje","No conozco la herramienta "+name);
@@ -996,11 +1006,14 @@ public class MainActivity extends AppCompatActivity {
         }else{
             photoPurpose="producto";etiqueta="catálogo de producto";
         }
+        saveCameraState();
         setLiveResult("📷  Abriendo la cámara para "+etiqueta+"…\n\n"
                 +"Cuando tomes la foto, el asistente la leerá.");
-        // Cerramos el diálogo de voz para que la cámara quede libre.
-        if(liveDialog!=null){try{liveDialog.dismiss();}catch(Exception ignored){}}
-        launchCamera();
+        // Cerramos el diálogo de voz para que la cámara quede libre tras enviar respuesta
+        root.postDelayed(()->{
+            if(liveDialog!=null){try{liveDialog.dismiss();}catch(Exception ignored){}}
+            launchCamera();
+        },400);
 
         org.json.JSONObject r=new org.json.JSONObject();
         r.put("ok",true);
@@ -1062,6 +1075,150 @@ public class MainActivity extends AppCompatActivity {
         return r;
     }
 
+    /** 📦 Añade o incrementa unidades al stock de un producto existente. */
+    private org.json.JSONObject toolAgregarStock(org.json.JSONObject args) throws Exception{
+        String nombre=args==null?"":args.optString("nombre","").trim();
+        int cantidad=args==null?1:args.optInt("cantidad",1);
+        if(cantidad==0)cantidad=1;
+        org.json.JSONObject r=new org.json.JSONObject();
+        if(nombre.isEmpty()){
+            r.put("ok",false);
+            r.put("mensaje","Necesito el nombre del producto para añadir stock.");
+            return r;
+        }
+        Match m=bestMatch(nombre);
+        if(m==null){
+            String noEncontrado="⚠️ No encontré \""+nombre+"\" en el inventario para añadir stock.\n\n"
+                    +"Puedes decir «Quiero añadir un producto» para registrarlo con su foto.";
+            setLiveResult(noEncontrado);
+            r.put("ok",false);
+            r.put("mensaje","No encontré \""+nombre+"\" en el inventario.");
+            return r;
+        }
+        int stockAnterior=m.product.stock;
+        m.product.stock=Math.max(0,m.product.stock+cantidad);
+        saveData();
+        show(current);
+
+        StringBuilder sb=new StringBuilder();
+        sb.append("📦  STOCK ACTUALIZADO\n");
+        sb.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+        sb.append("• Producto:       ").append(m.product.name).append("\n");
+        sb.append("• Añadido:        +").append(cantidad).append(" unidades\n");
+        sb.append("• Stock anterior: ").append(stockAnterior).append(" un.\n");
+        sb.append("• Stock actual:   ").append(m.product.stock).append(" un.\n");
+        sb.append("• Precio:         S/ ").append(money(m.product.price)).append("\n");
+        sb.append("• Categoría:      ").append(m.product.category).append("\n");
+        sb.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+        setLiveResult(sb.toString());
+        toast("📦 +"+cantidad+" "+m.product.name+" (Stock: "+m.product.stock+")");
+
+        r.put("ok",true);
+        r.put("producto",m.product.name);
+        r.put("cantidad_agregada",cantidad);
+        r.put("stock_anterior",stockAnterior);
+        r.put("nuevo_stock",m.product.stock);
+        r.put("mensaje","Se añadieron "+cantidad+" unidades a "+m.product.name+". El nuevo stock es de "+m.product.stock+" unidades.");
+        return r;
+    }
+
+    /** 📸 Inicia el proceso interactivo de nuevo producto con foto (cámara, galería o preguntar). */
+    private org.json.JSONObject toolIniciarAltaProducto(org.json.JSONObject args) throws Exception{
+        String metodo=args==null?"preguntar":args.optString("metodo","preguntar").trim().toLowerCase(new Locale("es","PE"));
+        org.json.JSONObject r=new org.json.JSONObject();
+
+        if(metodo.contains("cam")||metodo.contains("foto")){
+            setLiveResult("📸  Abriendo la cámara para tomar foto del nuevo producto…\n\nAl capturarla, la IA analizará el producto y armará su ficha de catálogo.");
+            r.put("ok",true);
+            r.put("metodo","camara");
+            r.put("mensaje","Cámara abierta para tomar la foto del producto.");
+            root.postDelayed(()->iniciarCapturaProducto("camara"),450);
+            return r;
+        }else if(metodo.contains("gal")||metodo.contains("imagen")||metodo.contains("archivo")){
+            setLiveResult("🖼  Abriendo la galería para seleccionar la foto del nuevo producto…\n\nAl seleccionarla, la IA analizará el producto y armará su ficha de catálogo.");
+            r.put("ok",true);
+            r.put("metodo","galeria");
+            r.put("mensaje","Galería abierta para elegir la foto del producto.");
+            root.postDelayed(()->iniciarCapturaProducto("galeria"),450);
+            return r;
+        }else{
+            // Modo interactivo: muestra opciones con botones en pantalla y le pide al modelo preguntar por voz
+            StringBuilder sb=new StringBuilder();
+            sb.append("📸  NUEVO PRODUCTO CON IA\n");
+            sb.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+            sb.append("Para registrar un producto nuevo, necesitamos su foto.\n\n");
+            sb.append("👉 Elige una opción en pantalla o dímelo por voz:\n");
+            sb.append("   • \"Tomar foto con la cámara\"\n");
+            sb.append("   • \"Elegir foto de la galería\"\n");
+            setLiveResult(sb.toString().trim());
+
+            showLiveProductActionOptions();
+
+            r.put("ok",true);
+            r.put("metodo","preguntar");
+            r.put("mensaje","Opciones interactivas mostradas en pantalla. Pregúntale a Don José en voz alta si prefiere tomar una foto con la cámara o si ya tiene una foto en su galería.");
+            return r;
+        }
+    }
+
+    /** Muestra los botones táctiles interactivos en el asistente en vivo. */
+    private void showLiveProductActionOptions(){
+        if(liveActionContainer==null)return;
+        liveActionContainer.removeAllViews();
+        liveActionContainer.setVisibility(View.VISIBLE);
+
+        LinearLayout box=new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(14),dp(12),dp(14),dp(12));
+        box.setBackground(Glass.glassCard(this,PAPER,18,0.98f));
+
+        TextView promptTitle=label("¿Cómo deseas ingresar la foto?",15,CORP_BLUE,true);
+        promptTitle.setGravity(Gravity.CENTER);
+        box.addView(promptTitle,params(-1,-2,0,0,0,dp(10)));
+
+        LinearLayout btnRow=new LinearLayout(this);
+        btnRow.setOrientation(LinearLayout.HORIZONTAL);
+
+        TextView btnCam=label("📷  Tomar foto",15,Color.WHITE,true);
+        btnCam.setGravity(Gravity.CENTER);
+        btnCam.setPadding(dp(12),dp(12),dp(12),dp(12));
+        btnCam.setBackground(Glass.corpBlueButton(this,16));
+        btnCam.setOnClickListener(v->{
+            Glass.pressBounce(v);
+            iniciarCapturaProducto("camara");
+        });
+        btnRow.addView(btnCam,new LinearLayout.LayoutParams(0,-2,1f));
+
+        View spacer=new View(this);
+        btnRow.addView(spacer,new LinearLayout.LayoutParams(dp(10),-1));
+
+        TextView btnGal=label("🖼  De galería",15,INK,true);
+        btnGal.setGravity(Gravity.CENTER);
+        btnGal.setPadding(dp(12),dp(12),dp(12),dp(12));
+        btnGal.setBackground(Glass.goldButton(this,16));
+        btnGal.setOnClickListener(v->{
+            Glass.pressBounce(v);
+            iniciarCapturaProducto("galeria");
+        });
+        btnRow.addView(btnGal,new LinearLayout.LayoutParams(0,-2,1f));
+
+        box.addView(btnRow,params(-1,-2,0,0,0,0));
+        liveActionContainer.addView(box,params(-1,-2,0,0,0,dp(6)));
+        Glass.animateIn(box,0);
+    }
+
+    /** Abre la cámara o la galería para capturar la foto del producto y procesarla con IA. */
+    private void iniciarCapturaProducto(String metodo){
+        photoPurpose="producto";
+        saveCameraState();
+        if(liveDialog!=null){try{liveDialog.dismiss();}catch(Exception ignored){}}
+        if("galeria".equalsIgnoreCase(metodo)){
+            galleryLauncher.launch("image/*");
+        }else{
+            launchCamera();
+        }
+    }
+
     /** 📊 Muestra el resumen del negocio. */
     private org.json.JSONObject toolVerResumen(org.json.JSONObject args) throws Exception{
         double hoy=salesDayTotal(new Date());
@@ -1107,6 +1264,7 @@ public class MainActivity extends AppCompatActivity {
     private void stopLiveConversation(){
         try{if(liveClient!=null){liveClient.close();liveClient=null;}}catch(Exception ignored){}
         liveOrb=null;liveStatus=null;liveUserText=null;liveModelText=null;liveResultBox=null;
+        if(liveActionContainer!=null){liveActionContainer.removeAllViews();liveActionContainer=null;}
     }
 
     /** Ficha técnica de la configuración que usa el modo Live. */
