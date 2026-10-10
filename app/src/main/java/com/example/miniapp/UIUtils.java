@@ -20,8 +20,8 @@ import java.util.Date;
 import java.util.Locale;
 
 /**
- * Utilidades de interfaz reutilizables: pantalla de carga industrial CAT
- * (amarillo maquinaria y negro) y helpers de fecha/hora para los reportes.
+ * Utilidades de interfaz reutilizables: pantalla de carga con paleta suave
+ * (ámbar miel y gris topo) y helpers de fecha/hora para los reportes.
  */
 public final class UIUtils {
     private UIUtils() {}
@@ -58,7 +58,7 @@ public final class UIUtils {
     }
 
     /**
-     * Muestra un overlay a pantalla completa con estética CAT (amarillo y negro),
+     * Muestra un overlay a pantalla completa con la paleta acero (ámbar y gris),
      * spinner giratorio y tipografía amplia legible.
      */
     public static TextView showLoading(Activity act, String message) {
@@ -68,7 +68,7 @@ public final class UIUtils {
 
         FrameLayout overlay = new FrameLayout(act);
         overlay.setTag("loading-overlay");
-        overlay.setBackgroundColor(Color.argb(185, 17, 17, 17));
+        overlay.setBackgroundColor(Glass.withAlpha(Glass.SCRIM, 185f / 255f));
         overlay.setClickable(true);
         overlay.setFocusable(true);
         overlay.setLayoutParams(new FrameLayout.LayoutParams(
@@ -80,12 +80,11 @@ public final class UIUtils {
         card.setPadding(dp(act, 30), dp(act, 28), dp(act, 30), dp(act, 28));
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(Color.WHITE);
-        bg.setCornerRadius(dp(act, 14));
-        bg.setStroke(dp(act, 2), Glass.INK);
+        bg.setCornerRadius(dp(act, 20)); // M3: radio amplio, sin contorno
         card.setBackground(bg);
         card.setElevation(dp(act, 12));
 
-        // Spinner: anillo amarillo CAT con arco negro girando.
+        // Spinner: anillo ámbar miel con arco de acero girando.
         FrameLayout ringWrap = new FrameLayout(act);
         View ringOuter = new View(act);
         GradientDrawable outer = new GradientDrawable();

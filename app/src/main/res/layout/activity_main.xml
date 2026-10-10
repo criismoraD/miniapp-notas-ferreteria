@@ -8,7 +8,7 @@
     android:orientation="vertical">
 
     <!-- Barra de precaucion CAT en el borde superior de la pantalla. -->
-    <include layout="@layout/hazard_bar" />
+    <include android:id="@+id/hazard_top" layout="@layout/hazard_bar" />
 
     <ScrollView
         android:id="@+id/content_scroll"
@@ -65,7 +65,8 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Manos a la Obra"
+                            android:id="@+id/hdr_title"
+                                android:text="Manos a la Obra"
                             android:textColor="@color/md_on_surface"
                             android:textSize="17sp"
                             android:textStyle="bold" />
@@ -73,10 +74,25 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Ferretería · Chiclayo"
+                            android:id="@+id/hdr_sub"
+                                android:text="Ferretería · Chiclayo"
                             android:textColor="@color/md_on_surface_variant"
                             android:textSize="12sp" />
                     </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/hdr_theme"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_circle_white"
+                        android:clickable="true"
+                        android:contentDescription="Cambiar tema"
+                        android:focusable="true"
+                        android:foreground="@drawable/ripple_circle"
+                        android:gravity="center"
+                        android:text="🎨"
+                        android:textSize="18sp" />
 
                     <ImageView
                         android:id="@+id/hdr_avatar"
@@ -111,7 +127,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="22dp"
-                    android:text="¡Hola, Don José!"
+                    android:id="@+id/greet_title"
+                                android:text="¡Hola, Don José!"
                     android:textColor="@color/md_on_surface"
                     android:textSize="26sp"
                     android:textStyle="bold" />
@@ -121,7 +138,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
                     android:layout_marginBottom="18dp"
-                    android:text="Así va tu negocio hoy"
+                    android:id="@+id/greet_sub"
+                                android:text="Así va tu negocio hoy"
                     android:textColor="@color/md_on_surface_variant"
                     android:textSize="15sp" />
 
@@ -133,13 +151,11 @@
                     app:cardBackgroundColor="@color/md_secondary"
                     app:cardCornerRadius="14dp"
                     app:cardElevation="3dp"
-                    app:strokeColor="@color/md_primary"
-                    app:strokeWidth="2.5dp">
+                    app:strokeWidth="0dp">
 
                     <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:foreground="@drawable/bg_rivets_wide">
+                        android:layout_height="wrap_content">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -160,7 +176,8 @@
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
-                                    android:text="Ventas de hoy"
+                                    android:id="@+id/kpi_label"
+                                android:text="Ventas de hoy"
                                     android:textColor="@color/md_muted_on_dark"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -187,14 +204,15 @@
                                 android:layout_marginTop="8dp"
                                 android:layout_marginBottom="14dp"
                                 android:text="S/ 94.00"
-                                android:textColor="@color/md_primary"
+                                android:textColor="@color/md_plate_accent"
                                 android:textSize="34sp"
                                 android:textStyle="bold" />
 
                             <View
                                 android:layout_width="match_parent"
                                 android:layout_height="2dp"
-                                android:background="@color/md_primary" />
+                                android:id="@+id/kpi_divider"
+                        android:background="@color/md_plate_accent" />
 
                             <LinearLayout
                                 android:layout_width="match_parent"
@@ -210,7 +228,8 @@
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="Ventas"
+                                        android:id="@+id/kpi_l1"
+                                android:text="Ventas"
                                         android:textColor="@color/md_label_on_dark"
                                         android:textSize="12sp" />
                                     <TextView
@@ -232,7 +251,8 @@
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="Unidades"
+                                        android:id="@+id/kpi_l2"
+                                android:text="Unidades"
                                         android:textColor="@color/md_label_on_dark"
                                         android:textSize="12sp" />
                                     <TextView
@@ -254,7 +274,8 @@
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="Esta semana"
+                                        android:id="@+id/kpi_l3"
+                                android:text="Esta semana"
                                         android:textColor="@color/md_label_on_dark"
                                         android:textSize="12sp" />
                                     <TextView
@@ -263,7 +284,7 @@
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="3dp"
                                         android:text="S/ 206.50"
-                                        android:textColor="@color/md_primary"
+                                        android:textColor="@color/md_plate_accent"
                                         android:textSize="16sp"
                                         android:textStyle="bold" />
                                 </LinearLayout>
@@ -276,6 +297,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="8dp"
                     android:layout_marginTop="18dp"
+                    android:id="@+id/hazard_mid"
                     android:background="@drawable/bg_hazard_divider"
                     android:contentDescription="" />
 
@@ -284,7 +306,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
                     android:layout_marginBottom="10dp"
-                    android:text="Atajos"
+                    android:id="@+id/sec_atajos"
+                                android:text="Atajos"
                     android:textColor="@color/md_on_surface"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -300,14 +323,12 @@
                     app:cardBackgroundColor="@color/md_primary"
                     app:cardCornerRadius="12dp"
                     app:cardElevation="2dp"
-                    app:rippleColor="#33111111"
-                    app:strokeColor="@color/md_secondary"
-                    app:strokeWidth="2dp">
+                    app:rippleColor="#3346332B"
+                    app:strokeWidth="0dp">
 
                     <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:foreground="@drawable/bg_rivets"
                         android:minHeight="84dp">
 
                         <LinearLayout
@@ -327,8 +348,9 @@
                                 android:background="@drawable/bg_circle_black"
                                 android:contentDescription=""
                                 android:padding="12dp"
+                                android:id="@+id/voice_icon"
                                 android:src="@drawable/ic_mic_24"
-                                android:tint="@color/md_primary" />
+                                android:tint="@color/md_plate_accent" />
 
                             <LinearLayout
                                 android:layout_width="0dp"
@@ -340,7 +362,8 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Registrar hablando"
+                                    android:id="@+id/voice_title"
+                                android:text="Registrar hablando"
                                     android:textColor="@color/md_on_primary"
                                     android:textSize="16sp"
                                     android:textStyle="bold" />
@@ -348,7 +371,8 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="3dp"
-                                    android:text="Anota una venta sin usar el teclado"
+                                    android:id="@+id/voice_sub"
+                                android:text="Anota una venta sin usar el teclado"
                                     android:textColor="@color/md_on_surface"
                                     android:textSize="13sp" />
                             </LinearLayout>
@@ -357,6 +381,7 @@
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
                                 android:contentDescription="Abrir"
+                                android:id="@+id/voice_chev"
                                 android:src="@drawable/ic_chevron_right_24"
                                 android:tint="@color/md_on_primary" />
                         </LinearLayout>
@@ -375,14 +400,12 @@
                     app:cardBackgroundColor="@color/md_secondary"
                     app:cardCornerRadius="12dp"
                     app:cardElevation="2dp"
-                    app:rippleColor="#33FFCD11"
-                    app:strokeColor="@color/md_primary"
-                    app:strokeWidth="2dp">
+                    app:rippleColor="#33C05B36"
+                    app:strokeWidth="0dp">
 
                     <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:foreground="@drawable/bg_rivets"
                         android:minHeight="84dp">
 
                         <LinearLayout
@@ -402,6 +425,7 @@
                                 android:background="@drawable/bg_circle_green"
                                 android:contentDescription=""
                                 android:padding="12dp"
+                                android:id="@+id/note_icon"
                                 android:src="@drawable/ic_camera_24"
                                 android:tint="@color/md_on_primary" />
 
@@ -415,7 +439,8 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="Leer notas o listas"
+                                    android:id="@+id/note_title"
+                                android:text="Leer notas o listas"
                                     android:textColor="@color/white"
                                     android:textSize="16sp"
                                     android:textStyle="bold" />
@@ -423,7 +448,8 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="3dp"
-                                    android:text="Usa una foto para cargar los productos"
+                                    android:id="@+id/note_sub"
+                                android:text="Usa una foto para cargar los productos"
                                     android:textColor="@color/md_muted_on_dark"
                                     android:textSize="13sp" />
                             </LinearLayout>
@@ -432,6 +458,7 @@
                                 android:layout_width="24dp"
                                 android:layout_height="24dp"
                                 android:contentDescription="Abrir"
+                                android:id="@+id/note_chev"
                                 android:src="@drawable/ic_chevron_right_24"
                                 android:tint="@color/md_primary" />
                         </LinearLayout>
@@ -443,7 +470,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
                     android:layout_marginBottom="10dp"
-                    android:text="Acceso rápido"
+                    android:id="@+id/sec_acceso"
+                                android:text="Acceso rápido"
                     android:textColor="@color/md_on_surface"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -465,13 +493,12 @@
                         app:cardBackgroundColor="@color/md_surface_white"
                         app:cardCornerRadius="12dp"
                         app:cardElevation="1dp"
-                        app:rippleColor="#1F111111"
-                        app:strokeColor="@color/md_outline"
-                        app:strokeWidth="2dp">
+                        app:rippleColor="#1F46332B"
+                        app:strokeColor="@color/md_outline_variant"
+                        app:strokeWidth="1dp">
                         <FrameLayout
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:foreground="@drawable/bg_rivets">
+                            android:layout_height="match_parent">
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
@@ -482,12 +509,14 @@
                                     android:layout_width="26dp"
                                     android:layout_height="26dp"
                                     android:contentDescription=""
+                                    android:id="@+id/open_inv_icon"
                                     android:src="@drawable/ic_nav_inventory"
                                     android:tint="@color/md_on_surface" />
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="9dp"
+                                    android:id="@+id/open_inv_text"
                                     android:text="Inventario"
                                     android:textColor="@color/md_on_surface"
                                     android:textSize="15sp"
@@ -508,13 +537,11 @@
                         app:cardBackgroundColor="@color/md_primary"
                         app:cardCornerRadius="12dp"
                         app:cardElevation="1dp"
-                        app:rippleColor="#1F111111"
-                        app:strokeColor="@color/md_secondary"
-                        app:strokeWidth="2dp">
+                        app:rippleColor="#1F46332B"
+                        app:strokeWidth="0dp">
                         <FrameLayout
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:foreground="@drawable/bg_rivets">
+                            android:layout_height="match_parent">
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
@@ -525,12 +552,14 @@
                                     android:layout_width="26dp"
                                     android:layout_height="26dp"
                                     android:contentDescription=""
+                                    android:id="@+id/open_sales_icon"
                                     android:src="@drawable/ic_nav_sales"
                                     android:tint="@color/md_on_primary" />
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="9dp"
+                                    android:id="@+id/open_sales_text"
                                     android:text="Mis ventas"
                                     android:textColor="@color/md_on_primary"
                                     android:textSize="15sp"
@@ -583,6 +612,6 @@
         app:menu="@menu/bottom_navigation" />
 
     <!-- Barra de precaucion CAT en el borde inferior de la pantalla. -->
-    <include layout="@layout/hazard_bar" />
+    <include android:id="@+id/hazard_bottom" layout="@layout/hazard_bar" />
 
 </LinearLayout>

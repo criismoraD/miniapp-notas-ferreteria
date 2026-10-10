@@ -31,3 +31,7 @@ build_err.txt
 build_log.txt
 build_out.txt
 gradle_out.txt
+
+# Python (herramientas de render)
+__pycache__/
+*.pyc

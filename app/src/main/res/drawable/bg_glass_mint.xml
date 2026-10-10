@@ -3,36 +3,7 @@
     <item>
         <shape android:shape="rectangle">
             <solid android:color="@color/md_primary" />
-            <corners android:radius="12dp" />
-            <stroke android:width="2dp" android:color="@color/md_secondary" />
+            <corners android:radius="20dp" />
         </shape>
     </item>
-    <item
-        android:width="13dp"
-        android:height="13dp"
-        android:drawable="@drawable/ic_rivet"
-        android:gravity="top|start"
-        android:left="7dp"
-        android:top="7dp" />
-    <item
-        android:width="13dp"
-        android:height="13dp"
-        android:drawable="@drawable/ic_rivet"
-        android:gravity="top|end"
-        android:right="7dp"
-        android:top="7dp" />
-    <item
-        android:width="13dp"
-        android:height="13dp"
-        android:drawable="@drawable/ic_rivet"
-        android:gravity="bottom|start"
-        android:bottom="7dp"
-        android:left="7dp" />
-    <item
-        android:width="13dp"
-        android:height="13dp"
-        android:drawable="@drawable/ic_rivet"
-        android:gravity="bottom|end"
-        android:bottom="7dp"
-        android:right="7dp" />
 </layer-list>

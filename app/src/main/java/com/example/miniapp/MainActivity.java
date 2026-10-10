@@ -68,6 +68,11 @@ import java.util.Map;
 public class MainActivity extends AppCompatActivity {
     private final int CORP_BLUE=Glass.CORP_BLUE, ROYAL_BLUE=Glass.ROYAL_BLUE, GREEN=Glass.CORP_BLUE,
             INK=Glass.INK, MUTED=Glass.MUTED, PAPER=Glass.PAPER, LINE=Glass.LINE,
+            ON_ACCENT=Glass.ON_ACCENT, PLATE_ACCENT=Glass.PLATE_ACCENT,
+            ON_SECONDARY=Glass.ON_SECONDARY, SURFACE_WHITE=Glass.SURFACE_WHITE,
+            OUTLINE_VARIANT=Glass.OUTLINE_VARIANT, PRIMARY_DEEP=Glass.PRIMARY_DEEP,
+            PRIMARY_CONTAINER=Glass.PRIMARY_CONTAINER, LABEL_ON_DARK=Glass.LABEL_ON_DARK,
+            MUTED_ON_DARK=Glass.MUTED_ON_DARK,
             GOLD=Glass.GOLD, GOLD_BRIGHT=Glass.GOLD_BRIGHT, GOLD_DEEP=Glass.GOLD_DEEP,
             GOLD_SOFT=Glass.GOLD_SOFT, BLUE_SOFT=Glass.BLUE_SOFT, LIME=Glass.GOLD_BRIGHT, WHITE=Color.WHITE;
     private LinearLayout root, body, cartPanel, homeXml;
@@ -341,6 +346,9 @@ public class MainActivity extends AppCompatActivity {
         if(hdrDebug!=null)hdrDebug.setOnClickListener(v->{Glass.pressBounce(v);AiLog.show(this);});
         if(hdrAvatar!=null)hdrAvatar.setOnClickListener(v->{Glass.pressBounce(v);openVoicePicker();});
         if(hdrLogo!=null)hdrLogo.setOnClickListener(v->onLogoTapped());
+        View hdrTheme=findViewById(R.id.hdr_theme);
+        if(hdrTheme!=null)hdrTheme.setOnClickListener(v->{Glass.pressBounce(hdrTheme);openThemePicker();});
+        applyThemeXml();
 
         bottomNav.setOnItemSelectedListener(item->{
             int id=item.getItemId();
@@ -360,6 +368,108 @@ public class MainActivity extends AppCompatActivity {
         Glass.animateInStaggered(noteCardV,2);
         Glass.animateInStaggered(openInv,3);
         Glass.animateInStaggered(openSales,4);
+    }
+
+    /* --------------------------- Tema (skins) --------------------------- */
+
+    /** Recolorea las vistas del XML (home, header, nav, hazard) según el skin activo. */
+    private void applyThemeXml(){
+        getWindow().setStatusBarColor(PAPER);
+        getWindow().setNavigationBarColor(PAPER);
+        root.setBackgroundColor(PAPER);
+        View sc=findViewById(R.id.screen_content);
+        if(sc!=null)sc.setBackgroundResource(Glass.skin==Glass.SKIN_CLASICO?R.drawable.bg_tool_pattern_cat:R.drawable.bg_tool_pattern);
+
+        setTxt(R.id.hdr_title,INK); setTxt(R.id.hdr_sub,MUTED);
+        setTxt(R.id.greet_title,INK); setTxt(R.id.greet_sub,MUTED);
+        setTxt(R.id.sec_atajos,INK); setTxt(R.id.sec_acceso,INK);
+
+        TextView logo=findViewById(R.id.hdr_logo);
+        if(logo!=null){logo.setTextColor(ON_ACCENT);logo.setBackground(Glass.roundedBadge(this,GOLD_BRIGHT,0,16));}
+        ImageView av=findViewById(R.id.hdr_avatar);
+        if(av!=null){av.setBackground(Glass.circle(this,GOLD_BRIGHT,20));av.setImageTintList(ColorStateList.valueOf(ON_ACCENT));}
+        ImageView dbg=findViewById(R.id.hdr_debug);
+        if(dbg!=null){dbg.setBackground(Glass.circle(this,GOLD_BRIGHT,20));dbg.setImageTintList(ColorStateList.valueOf(ON_ACCENT));}
+        TextView th=findViewById(R.id.hdr_theme);
+        if(th!=null)th.setBackground(Glass.circle(this,SURFACE_WHITE,20));
+
+        com.google.android.material.card.MaterialCardView kpi=findViewById(R.id.kpi_card);
+        if(kpi!=null)kpi.setCardBackgroundColor(CAT_BLACK);
+        setTxt(R.id.kpi_label,MUTED_ON_DARK);
+        TextView pill=findViewById(R.id.kpi_live_pill);
+        if(pill!=null){pill.setBackground(Glass.roundedBadge(this,GOLD_BRIGHT,0,20));pill.setTextColor(ON_ACCENT);}
+        setTxt(R.id.kpi_total,PLATE_ACCENT);
+        View div=findViewById(R.id.kpi_divider); if(div!=null)div.setBackgroundColor(PLATE_ACCENT);
+        setTxt(R.id.kpi_l1,LABEL_ON_DARK); setTxt(R.id.kpi_l2,LABEL_ON_DARK); setTxt(R.id.kpi_l3,LABEL_ON_DARK);
+        setTxt(R.id.kpi_week,PLATE_ACCENT);
+
+        applyHazard(findViewById(R.id.hazard_top));
+        applyHazard(findViewById(R.id.hazard_mid));
+        applyHazard(findViewById(R.id.hazard_bottom));
+
+        com.google.android.material.card.MaterialCardView vc=findViewById(R.id.voice_card_xml);
+        if(vc!=null)vc.setCardBackgroundColor(GOLD_BRIGHT);
+        ImageView vi=findViewById(R.id.voice_icon);
+        if(vi!=null){vi.setBackground(Glass.circle(this,CAT_BLACK,24));vi.setImageTintList(ColorStateList.valueOf(PLATE_ACCENT));}
+        setTxt(R.id.voice_title,ON_ACCENT); setTxt(R.id.voice_sub,ON_ACCENT);
+        ImageView vch=findViewById(R.id.voice_chev); if(vch!=null)vch.setImageTintList(ColorStateList.valueOf(ON_ACCENT));
+
+        com.google.android.material.card.MaterialCardView nc=findViewById(R.id.note_card_xml);
+        if(nc!=null)nc.setCardBackgroundColor(CAT_BLACK);
+        ImageView ni=findViewById(R.id.note_icon);
+        if(ni!=null){ni.setBackground(Glass.circle(this,GOLD_BRIGHT,24));ni.setImageTintList(ColorStateList.valueOf(ON_ACCENT));}
+        setTxt(R.id.note_title,ON_SECONDARY); setTxt(R.id.note_sub,MUTED_ON_DARK);
+        ImageView nch=findViewById(R.id.note_chev); if(nch!=null)nch.setImageTintList(ColorStateList.valueOf(PLATE_ACCENT));
+
+        com.google.android.material.card.MaterialCardView oi=findViewById(R.id.open_inventory);
+        if(oi!=null){oi.setCardBackgroundColor(SURFACE_WHITE);oi.setStrokeColor(OUTLINE_VARIANT);}
+        ImageView oii=findViewById(R.id.open_inv_icon); if(oii!=null)oii.setImageTintList(ColorStateList.valueOf(INK));
+        setTxt(R.id.open_inv_text,INK);
+        com.google.android.material.card.MaterialCardView os=findViewById(R.id.open_sales);
+        if(os!=null)os.setCardBackgroundColor(GOLD_BRIGHT);
+        ImageView osi=findViewById(R.id.open_sales_icon); if(osi!=null)osi.setImageTintList(ColorStateList.valueOf(ON_ACCENT));
+        setTxt(R.id.open_sales_text,ON_ACCENT);
+
+        if(cartPanel!=null)cartPanel.setBackground(Glass.glassDark(this,14));
+
+        if(bottomNav!=null){
+            bottomNav.setItemActiveIndicatorColor(ColorStateList.valueOf(PRIMARY_CONTAINER));
+            int[][] states={{android.R.attr.state_checked},{-android.R.attr.state_checked}};
+            ColorStateList csl=new ColorStateList(states,new int[]{PRIMARY_DEEP,MUTED});
+            bottomNav.setItemIconTintList(csl);
+            bottomNav.setItemTextColor(csl);
+        }
+    }
+
+    private void setTxt(int id,int color){ TextView t=findViewById(id); if(t!=null)t.setTextColor(color); }
+
+    private void applyHazard(View bar){
+        if(bar==null)return;
+        int stripe=Glass.skin==Glass.SKIN_CLASICO?R.drawable.bg_thread_stripe_cat:R.drawable.bg_thread_stripe;
+        if(bar instanceof LinearLayout){
+            LinearLayout h=(LinearLayout)bar;
+            if(h.getChildCount()==3){
+                h.getChildAt(0).setBackgroundColor(CAT_BLACK);
+                h.getChildAt(1).setBackgroundResource(stripe);
+                h.getChildAt(2).setBackgroundColor(CAT_BLACK);
+            }
+        }else{
+            bar.setBackgroundResource(stripe);
+        }
+    }
+
+    /** Selector de tema: Terracota por defecto, Clásico CAT opcional. */
+    private void openThemePicker(){
+        String[] names={"Terracota & Crema (recomendado)","Clásico CAT (amarillo y negro)"};
+        final int cur=App.getSkin();
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("Tema de la app")
+                .setSingleChoiceItems(names,cur,(d,w)->{
+                    d.dismiss();
+                    if(w!=cur){App.setSkin(w);Glass.applySkin(w);recreate();}
+                })
+                .setNegativeButton("Cancelar",(d,w)->d.dismiss())
+                .show();
     }
 
     /**
@@ -467,7 +577,7 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout row=new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
 
-        TextView mark=label("M",18,INK,true);
+        TextView mark=label("M",18,ON_ACCENT,true);
         mark.setGravity(Gravity.CENTER);
         mark.setBackground(Glass.roundedBadge(this,GOLD_BRIGHT,INK,12));
         mark.setContentDescription("Manos a la Obra, inicio");
@@ -482,6 +592,15 @@ public class MainActivity extends AppCompatActivity {
         names.addView(label("Manos a la Obra",17,INK,true));
         names.addView(label("Ferretería · Chiclayo",12,MUTED,false));
         row.addView(names,new LinearLayout.LayoutParams(0,-2,1));
+
+        TextView themeBtn=label("🎨",18,INK,false);
+        themeBtn.setGravity(Gravity.CENTER);
+        themeBtn.setBackground(Glass.circle(this,SURFACE_WHITE,20));
+        themeBtn.setContentDescription("Cambiar tema");
+        LinearLayout.LayoutParams tlp=new LinearLayout.LayoutParams(dp(40),dp(40));
+        tlp.leftMargin=dp(8);
+        row.addView(themeBtn,tlp);
+        themeBtn.setOnClickListener(v->{Glass.pressBounce(themeBtn);openThemePicker();});
 
         ImageView avatar=new ImageView(this);
         avatar.setImageResource(R.drawable.ic_person_24);
@@ -525,17 +644,17 @@ public class MainActivity extends AppCompatActivity {
 
         LinearLayout row=new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.addView(label("Ventas de hoy",17,Color.rgb(208,208,208),true),new LinearLayout.LayoutParams(0,-2,1));
-        TextView live=label("Hoy",15,INK,true);
+        row.addView(label("Ventas de hoy",17,MUTED_ON_DARK,true),new LinearLayout.LayoutParams(0,-2,1));
+        TextView live=label("Hoy",15,ON_ACCENT,true);
         live.setPadding(dp(14),dp(7),dp(14),dp(7));
         live.setBackground(Glass.roundedBadge(this,GOLD_BRIGHT,INK,20));
         row.addView(live);
         card.addView(row);
 
-        card.addView(label("S/ "+money(hoy),38,GOLD_BRIGHT,true),params(-1,-2,0,dp(10),0,dp(16)));
+        card.addView(label("S/ "+money(hoy),38,PLATE_ACCENT,true),params(-1,-2,0,dp(10),0,dp(16)));
 
         View line=new View(this);
-        line.setBackgroundColor(GOLD_BRIGHT);
+        line.setBackgroundColor(PLATE_ACCENT);
         card.addView(line,new LinearLayout.LayoutParams(-1,dp(2)));
 
         LinearLayout stats=new LinearLayout(this);
@@ -547,8 +666,8 @@ public class MainActivity extends AppCompatActivity {
             String[] val=values[i];
             LinearLayout col=new LinearLayout(this);
             col.setOrientation(LinearLayout.VERTICAL);
-            col.addView(label(val[0],15,Color.rgb(184,184,184),true));
-            col.addView(label(val[1],20,i==2?GOLD_BRIGHT:WHITE,true),params(-1,-2,0,dp(4),0,0));
+            col.addView(label(val[0],15,LABEL_ON_DARK,true));
+            col.addView(label(val[1],20,i==2?PLATE_ACCENT:WHITE,true),params(-1,-2,0,dp(4),0,0));
             stats.addView(col,new LinearLayout.LayoutParams(0,-2,1));
         }
         stats.setPadding(0,dp(14),0,0);
@@ -564,9 +683,9 @@ public class MainActivity extends AppCompatActivity {
         card.setBackground(Glass.glassGold(this,24));
         card.setElevation(dp(5));
         card.setClipToOutline(true);
-        TextView mic=label("🎙",25,GOLD_BRIGHT,true);
+        TextView mic=label("🎙",25,PLATE_ACCENT,true);
         mic.setGravity(Gravity.CENTER);
-        mic.setBackground(Glass.circleWithBorder(this,CORP_BLUE,GOLD,28));
+        mic.setBackground(Glass.circleWithBorder(this,CORP_BLUE,PLATE_ACCENT,28));
         card.addView(mic,new LinearLayout.LayoutParams(dp(56),dp(56)));
         LinearLayout copy=new LinearLayout(this);
         copy.setOrientation(LinearLayout.VERTICAL);
@@ -773,8 +892,8 @@ public class MainActivity extends AppCompatActivity {
         balance.setBackground(Glass.glassDark(this,20));
         balance.setElevation(dp(2));
         balance.setClipToOutline(true);
-        balance.addView(label(isToday?"Ingresos de hoy":"Ingresos del día seleccionado",14,Color.rgb(208,208,208),true));
-        balance.addView(label("S/ "+money(total),34,GOLD_BRIGHT,true),params(-1,-2,0,dp(6),0,dp(6)));
+        balance.addView(label(isToday?"Ingresos de hoy":"Ingresos del día seleccionado",14,MUTED_ON_DARK,true));
+        balance.addView(label("S/ "+money(total),34,PLATE_ACCENT,true),params(-1,-2,0,dp(6),0,dp(6)));
         balance.addView(label(n+" venta"+(n==1?"":"s")+"  ·  Semana S/ "+money(salesWeekTotal()),14,WHITE,true));
         body.addView(balance,params(-1,-2,0,dp(14),0,dp(12)));
         Glass.animateInStaggered(balance,1);
@@ -936,9 +1055,9 @@ public class MainActivity extends AppCompatActivity {
         // Encabezado con el orbe animado (negro CAT + amarillo maquinaria).
         LinearLayout head=new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        liveOrb=label("🎧",26,GOLD_BRIGHT,true);
+        liveOrb=label("🎧",26,PLATE_ACCENT,true);
         liveOrb.setGravity(Gravity.CENTER);
-        liveOrb.setBackground(Glass.circleWithBorder(this,CORP_BLUE,GOLD,28));
+        liveOrb.setBackground(Glass.circleWithBorder(this,CORP_BLUE,PLATE_ACCENT,28));
         head.addView(liveOrb,new LinearLayout.LayoutParams(dp(56),dp(56)));
         LinearLayout headTxt=new LinearLayout(this);
         headTxt.setOrientation(LinearLayout.VERTICAL);
@@ -964,7 +1083,7 @@ public class MainActivity extends AppCompatActivity {
 
         panel.addView(label("✦  Respuesta del asistente",17,CORP_BLUE,true),
                 params(-1,-2,0,0,0,dp(6)));
-        liveModelText=label("Tu respuesta aparecerá aquí…",20,GOLD_BRIGHT,true);
+        liveModelText=label("Tu respuesta aparecerá aquí…",20,PLATE_ACCENT,true);
         liveModelText.setPadding(dp(16),dp(14),dp(16),dp(14));
         liveModelText.setMinHeight(dp(82));
         liveModelText.setLineSpacing(dp(4),1.06f);
@@ -1819,10 +1938,10 @@ public class MainActivity extends AppCompatActivity {
         // se partia en dos lineas y el borde inferior se recortaba.
         button.setPaddingRelative(dp(12),0,dp(12),0);
         button.setBackgroundTintList(ColorStateList.valueOf(primary?GOLD_BRIGHT:Color.WHITE));
-        button.setTextColor(INK);
-        button.setIconTint(ColorStateList.valueOf(INK));
-        button.setStrokeWidth(dp(2));
-        button.setStrokeColor(ColorStateList.valueOf(INK));
+        button.setTextColor(primary?ON_ACCENT:INK);
+        button.setIconTint(ColorStateList.valueOf(primary?ON_ACCENT:INK));
+        button.setStrokeWidth(dp(1));
+        button.setStrokeColor(ColorStateList.valueOf(LINE));
         button.setRippleColor(ColorStateList.valueOf(Glass.withAlpha(INK,0.12f)));
         // Sin sombra: el relieve se comia el filo negro inferior del borde.
         button.setElevation(0);
@@ -2092,7 +2211,7 @@ public class MainActivity extends AppCompatActivity {
         info.setOrientation(LinearLayout.VERTICAL);
         info.setGravity(Gravity.CENTER_VERTICAL);
         TextView q=label(qty+" producto"+(qty==1?"":"s")+" · S/ "+money(total),15,WHITE,true);
-        TextView hint=label("Toca para revisar",12,GOLD_BRIGHT,false);
+        TextView hint=label("Toca para revisar",12,PLATE_ACCENT,false);
         info.addView(q);
         info.addView(hint);
         cartPanel.addView(info,new LinearLayout.LayoutParams(0,-2,1));
@@ -2101,11 +2220,11 @@ public class MainActivity extends AppCompatActivity {
         viewListBtn.setText("Lista");
         viewListBtn.setTextSize(13);
         viewListBtn.setAllCaps(false);
-        viewListBtn.setTextColor(INK);
+        viewListBtn.setTextColor(ON_ACCENT);
         viewListBtn.setBackgroundTintList(ColorStateList.valueOf(GOLD_BRIGHT));
         viewListBtn.setCornerRadius(dp(12));
-        viewListBtn.setStrokeWidth(dp(2));
-        viewListBtn.setStrokeColor(ColorStateList.valueOf(INK));
+        viewListBtn.setStrokeWidth(dp(1));
+        viewListBtn.setStrokeColor(ColorStateList.valueOf(LINE));
         viewListBtn.setInsetTop(0);
         viewListBtn.setInsetBottom(0);
         viewListBtn.setMinHeight(dp(44));
@@ -2113,13 +2232,13 @@ public class MainActivity extends AppCompatActivity {
 
         MaterialButton charge=new MaterialButton(this);
         charge.setText("Cobrar");
-        charge.setTextColor(INK);
+        charge.setTextColor(ON_ACCENT);
         charge.setTextSize(14);
         charge.setAllCaps(false);
         charge.setBackgroundTintList(ColorStateList.valueOf(GOLD_BRIGHT));
         charge.setCornerRadius(dp(12));
-        charge.setStrokeWidth(dp(2));
-        charge.setStrokeColor(ColorStateList.valueOf(INK));
+        charge.setStrokeWidth(dp(1));
+        charge.setStrokeColor(ColorStateList.valueOf(LINE));
         charge.setInsetTop(0);
         charge.setInsetBottom(0);
         charge.setMinHeight(dp(48));
@@ -2190,7 +2309,7 @@ public class MainActivity extends AppCompatActivity {
 
         TextView ic=label(emoji,26,dictation?GOLD_BRIGHT:WHITE,true);
         ic.setGravity(Gravity.CENTER);
-        ic.setBackground(Glass.circleWithBorder(this,accent,GOLD,28));
+        ic.setBackground(Glass.circleWithBorder(this,accent,PLATE_ACCENT,28));
         card.addView(ic,new LinearLayout.LayoutParams(dp(56),dp(56)));
 
         LinearLayout copy=new LinearLayout(this);
@@ -3241,14 +3360,14 @@ public class MainActivity extends AppCompatActivity {
         ((TextView)recOrb).setText("🎙");
         ((TextView)recOrb).setTextSize(24);
         ((TextView)recOrb).setGravity(Gravity.CENTER);
-        recOrb.setBackground(Glass.circleWithBorder(this,ROYAL_BLUE,GOLD_BRIGHT,30));
+        recOrb.setBackground(Glass.circleWithBorder(this,ROYAL_BLUE,PLATE_ACCENT,30));
         card.addView(recOrb,new LinearLayout.LayoutParams(dp(50),dp(50)));
         recHudText=label(msg,16,WHITE,true);
         recHudText.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams textLp=new LinearLayout.LayoutParams(0,-2,1);
         textLp.leftMargin=dp(14);
         card.addView(recHudText,textLp);
-        TextView stop=label("Detener",15,GOLD_BRIGHT,true);
+        TextView stop=label("Detener",15,PLATE_ACCENT,true);
         stop.setGravity(Gravity.CENTER);
         stop.setPadding(dp(12),dp(8),dp(12),dp(8));
         card.addView(stop,new LinearLayout.LayoutParams(-2,-2));
@@ -4087,9 +4206,9 @@ public class MainActivity extends AppCompatActivity {
 
             String dayLabelStr=DictationEngine.capitalize(f.format(d.getTime()).replace(".",""))+" "+dayNum.format(d.getTime());
             col.setContentDescription(dayLabelStr+", S/ "+money(t)+(isToday?", hoy":"")+", filtrar ventas de ese día");
-            col.addView(label(dayLabelStr,12,isSel?GOLD_BRIGHT:MUTED,true));
+            col.addView(label(dayLabelStr,12,isSel?PLATE_ACCENT:MUTED,true));
             col.addView(label("S/ "+money(t),13,isSel?WHITE:INK,true),params(-2,-2,0,dp(4),0,dp(2)));
-            col.addView(label(isToday?"Hoy":" ",11,isSel?GOLD_BRIGHT:INK,true));
+            col.addView(label(isToday?"Hoy":" ",11,isSel?PLATE_ACCENT:INK,true));
 
             LinearLayout.LayoutParams colLp=params(dp(82),-2,0,dp(2),dp(6),dp(4));
             strip.addView(col,colLp);

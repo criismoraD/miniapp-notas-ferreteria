@@ -10,9 +10,24 @@ public class App extends Application {
     @Override public void onCreate() {
         super.onCreate();
         ctx = getApplicationContext();
+        // Skin guardado (terracota por defecto) antes de que se infle cualquier UI.
+        Glass.applySkin(getSkin());
     }
 
     public static Context get() {
         return ctx;
+    }
+
+    /** Skin activo: 0 = Terracota & Crema (defecto), 1 = Clásico CAT. */
+    public static int getSkin() {
+        if (ctx == null) return Glass.SKIN_TERRACOTA;
+        return ctx.getSharedPreferences("ferreteria", MODE_PRIVATE)
+                .getInt("skin", Glass.SKIN_TERRACOTA);
+    }
+
+    public static void setSkin(int skin) {
+        if (ctx == null) return;
+        ctx.getSharedPreferences("ferreteria", MODE_PRIVATE)
+                .edit().putInt("skin", skin).apply();
     }
 }

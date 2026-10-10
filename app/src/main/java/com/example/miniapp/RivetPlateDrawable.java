@@ -14,8 +14,9 @@ import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 
 /**
- * Placa industrial tipo CAT: relleno sólido, borde de acero y tornillos
- * phillips remachados en las esquinas (y al centro si la placa es ancha).
+ * Superficie redondeada estilo Material 3: relleno sólido con radios amplios.
+ * Se conservan el nombre y la firma por compatibilidad; ya no dibuja borde
+ * ni remaches.
  */
 public final class RivetPlateDrawable extends Drawable {
 
@@ -53,24 +54,7 @@ public final class RivetPlateDrawable extends Drawable {
         fillPaint.setColor(applyAlpha(fillColor));
         canvas.drawRoundRect(plate, radius, radius, fillPaint);
 
-        strokePaint.setColor(applyAlpha(strokeColor));
-        canvas.drawRoundRect(plate, radius, radius, strokePaint);
-
-        float minSide = Math.min(plate.width(), plate.height());
-        if (minSide < 28 * density) return;
-
-        float rivetR = Math.max(3.4f * density, Math.min(5.8f * density, minSide * 0.055f));
-        float m = Math.max(radius * 0.42f, rivetR * 1.55f);
-
-        drawRivet(canvas, plate.left + m, plate.top + m, rivetR);
-        drawRivet(canvas, plate.right - m, plate.top + m, rivetR);
-        drawRivet(canvas, plate.left + m, plate.bottom - m, rivetR);
-        drawRivet(canvas, plate.right - m, plate.bottom - m, rivetR);
-
-        if (plate.width() > 220 * density && plate.height() > 88 * density) {
-            drawRivet(canvas, plate.centerX(), plate.top + m, rivetR);
-            drawRivet(canvas, plate.centerX(), plate.bottom - m, rivetR);
-        }
+        // M3: sin borde ni remaches; la separación visual la da la elevación.
     }
 
     private void drawRivet(Canvas canvas, float cx, float cy, float r) {
@@ -80,7 +64,7 @@ public final class RivetPlateDrawable extends Drawable {
         rivetPaint.setColor(Color.argb(Math.round(70 * (alpha / 255f)), 0, 0, 0));
         canvas.drawCircle(cx + density, cy + 1.4f * density, r, rivetPaint);
 
-        rivetPaint.setColor(applyAlpha(0xFF1A1A1A));
+        rivetPaint.setColor(applyAlpha(0xFF241B15));
         canvas.drawCircle(cx, cy, r, rivetPaint);
 
         RadialGradient metal = new RadialGradient(
@@ -94,16 +78,16 @@ public final class RivetPlateDrawable extends Drawable {
 
         rivetPaint.setStyle(Paint.Style.STROKE);
         rivetPaint.setStrokeWidth(Math.max(1f, r * 0.1f));
-        rivetPaint.setColor(applyAlpha(0xFF4A4A4A));
+        rivetPaint.setColor(applyAlpha(0xFF6B5D54));
         canvas.drawCircle(cx, cy, r * 0.52f, rivetPaint);
 
         rivetPaint.setStyle(Paint.Style.FILL);
-        rivetPaint.setColor(applyAlpha(0xFF242424));
+        rivetPaint.setColor(applyAlpha(0xFF2B211A));
         canvas.drawCircle(cx, cy, r * 0.2f, rivetPaint);
 
         rivetPaint.setStyle(Paint.Style.STROKE);
         rivetPaint.setStrokeWidth(Math.max(1.4f, r * 0.2f));
-        rivetPaint.setColor(applyAlpha(0xFF141414));
+        rivetPaint.setColor(applyAlpha(0xFF1D1511));
         canvas.drawLine(cx - r * 0.4f, cy, cx + r * 0.4f, cy, rivetPaint);
         canvas.drawLine(cx, cy - r * 0.4f, cx, cy + r * 0.4f, rivetPaint);
         rivetPaint.setStyle(Paint.Style.FILL);

@@ -35,7 +35,7 @@ public class LoadingOverlay {
         if (activity.isFinishing()) return;
         dismiss();
         FrameLayout root = new FrameLayout(activity);
-        root.setBackgroundColor(Color.argb(185, 17, 17, 17));
+        root.setBackgroundColor(Glass.withAlpha(Glass.SCRIM, 185f / 255f));
 
         LinearLayout card = new LinearLayout(activity);
         card.setOrientation(LinearLayout.VERTICAL);
