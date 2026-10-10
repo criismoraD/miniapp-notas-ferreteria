@@ -1,6 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="@color/md_surface_white" />
-    <corners android:radius="16dp" />
-    <stroke android:width="1dp" android:color="@color/md_outline_variant" />
-</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/md_surface_white" />
+            <corners android:radius="12dp" />
+            <stroke android:width="2dp" android:color="@color/md_outline" />
+        </shape>
+    </item>
+    <item
+        android:width="13dp"
+        android:height="13dp"
+        android:drawable="@drawable/ic_rivet"
+        android:gravity="top|start"
+        android:left="7dp"
+        android:top="7dp" />
+    <item
+        android:width="13dp"
+        android:height="13dp"
+        android:drawable="@drawable/ic_rivet"
+        android:gravity="top|end"
+        android:right="7dp"
+        android:top="7dp" />
+    <item
+        android:width="13dp"
+        android:height="13dp"
+        android:drawable="@drawable/ic_rivet"
+        android:gravity="bottom|start"
+        android:bottom="7dp"
+        android:left="7dp" />
+    <item
+        android:width="13dp"
+        android:height="13dp"
+        android:drawable="@drawable/ic_rivet"
+        android:gravity="bottom|end"
+        android:bottom="7dp"
+        android:right="7dp" />
+</layer-list>

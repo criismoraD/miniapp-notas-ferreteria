@@ -14,29 +14,32 @@ import android.view.animation.DecelerateInterpolator;
 
 /**
  * Compatibilidad visual para las pantallas creadas programáticamente.
- * Los nombres antiguos se conservan para no tocar la lógica: ahora dibujan
- * superficies sólidas, contornos sutiles y estados de interacción de Material 3.
+ * Paleta CAT: amarillo maquinaria, negro de chasis y blanco de taller,
+ * con placas remachadas en las tarjetas.
  */
 public final class Glass {
 
     private Glass() {}
 
-    /* Roles de marca equivalentes a la paleta tonal de Material 3. */
-    public static final int CORP_BLUE   = Color.rgb(0, 87, 255);       // electric-blue primary
-    public static final int ROYAL_BLUE  = Color.rgb(24, 94, 255);
-    public static final int NAVY_DEEP   = Color.rgb(8, 42, 80);        // high-contrast text
-    public static final int BLUE_SOFT   = Color.rgb(207, 219, 255);    // restrained blue container
+    /* Roles de marca CAT. Los nombres antiguos se conservan para no tocar la lógica. */
+    public static final int CAT_YELLOW  = Color.rgb(255, 205, 17);     // #FFCD11
+    public static final int CAT_BLACK   = Color.rgb(17, 17, 17);       // #111111
 
-    public static final int GOLD        = Color.rgb(255, 77, 0);        // safety orange
-    public static final int GOLD_BRIGHT = Color.rgb(255, 234, 0);      // signal yellow
-    public static final int GOLD_DEEP   = Color.rgb(122, 41, 0);       // readable orange-brown text
-    public static final int GOLD_SOFT   = Color.rgb(255, 214, 0);      // vivid yellow container
+    public static final int CORP_BLUE   = CAT_BLACK;                   // placas y texto de alto contraste
+    public static final int ROYAL_BLUE  = Color.rgb(42, 42, 42);
+    public static final int NAVY_DEEP   = CAT_BLACK;
+    public static final int BLUE_SOFT   = Color.rgb(255, 243, 176);    // contenedor amarillo pálido
+
+    public static final int GOLD        = CAT_YELLOW;
+    public static final int GOLD_BRIGHT = CAT_YELLOW;
+    public static final int GOLD_DEEP   = CAT_BLACK;                   // texto sobre amarillo
+    public static final int GOLD_SOFT   = CAT_YELLOW;
 
     public static final int GREEN       = CORP_BLUE;
-    public static final int INK         = Color.rgb(17, 21, 28);       // near-black onSurface
-    public static final int MUTED       = Color.rgb(66, 75, 87);       // onSurfaceVariant
-    public static final int PAPER       = Color.rgb(244, 240, 231);    // warm workbench surface
-    public static final int LINE        = Color.rgb(200, 192, 177);    // neutral outline
+    public static final int INK         = CAT_BLACK;
+    public static final int MUTED       = Color.rgb(74, 74, 74);
+    public static final int PAPER       = Color.rgb(239, 236, 227);    // taller crema
+    public static final int LINE        = Color.rgb(42, 42, 42);
     public static final int LIME        = GOLD_BRIGHT;
 
     /** Fondo liso de superficie, sin degradados que compitan con el contenido. */
@@ -45,45 +48,45 @@ public final class Glass {
                 new int[]{PAPER, PAPER});
     }
 
-    /** Tarjeta de superficie con borde fino; se mantienen intactas las llamadas antiguas. */
+    /** Placa remachada; se mantienen intactas las llamadas antiguas. */
     public static Drawable glassCard(Context c, int tint, int radiusDp, float alpha) {
         int base = tint == 0 ? Color.WHITE : tint;
-        GradientDrawable shape = new GradientDrawable();
-        shape.setColor(base);
-        shape.setCornerRadius(dp(c, Math.min(Math.max(radiusDp, 12), 20)));
-        int edge = Color.red(base) > Color.blue(base) + 12 ? GOLD : LINE;
-        shape.setStroke(Math.max(1, dp(c, 1)), withAlpha(edge, 0.72f));
-        return shape;
+        return new RivetPlateDrawable(c, base, plateStroke(base), radiusDp);
     }
 
-    /** Contenedor secundario cálido para estados y acciones complementarias. */
+    /** Placa amarillo CAT con tornillos y borde negro. */
     public static Drawable glassGold(Context c, int radiusDp) {
-        return solid(c, GOLD_SOFT, radiusDp, 0);
+        return new RivetPlateDrawable(c, GOLD_SOFT, INK, radiusDp);
     }
 
-    /** Contenedor primario tonal para iconos y filtros no seleccionados. */
+    /** Contenedor tonal claro con remaches. */
     public static Drawable glassBlue(Context c, int radiusDp) {
-        return solid(c, BLUE_SOFT, radiusDp, 0);
+        return new RivetPlateDrawable(c, BLUE_SOFT, INK, radiusDp);
     }
 
-    /** Contenedor primario con contraste alto para totales y acciones principales. */
+    /** Placa negra CAT con borde amarillo y remaches. */
     public static Drawable glassDark(Context c, int radiusDp) {
-        return solid(c, CORP_BLUE, radiusDp, 0);
+        return new RivetPlateDrawable(c, CORP_BLUE, GOLD_BRIGHT, radiusDp);
     }
 
     /** Botón de color plano, coherente con las superficies Material. */
     public static Drawable gradientButton(Context c, int c1, int c2, int radiusDp) {
-        return solid(c, c1, radiusDp, 0);
+        return solid(c, c1, radiusDp, plateStroke(c1));
     }
 
-    /** Botón tonal secundario; se usa con texto oscuro. */
+    /** Botón amarillo CAT; se usa con texto negro. */
     public static Drawable goldButton(Context c, int radiusDp) {
-        return solid(c, GOLD_BRIGHT, radiusDp, GOLD);
+        return solid(c, GOLD_BRIGHT, radiusDp, INK);
     }
 
-    /** Botón primario. */
+    /** Botón negro CAT con borde amarillo. */
     public static Drawable corpBlueButton(Context c, int radiusDp) {
-        return solid(c, CORP_BLUE, radiusDp, 0);
+        return solid(c, CORP_BLUE, radiusDp, GOLD_BRIGHT);
+    }
+
+    private static int plateStroke(int fill) {
+        float lum = (0.299f * Color.red(fill) + 0.587f * Color.green(fill) + 0.114f * Color.blue(fill)) / 255f;
+        return lum < 0.4f ? GOLD_BRIGHT : INK;
     }
 
     /** Insignia simple de marca. */
@@ -115,14 +118,14 @@ public final class Glass {
         GradientDrawable mask = new GradientDrawable();
         mask.setColor(Color.WHITE);
         mask.setCornerRadius(dp(c, radiusDp));
-        return new RippleDrawable(ColorStateList.valueOf(withAlpha(CORP_BLUE, 0.14f)), null, mask);
+        return new RippleDrawable(ColorStateList.valueOf(withAlpha(INK, 0.14f)), null, mask);
     }
 
     private static GradientDrawable solid(Context c, int fill, int radiusDp, int strokeColor) {
         GradientDrawable shape = new GradientDrawable();
         shape.setColor(fill);
-        shape.setCornerRadius(dp(c, Math.min(Math.max(radiusDp, 8), 24)));
-        if (strokeColor != 0) shape.setStroke(Math.max(1, dp(c, 1)), strokeColor);
+        shape.setCornerRadius(dp(c, Math.min(Math.max(radiusDp, 8), 16)));
+        if (strokeColor != 0) shape.setStroke(Math.max(2, dp(c, 2)), strokeColor);
         return shape;
     }
 

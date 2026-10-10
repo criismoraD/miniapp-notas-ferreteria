@@ -311,9 +311,9 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout row=new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
 
-        TextView mark=label("M",18,WHITE,true);
+        TextView mark=label("M",18,INK,true);
         mark.setGravity(Gravity.CENTER);
-        mark.setBackground(Glass.roundedBadge(this,CORP_BLUE,0,12));
+        mark.setBackground(Glass.roundedBadge(this,GOLD_BRIGHT,INK,12));
         mark.setContentDescription("Manos a la Obra, inicio");
         mark.setMinimumWidth(dp(40));
         mark.setMinimumHeight(dp(40));
@@ -329,9 +329,9 @@ public class MainActivity extends AppCompatActivity {
 
         ImageView avatar=new ImageView(this);
         avatar.setImageResource(R.drawable.ic_person_24);
-        avatar.setColorFilter(CORP_BLUE);
+        avatar.setColorFilter(INK);
         avatar.setPadding(dp(9),dp(9),dp(9),dp(9));
-        avatar.setBackground(Glass.circle(this,BLUE_SOFT,20));
+        avatar.setBackground(Glass.circleWithBorder(this,GOLD_BRIGHT,INK,20));
         avatar.setForeground(Glass.rippleForeground(this,20));
         avatar.setContentDescription("Elegir voz del asistente");
         avatar.setOnClickListener(v->{Glass.pressBounce(avatar);openVoicePicker();});
@@ -339,9 +339,9 @@ public class MainActivity extends AppCompatActivity {
 
         ImageView gear=new ImageView(this);
         gear.setImageResource(R.drawable.ic_nav_debug);
-        gear.setColorFilter(GOLD_DEEP);
+        gear.setColorFilter(INK);
         gear.setPadding(dp(9),dp(9),dp(9),dp(9));
-        gear.setBackground(Glass.circle(this,GOLD_SOFT,20));
+        gear.setBackground(Glass.circleWithBorder(this,GOLD_BRIGHT,INK,20));
         gear.setForeground(Glass.rippleForeground(this,20));
         gear.setContentDescription("Ver registro de IA");
         LinearLayout.LayoutParams gearLp=new LinearLayout.LayoutParams(dp(40),dp(40));
@@ -369,17 +369,17 @@ public class MainActivity extends AppCompatActivity {
 
         LinearLayout row=new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.addView(label("Ventas de hoy",17,Color.rgb(220,232,248),true),new LinearLayout.LayoutParams(0,-2,1));
-        TextView live=label("●  Al día",15,GOLD_BRIGHT,true);
+        row.addView(label("Ventas de hoy",17,Color.rgb(208,208,208),true),new LinearLayout.LayoutParams(0,-2,1));
+        TextView live=label("Hoy",15,INK,true);
         live.setPadding(dp(14),dp(7),dp(14),dp(7));
-        live.setBackground(Glass.roundedBadge(this,ROYAL_BLUE,GOLD_BRIGHT,20));
+        live.setBackground(Glass.roundedBadge(this,GOLD_BRIGHT,INK,20));
         row.addView(live);
         card.addView(row);
 
-        card.addView(label("S/ "+money(hoy),38,WHITE,true),params(-1,-2,0,dp(10),0,dp(16)));
+        card.addView(label("S/ "+money(hoy),38,GOLD_BRIGHT,true),params(-1,-2,0,dp(10),0,dp(16)));
 
         View line=new View(this);
-        line.setBackgroundColor(Color.rgb(59,100,160));
+        line.setBackgroundColor(GOLD_BRIGHT);
         card.addView(line,new LinearLayout.LayoutParams(-1,dp(2)));
 
         LinearLayout stats=new LinearLayout(this);
@@ -391,7 +391,7 @@ public class MainActivity extends AppCompatActivity {
             String[] val=values[i];
             LinearLayout col=new LinearLayout(this);
             col.setOrientation(LinearLayout.VERTICAL);
-            col.addView(label(val[0],15,Color.rgb(198,217,245),true));
+            col.addView(label(val[0],15,Color.rgb(184,184,184),true));
             col.addView(label(val[1],20,i==2?GOLD_BRIGHT:WHITE,true),params(-1,-2,0,dp(4),0,0));
             stats.addView(col,new LinearLayout.LayoutParams(0,-2,1));
         }
@@ -443,11 +443,6 @@ public class MainActivity extends AppCompatActivity {
         actions.setOrientation(LinearLayout.HORIZONTAL);
         MaterialButton addBtn=materialActionButton("Nuevo producto",R.drawable.ic_add_24,true);
         MaterialButton aiBtn=materialActionButton("Foto con IA",R.drawable.ic_camera_24,false);
-        aiBtn.setBackgroundTintList(ColorStateList.valueOf(GOLD_SOFT));
-        aiBtn.setTextColor(GOLD_DEEP);
-        aiBtn.setIconTint(ColorStateList.valueOf(GOLD_DEEP));
-        aiBtn.setStrokeWidth(0);
-        aiBtn.setStrokeColor(ColorStateList.valueOf(GOLD_SOFT));
         actions.addView(addBtn,new LinearLayout.LayoutParams(0,dp(52),1f));
         LinearLayout.LayoutParams aiLp=new LinearLayout.LayoutParams(0,dp(52),1f);
         aiLp.leftMargin=dp(8);
@@ -464,8 +459,8 @@ public class MainActivity extends AppCompatActivity {
         searchBox.setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT);
         searchBox.setEndIconContentDescription("Borrar búsqueda");
         searchBox.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
-        searchBox.setBoxCornerRadii(dp(16),dp(16),dp(16),dp(16));
-        searchBox.setBoxStrokeColor(LINE);
+        searchBox.setBoxCornerRadii(dp(12),dp(12),dp(12),dp(12));
+        searchBox.setBoxStrokeColor(INK);
         searchField=new TextInputEditText(searchBox.getContext());
         searchField.setSingleLine(true);
         searchField.setTextSize(16);
@@ -505,12 +500,12 @@ public class MainActivity extends AppCompatActivity {
                     chip.setChecked(isSel);
                     chip.setChipMinHeight(dp(40));
                     chip.setEnsureMinTouchTargetSize(true);
-                    chip.setChipCornerRadius(dp(20));
-                    chip.setChipBackgroundColor(ColorStateList.valueOf(isSel?CORP_BLUE:Color.WHITE));
-                    chip.setChipStrokeColor(ColorStateList.valueOf(isSel?CORP_BLUE:LINE));
-                    chip.setChipStrokeWidth(isSel?0:dp(1));
-                    chip.setTextColor(isSel?Color.WHITE:INK);
-                    chip.setRippleColor(ColorStateList.valueOf(Glass.withAlpha(CORP_BLUE,0.12f)));
+                    chip.setChipCornerRadius(dp(12));
+                    chip.setChipBackgroundColor(ColorStateList.valueOf(isSel?GOLD_BRIGHT:Color.WHITE));
+                    chip.setChipStrokeColor(ColorStateList.valueOf(INK));
+                    chip.setChipStrokeWidth(dp(2));
+                    chip.setTextColor(INK);
+                    chip.setRippleColor(ColorStateList.valueOf(Glass.withAlpha(INK,0.12f)));
                     LinearLayout.LayoutParams cp=params(-2,dp(44),0,dp(2),dp(8),dp(2));
                     filters.addView(chip,cp);
                     chip.setOnClickListener(v->{
@@ -588,12 +583,12 @@ public class MainActivity extends AppCompatActivity {
         stockTv.setMaxLines(1);
         stockTv.setEllipsize(android.text.TextUtils.TruncateAt.END);
         info.addView(stockTv,params(-1,-2,0,dp(3),0,0));
-        info.addView(label("S/ "+money(p.price),17,CORP_BLUE,true),params(-1,-2,0,dp(4),0,0));
+        info.addView(label("S/ "+money(p.price),17,INK,true),params(-1,-2,0,dp(4),0,0));
         row.addView(info,new LinearLayout.LayoutParams(0,-2,1));
 
-        TextView add=label("+",24,CORP_BLUE,true);
+        TextView add=label("+",24,INK,true);
         add.setGravity(Gravity.CENTER);
-        add.setBackground(Glass.glassBlue(this,14));
+        add.setBackground(Glass.goldButton(this,12));
         add.setContentDescription("Agregar "+p.name+" a la venta");
         add.setClickable(true);
         add.setFocusable(true);
@@ -622,9 +617,9 @@ public class MainActivity extends AppCompatActivity {
         balance.setBackground(Glass.glassDark(this,20));
         balance.setElevation(dp(2));
         balance.setClipToOutline(true);
-        balance.addView(label(isToday?"Ingresos de hoy":"Ingresos del día seleccionado",14,Color.rgb(232,240,247),true));
-        balance.addView(label("S/ "+money(total),34,WHITE,true),params(-1,-2,0,dp(6),0,dp(6)));
-        balance.addView(label(n+" venta"+(n==1?"":"s")+"  ·  Semana S/ "+money(salesWeekTotal()),14,GOLD_BRIGHT,true));
+        balance.addView(label(isToday?"Ingresos de hoy":"Ingresos del día seleccionado",14,Color.rgb(208,208,208),true));
+        balance.addView(label("S/ "+money(total),34,GOLD_BRIGHT,true),params(-1,-2,0,dp(6),0,dp(6)));
+        balance.addView(label(n+" venta"+(n==1?"":"s")+"  ·  Semana S/ "+money(salesWeekTotal()),14,WHITE,true));
         body.addView(balance,params(-1,-2,0,dp(14),0,dp(12)));
         Glass.animateInStaggered(balance,1);
 
@@ -668,9 +663,9 @@ public class MainActivity extends AppCompatActivity {
 
         ImageView icon=new ImageView(this);
         icon.setImageResource(R.drawable.ic_nav_sales);
-        icon.setColorFilter(CORP_BLUE);
+        icon.setColorFilter(INK);
         icon.setPadding(dp(11),dp(11),dp(11),dp(11));
-        icon.setBackground(Glass.glassBlue(this,14));
+        icon.setBackground(Glass.goldButton(this,12));
         icon.setContentDescription("");
         row.addView(icon,new LinearLayout.LayoutParams(dp(44),dp(44)));
 
@@ -685,7 +680,7 @@ public class MainActivity extends AppCompatActivity {
                 params(-1,-2,0,dp(3),0,0));
         row.addView(txt,new LinearLayout.LayoutParams(0,-2,1));
 
-        TextView total=label("S/ "+money(s.total),16,CORP_BLUE,true);
+        TextView total=label("S/ "+money(s.total),16,INK,true);
         total.setGravity(Gravity.CENTER_VERTICAL);
         row.addView(total);
         row.setLayoutParams(params(-1,-2,0,0,0,dp(8)));
@@ -782,7 +777,7 @@ public class MainActivity extends AppCompatActivity {
         panel.setPadding(dp(22),dp(20),dp(22),dp(20));
         panel.setBackground(Glass.glassCard(this,Color.WHITE,26,1f));
 
-        // Encabezado con el orbe animado (Azul Corporativo + Dorado).
+        // Encabezado con el orbe animado (negro CAT + amarillo maquinaria).
         LinearLayout head=new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
         liveOrb=label("🎧",26,GOLD_BRIGHT,true);
@@ -813,7 +808,7 @@ public class MainActivity extends AppCompatActivity {
 
         panel.addView(label("✦  Respuesta del asistente",17,CORP_BLUE,true),
                 params(-1,-2,0,0,0,dp(6)));
-        liveModelText=label("Tu respuesta aparecerá aquí…",20,Color.WHITE,true);
+        liveModelText=label("Tu respuesta aparecerá aquí…",20,GOLD_BRIGHT,true);
         liveModelText.setPadding(dp(16),dp(14),dp(16),dp(14));
         liveModelText.setMinHeight(dp(82));
         liveModelText.setLineSpacing(dp(4),1.06f);
@@ -1658,17 +1653,17 @@ public class MainActivity extends AppCompatActivity {
         button.setMinHeight(dp(52));
         button.setInsetTop(0);
         button.setInsetBottom(0);
-        button.setCornerRadius(dp(14));
+        button.setCornerRadius(dp(12));
         button.setIconResource(iconRes);
         button.setIconSize(dp(18));
         button.setIconPadding(dp(8));
         button.setIconGravity(MaterialButton.ICON_GRAVITY_TEXT_START);
-        button.setBackgroundTintList(ColorStateList.valueOf(primary?CORP_BLUE:Color.WHITE));
-        button.setTextColor(primary?Color.WHITE:CORP_BLUE);
-        button.setIconTint(ColorStateList.valueOf(primary?Color.WHITE:CORP_BLUE));
-        button.setStrokeWidth(primary?0:dp(1));
-        button.setStrokeColor(ColorStateList.valueOf(primary?CORP_BLUE:LINE));
-        button.setRippleColor(ColorStateList.valueOf(Glass.withAlpha(CORP_BLUE,0.12f)));
+        button.setBackgroundTintList(ColorStateList.valueOf(primary?GOLD_BRIGHT:Color.WHITE));
+        button.setTextColor(INK);
+        button.setIconTint(ColorStateList.valueOf(INK));
+        button.setStrokeWidth(dp(2));
+        button.setStrokeColor(ColorStateList.valueOf(INK));
+        button.setRippleColor(ColorStateList.valueOf(Glass.withAlpha(INK,0.12f)));
         button.setElevation(dp(1));
         return button;
     }
@@ -1937,9 +1932,11 @@ public class MainActivity extends AppCompatActivity {
         viewListBtn.setText("Lista");
         viewListBtn.setTextSize(13);
         viewListBtn.setAllCaps(false);
-        viewListBtn.setTextColor(Color.WHITE);
-        viewListBtn.setBackgroundTintList(ColorStateList.valueOf(ROYAL_BLUE));
+        viewListBtn.setTextColor(INK);
+        viewListBtn.setBackgroundTintList(ColorStateList.valueOf(GOLD_BRIGHT));
         viewListBtn.setCornerRadius(dp(12));
+        viewListBtn.setStrokeWidth(dp(2));
+        viewListBtn.setStrokeColor(ColorStateList.valueOf(INK));
         viewListBtn.setInsetTop(0);
         viewListBtn.setInsetBottom(0);
         viewListBtn.setMinHeight(dp(44));
@@ -1951,7 +1948,9 @@ public class MainActivity extends AppCompatActivity {
         charge.setTextSize(14);
         charge.setAllCaps(false);
         charge.setBackgroundTintList(ColorStateList.valueOf(GOLD_BRIGHT));
-        charge.setCornerRadius(dp(14));
+        charge.setCornerRadius(dp(12));
+        charge.setStrokeWidth(dp(2));
+        charge.setStrokeColor(ColorStateList.valueOf(INK));
         charge.setInsetTop(0);
         charge.setInsetBottom(0);
         charge.setMinHeight(dp(48));
@@ -3441,14 +3440,15 @@ public class MainActivity extends AppCompatActivity {
 
         com.google.android.material.card.MaterialCardView photoCard=
                 new com.google.android.material.card.MaterialCardView(this);
-        photoCard.setCardBackgroundColor(BLUE_SOFT);
-        photoCard.setRadius(dp(18));
+        photoCard.setCardBackgroundColor(PAPER);
+        photoCard.setRadius(dp(12));
         photoCard.setCardElevation(dp(1));
-        photoCard.setStrokeWidth(0);
+        photoCard.setStrokeColor(INK);
+        photoCard.setStrokeWidth(dp(2));
         ImageView prev=new ImageView(this);
         prev.setAdjustViewBounds(true);
         prev.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        prev.setBackgroundColor(BLUE_SOFT);
+        prev.setBackgroundColor(PAPER);
         prev.setPadding(dp(12),dp(8),dp(12),dp(8));
         if(pendingCatImage!=null){
             prev.setImageBitmap(pendingCatImage);
@@ -3496,11 +3496,6 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout actions=new LinearLayout(this);
         actions.setOrientation(LinearLayout.HORIZONTAL);
         MaterialButton dictate=materialActionButton("Dictar",R.drawable.ic_mic_24,false);
-        dictate.setBackgroundTintList(ColorStateList.valueOf(GOLD_SOFT));
-        dictate.setTextColor(GOLD_DEEP);
-        dictate.setIconTint(ColorStateList.valueOf(GOLD_DEEP));
-        dictate.setStrokeWidth(0);
-        dictate.setStrokeColor(ColorStateList.valueOf(GOLD_SOFT));
         MaterialButton save=materialActionButton("Guardar",R.drawable.ic_add_24,true);
         actions.addView(dictate,new LinearLayout.LayoutParams(0,dp(52),1f));
         LinearLayout.LayoutParams saveLp=new LinearLayout.LayoutParams(0,dp(52),1f);
@@ -3788,9 +3783,9 @@ public class MainActivity extends AppCompatActivity {
 
             String dayLabelStr=DictationEngine.capitalize(f.format(d.getTime()).replace(".",""))+" "+dayNum.format(d.getTime());
             col.setContentDescription(dayLabelStr+", S/ "+money(t)+(isToday?", hoy":"")+", filtrar ventas de ese día");
-            col.addView(label(dayLabelStr,12,isSel?WHITE:MUTED,true));
+            col.addView(label(dayLabelStr,12,isSel?GOLD_BRIGHT:MUTED,true));
             col.addView(label("S/ "+money(t),13,isSel?WHITE:INK,true),params(-2,-2,0,dp(4),0,dp(2)));
-            col.addView(label(isToday?"Hoy":" ",11,isSel?GOLD_BRIGHT:GOLD_DEEP,true));
+            col.addView(label(isToday?"Hoy":" ",11,isSel?GOLD_BRIGHT:INK,true));
 
             LinearLayout.LayoutParams colLp=params(dp(82),-2,0,dp(2),dp(6),dp(4));
             strip.addView(col,colLp);
@@ -3844,11 +3839,6 @@ public class MainActivity extends AppCompatActivity {
         btnShare.setOnClickListener(v->exportPdf(false));
 
         MaterialButton btnPdf=materialActionButton("Exportar PDF",R.drawable.ic_file_24,false);
-        btnPdf.setBackgroundTintList(ColorStateList.valueOf(GOLD_SOFT));
-        btnPdf.setTextColor(GOLD_DEEP);
-        btnPdf.setIconTint(ColorStateList.valueOf(GOLD_DEEP));
-        btnPdf.setStrokeWidth(0);
-        btnPdf.setStrokeColor(ColorStateList.valueOf(GOLD_SOFT));
         LinearLayout.LayoutParams pdfLp=new LinearLayout.LayoutParams(0,dp(52),1f);
         pdfLp.leftMargin=dp(6);
         row.addView(btnPdf,pdfLp);

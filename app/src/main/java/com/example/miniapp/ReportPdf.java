@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Genera un PDF ejecutivo de reporte de ventas (Azul Corporativo y Dorado)
+ * Genera un PDF de reporte de ventas con paleta CAT (amarillo y negro)
  * con tipografía amplia y legible, listo para compartir por WhatsApp o imprimir.
  */
 public final class ReportPdf {
@@ -38,12 +38,12 @@ public final class ReportPdf {
     public static void build(List<Sale> sales, double grandTotal, Done cb) {
         try {
             PdfDocument doc = new PdfDocument();
-            Paint title = text(28, CORP_BLUE, true);
+            Paint title = text(28, INK, true);
             Paint sub = text(15, MUTED, false);
-            Paint big = text(36, CORP_BLUE, true);
+            Paint big = text(36, INK, true);
             Paint rowName = text(15, INK, true);
             Paint rowMeta = text(13, MUTED, false);
-            Paint rowAmt = text(16, CORP_BLUE, true);
+            Paint rowAmt = text(16, INK, true);
             Paint lineP = new Paint();
             lineP.setColor(LINE);
             lineP.setStrokeWidth(1.2f);
