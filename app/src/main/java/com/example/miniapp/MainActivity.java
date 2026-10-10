@@ -52,6 +52,9 @@ import com.google.android.material.chip.Chip;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
+import android.content.res.Configuration;
+import androidx.annotation.NonNull;
+
 import java.io.File;
 import java.io.InputStream;
 import java.text.SimpleDateFormat;
@@ -110,6 +113,12 @@ public class MainActivity extends AppCompatActivity {
     private ImageView currentManualProductImageView;
     private Bitmap currentManualProductBitmap;
 
+    /** Manejo de formulario/CRUD de catálogo IA y retención ante rotación de pantalla */
+    private BottomSheetDialog currentCatalogDialog;
+    private EditText activeCatName, activeCatPrice, activeCatStock, activeCatCat, activeCatDesc;
+    /** Diálogo de producto manual para ajuste de tamaño en rotación */
+    private android.app.AlertDialog currentManualProductDialog;
+
     /* ---- Módulo de debug OCULTO: se desbloquea tocando el logo 7 veces ---- */
     private static final String PREF_DEBUG = "debug_unlocked";
     private static final int DEBUG_TAPS_NEEDED = 7;
@@ -129,6 +138,62 @@ public class MainActivity extends AppCompatActivity {
         applySafeInsets();
         show("Inicio");
         warnIfKeysMissing();
+        if(saved!=null && saved.getBoolean("state_catalog_dialog_open", false)){
+            final String dName=saved.getString("draft_name","");
+            final String dPrice=saved.getString("draft_price","");
+            final String dStock=saved.getString("draft_stock","");
+            final String dCat=saved.getString("draft_cat","");
+            final String dDesc=saved.getString("draft_desc","");
+            final String dInfo=saved.getString("draft_info",null);
+            if(dInfo!=null) pendingCatInfo=dInfo;
+            if(root!=null){
+                root.post(()->{
+                    openCatalogDataForm();
+                    if(activeCatName!=null && !dName.isEmpty()) activeCatName.setText(dName);
+                    if(activeCatPrice!=null && !dPrice.isEmpty()) activeCatPrice.setText(dPrice);
+                    if(activeCatStock!=null && !dStock.isEmpty()) activeCatStock.setText(dStock);
+                    if(activeCatCat!=null && !dCat.isEmpty()) activeCatCat.setText(dCat);
+                    if(activeCatDesc!=null && !dDesc.isEmpty()) activeCatDesc.setText(dDesc);
+                });
+            }
+        }
+    }
+
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration newConfig){
+        super.onConfigurationChanged(newConfig);
+        if(currentCatalogDialog!=null && currentCatalogDialog.isShowing()){
+            View sheet=currentCatalogDialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+            if(sheet!=null){
+                ViewGroup.LayoutParams sheetParams=sheet.getLayoutParams();
+                sheetParams.height=(int)(getResources().getDisplayMetrics().heightPixels*0.90f);
+                sheet.setLayoutParams(sheetParams);
+                BottomSheetBehavior<View> behavior=BottomSheetBehavior.from(sheet);
+                behavior.setSkipCollapsed(true);
+                behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+            }
+        }
+        if(currentManualProductDialog!=null && currentManualProductDialog.isShowing() && currentManualProductDialog.getWindow()!=null){
+            currentManualProductDialog.getWindow().setLayout(
+                (int)(getResources().getDisplayMetrics().widthPixels*0.94),
+                (int)(getResources().getDisplayMetrics().heightPixels*0.88)
+            );
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState){
+        super.onSaveInstanceState(outState);
+        boolean catalogOpen = (currentCatalogDialog!=null && currentCatalogDialog.isShowing());
+        outState.putBoolean("state_catalog_dialog_open", catalogOpen);
+        if(catalogOpen){
+            if(activeCatName!=null) outState.putString("draft_name", activeCatName.getText().toString());
+            if(activeCatPrice!=null) outState.putString("draft_price", activeCatPrice.getText().toString());
+            if(activeCatStock!=null) outState.putString("draft_stock", activeCatStock.getText().toString());
+            if(activeCatCat!=null) outState.putString("draft_cat", activeCatCat.getText().toString());
+            if(activeCatDesc!=null) outState.putString("draft_desc", activeCatDesc.getText().toString());
+            if(pendingCatInfo!=null) outState.putString("draft_info", pendingCatInfo);
+        }
     }
 
     /** Edge-to-edge nativo: el contenido respeta insets y las barras son transparentes. */
@@ -181,7 +246,78 @@ public class MainActivity extends AppCompatActivity {
             });
         }
     }
-    private void seed(){products.add(new Product(1,"Martillo de uña","Herramientas",28.5,8,R.drawable.product_hammer));products.add(new Product(2,"Taladro percutor","Eléctricos",189,4,R.drawable.product_drill));products.add(new Product(3,"Clavos 2 pulgadas","Fijaciones",5,35,R.drawable.product_nails));products.add(new Product(4,"Cinta métrica 5 m","Herramientas",18,12,R.drawable.product_tape));products.add(new Product(5,"Pintura blanca 1 gal","Pinturas",48,6,R.drawable.product_paint));products.add(new Product(6,"Destornillador plano","Herramientas",12,2,R.drawable.product_pliers));products.add(new Product(7,"Foco LED 12 W","Eléctricos",9.5,24,R.drawable.product_bulb));products.add(new Product(8,"Tubo PVC ½ pulgada","Plomería",7,16,R.drawable.product_pvc));products.add(new Product(9,"Alicate universal","Herramientas",32,7,R.drawable.product_pliers));products.add(new Product(10,"Llave inglesa","Herramientas",22,3,R.drawable.product_pliers));products.add(new Product(11,"Tornillos surtidos","Fijaciones",3,30,R.drawable.product_nails));products.add(new Product(12,"Llave de paso ½","Plomería",16,9,R.drawable.product_pvc));android.content.SharedPreferences pref=getSharedPreferences("ferreteria",MODE_PRIVATE);if(pref.getString("sales",null)==null)seedWeekSales();String storedStock=pref.getString("stock",null);String storedSales=pref.getString("sales",null);try{if(storedStock!=null){org.json.JSONArray a=new org.json.JSONArray(storedStock);for(int i=0;i<a.length();i++){org.json.JSONObject o=a.getJSONObject(i);for(Product p:products)if(p.id==o.getInt("id"))p.stock=o.getInt("stock");}}String storedProds=pref.getString("products",null);if(storedProds!=null){org.json.JSONArray a=new org.json.JSONArray(storedProds);for(int i=0;i<a.length();i++){org.json.JSONObject o=a.getJSONObject(i);Product foundP=null;for(Product p:products)if(p.id==o.optInt("id",-1)){foundP=p;break;}if(foundP==null){foundP=new Product(o.optInt("id",1),o.optString("name","Producto"),o.optString("cat","Herramientas"),o.optDouble("price",0),o.optInt("stock",0),R.drawable.product_hammer);products.add(foundP);}foundP.desc=o.optString("desc","");String ph=o.optString("photo","");String ci=o.optString("catimg","");if(!ph.isEmpty()){foundP.photoPath=ph;foundP.photo=BitmapFactory.decodeFile(ph);}if(!ci.isEmpty()){foundP.catalogPath=ci;foundP.catalogImage=BitmapFactory.decodeFile(ci);}}}if(storedSales!=null){sales.clear();org.json.JSONArray a=new org.json.JSONArray(storedSales);for(int i=0;i<a.length();i++){org.json.JSONObject o=a.getJSONObject(i);sales.add(new Sale(o.getString("name"),o.getInt("qty"),o.getDouble("total"),o.getString("time"),o.optLong("when",System.currentTimeMillis())));}}}catch(Exception ignored){}}
+    private void seed(){
+        products.add(new Product(1,"Martillo de uña","Herramientas",28.5,8,R.drawable.product_hammer));
+        products.add(new Product(2,"Taladro percutor","Eléctricos",189,4,R.drawable.product_drill));
+        products.add(new Product(3,"Clavos 2 pulgadas","Fijaciones",5,35,R.drawable.product_nails));
+        products.add(new Product(4,"Cinta métrica 5 m","Herramientas",18,12,R.drawable.product_tape));
+        products.add(new Product(5,"Pintura blanca 1 gal","Pinturas",48,6,R.drawable.product_paint));
+        products.add(new Product(6,"Destornillador plano","Herramientas",12,2,R.drawable.product_pliers));
+        products.add(new Product(7,"Foco LED 12 W","Eléctricos",9.5,24,R.drawable.product_bulb));
+        Product p8=new Product(8,"Tubo PVC ½ pulgada","Plomería",7,16,R.drawable.product_pvc);
+        p8.desc="Tubo de PVC para agua fría y desagüe";
+        products.add(p8);
+        Product p9=new Product(9,"Alicate universal","Herramientas",32,7,R.drawable.product_alicate);
+        p9.desc="Alicate universal con mangos aislados y corte reforzado";
+        products.add(p9);
+        Product p10=new Product(10,"Llave inglesa","Herramientas",22,3,R.drawable.product_wrench);
+        p10.desc="Llave inglesa ajustable de acero al cromo vanadio";
+        products.add(p10);
+        products.add(new Product(11,"Tornillos surtidos","Fijaciones",3,30,R.drawable.product_nails));
+        Product p12=new Product(12,"Llave de paso ½","Plomería",16,9,R.drawable.product_valve);
+        p12.desc="Válvula de bola esférica de latón para corte de agua";
+        products.add(p12);
+        Product p13=new Product(13,"Cola sintética 250 g","Fijaciones",8.5,20,R.drawable.product_glue);
+        p13.desc="Pegamento blanco extra fuerte para madera y carpintería";
+        products.add(p13);
+        Product p14=new Product(14,"Tarugos y tornillos surtidos","Fijaciones",6,40,R.drawable.product_tarugos);
+        p14.desc="Juego de tarugos de plástico y tornillos para pared";
+        products.add(p14);
+        Product p15=new Product(15,"Caño con llave de paso ½","Plomería",24,15,R.drawable.product_cano_llave_paso);
+        p15.desc="Grifo de latón para jardín o lavandería con llave integrada";
+        products.add(p15);
+
+        android.content.SharedPreferences pref=getSharedPreferences("ferreteria",MODE_PRIVATE);
+        if(pref.getString("sales",null)==null)seedWeekSales();
+        String storedStock=pref.getString("stock",null);
+        String storedSales=pref.getString("sales",null);
+        try{
+            if(storedStock!=null){
+                org.json.JSONArray a=new org.json.JSONArray(storedStock);
+                for(int i=0;i<a.length();i++){
+                    org.json.JSONObject o=a.getJSONObject(i);
+                    for(Product p:products)if(p.id==o.getInt("id"))p.stock=o.getInt("stock");
+                }
+            }
+            String storedProds=pref.getString("products",null);
+            if(storedProds!=null){
+                org.json.JSONArray a=new org.json.JSONArray(storedProds);
+                for(int i=0;i<a.length();i++){
+                    org.json.JSONObject o=a.getJSONObject(i);
+                    Product foundP=null;
+                    for(Product p:products)if(p.id==o.optInt("id",-1)){foundP=p;break;}
+                    if(foundP==null){
+                        foundP=new Product(o.optInt("id",1),o.optString("name","Producto"),o.optString("cat","Herramientas"),o.optDouble("price",0),o.optInt("stock",0),R.drawable.product_hammer);
+                        products.add(foundP);
+                    }
+                    String d=o.optString("desc","");
+                    if(!d.isEmpty())foundP.desc=d;
+                    String ph=o.optString("photo","");
+                    String ci=o.optString("catimg","");
+                    if(!ph.isEmpty()){foundP.photoPath=ph;foundP.photo=BitmapFactory.decodeFile(ph);}
+                    if(!ci.isEmpty()){foundP.catalogPath=ci;foundP.catalogImage=BitmapFactory.decodeFile(ci);}
+                }
+            }
+            if(storedSales!=null){
+                sales.clear();
+                org.json.JSONArray a=new org.json.JSONArray(storedSales);
+                for(int i=0;i<a.length();i++){
+                    org.json.JSONObject o=a.getJSONObject(i);
+                    sales.add(new Sale(o.getString("name"),o.getInt("qty"),o.getDouble("total"),o.getString("time"),o.optLong("when",System.currentTimeMillis())));
+                }
+            }
+        }catch(Exception ignored){}
+    }
     private void buildShell(){
         setContentView(R.layout.activity_main);
         root=findViewById(R.id.root);
@@ -2987,7 +3123,11 @@ public class MainActivity extends AppCompatActivity {
                 .setNegativeButton("Cancelar",null);
         if(edit!=null)b.setNeutralButton("🗑 Eliminar",null);
         final android.app.AlertDialog d=b.create();
-        d.setOnDismissListener(dd->{currentManualProductImageView=null;});
+        currentManualProductDialog=d;
+        d.setOnDismissListener(dd->{
+            currentManualProductImageView=null;
+            if(currentManualProductDialog==d)currentManualProductDialog=null;
+        });
         d.setOnShowListener(dd->{
             dictBtn.setOnClickListener(v->{
                 Glass.pressBounce(dictBtn);
@@ -3294,7 +3434,7 @@ public class MainActivity extends AppCompatActivity {
                                         final EditText stock,final EditText cat,final EditText desc){
         openDictationDialog(
                 "🎙  Dictar datos",
-                "Habla con calma. Puedes hacer pausas: el dictado sigue hasta que toques Pausar.",
+                "Habla con calma. Puedes dictar todo junto o solo lo que falta (ej. 'stock diez' o 'precio 28').",
                 "Ej.: «martillo de uña, precio veintiocho cincuenta, stock diez, categoría herramientas»",
                 texto->{
                     LinearLayout panel=new LinearLayout(this);
@@ -3308,26 +3448,61 @@ public class MainActivity extends AppCompatActivity {
                     busy.show();
                     parseDictationWithAI(texto,name,price,stock,cat,desc,()->{
                         busy.dismiss();
-                        toast("✅ Datos aplicados. Revisa cada campo antes de guardar.");
                     });
                 });
     }
 
     private void applyCatalogVoice(String raw,EditText name,EditText price,EditText stock,
-                                     EditText cat,EditText desc){
+                                     EditText cat,EditText desc,
+                                     String curName,String curPrice,String curStock,
+                                     String curCat,String curDesc){
         String t=raw.toLowerCase(new Locale("es","PE")).trim();
-        String[] words={"diez","nueve","ocho","siete","seis","cinco","cuatro","tres","dos","una","uno","un"};
-        int[] values={10,9,8,7,6,5,4,3,2,1,1,1};
+
+        // Conversión de números hablados comunes a dígitos
+        String[] words={"veintiocho","veinticinco","veinticuatro","veintidos","veinte","quince","doce","once","diez","nueve","ocho","siete","seis","cinco","cuatro","tres","dos","una","uno","un"};
+        int[] values={28,25,24,22,20,15,12,11,10,9,8,7,6,5,4,3,2,1,1,1};
         for(int i=0;i<words.length;i++)t=t.replaceAll("\\b"+words[i]+"\\b",String.valueOf(values[i]));
+
+        boolean mentionsStock = t.matches(".*\\b(stock|unidad|unidades|quedan|hay|cant|cantidad|piezas|paquetes)\\b.*");
+        boolean mentionsPrice = t.matches(".*\\b(precio|soles|sol|cuesta|vale|costo|s\\/)\\b.*");
+
         java.util.regex.Matcher m=java.util.regex.Pattern.compile("\\b(\\d+(?:[.,]\\d+)?)\\b").matcher(t);
         java.util.ArrayList<String> nums=new java.util.ArrayList<>();
         while(m.find())nums.add(m.group(1).replace(",","."));
-        if(nums.size()>=1)price.setText(nums.get(0));
-        if(nums.size()>=2)stock.setText(nums.get(nums.size()-1).split("\\.")[0]);
-        String n=t.replaceAll("\\b\\d+(?:[.,]\\d+)?\\b"," ").replaceAll("soles|sol|s\\/\\s*|nuevos|unidad(es)?|producto(s)?|precio|stock|de|el|la|con|y|llamado|se llama"," ").replaceAll("\\s+"," ").trim();
-        if(!n.isEmpty()){
+
+        // Caso A: Dictado enfocado SOLO en el stock (ej. "el stock es 10" o "10 unidades de stock")
+        if(mentionsStock && !mentionsPrice && !nums.isEmpty()){
+            stock.setText(nums.get(0).split("\\.")[0]);
+            toast("✅ Stock actualizado a "+nums.get(0).split("\\.")[0]);
+            return;
+        }
+
+        // Caso B: Dictado enfocado SOLO en el precio (ej. "cuesta 30 soles" o "precio 28")
+        if(mentionsPrice && !mentionsStock && !nums.isEmpty()){
+            price.setText(nums.get(0));
+            toast("✅ Precio actualizado a S/ "+nums.get(0));
+            return;
+        }
+
+        // Caso C: Dictado completo o mixto
+        if(nums.size()>=2){
+            price.setText(nums.get(0));
+            stock.setText(nums.get(nums.size()-1).split("\\.")[0]);
+        }else if(nums.size()==1){
+            if(mentionsStock) stock.setText(nums.get(0).split("\\.")[0]);
+            else if(mentionsPrice) price.setText(nums.get(0));
+            else if(curPrice.isEmpty()) price.setText(nums.get(0));
+            else if(curStock.isEmpty()) stock.setText(nums.get(0).split("\\.")[0]);
+        }
+
+        // Para el nombre: solo actualizar si no existía o si hay un nombre claro que no sea palabra de comando
+        String cleanName=t.replaceAll("\\b\\d+(?:[.,]\\d+)?\\b"," ")
+                .replaceAll("\\b(soles|sol|s\\/|nuevos|unidad(es)?|producto(s)?|precio|stock|de|el|la|con|y|llamado|se llama|agrega|ponle|añade|en|me|olvide|es|por|favor)\\b"," ")
+                .replaceAll("\\s+"," ").trim();
+
+        if(!cleanName.isEmpty() && (curName.isEmpty() || cleanName.length() >= 4)){
             StringBuilder sb=new StringBuilder();
-            for(String w:n.split(" ")){
+            for(String w:cleanName.split(" ")){
                 if(w.isEmpty())continue;
                 sb.append(Character.toUpperCase(w.charAt(0)));
                 if(w.length()>1)sb.append(w.substring(1));
@@ -3337,6 +3512,7 @@ public class MainActivity extends AppCompatActivity {
         }
         toast("Escuché: \""+raw+"\" · Revisa y guarda");
     }
+
     /* ---- El LLM convierte tu dictado en datos (salida estructurada JSON) ---- */
 
     private void parseDictationWithAI(final String raw,final EditText name,final EditText price,
@@ -3348,26 +3524,41 @@ public class MainActivity extends AppCompatActivity {
     private void parseDictationWithAI(final String raw,final EditText name,final EditText price,
                                        final EditText stock,final EditText cat,final EditText desc,
                                        final Runnable onDone){
-        AiLog.add("Dictado","INFO","Texto reconocido: \""+raw+"\"");
-        String prompt="Convierte este dictado de un producto de ferretería en JSON. "
-                +"Devuelve SOLO el JSON con estas claves: "
-                +"{\"nombre\":\"\",\"precio\":0,\"stock\":0,\"categoria\":\"\",\"descripcion\":\"\"}. "
-                +"Reglas: precio y stock deben ser NÚMEROS (usa punto decimal; si el dictado "
-                +"dice letras como \"veintiocho soles\", conviértelas a número). "
-                +"categoria debe ser una de: Herramientas, Eléctricos, Fijaciones, Pinturas, Plomería. "
-                +"descripcion es una frase corta (máx 90 caracteres) para la ficha del producto. "
-                +"Si algo no se menciona, usa cadena vacía o 0. Dictado: \""+raw+"\"";
+        final String curName = name != null ? name.getText().toString().trim() : "";
+        final String curPrice = price != null ? price.getText().toString().trim() : "";
+        final String curStock = stock != null ? stock.getText().toString().trim() : "";
+        final String curCat = cat != null ? cat.getText().toString().trim() : "";
+        final String curDesc = desc != null ? desc.getText().toString().trim() : "";
+
+        AiLog.add("Dictado","INFO","Texto reconocido: \""+raw+"\" | Actual: ["+curName+", P:"+curPrice+", S:"+curStock+"]");
+
+        String prompt="Eres el asistente de una ferretería en Perú llenando o actualizando una ficha de producto.\n"
+                +"ESTADO ACTUAL DEL FORMULARIO:\n"
+                +"- Nombre actual: "+(curName.isEmpty()?"(vacío)":curName)+"\n"
+                +"- Precio actual: "+(curPrice.isEmpty()?"(vacío)":curPrice)+"\n"
+                +"- Stock actual: "+(curStock.isEmpty()?"(vacío)":curStock)+"\n"
+                +"- Categoría actual: "+(curCat.isEmpty()?"(vacío)":curCat)+"\n"
+                +"- Descripción actual: "+(curDesc.isEmpty()?"(vacío)":curDesc)+"\n\n"
+                +"NUEVO DICTADO: \""+raw+"\"\n\n"
+                +"INSTRUCCIONES:\n"
+                +"1. Devuelve SOLO un JSON con claves: {\"nombre\":\"\",\"precio\":0,\"stock\":0,\"categoria\":\"\",\"descripcion\":\"\"}.\n"
+                +"2. Si el dictado solo completa o cambia UN campo (ejemplo: 'stock 10', 'me olvidé el stock son 5 unidades', o 'cuesta 35 soles'), "
+                +"CONSERVA EXACTAMENTE los demás campos con sus valores actuales. ¡NUNCA borres el nombre ni el precio si el dictado solo menciona el stock!\n"
+                +"3. Si el nombre actual no está vacío y el dictado no indica un nuevo nombre de producto, conserva el nombre actual tal cual. No uses la palabra 'Stock' o 'Precio' como nombre.\n"
+                +"4. precio y stock deben ser números.\n"
+                +"5. categoria debe ser una de: Herramientas, Eléctricos, Fijaciones, Pinturas, Plomería.";
+
         GeminiClient.generateStructured(prompt,null,new GeminiClient.Callback(){
             @Override public void onSuccess(String jsonText){runOnUiThread(()->{
-                boolean ok=applyStructuredDictation(jsonText,name,price,stock,cat,desc);
+                boolean ok=applyStructuredDictation(jsonText,name,price,stock,cat,desc,raw,curName,curPrice,curStock,curCat,curDesc);
                 AiLog.add("Dictado",ok?"OK":"FALLBACK","JSON: "+jsonText);
-                if(!ok)applyCatalogVoice(raw,name,price,stock,cat,desc);
+                if(!ok)applyCatalogVoice(raw,name,price,stock,cat,desc,curName,curPrice,curStock,curCat,curDesc);
                 hideRecHud();
                 if(onDone!=null)onDone.run();
             });}
             @Override public void onError(final String message){runOnUiThread(()->{
                 AiLog.add("Dictado","FALLBACK","Sin IA ("+message+"). Parseo local.");
-                applyCatalogVoice(raw,name,price,stock,cat,desc);
+                applyCatalogVoice(raw,name,price,stock,cat,desc,curName,curPrice,curStock,curCat,curDesc);
                 hideRecHud();
                 if(onDone!=null)onDone.run();
             });}
@@ -3375,7 +3566,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private boolean applyStructuredDictation(String jsonText,EditText name,EditText price,
-                                             EditText stock,EditText cat,EditText desc){
+                                             EditText stock,EditText cat,EditText desc,
+                                             String raw,String curName,String curPrice,
+                                             String curStock,String curCat,String curDesc){
         try{
             String s=jsonText.trim();
             int a=s.indexOf("{"),b=s.lastIndexOf("}");
@@ -3385,18 +3578,65 @@ public class MainActivity extends AppCompatActivity {
             String n=o.optString("nombre","").trim();
             String c=o.optString("categoria","").trim();
             String d=o.optString("descripcion","").trim();
-            if(!n.isEmpty())name.setText(n);
-            if(!c.isEmpty())cat.setText(c);
-            if(!d.isEmpty()&&desc!=null)desc.setText(d);
+
+            String rawLower=raw.toLowerCase(new Locale("es","PE"));
+            boolean rawMentionsPrice=rawLower.matches(".*\\b(precio|soles|sol|cuesta|vale|costo|s\\/)\\b.*");
+            boolean rawMentionsStock=rawLower.matches(".*\\b(stock|unidad|unidades|quedan|hay|cant|cantidad|piezas|paquetes)\\b.*");
+            boolean rawMentionsName=rawLower.matches(".*\\b(nombre|llama|llamar|cambia el nombre|ponle de nombre)\\b.*");
+
+            // --- Nombre ---
+            if(!n.isEmpty()){
+                boolean isPlaceholder=n.equalsIgnoreCase("stock") || n.equalsIgnoreCase("precio")
+                        || n.equalsIgnoreCase("producto") || n.matches("(?i)^(stock|precio|unidad(es)?).*");
+                if(!curName.isEmpty() && !rawMentionsName && (rawMentionsStock || rawMentionsPrice) && isPlaceholder){
+                    // Conservamos curName intacto
+                }else if(!curName.isEmpty() && !rawMentionsName && rawMentionsStock && !rawMentionsPrice && !n.equalsIgnoreCase(curName)){
+                    // Si el usuario solo dictó stock y la IA cambió el nombre sin que el usuario lo mencionara, conservamos curName
+                    boolean userMentionedPart=false;
+                    for(String w:n.toLowerCase().split("\\s+")){
+                        if(w.length()>3 && rawLower.contains(w)){userMentionedPart=true;break;}
+                    }
+                    if(userMentionedPart) name.setText(n);
+                }else{
+                    name.setText(n);
+                }
+            }
+
+            // --- Categoría ---
+            if(!c.isEmpty()){
+                cat.setText(c);
+            }
+
+            // --- Descripción ---
+            if(!d.isEmpty()&&desc!=null){
+                desc.setText(d);
+            }
+
+            // --- Precio ---
             if(o.has("precio")&&!o.isNull("precio")){
                 double p=o.optDouble("precio",-1);
-                if(p>=0)price.setText(String.valueOf(p));
+                if(p>0){
+                    String pStr=(p==(long)p)?String.valueOf((long)p):String.valueOf(p);
+                    price.setText(pStr);
+                }else if(p==0){
+                    if(curPrice.isEmpty() || rawLower.contains("cero") || rawLower.contains("gratis")){
+                        price.setText("0");
+                    }
+                    // Si curPrice ya tenía un valor y el nuevo dictado fue solo de stock, NO se borra
+                }
             }
+
+            // --- Stock ---
             if(o.has("stock")&&!o.isNull("stock")){
                 int st=o.optInt("stock",-1);
-                if(st>=0)stock.setText(String.valueOf(st));
+                if(st>=0){
+                    if(st>0 || curStock.isEmpty() || rawMentionsStock || rawLower.contains("cero") || rawLower.contains("sin stock")){
+                        stock.setText(String.valueOf(st));
+                    }
+                }
             }
-            toast("✅ La IA completó tus datos. Revisa y guarda.");
+
+            toast("✅ Datos actualizados. Revisa y guarda.");
             return true;
         }catch(Exception e){return false;}
     }
@@ -3453,6 +3693,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void openCatalogDataForm(){
         final BottomSheetDialog dialog=new BottomSheetDialog(this);
+        currentCatalogDialog=dialog;
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setPadding(dp(20),dp(12),dp(20),dp(8));
@@ -3515,6 +3756,23 @@ public class MainActivity extends AppCompatActivity {
         desc.setMinLines(2);
         desc.setSingleLine(false);
 
+        activeCatName=name;
+        activeCatPrice=price;
+        activeCatStock=stock;
+        activeCatCat=cat;
+        activeCatDesc=desc;
+
+        dialog.setOnDismissListener(d->{
+            if(currentCatalogDialog==dialog){
+                currentCatalogDialog=null;
+                activeCatName=null;
+                activeCatPrice=null;
+                activeCatStock=null;
+                activeCatCat=null;
+                activeCatDesc=null;
+            }
+        });
+
         addLabeledField(content,"Nombre del producto","Ej.: Martillo de uña",name);
         addLabeledField(content,"Precio en soles (S/)","Ej.: 28.5",price);
         addLabeledField(content,"Stock inicial","Ej.: 10",stock);
@@ -3575,6 +3833,14 @@ public class MainActivity extends AppCompatActivity {
             if(category.isEmpty())category="Herramientas";
             String description=desc.getText().toString().trim();
             dialog.dismiss();
+            if(currentCatalogDialog==dialog){
+                currentCatalogDialog=null;
+                activeCatName=null;
+                activeCatPrice=null;
+                activeCatStock=null;
+                activeCatCat=null;
+                activeCatDesc=null;
+            }
             saveCatalogProduct(n,category,p,Math.max(0,quantity),description);
         });
 
