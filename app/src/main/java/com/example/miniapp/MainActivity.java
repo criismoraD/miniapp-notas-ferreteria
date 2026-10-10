@@ -72,7 +72,7 @@ public class MainActivity extends AppCompatActivity {
             ON_SECONDARY=Glass.ON_SECONDARY, SURFACE_WHITE=Glass.SURFACE_WHITE,
             OUTLINE_VARIANT=Glass.OUTLINE_VARIANT, PRIMARY_DEEP=Glass.PRIMARY_DEEP,
             PRIMARY_CONTAINER=Glass.PRIMARY_CONTAINER, LABEL_ON_DARK=Glass.LABEL_ON_DARK,
-            MUTED_ON_DARK=Glass.MUTED_ON_DARK,
+            MUTED_ON_DARK=Glass.MUTED_ON_DARK, CAT_BLACK=Glass.CAT_BLACK, CAT_YELLOW=Glass.CAT_YELLOW,
             GOLD=Glass.GOLD, GOLD_BRIGHT=Glass.GOLD_BRIGHT, GOLD_DEEP=Glass.GOLD_DEEP,
             GOLD_SOFT=Glass.GOLD_SOFT, BLUE_SOFT=Glass.BLUE_SOFT, LIME=Glass.GOLD_BRIGHT, WHITE=Color.WHITE;
     private LinearLayout root, body, cartPanel, homeXml;
