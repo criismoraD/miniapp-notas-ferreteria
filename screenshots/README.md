@@ -1,6 +1,6 @@
 # Vistas previas de diseño
 
-Renders estáticos de referencia a **390 × 844 px**, con una paleta de alto contraste para una ferretería de barrio en Chiclayo (azul eléctrico, naranja de seguridad y amarillo señalización) y un patrón sutil de herramientas:
+Renders estáticos de referencia a **390 × 844 px**, con paleta industrial **CAT** (amarillo maquinaria `#FFCD11`, negro de chasis `#111111` y blanco de taller) y **tornillos remachados** en las esquinas de las placas:
 
 - [Inicio — resumen y accesos](01-inicio.png)
 - [Inventario — búsqueda, filtros y productos](02-inventario.png)

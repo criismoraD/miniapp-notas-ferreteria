@@ -1,45 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
+    <color name="black">#FF111111</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Paleta industrial de alto contraste: azul eléctrico, naranja de seguridad y amarillo señalización. -->
-    <color name="md_primary">#FF0057FF</color>
-    <color name="md_on_primary">#FFFFFFFF</color>
-    <color name="md_primary_container">#FFCFDBFF</color>
-    <color name="md_on_primary_container">#FF082A50</color>
-    <color name="md_primary_dark">#FF0036B8</color>
+    <!-- Paleta industrial CAT: amarillo maquinaria, negro chasis y blanco de taller. -->
+    <color name="md_primary">#FFFFCD11</color>
+    <color name="md_on_primary">#FF111111</color>
+    <color name="md_primary_container">#FFFFE566</color>
+    <color name="md_on_primary_container">#FF111111</color>
+    <color name="md_primary_dark">#FFC9A000</color>
 
-    <color name="md_secondary">#FFFF4D00</color>
-    <color name="md_on_secondary">#FF11151C</color>
-    <color name="md_secondary_container">#FFFFD600</color>
-    <color name="md_on_secondary_container">#FF171717</color>
-    <color name="md_secondary_highlight">#FFFFEA00</color>
+    <color name="md_secondary">#FF111111</color>
+    <color name="md_on_secondary">#FFFFCD11</color>
+    <color name="md_secondary_container">#FF1C1C1C</color>
+    <color name="md_on_secondary_container">#FFFFCD11</color>
+    <color name="md_secondary_highlight">#FFFFCD11</color>
 
-    <color name="md_surface">#FFF4F0E7</color>
-    <color name="md_surface_container">#FFE9E2D6</color>
-    <color name="md_surface_container_high">#FFDDD4C5</color>
+    <color name="md_surface">#FFEFECE3</color>
+    <color name="md_surface_container">#FFE4E0D4</color>
+    <color name="md_surface_container_high">#FFD8D3C6</color>
     <color name="md_surface_white">#FFFFFEFA</color>
-    <color name="md_on_surface">#FF11151C</color>
-    <color name="md_on_surface_variant">#FF424B57</color>
-    <color name="md_outline">#FF535D69</color>
-    <color name="md_outline_variant">#FFC8C0B1</color>
+    <color name="md_on_surface">#FF111111</color>
+    <color name="md_on_surface_variant">#FF4A4A4A</color>
+    <color name="md_outline">#FF2A2A2A</color>
+    <color name="md_outline_variant">#FFC4C0B4</color>
     <color name="md_error">#FFB3261E</color>
     <color name="md_success">#FF147A48</color>
+    <color name="md_muted_on_dark">#FFD0D0D0</color>
+    <color name="md_label_on_dark">#FFB8B8B8</color>
 
-    <!-- Aliases heredados: conservan compatibilidad con pantallas programáticas. -->
-    <color name="corp_navy_deep">#FF082A50</color>
-    <color name="corp_blue">#FF0057FF</color>
-    <color name="corp_blue_royal">#FF185EFF</color>
-    <color name="corp_blue_light">#FF73A4FF</color>
-    <color name="corp_blue_soft">#FFCFDBFF</color>
-    <color name="corp_blue_ice">#FFEAF0FF</color>
-    <color name="corp_gold">#FFFF4D00</color>
-    <color name="corp_gold_bright">#FFFFEA00</color>
-    <color name="corp_gold_deep">#FF7A2900</color>
-    <color name="corp_gold_soft">#FFFFD600</color>
-    <color name="corp_gold_border">#FFFFA000</color>
-    <color name="corp_paper">#FFF4F0E7</color>
-    <color name="corp_muted">#FF424B57</color>
-    <color name="corp_line">#FFC8C0B1</color>
+    <!-- Aliases heredados: ahora mapean a negro CAT y amarillo maquinaria. -->
+    <color name="corp_navy_deep">#FF111111</color>
+    <color name="corp_blue">#FF111111</color>
+    <color name="corp_blue_royal">#FF2A2A2A</color>
+    <color name="corp_blue_light">#FF6E6E6E</color>
+    <color name="corp_blue_soft">#FFFFF3B0</color>
+    <color name="corp_blue_ice">#FFFFF8D6</color>
+    <color name="corp_gold">#FFFFCD11</color>
+    <color name="corp_gold_bright">#FFFFCD11</color>
+    <color name="corp_gold_deep">#FF111111</color>
+    <color name="corp_gold_soft">#FFFFCD11</color>
+    <color name="corp_gold_border">#FF111111</color>
+    <color name="corp_paper">#FFEFECE3</color>
+    <color name="corp_muted">#FF4A4A4A</color>
+    <color name="corp_line">#FF2A2A2A</color>
 </resources>

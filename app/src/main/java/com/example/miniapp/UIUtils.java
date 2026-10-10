@@ -20,8 +20,8 @@ import java.util.Date;
 import java.util.Locale;
 
 /**
- * Utilidades de interfaz reutilizables: pantalla de carga ejecutiva animada
- * (Azul Corporativo y Dorado) y helpers de fecha/hora para los reportes.
+ * Utilidades de interfaz reutilizables: pantalla de carga industrial CAT
+ * (amarillo maquinaria y negro) y helpers de fecha/hora para los reportes.
  */
 public final class UIUtils {
     private UIUtils() {}
@@ -58,7 +58,7 @@ public final class UIUtils {
     }
 
     /**
-     * Muestra un overlay a pantalla completa con estética Azul Corporativo y Dorado,
+     * Muestra un overlay a pantalla completa con estética CAT (amarillo y negro),
      * spinner giratorio y tipografía amplia legible.
      */
     public static TextView showLoading(Activity act, String message) {
@@ -68,7 +68,7 @@ public final class UIUtils {
 
         FrameLayout overlay = new FrameLayout(act);
         overlay.setTag("loading-overlay");
-        overlay.setBackgroundColor(Color.argb(185, 10, 25, 47));
+        overlay.setBackgroundColor(Color.argb(185, 17, 17, 17));
         overlay.setClickable(true);
         overlay.setFocusable(true);
         overlay.setLayoutParams(new FrameLayout.LayoutParams(
@@ -80,12 +80,12 @@ public final class UIUtils {
         card.setPadding(dp(act, 30), dp(act, 28), dp(act, 30), dp(act, 28));
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(Color.WHITE);
-        bg.setCornerRadius(dp(act, 26));
-        bg.setStroke(dp(act, 2), Glass.GOLD);
+        bg.setCornerRadius(dp(act, 14));
+        bg.setStroke(dp(act, 2), Glass.INK);
         card.setBackground(bg);
         card.setElevation(dp(act, 12));
 
-        // Spinner: anillo Dorado Champagne con arco Azul Corporativo girando.
+        // Spinner: anillo amarillo CAT con arco negro girando.
         FrameLayout ringWrap = new FrameLayout(act);
         View ringOuter = new View(act);
         GradientDrawable outer = new GradientDrawable();
@@ -123,7 +123,7 @@ public final class UIUtils {
 
         TextView title = new TextView(act);
         title.setText("Procesando con IA");
-        title.setTextColor(Glass.CORP_BLUE);
+        title.setTextColor(Glass.INK);
         title.setTextSize(20);
         title.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         title.setGravity(Gravity.CENTER);

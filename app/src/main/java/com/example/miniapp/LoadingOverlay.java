@@ -15,7 +15,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 
 /**
- * Overlay de carga ejecutivo unificado con la paleta Azul Corporativo y Dorado.
+ * Overlay de carga unificado con la paleta industrial CAT (amarillo y negro).
  * Muestra un ícono que pulsa, barra de progreso y tipografía amplia legible.
  */
 public class LoadingOverlay {
@@ -35,7 +35,7 @@ public class LoadingOverlay {
         if (activity.isFinishing()) return;
         dismiss();
         FrameLayout root = new FrameLayout(activity);
-        root.setBackgroundColor(Color.argb(185, 10, 25, 47));
+        root.setBackgroundColor(Color.argb(185, 17, 17, 17));
 
         LinearLayout card = new LinearLayout(activity);
         card.setOrientation(LinearLayout.VERTICAL);
@@ -43,8 +43,8 @@ public class LoadingOverlay {
         card.setPadding(dp(32), dp(28), dp(32), dp(28));
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(Color.WHITE);
-        bg.setCornerRadius(dp(26));
-        bg.setStroke(dp(2), Glass.GOLD);
+        bg.setCornerRadius(dp(14));
+        bg.setStroke(dp(2), Glass.INK);
         card.setBackground(bg);
         card.setElevation(dp(12));
 
@@ -60,7 +60,7 @@ public class LoadingOverlay {
         TextView t = new TextView(activity);
         t.setText("Procesando con IA…");
         t.setTextSize(21);
-        t.setTextColor(Glass.CORP_BLUE);
+        t.setTextColor(Glass.INK);
         t.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
         t.setGravity(Gravity.CENTER);
         card.addView(t, new LinearLayout.LayoutParams(-2, -2));
@@ -75,7 +75,7 @@ public class LoadingOverlay {
 
         ProgressBar pb = new ProgressBar(activity);
         pb.setIndeterminate(true);
-        pb.setIndeterminateTintList(ColorStateList.valueOf(Glass.CORP_BLUE));
+        pb.setIndeterminateTintList(ColorStateList.valueOf(Glass.CAT_YELLOW));
         card.addView(pb, new LinearLayout.LayoutParams(dp(150), dp(8)));
 
         root.addView(card, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="13dp"
+        android:height="13dp"
+        android:drawable="@drawable/ic_rivet"
+        android:gravity="top|start"
+        android:left="7dp"
+        android:top="7dp" />
+    <item
+        android:width="13dp"
+        android:height="13dp"
+        android:drawable="@drawable/ic_rivet"
+        android:gravity="top|end"
+        android:right="7dp"
+        android:top="7dp" />
+    <item
+        android:width="13dp"
+        android:height="13dp"
+        android:drawable="@drawable/ic_rivet"
+        android:gravity="bottom|start"
+        android:bottom="7dp"
+        android:left="7dp" />
+    <item
+        android:width="13dp"
+        android:height="13dp"
+        android:drawable="@drawable/ic_rivet"
+        android:gravity="bottom|end"
+        android:bottom="7dp"
+        android:right="7dp" />
+</layer-list>
