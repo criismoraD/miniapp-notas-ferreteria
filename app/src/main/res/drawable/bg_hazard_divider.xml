@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Separador de precaucion: base negra con franjas gastadas recortadas 1dp. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/md_secondary" />
+    <item
+        android:bottom="1dp"
+        android:drawable="@drawable/bg_thread_stripe"
+        android:top="1dp" />
+</layer-list>

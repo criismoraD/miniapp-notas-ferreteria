@@ -160,7 +160,27 @@ public class MainActivity extends AppCompatActivity {
                 .setNeutralButton("¿Cómo funciona?",null)
                 .show();
     }
-    private void applySafeInsets(){ViewCompat.setOnApplyWindowInsetsListener(root,(view,windowInsets)->{Insets safe=windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()|WindowInsetsCompat.Type.displayCutout());view.setPadding(safe.left,safe.top,safe.right,safe.bottom);return windowInsets;});ViewCompat.requestApplyInsets(root);}
+    private void applySafeInsets(){
+        ViewCompat.setOnApplyWindowInsetsListener(root,(view,windowInsets)->{
+            Insets safe=windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()|WindowInsetsCompat.Type.displayCutout());
+            view.setPadding(safe.left,safe.top,safe.right,safe.bottom);
+            return windowInsets;
+        });
+        ViewCompat.requestApplyInsets(root);
+        if(bottomNav!=null){
+            // El BottomNavigationView aplica su propio relleno con el inset de la barra
+            // de navegacion y lo duplica: aqui se anula para que no quede hueco blanco.
+            // OJO: hay que pedir de nuevo los insets, si no este listener nunca se ejecuta
+            // y se queda el relleno que puso Material al adjuntar la vista.
+            bottomNav.post(()->{
+                ViewCompat.setOnApplyWindowInsetsListener(bottomNav,(v,insets)->{
+                    v.setPadding(0,0,0,0);
+                    return insets;
+                });
+                ViewCompat.requestApplyInsets(bottomNav);
+            });
+        }
+    }
     private void seed(){products.add(new Product(1,"Martillo de uña","Herramientas",28.5,8,R.drawable.product_hammer));products.add(new Product(2,"Taladro percutor","Eléctricos",189,4,R.drawable.product_drill));products.add(new Product(3,"Clavos 2 pulgadas","Fijaciones",5,35,R.drawable.product_nails));products.add(new Product(4,"Cinta métrica 5 m","Herramientas",18,12,R.drawable.product_tape));products.add(new Product(5,"Pintura blanca 1 gal","Pinturas",48,6,R.drawable.product_paint));products.add(new Product(6,"Destornillador plano","Herramientas",12,2,R.drawable.product_pliers));products.add(new Product(7,"Foco LED 12 W","Eléctricos",9.5,24,R.drawable.product_bulb));products.add(new Product(8,"Tubo PVC ½ pulgada","Plomería",7,16,R.drawable.product_pvc));products.add(new Product(9,"Alicate universal","Herramientas",32,7,R.drawable.product_pliers));products.add(new Product(10,"Llave inglesa","Herramientas",22,3,R.drawable.product_pliers));products.add(new Product(11,"Tornillos surtidos","Fijaciones",3,30,R.drawable.product_nails));products.add(new Product(12,"Llave de paso ½","Plomería",16,9,R.drawable.product_pvc));android.content.SharedPreferences pref=getSharedPreferences("ferreteria",MODE_PRIVATE);if(pref.getString("sales",null)==null)seedWeekSales();String storedStock=pref.getString("stock",null);String storedSales=pref.getString("sales",null);try{if(storedStock!=null){org.json.JSONArray a=new org.json.JSONArray(storedStock);for(int i=0;i<a.length();i++){org.json.JSONObject o=a.getJSONObject(i);for(Product p:products)if(p.id==o.getInt("id"))p.stock=o.getInt("stock");}}String storedProds=pref.getString("products",null);if(storedProds!=null){org.json.JSONArray a=new org.json.JSONArray(storedProds);for(int i=0;i<a.length();i++){org.json.JSONObject o=a.getJSONObject(i);Product foundP=null;for(Product p:products)if(p.id==o.optInt("id",-1)){foundP=p;break;}if(foundP==null){foundP=new Product(o.optInt("id",1),o.optString("name","Producto"),o.optString("cat","Herramientas"),o.optDouble("price",0),o.optInt("stock",0),R.drawable.product_hammer);products.add(foundP);}foundP.desc=o.optString("desc","");String ph=o.optString("photo","");String ci=o.optString("catimg","");if(!ph.isEmpty()){foundP.photoPath=ph;foundP.photo=BitmapFactory.decodeFile(ph);}if(!ci.isEmpty()){foundP.catalogPath=ci;foundP.catalogImage=BitmapFactory.decodeFile(ci);}}}if(storedSales!=null){sales.clear();org.json.JSONArray a=new org.json.JSONArray(storedSales);for(int i=0;i<a.length();i++){org.json.JSONObject o=a.getJSONObject(i);sales.add(new Sale(o.getString("name"),o.getInt("qty"),o.getDouble("total"),o.getString("time"),o.optLong("when",System.currentTimeMillis())));}}}catch(Exception ignored){}}
     private void buildShell(){
         setContentView(R.layout.activity_main);
@@ -179,7 +199,7 @@ public class MainActivity extends AppCompatActivity {
         View hdrLogo=findViewById(R.id.hdr_logo);
 
         if(voiceCardV!=null)voiceCardV.setOnClickListener(v->{Glass.pressBounce(v);openVoice();});
-        if(noteCardV!=null)noteCardV.setOnClickListener(v->{Glass.pressBounce(v);openNoteMenu();});
+        if(noteCardV!=null)noteCardV.setOnClickListener(v->{Glass.pressBounce(v);openNoteCamera();});
         if(openInv!=null)openInv.setOnClickListener(v->{Glass.pressBounce(v);show("Inventario");});
         if(openSales!=null)openSales.setOnClickListener(v->{Glass.pressBounce(v);show("Ventas");});
         if(hdrDebug!=null)hdrDebug.setOnClickListener(v->{Glass.pressBounce(v);AiLog.show(this);});
@@ -443,8 +463,8 @@ public class MainActivity extends AppCompatActivity {
         actions.setOrientation(LinearLayout.HORIZONTAL);
         MaterialButton addBtn=materialActionButton("Nuevo producto",R.drawable.ic_add_24,true);
         MaterialButton aiBtn=materialActionButton("Foto con IA",R.drawable.ic_camera_24,false);
-        actions.addView(addBtn,new LinearLayout.LayoutParams(0,dp(52),1f));
-        LinearLayout.LayoutParams aiLp=new LinearLayout.LayoutParams(0,dp(52),1f);
+        actions.addView(addBtn,new LinearLayout.LayoutParams(0,-2,1f));
+        LinearLayout.LayoutParams aiLp=new LinearLayout.LayoutParams(0,-2,1f);
         aiLp.leftMargin=dp(8);
         actions.addView(aiBtn,aiLp);
         body.addView(actions,params(-1,-2,0,dp(12),0,dp(4)));
@@ -1648,23 +1668,28 @@ public class MainActivity extends AppCompatActivity {
     private MaterialButton materialActionButton(String text,int iconRes,boolean primary){
         MaterialButton button=new MaterialButton(this);
         button.setText(text);
-        button.setTextSize(14);
+        button.setTextSize(13);
         button.setAllCaps(false);
+        button.setMaxLines(1);
         button.setMinHeight(dp(52));
         button.setInsetTop(0);
         button.setInsetBottom(0);
         button.setCornerRadius(dp(12));
         button.setIconResource(iconRes);
-        button.setIconSize(dp(18));
-        button.setIconPadding(dp(8));
+        button.setIconSize(dp(16));
+        button.setIconPadding(dp(6));
         button.setIconGravity(MaterialButton.ICON_GRAVITY_TEXT_START);
+        // Padding contenido: con el padding por defecto de Material el texto
+        // se partia en dos lineas y el borde inferior se recortaba.
+        button.setPaddingRelative(dp(12),0,dp(12),0);
         button.setBackgroundTintList(ColorStateList.valueOf(primary?GOLD_BRIGHT:Color.WHITE));
         button.setTextColor(INK);
         button.setIconTint(ColorStateList.valueOf(INK));
         button.setStrokeWidth(dp(2));
         button.setStrokeColor(ColorStateList.valueOf(INK));
         button.setRippleColor(ColorStateList.valueOf(Glass.withAlpha(INK,0.12f)));
-        button.setElevation(dp(1));
+        // Sin sombra: el relieve se comia el filo negro inferior del borde.
+        button.setElevation(0);
         return button;
     }
 
@@ -1675,6 +1700,14 @@ public class MainActivity extends AppCompatActivity {
         body.addView(t2,params(-1,-2,0,0,0,dp(8)));
         Glass.animateIn(t1,0);
         Glass.animateIn(t2,35);
+        hazardDivider(body);
+    }
+    /** Franja de precaucion CAT bajo los titulos de las pantallas dinamicas. */
+    private void hazardDivider(LinearLayout host){
+        View bar=new View(this);
+        bar.setBackgroundResource(R.drawable.bg_hazard_divider);
+        host.addView(bar,params(-1,dp(8),0,dp(2),0,dp(10)));
+        Glass.animateInStaggered(bar,1);
     }
     private void section(String text,String action){sectionTo(body,text,action);}
     /** Título de sección; {@code host} es el contenedor destino. */
@@ -3040,13 +3073,18 @@ public class MainActivity extends AppCompatActivity {
         copy.addView(label("Pasa tus notas de ventas o la lista del cliente",16,MUTED,false),params(-1,-2,0,dp(4),0,0));
         card.addView(copy,new LinearLayout.LayoutParams(0,-2,1));
         card.addView(label("›",32,CORP_BLUE,true));
-        card.setOnClickListener(v->{Glass.pressBounce(card);openNoteMenu();});
+        card.setOnClickListener(v->{Glass.pressBounce(card);openNoteCamera();});
         host.addView(card,params(-1,-2,0,dp(14),0,dp(6)));
         Glass.animateInStaggered(card,4);
     }
 
-    /* ---------- Menú: proforma de ventas o lista de cliente ---------- */
-    private void openNoteMenu(){final String[] opts={"🧾  Mis apuntes de ventas (proforma)","🛒  Lista de un cliente"};new android.app.AlertDialog.Builder(this).setTitle("¿Qué foto vamos a leer?").setItems(opts,(d,w)->{if(w==0)openSalesNoteReader();else openClientListReader();}).show();}
+    /* ---------- Leer notas: acceso directo a la cámara ---------- */
+    /**
+     * Al tocar "Leer notas o listas" se abre la cámara de una:
+     * la IA ya deduce sola si es proforma o lista del cliente,
+     * asi que no hace falta preguntar nada antes.
+     */
+    private void openNoteCamera(){noteFlow="venta";photoPurpose="nota";saveCameraState();launchCamera();}
 
     private void openSalesNoteReader(){final String[] opts={"📷  Tomar foto","🖼  Elegir de la galería"};new android.app.AlertDialog.Builder(this).setTitle("Leer proforma de ventas").setItems(opts,(d,w)->{noteFlow="venta";photoPurpose="nota";saveCameraState();if(w==0)launchCamera();else galleryLauncher.launch("image/*");}).show();}
     private void openClientListReader(){final String[] opts={"📷  Tomar foto","🖼  Elegir de la galería"};new android.app.AlertDialog.Builder(this).setTitle("Leer lista del cliente").setItems(opts,(d,w)->{noteFlow="cliente";photoPurpose="nota";saveCameraState();if(w==0)launchCamera();else galleryLauncher.launch("image/*");}).show();}
@@ -3497,8 +3535,8 @@ public class MainActivity extends AppCompatActivity {
         actions.setOrientation(LinearLayout.HORIZONTAL);
         MaterialButton dictate=materialActionButton("Dictar",R.drawable.ic_mic_24,false);
         MaterialButton save=materialActionButton("Guardar",R.drawable.ic_add_24,true);
-        actions.addView(dictate,new LinearLayout.LayoutParams(0,dp(52),1f));
-        LinearLayout.LayoutParams saveLp=new LinearLayout.LayoutParams(0,dp(52),1f);
+        actions.addView(dictate,new LinearLayout.LayoutParams(0,-2,1f));
+        LinearLayout.LayoutParams saveLp=new LinearLayout.LayoutParams(0,-2,1f);
         saveLp.leftMargin=dp(8);
         actions.addView(save,saveLp);
         footer.addView(actions,new LinearLayout.LayoutParams(-1,-2));
@@ -3833,13 +3871,13 @@ public class MainActivity extends AppCompatActivity {
         row.setOrientation(LinearLayout.HORIZONTAL);
 
         MaterialButton btnShare=materialActionButton("Compartir",R.drawable.ic_share_24,true);
-        LinearLayout.LayoutParams shareLp=new LinearLayout.LayoutParams(0,dp(52),1f);
+        LinearLayout.LayoutParams shareLp=new LinearLayout.LayoutParams(0,-2,1f);
         shareLp.rightMargin=dp(6);
         row.addView(btnShare,shareLp);
         btnShare.setOnClickListener(v->exportPdf(false));
 
         MaterialButton btnPdf=materialActionButton("Exportar PDF",R.drawable.ic_file_24,false);
-        LinearLayout.LayoutParams pdfLp=new LinearLayout.LayoutParams(0,dp(52),1f);
+        LinearLayout.LayoutParams pdfLp=new LinearLayout.LayoutParams(0,-2,1f);
         pdfLp.leftMargin=dp(6);
         row.addView(btnPdf,pdfLp);
         btnPdf.setOnClickListener(v->exportAndOpenPdf());

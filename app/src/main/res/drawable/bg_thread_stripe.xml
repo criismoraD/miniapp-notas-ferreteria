@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Franjas de precaucion CAT: amarillo maquinaria gastado sobre negro. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/thread_stripe"
+    android:tileMode="repeat" />

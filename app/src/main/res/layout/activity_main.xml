@@ -7,6 +7,9 @@
     android:background="@color/md_surface"
     android:orientation="vertical">
 
+    <!-- Barra de precaucion CAT en el borde superior de la pantalla. -->
+    <include layout="@layout/hazard_bar" />
+
     <ScrollView
         android:id="@+id/content_scroll"
         android:layout_width="match_parent"
@@ -269,10 +272,17 @@
                     </FrameLayout>
                 </com.google.android.material.card.MaterialCardView>
 
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="18dp"
+                    android:background="@drawable/bg_hazard_divider"
+                    android:contentDescription="" />
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="14dp"
                     android:layout_marginBottom="10dp"
                     android:text="Atajos"
                     android:textColor="@color/md_on_surface"
@@ -559,18 +569,20 @@
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="62dp"
         android:background="@drawable/bg_nav"
-        android:elevation="8dp"
-        android:minHeight="80dp"
-        app:itemActiveIndicatorColor="@color/md_primary"
+        android:elevation="0dp"
+        app:itemActiveIndicatorStyle="@style/CatBottomNav.ActiveIndicator"
         app:itemIconSize="24dp"
         app:itemIconTint="@color/bottom_nav_color"
-        app:itemPaddingBottom="8dp"
-        app:itemPaddingTop="8dp"
+        app:itemPaddingBottom="3dp"
+        app:itemPaddingTop="3dp"
         app:itemRippleColor="@color/md_primary_container"
         app:itemTextColor="@color/bottom_nav_color"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/bottom_navigation" />
+
+    <!-- Barra de precaucion CAT en el borde inferior de la pantalla. -->
+    <include layout="@layout/hazard_bar" />
 
 </LinearLayout>
