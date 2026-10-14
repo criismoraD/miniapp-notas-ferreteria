@@ -35,7 +35,7 @@ public final class ReportPdf {
     }
 
     /** Crea el PDF en caché y lo devuelve por callback (en el hilo actual). */
-    public static void build(List<Sale> sales, double grandTotal, Done cb) {
+    public static void build(List<Sale> sales, double grandTotal, String periodo, Done cb) {
         try {
             PdfDocument doc = new PdfDocument();
             Paint title = text(28, INK, true);
@@ -57,8 +57,10 @@ public final class ReportPdf {
             Canvas c = page.getCanvas();
             int y = MARGIN + 24;
 
-            c.drawText("Manos a la Obra", MARGIN, y, title); y += 26;
-            c.drawText("Reporte ejecutivo de ventas · Chiclayo", MARGIN, y, sub); y += 16;
+            String store = App.isCafe() ? "Café Don José" : "Manos a la Obra";
+            c.drawText(store, MARGIN, y, title); y += 26;
+            String subTitleText = App.isCafe() ? "Reporte de ventas de café · Chiclayo" : "Reporte ejecutivo de ventas · Chiclayo";
+            c.drawText(subTitleText + " · " + (periodo == null || periodo.isEmpty() ? "semana" : periodo), MARGIN, y, sub); y += 16;
             c.drawLine(MARGIN, y, PAGE_W - MARGIN, y, goldBar); y += 34;
             c.drawText("Total del período: S/ " + money(grandTotal), MARGIN, y, big); y += 24;
             c.drawLine(MARGIN, y, PAGE_W - MARGIN, y, lineP); y += 26;
@@ -76,7 +78,7 @@ public final class ReportPdf {
                 y += 40;
                 c.drawLine(MARGIN, y - 10, PAGE_W - MARGIN, y - 10, lineP);
             }
-            c.drawText("Generado por Manos a la Obra · Gestión Ejecutiva", MARGIN, PAGE_H - MARGIN, sub);
+            c.drawText("Generado por " + store + " · Gestión " + (App.isCafe() ? "Cafetera" : "Ejecutiva"), MARGIN, PAGE_H - MARGIN, sub);
             doc.finishPage(page);
 
             File out = new File(App.get().getCacheDir(), "reporte_ventas.pdf");

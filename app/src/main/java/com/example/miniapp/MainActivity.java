@@ -252,6 +252,58 @@ public class MainActivity extends AppCompatActivity {
         }
     }
     private void seed(){
+        products.clear();
+        if(isCafe()){
+            seedCafeCatalog();
+        }else{
+            seedFerreteriaCatalog();
+        }
+
+        android.content.SharedPreferences pref=prefs();
+        if(pref.getString("sales",null)==null)seedWeekSales();
+        String storedStock=pref.getString("stock",null);
+        String storedSales=pref.getString("sales",null);
+        try{
+            if(storedStock!=null){
+                org.json.JSONArray a=new org.json.JSONArray(storedStock);
+                for(int i=0;i<a.length();i++){
+                    org.json.JSONObject o=a.getJSONObject(i);
+                    for(Product p:products)if(p.id==o.getInt("id"))p.stock=o.getInt("stock");
+                }
+            }
+            String storedProds=pref.getString("products",null);
+            if(storedProds!=null){
+                org.json.JSONArray a=new org.json.JSONArray(storedProds);
+                for(int i=0;i<a.length();i++){
+                    org.json.JSONObject o=a.getJSONObject(i);
+                    Product foundP=null;
+                    for(Product p:products)if(p.id==o.optInt("id",-1)){foundP=p;break;}
+                    if(foundP==null){
+                        int defaultImg=isCafe()?R.drawable.product_cafe_grano:R.drawable.product_hammer;
+                        String defaultCat=isCafe()?"Café en Grano":"Herramientas";
+                        foundP=new Product(o.optInt("id",1),o.optString("name","Producto"),o.optString("cat",defaultCat),o.optDouble("price",0),o.optInt("stock",0),defaultImg);
+                        products.add(foundP);
+                    }
+                    String d=o.optString("desc","");
+                    if(!d.isEmpty())foundP.desc=d;
+                    String ph=o.optString("photo","");
+                    String ci=o.optString("catimg","");
+                    if(!ph.isEmpty()){foundP.photoPath=ph;foundP.photo=BitmapFactory.decodeFile(ph);}
+                    if(!ci.isEmpty()){foundP.catalogPath=ci;foundP.catalogImage=BitmapFactory.decodeFile(ci);}
+                }
+            }
+            if(storedSales!=null){
+                sales.clear();
+                org.json.JSONArray a=new org.json.JSONArray(storedSales);
+                for(int i=0;i<a.length();i++){
+                    org.json.JSONObject o=a.getJSONObject(i);
+                    sales.add(new Sale(o.getString("name"),o.getInt("qty"),o.getDouble("total"),o.getString("time"),o.optLong("when",System.currentTimeMillis())));
+                }
+            }
+        }catch(Exception ignored){}
+    }
+
+    private void seedFerreteriaCatalog(){
         products.add(new Product(1,"Martillo de uña","Herramientas",28.5,8,R.drawable.product_hammer));
         products.add(new Product(2,"Taladro percutor","Eléctricos",189,4,R.drawable.product_drill));
         products.add(new Product(3,"Clavos 2 pulgadas","Fijaciones",5,35,R.drawable.product_nails));
@@ -281,47 +333,68 @@ public class MainActivity extends AppCompatActivity {
         Product p15=new Product(15,"Caño con llave de paso ½","Plomería",24,15,R.drawable.product_cano_llave_paso);
         p15.desc="Grifo de latón para jardín o lavandería con llave integrada";
         products.add(p15);
+    }
 
-        android.content.SharedPreferences pref=getSharedPreferences("ferreteria",MODE_PRIVATE);
-        if(pref.getString("sales",null)==null)seedWeekSales();
-        String storedStock=pref.getString("stock",null);
-        String storedSales=pref.getString("sales",null);
-        try{
-            if(storedStock!=null){
-                org.json.JSONArray a=new org.json.JSONArray(storedStock);
-                for(int i=0;i<a.length();i++){
-                    org.json.JSONObject o=a.getJSONObject(i);
-                    for(Product p:products)if(p.id==o.getInt("id"))p.stock=o.getInt("stock");
-                }
-            }
-            String storedProds=pref.getString("products",null);
-            if(storedProds!=null){
-                org.json.JSONArray a=new org.json.JSONArray(storedProds);
-                for(int i=0;i<a.length();i++){
-                    org.json.JSONObject o=a.getJSONObject(i);
-                    Product foundP=null;
-                    for(Product p:products)if(p.id==o.optInt("id",-1)){foundP=p;break;}
-                    if(foundP==null){
-                        foundP=new Product(o.optInt("id",1),o.optString("name","Producto"),o.optString("cat","Herramientas"),o.optDouble("price",0),o.optInt("stock",0),R.drawable.product_hammer);
-                        products.add(foundP);
-                    }
-                    String d=o.optString("desc","");
-                    if(!d.isEmpty())foundP.desc=d;
-                    String ph=o.optString("photo","");
-                    String ci=o.optString("catimg","");
-                    if(!ph.isEmpty()){foundP.photoPath=ph;foundP.photo=BitmapFactory.decodeFile(ph);}
-                    if(!ci.isEmpty()){foundP.catalogPath=ci;foundP.catalogImage=BitmapFactory.decodeFile(ci);}
-                }
-            }
-            if(storedSales!=null){
-                sales.clear();
-                org.json.JSONArray a=new org.json.JSONArray(storedSales);
-                for(int i=0;i<a.length();i++){
-                    org.json.JSONObject o=a.getJSONObject(i);
-                    sales.add(new Sale(o.getString("name"),o.getInt("qty"),o.getDouble("total"),o.getString("time"),o.optLong("when",System.currentTimeMillis())));
-                }
-            }
-        }catch(Exception ignored){}
+    private void seedCafeCatalog(){
+        Product c1=new Product(101,"Café Bourbon en Grano 250g","Café en Grano",32.0,18,R.drawable.product_cafe_grano);
+        c1.desc="Café de especialidad en grano entero, notas a chocolate negro y caramelo";
+        products.add(c1);
+
+        Product c2=new Product(102,"Café Geisha de Altura 250g","Café en Grano",46.0,10,R.drawable.product_cafe_geisha);
+        c2.desc="Variedad Geisha de altura, perfil floral delicado con notas a jazmín";
+        products.add(c2);
+
+        Product c3=new Product(103,"Café Molido Tueste Medio 250g","Café Molido",28.5,24,R.drawable.product_cafe_molido);
+        c3.desc="Tueste medio equilibrado, molienda versátil para filtro o prensa";
+        products.add(c3);
+
+        Product c4=new Product(104,"Café Espresso Blend 500g","Café Molido",54.0,15,R.drawable.product_cafe_espresso);
+        c4.desc="Mezcla oscura para espresso, cuerpo denso y crema persistente";
+        products.add(c4);
+
+        Product c5=new Product(105,"Cold Brew Botella 300ml","Bebidas",13.5,20,R.drawable.product_cold_brew);
+        c5.desc="Extracción en frío por 16 horas, suave, refrescante y aromático";
+        products.add(c5);
+
+        Product c6=new Product(106,"Cappuccino Artesanal","Bebidas",11.0,35,R.drawable.product_cappuccino);
+        c6.desc="Doble espresso con leche vaporizada y latte art artesanal";
+        products.add(c6);
+
+        Product c7=new Product(107,"Latte Vainilla & Canela","Bebidas",12.5,30,R.drawable.product_latte);
+        c7.desc="Espresso suave con leche cremosa, vainilla y toque de canela";
+        products.add(c7);
+
+        Product c8=new Product(108,"Americano Doble de Altura","Bebidas",8.5,40,R.drawable.product_americano);
+        c8.desc="Doble extracción de café de especialidad con agua purificada caliente";
+        products.add(c8);
+
+        Product c9=new Product(109,"Prensa Francesa 600ml","Cafeteras",48.0,8,R.drawable.product_prensa_francesa);
+        c9.desc="Cafetera de émbolo de vidrio borosilicato y acero inoxidable";
+        products.add(c9);
+
+        Product c10=new Product(110,"Cafetera Moka Italiana (3 tazas)","Cafeteras",65.0,6,R.drawable.product_cafetera_moka);
+        c10.desc="Cafetera italiana clásica de aluminio pulido para hornilla";
+        products.add(c10);
+
+        Product c11=new Product(111,"Molinillo Manual de Muelas","Cafeteras",75.0,5,R.drawable.product_molinillo_manual);
+        c11.desc="Molino manual con muelas cónicas de cerámica y ajuste fino";
+        products.add(c11);
+
+        Product c12=new Product(112,"Filtros de Papel V60 (100 u.)","Insumos",22.0,30,R.drawable.product_filtros_v60);
+        c12.desc="Filtros de papel cónicos tamaño 02 para método V60";
+        products.add(c12);
+
+        Product c13=new Product(113,"Croissant Francés de Mantequilla","Pastelería",7.5,22,R.drawable.product_croissant);
+        c13.desc="Croissant artesanal hojaldrado con mantequilla pura, recién horneado";
+        products.add(c13);
+
+        Product c14=new Product(114,"Queque de Zanahoria & Nuez","Pastelería",8.0,18,R.drawable.product_queque_zanahoria);
+        c14.desc="Porción casera de queque húmedo de zanahoria con nueces tostadas";
+        products.add(c14);
+
+        Product c15=new Product(115,"Taza Cerámica Barista 250ml","Insumos",25.0,14,R.drawable.product_taza_ceramica);
+        c15.desc="Taza artesanal con esmalte mate y retención térmica ideal";
+        products.add(c15);
     }
     private void buildShell(){
         setContentView(R.layout.activity_main);
@@ -348,6 +421,8 @@ public class MainActivity extends AppCompatActivity {
         if(hdrLogo!=null)hdrLogo.setOnClickListener(v->onLogoTapped());
         View hdrTheme=findViewById(R.id.hdr_theme);
         if(hdrTheme!=null)hdrTheme.setOnClickListener(v->{Glass.pressBounce(hdrTheme);openThemePicker();});
+        View hdrRubro=findViewById(R.id.hdr_rubro);
+        if(hdrRubro!=null)hdrRubro.setOnClickListener(v->{Glass.pressBounce(hdrRubro);openRubroPicker();});
         applyThemeXml();
 
         bottomNav.setOnItemSelectedListener(item->{
@@ -370,28 +445,44 @@ public class MainActivity extends AppCompatActivity {
         Glass.animateInStaggered(openSales,4);
     }
 
-    /* --------------------------- Tema (skins) --------------------------- */
+    /* --------------------------- Rubro y Tema --------------------------- */
 
-    /** Recolorea las vistas del XML (home, header, nav, hazard) según el skin activo. */
+    private boolean isCafe(){return App.isCafe();}
+    private String storeName(){return isCafe()?"Café Don José":"Manos a la Obra";}
+    private String storeSubtitle(){return isCafe()?"Cafetería & Venta de Café · Chiclayo":"Ferretería · Chiclayo";}
+    private String storeLogoChar(){return isCafe()?"☕":"M";}
+    private String storeGreeting(){return "¡Hola, Don José!";}
+    private String storeGreetingSub(){return isCafe()?"Así va tu cafetería y venta de café hoy":"Así va tu negocio hoy";}
+    private String currentRubroPrefKey(){return isCafe()?"negocio_cafe":"ferreteria";}
+
+    /** Recolorea las vistas del XML (home, header, nav, hazard) según el skin activo y rubro. */
     private void applyThemeXml(){
         getWindow().setStatusBarColor(PAPER);
         getWindow().setNavigationBarColor(PAPER);
         root.setBackgroundColor(PAPER);
         View sc=findViewById(R.id.screen_content);
-        if(sc!=null)sc.setBackgroundResource(Glass.skin==Glass.SKIN_CLASICO?R.drawable.bg_tool_pattern_cat:R.drawable.bg_tool_pattern);
+        if(sc!=null){
+            if(Glass.skin==Glass.SKIN_CLASICO)sc.setBackgroundResource(R.drawable.bg_tool_pattern_cat);
+            else if(isCafe())sc.setBackgroundResource(R.drawable.bg_tool_pattern_cafe);
+            else sc.setBackgroundResource(R.drawable.bg_tool_pattern);
+        }
 
-        setTxt(R.id.hdr_title,INK); setTxt(R.id.hdr_sub,MUTED);
-        setTxt(R.id.greet_title,INK); setTxt(R.id.greet_sub,MUTED);
+        TextView ht=findViewById(R.id.hdr_title); if(ht!=null){ht.setText(storeName());ht.setTextColor(INK);}
+        TextView hs=findViewById(R.id.hdr_sub); if(hs!=null){hs.setText(storeSubtitle());hs.setTextColor(MUTED);}
+        TextView gt=findViewById(R.id.greet_title); if(gt!=null){gt.setText(storeGreeting());gt.setTextColor(INK);}
+        TextView gs=findViewById(R.id.greet_sub); if(gs!=null){gs.setText(storeGreetingSub());gs.setTextColor(MUTED);}
         setTxt(R.id.sec_atajos,INK); setTxt(R.id.sec_acceso,INK);
 
         TextView logo=findViewById(R.id.hdr_logo);
-        if(logo!=null){logo.setTextColor(ON_ACCENT);logo.setBackground(Glass.roundedBadge(this,GOLD_BRIGHT,0,16));}
+        if(logo!=null){logo.setText(storeLogoChar());logo.setTextColor(ON_ACCENT);logo.setBackground(Glass.roundedBadge(this,GOLD_BRIGHT,0,16));}
         ImageView av=findViewById(R.id.hdr_avatar);
         if(av!=null){av.setBackground(Glass.circle(this,GOLD_BRIGHT,20));av.setImageTintList(ColorStateList.valueOf(ON_ACCENT));}
         ImageView dbg=findViewById(R.id.hdr_debug);
         if(dbg!=null){dbg.setBackground(Glass.circle(this,GOLD_BRIGHT,20));dbg.setImageTintList(ColorStateList.valueOf(ON_ACCENT));}
         TextView th=findViewById(R.id.hdr_theme);
         if(th!=null)th.setBackground(Glass.circle(this,SURFACE_WHITE,20));
+        TextView rb=findViewById(R.id.hdr_rubro);
+        if(rb!=null){rb.setText(isCafe()?"☕":"🔨");rb.setBackground(Glass.circle(this,SURFACE_WHITE,20));}
 
         com.google.android.material.card.MaterialCardView kpi=findViewById(R.id.kpi_card);
         if(kpi!=null)kpi.setCardBackgroundColor(CAT_BLACK);
@@ -467,6 +558,20 @@ public class MainActivity extends AppCompatActivity {
                 .setSingleChoiceItems(names,cur,(d,w)->{
                     d.dismiss();
                     if(w!=cur){App.setSkin(w);Glass.applySkin(w);recreate();}
+                })
+                .setNegativeButton("Cancelar",(d,w)->d.dismiss())
+                .show();
+    }
+
+    /** Selector de rubro: Ferretería o Venta de Café. */
+    private void openRubroPicker(){
+        String[] names={"🔨  Ferretería (Manos a la Obra)","☕  Venta de Café (Café Don José)"};
+        final int cur=App.getRubro();
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("Rubro del negocio")
+                .setSingleChoiceItems(names,cur,(d,w)->{
+                    d.dismiss();
+                    if(w!=cur){App.setRubro(w);recreate();}
                 })
                 .setNegativeButton("Cancelar",(d,w)->d.dismiss())
                 .show();
@@ -577,10 +682,10 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout row=new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
 
-        TextView mark=label("M",18,ON_ACCENT,true);
+        TextView mark=label(storeLogoChar(),18,ON_ACCENT,true);
         mark.setGravity(Gravity.CENTER);
         mark.setBackground(Glass.roundedBadge(this,GOLD_BRIGHT,INK,12));
-        mark.setContentDescription("Manos a la Obra, inicio");
+        mark.setContentDescription(storeName()+", inicio");
         mark.setMinimumWidth(dp(40));
         mark.setMinimumHeight(dp(40));
         mark.setOnClickListener(v->onLogoTapped());
@@ -589,9 +694,18 @@ public class MainActivity extends AppCompatActivity {
         LinearLayout names=new LinearLayout(this);
         names.setOrientation(LinearLayout.VERTICAL);
         names.setPadding(dp(12),0,0,0);
-        names.addView(label("Manos a la Obra",17,INK,true));
-        names.addView(label("Ferretería · Chiclayo",12,MUTED,false));
+        names.addView(label(storeName(),17,INK,true));
+        names.addView(label(storeSubtitle(),12,MUTED,false));
         row.addView(names,new LinearLayout.LayoutParams(0,-2,1));
+
+        TextView rubroBtn=label(isCafe()?"☕":"🔨",18,INK,false);
+        rubroBtn.setGravity(Gravity.CENTER);
+        rubroBtn.setBackground(Glass.circle(this,SURFACE_WHITE,20));
+        rubroBtn.setContentDescription("Cambiar rubro");
+        LinearLayout.LayoutParams rlp=new LinearLayout.LayoutParams(dp(40),dp(40));
+        rlp.leftMargin=dp(8);
+        row.addView(rubroBtn,rlp);
+        rubroBtn.setOnClickListener(v->{Glass.pressBounce(rubroBtn);openRubroPicker();});
 
         TextView themeBtn=label("🎨",18,INK,false);
         themeBtn.setGravity(Gravity.CENTER);
@@ -691,7 +805,7 @@ public class MainActivity extends AppCompatActivity {
         copy.setOrientation(LinearLayout.VERTICAL);
         copy.setPadding(dp(14),0,dp(8),0);
         copy.addView(label("Registra hablando",19,INK,true));
-        copy.addView(label("“Vendí dos martillos y un clavo”",16,MUTED,false),params(-1,-2,0,dp(4),0,0));
+        copy.addView(label(isCafe()?"“Vendí dos cappuccinos y un croissant”":"“Vendí dos martillos y un clavo”",16,MUTED,false),params(-1,-2,0,dp(4),0,0));
         card.addView(copy,new LinearLayout.LayoutParams(0,-2,1));
         card.addView(label("›",32,GOLD_DEEP,true));
         card.setOnClickListener(v->{Glass.pressBounce(card);openVoice();});
@@ -725,6 +839,11 @@ public class MainActivity extends AppCompatActivity {
         body.addView(actions,params(-1,-2,0,dp(12),0,dp(4)));
         addBtn.setOnClickListener(v->openProductForm(null));
         aiBtn.setOnClickListener(v->openAddProduct());
+
+        // Exportar todo el inventario a PDF y compartirlo (por defecto WhatsApp).
+        MaterialButton pdfBtn=materialActionButton("Exportar inventario a PDF",R.drawable.ic_file_24,false);
+        body.addView(pdfBtn,params(-1,-2,0,0,0,dp(4)));
+        pdfBtn.setOnClickListener(v->exportInventoryPdf());
 
         TextInputLayout searchBox=new TextInputLayout(this);
         searchBox.setHint("Buscar productos");
@@ -762,7 +881,9 @@ public class MainActivity extends AppCompatActivity {
         horizontal.addView(filters);
         body.addView(horizontal,params(-1,dp(52),0,0,0,dp(8)));
 
-        final String[] cats={"Todos","Herramientas","Eléctricos","Fijaciones","Pinturas","Plomería"};
+        final String[] cats=isCafe()
+                ? new String[]{"Todos","Café en Grano","Café Molido","Bebidas","Cafeteras","Pastelería","Insumos"}
+                : new String[]{"Todos","Herramientas","Eléctricos","Fijaciones","Pinturas","Plomería"};
         final Runnable refreshChips=new Runnable(){
             @Override public void run(){
                 filters.removeAllViews();
@@ -1115,8 +1236,9 @@ public class MainActivity extends AppCompatActivity {
         liveActionContainer.setVisibility(View.GONE);
         panel.addView(liveActionContainer,params(-1,-2,0,0,0,dp(8)));
 
-        panel.addView(label("Habla con naturalidad. Pídele «añade 5 martillos al stock», "
-                +"«quiero añadir un producto» o «muéstrame el inventario».",15,MUTED,false),
+        panel.addView(label(isCafe()
+                ? "Habla con naturalidad. Pídele «añade 5 bolsas de café al stock», «cuánto vendí hoy» o «muéstrame el inventario»."
+                : "Habla con naturalidad. Pídele «añade 5 martillos al stock», «quiero añadir un producto» o «muéstrame el inventario».",15,MUTED,false),
                 params(-1,-2,0,dp(2),0,0));
 
         liveDialog=new android.app.AlertDialog.Builder(this)
@@ -1311,7 +1433,7 @@ public class MainActivity extends AppCompatActivity {
         if(lista.isEmpty()){
             sb.append("Aún no tienes ventas registradas en este periodo.\n\n")
               .append("Puedes registrar una venta diciendo por ejemplo:\n")
-              .append("«Registra venta de 2 martillos a 50 soles».");
+              .append(isCafe()?"«Registra venta de 2 cappuccinos a 22 soles».":"«Registra venta de 2 martillos a 50 soles».");
         }else{
             sb.append("Detalle de las operaciones:\n\n");
             int idx=1;
@@ -1396,7 +1518,7 @@ public class MainActivity extends AppCompatActivity {
         }
         if(precio<0)precio=0;
         if(stock<0)stock=0;
-        if(cat.isEmpty())cat="Herramientas";
+        if(cat.isEmpty())cat=isCafe()?"Café en Grano":"Herramientas";
         saveManualProduct(nombre,cat,precio,stock,"Registrado por voz con el asistente.");
 
         setLiveResult("✅  Producto registrado\n\n• "+nombre
@@ -1910,7 +2032,7 @@ public class MainActivity extends AppCompatActivity {
     /* ---------- Selector de voz (Live) ---------- */
 
     /** Preferencias para guardar la voz elegida. */
-    private android.content.SharedPreferences prefs(){return getSharedPreferences("ferreteria",MODE_PRIVATE);}
+    private android.content.SharedPreferences prefs(){return getSharedPreferences(currentRubroPrefKey(),MODE_PRIVATE);}
     private String selectedVoiceId(){return prefs().getString("voiceId",VoiceOption.DEFAULT_ID);}
 
     /**
@@ -2511,7 +2633,7 @@ public class MainActivity extends AppCompatActivity {
         cartPanel.setOnClickListener(v->openCartDialog());
     }
     private void checkout(){if(cart.isEmpty())return;int qty=0;double total=0;ArrayList<String> names=new ArrayList<>();for(Map.Entry<Integer,Integer> e:cart.entrySet()){for(Product p:products)if(p.id==e.getKey()){p.stock-=e.getValue();qty+=e.getValue();double unit=cartPrice.containsKey(e.getKey())?cartPrice.get(e.getKey()):p.price;total+=unit*e.getValue();names.add(e.getValue()+" "+p.name.toLowerCase(Locale.ROOT)+(cartPrice.containsKey(e.getKey())?" por S/ "+money(unit*e.getValue()):""));}}String time=new SimpleDateFormat("h:mm a",new Locale("es","PE")).format(new Date());sales.add(0,new Sale(android.text.TextUtils.join(", ",names),qty,total,time));cart.clear();cartPrice.clear();saveData();updateCart();show(current);toast("¡Venta anotada! S/ "+money(total));}
-    private void saveData(){try{org.json.JSONArray stock=new org.json.JSONArray(),sold=new org.json.JSONArray(),prods=new org.json.JSONArray();for(Product p:products){org.json.JSONObject o=new org.json.JSONObject();o.put("id",p.id);o.put("stock",p.stock);stock.put(o);org.json.JSONObject q=new org.json.JSONObject();q.put("id",p.id);q.put("name",p.name);q.put("cat",p.category);q.put("price",p.price);q.put("stock",p.stock);q.put("desc",p.desc==null?"":p.desc);if(p.photoPath!=null)q.put("photo",p.photoPath);if(p.catalogPath!=null)q.put("catimg",p.catalogPath);prods.put(q);}for(Sale s:sales){org.json.JSONObject o=new org.json.JSONObject();o.put("name",s.name);o.put("qty",s.qty);o.put("total",s.total);o.put("time",s.time);o.put("when",s.when);sold.put(o);}getSharedPreferences("ferreteria",MODE_PRIVATE).edit().putString("stock",stock.toString()).putString("sales",sold.toString()).putString("products",prods.toString()).apply();}catch(Exception ignored){}}
+    private void saveData(){try{org.json.JSONArray stock=new org.json.JSONArray(),sold=new org.json.JSONArray(),prods=new org.json.JSONArray();for(Product p:products){org.json.JSONObject o=new org.json.JSONObject();o.put("id",p.id);o.put("stock",p.stock);stock.put(o);org.json.JSONObject q=new org.json.JSONObject();q.put("id",p.id);q.put("name",p.name);q.put("cat",p.category);q.put("price",p.price);q.put("stock",p.stock);q.put("desc",p.desc==null?"":p.desc);if(p.photoPath!=null)q.put("photo",p.photoPath);if(p.catalogPath!=null)q.put("catimg",p.catalogPath);prods.put(q);}for(Sale s:sales){org.json.JSONObject o=new org.json.JSONObject();o.put("name",s.name);o.put("qty",s.qty);o.put("total",s.total);o.put("time",s.time);o.put("when",s.when);sold.put(o);}prefs().edit().putString("stock",stock.toString()).putString("sales",sold.toString()).putString("products",prods.toString()).apply();}catch(Exception ignored){}}
     /* ---------- "Registrar hablando": dos caminos ---------- */
     // 1) Dictado por voz  → el teléfono transcribe y la IA arma los datos.
     // 2) Hablar con el modelo (Live) → conversación de audio en tiempo real.
@@ -2596,7 +2718,7 @@ public class MainActivity extends AppCompatActivity {
         openDictationDialog(
                 "🎙  Cuéntame tu venta",
                 "Habla como siempre. Puedes hacer pausas: el dictado sigue hasta que toques Pausar.",
-                "Ej.: «Vendí dos martillos y un taladro»",
+                isCafe()?"Ej.: «Vendí dos cappuccinos y un croissant»":"Ej.: «Vendí dos martillos y un taladro»",
                 texto->{
                     java.util.ArrayList<String> found=matchProducts(texto);
                     if(found.isEmpty()){
@@ -2849,23 +2971,26 @@ public class MainActivity extends AppCompatActivity {
         //    de Yape o de cualquier foto que no fuera una proforma.
         String inventario=inventoryListForPrompt();
         String catalogo=inventoryNamesCsv();
+        String rubroNota=isCafe()?"una comanda o apunte de ventas de cafetería":"una proforma o apunte de ventas de la ferretería";
         String tipo=noteFlow.equals("cliente")
                 ? "una lista de compras escrita por un cliente"
-                : "una proforma o apunte de ventas de la ferretería";
-        String prompt="Analiza esta imagen para una ferretería en Perú. "
+                : rubroNota;
+        String rubroTienda=isCafe()?"una cafetería y venta de café en Perú":"una ferretería en Perú";
+        String prodDesc=isCafe()?"productos de café, bebidas, cafeteras o pastelería":"productos de ferretería";
+        String prompt="Analiza esta imagen para "+rubroTienda+". "
                 +"Responde SOLO con JSON, sin texto extra, con esta forma exacta:\n"
                 +"{\"es_nota\":true|false,"
-                +"\"tipo_detectado\":\"proforma|lista_cliente|boleta|yape|otro\","
+                +"\"tipo_detectado\":\"proforma|comanda|lista_cliente|boleta|yape|otro\","
                 +"\"confianza\":0.0-1.0,"
                 +"\"motivo\":\"por qué sí o por qué no\","
                 +"\"texto_visible\":\"el texto que logras leer en la imagen\","
                 +"\"lineas\":[{\"cantidad\":1,\"producto\":\"nombre tal como aparece\"}]}\n\n"
                 +"REGLAS IMPORTANTES:\n"
                 +"- es_nota = true SOLO si la imagen es realmente "+tipo+", "
-                +"con productos de ferretería escritos (a mano o impresos).\n"
+                +"con "+prodDesc+" escritos (a mano o impresos).\n"
                 +"- Si es un comprobante de pago (Yape, Plin, transferencia), un ticket, "
                 +"una boleta, una factura, una captura de pantalla, un meme, un paisaje, "
-                +"un rostro o cualquier cosa sin productos de ferretería, entonces "
+                +"un rostro o cualquier cosa sin "+prodDesc+", entonces "
                 +"es_nota = false y lineas = []. NO inventes productos.\n"
                 +"- En lineas pon SOLO lo que aparece escrito en la imagen, sin agregar nada. "
                 +"Si no hay productos, deja el arreglo vacío.\n"
@@ -2933,7 +3058,7 @@ public class MainActivity extends AppCompatActivity {
             AiLog.add("OCR","WARN","JSON de análisis ilegible: "+e.getMessage());
         }
 
-        // ---- Caso 1: la imagen NO es una nota/lista de ferretería ----
+        // ---- Caso 1: la imagen NO es una nota/lista del rubro ----
         if(!esNota||lineas==null||lineas.length()==0){
             showNotANoteDialog(tipo,motivo,visible);
             return;
@@ -2957,31 +3082,32 @@ public class MainActivity extends AppCompatActivity {
 
     /** Avisa que la imagen no es lo que se esperaba y muestra lo poco que se leyó. */
     private void showNotANoteDialog(String tipo,String motivo,String visible){
+        String prodNombre=isCafe()?"cafetería o venta de café":"ferretería";
         String nombreTipo;
         switch(tipo==null?"":tipo){
             case "yape": case "plin": nombreTipo="un comprobante de pago (Yape/Plin)";break;
             case "boleta": nombreTipo="una boleta o factura";break;
-            case "proforma": nombreTipo="una proforma, pero no pude leer productos claros";break;
-            case "lista_cliente": nombreTipo="una lista, pero no tiene productos de ferretería";break;
-            default: nombreTipo="una imagen sin productos de ferretería";break;
+            case "comanda": case "proforma": nombreTipo=isCafe()?"una comanda, pero no pude leer productos claros":"una proforma, pero no pude leer productos claros";break;
+            case "lista_cliente": nombreTipo="una lista, pero no tiene productos de "+prodNombre;break;
+            default: nombreTipo="una imagen sin productos de "+prodNombre;break;
         }
         StringBuilder sb=new StringBuilder();
         sb.append("Esta imagen parece ").append(nombreTipo).append(".\n\n");
         sb.append("Para leerla necesito una foto de ").append(
                 noteFlow.equals("cliente")
                         ? "la lista de compras del cliente escrita a mano."
-                        : "tus apuntes de ventas (una proforma escrita a mano).");
+                        : (isCafe() ? "tus comandas o pedidos (escritos a mano)." : "tus apuntes de ventas (una proforma escrita a mano)."));
         if(motivo!=null&&!motivo.trim().isEmpty())sb.append("\n\nQué vi: ").append(motivo.trim());
         if(visible!=null&&!visible.trim().isEmpty()){
             String v=visible.trim();
             if(v.length()>220)v=v.substring(0,220)+"…";
             sb.append("\n\nTexto que alcancé a leer: ").append(v);
         }else{
-            sb.append("\n\nNo encontré ningún producto de ferretería en la imagen.");
+            sb.append("\n\nNo encontré ningún producto de ").append(prodNombre).append(" en la imagen.");
         }
         AiLog.add("OCR","RECHAZO","tipo="+tipo+" motivo="+motivo);
         new android.app.AlertDialog.Builder(this)
-                .setTitle("⚠️  Esa imagen no es "+(noteFlow.equals("cliente")?"una lista":"una proforma"))
+                .setTitle("⚠️  Esa imagen no es "+(noteFlow.equals("cliente")?"una lista":"una comanda o proforma"))
                 .setMessage(sb.toString())
                 .setPositiveButton("Elegir otra imagen",(d,w)->{
                     if(noteFlow.equals("cliente"))openClientListReader();else openSalesNoteReader();
@@ -2991,14 +3117,13 @@ public class MainActivity extends AppCompatActivity {
     }
     private void readHandwrittenNoteLegacy(Bitmap bmp,String inventario){
         noteOverlay=new LoadingOverlay(this);
-        noteOverlay.show(noteFlow.equals("cliente")?"Foto recibida. Preparando…":"Foto recibida. Preparando…");
-        noteOverlay.update(noteFlow.equals("cliente")?"La IA está leyendo la lista del cliente…":"La IA está leyendo tu proforma…");
+        noteOverlay.show("Foto recibida. Preparando…");
+        noteOverlay.update(noteFlow.equals("cliente")?"La IA está leyendo la lista del cliente…":(isCafe()?"La IA está leyendo tu comanda…":"La IA está leyendo tu proforma…"));
         if(voiceTranscript!=null)voiceTranscript.setText("Leyendo tu nota con IA…");
-        String names="martillo, taladro, clavos, cinta métrica, pintura, destornillador, foco, tubo pvc, alicate, llave inglesa, tornillos, llave de paso";
-        for(Product p:products)names+=", "+p.name;
-        String prompt="Eres un asistente de una ferretería en Perú. Lee esta nota ESCRITA A MANO. "
+        String names=inventoryNamesCsv();
+        String prompt="Eres un asistente de "+(isCafe()?"una cafetería y tienda de café":"una ferretería")+" en Perú. Lee esta nota ESCRITA A MANO. "
                 +"Devuelve SOLO una lista con una línea por producto en el formato 'cantidad|nombre', "
-                +"por ejemplo: '3|martillo de uña' o '2|clavos'. Si no hay cantidad, usa 1. "
+                +"por ejemplo: '"+(isCafe()?"2|cappuccino":"3|martillo de uña")+"'. Si no hay cantidad, usa 1. "
                 +"No agregues texto extra ni encabezados. Nombres de productos disponibles: "+names+".";
         GeminiClient.readHandwriting(bmp,prompt,new GeminiClient.Callback(){
             @Override public void onSuccess(String text){runOnUiThread(()->{
@@ -3491,10 +3616,10 @@ public class MainActivity extends AppCompatActivity {
         desc.setMinLines(2);desc.setSingleLine(false);
         if(edit!=null){name.setText(edit.name);price.setText(String.valueOf(edit.price));stock.setText(String.valueOf(edit.stock));cat.setText(edit.category);if(edit.desc!=null)desc.setText(edit.desc);}
 
-        addLabeledField(panel,"Nombre del producto","Ej.: Cemento Sol 42.5 kg",name);
+        addLabeledField(panel,"Nombre del producto",isCafe()?"Ej.: Café Bourbon 250g":"Ej.: Cemento Sol 42.5 kg",name);
         addLabeledField(panel,"Precio en soles (S/)","Ej.: 28.5",price);
         addLabeledField(panel,"Stock","Ej.: 10",stock);
-        addLabeledField(panel,"Categoría","Ej.: Construcción",cat);
+        addLabeledField(panel,"Categoría",isCafe()?"Ej.: Café en Grano":"Ej.: Construcción",cat);
         addLabeledField(panel,"Descripción corta (opcional)","Cómo es el producto",desc);
 
         sc.addView(panel);
@@ -3518,7 +3643,7 @@ public class MainActivity extends AppCompatActivity {
                 if(n.isEmpty()){toast("Ponle un nombre");return;}
                 double p=0;try{p=Double.parseDouble(price.getText().toString().trim().replace(",","."));}catch(Exception ignored){}
                 int s=0;try{s=Integer.parseInt(stock.getText().toString().trim());}catch(Exception ignored){}
-                String c=cat.getText().toString().trim();if(c.isEmpty())c="Herramientas";
+                String c=cat.getText().toString().trim();if(c.isEmpty())c=isCafe()?"Café en Grano":"Herramientas";
                 String ds=desc.getText().toString().trim();
 
                 Bitmap photoToSave=currentManualProductBitmap;
@@ -3530,7 +3655,7 @@ public class MainActivity extends AppCompatActivity {
 
                 if(edit==null){
                     int id=1;for(Product x:products)id=Math.max(id,x.id+1);
-                    Product np=new Product(id,n,c,p,Math.max(0,s),R.drawable.product_hammer);
+                    Product np=new Product(id,n,c,p,Math.max(0,s),isCafe()?R.drawable.product_cafe_grano:R.drawable.product_hammer);
                     np.desc=ds;
                     if(photoToSave!=null){
                         np.photo=photoToSave;
@@ -3566,7 +3691,7 @@ public class MainActivity extends AppCompatActivity {
  
     private void saveManualProduct(String n,String c,double p,int s,String ds){
         int id=1;for(Product x:products)id=Math.max(id,x.id+1);
-        Product np=new Product(id,n,c,p,s,R.drawable.product_hammer);
+        Product np=new Product(id,n,c,p,s,isCafe()?R.drawable.product_cafe_grano:R.drawable.product_hammer);
         np.desc=ds;
         products.add(0,np);
         saveData();show("Inventario");
@@ -3815,7 +3940,7 @@ public class MainActivity extends AppCompatActivity {
         openDictationDialog(
                 "🎙  Dictar datos",
                 "Habla con calma. Puedes dictar todo junto o solo lo que falta (ej. 'stock diez' o 'precio 28').",
-                "Ej.: «martillo de uña, precio veintiocho cincuenta, stock diez, categoría herramientas»",
+                isCafe()?"Ej.: «café bourbon grano, precio treinta y dos, stock dieciocho, categoría café en grano»":"Ej.: «martillo de uña, precio veintiocho cincuenta, stock diez, categoría herramientas»",
                 texto->{
                     LinearLayout panel=new LinearLayout(this);
                     panel.setOrientation(LinearLayout.VERTICAL);
@@ -3912,7 +4037,10 @@ public class MainActivity extends AppCompatActivity {
 
         AiLog.add("Dictado","INFO","Texto reconocido: \""+raw+"\" | Actual: ["+curName+", P:"+curPrice+", S:"+curStock+"]");
 
-        String prompt="Eres el asistente de una ferretería en Perú llenando o actualizando una ficha de producto.\n"
+        String catList=isCafe()
+                ?"Café en Grano, Café Molido, Bebidas, Cafeteras, Pastelería, Insumos"
+                :"Herramientas, Eléctricos, Fijaciones, Pinturas, Plomería";
+        String prompt="Eres el asistente de "+(isCafe()?"una cafetería y tienda de café":"una ferretería")+" en Perú llenando o actualizando una ficha de producto.\n"
                 +"ESTADO ACTUAL DEL FORMULARIO:\n"
                 +"- Nombre actual: "+(curName.isEmpty()?"(vacío)":curName)+"\n"
                 +"- Precio actual: "+(curPrice.isEmpty()?"(vacío)":curPrice)+"\n"
@@ -3926,7 +4054,7 @@ public class MainActivity extends AppCompatActivity {
                 +"CONSERVA EXACTAMENTE los demás campos con sus valores actuales. ¡NUNCA borres el nombre ni el precio si el dictado solo menciona el stock!\n"
                 +"3. Si el nombre actual no está vacío y el dictado no indica un nuevo nombre de producto, conserva el nombre actual tal cual. No uses la palabra 'Stock' o 'Precio' como nombre.\n"
                 +"4. precio y stock deben ser números.\n"
-                +"5. categoria debe ser una de: Herramientas, Eléctricos, Fijaciones, Pinturas, Plomería.";
+                +"5. categoria debe ser una de: "+catList+".";
 
         GeminiClient.generateStructured(prompt,null,new GeminiClient.Callback(){
             @Override public void onSuccess(String jsonText){runOnUiThread(()->{
@@ -4025,7 +4153,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void saveCatalogProduct(String n,String c,double p,int s,String ds){
         int id=1;for(Product x:products)id=Math.max(id,x.id+1);
-        Product np=new Product(id,n,c,p,s,R.drawable.product_hammer);
+        Product np=new Product(id,n,c,p,s,isCafe()?R.drawable.product_cafe_grano:R.drawable.product_hammer);
         np.desc=ds;
         np.photo=pendingCatRef;np.catalogImage=pendingCatImage;
         try{
@@ -4153,11 +4281,11 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        addLabeledField(content,"Nombre del producto","Ej.: Martillo de uña",name);
+        addLabeledField(content,"Nombre del producto",isCafe()?"Ej.: Café Bourbon 250g":"Ej.: Martillo de uña",name);
         addLabeledField(content,"Precio en soles (S/)","Ej.: 28.5",price);
         addLabeledField(content,"Stock inicial","Ej.: 10",stock);
-        addLabeledField(content,"Categoría","Ej.: Herramientas",cat);
-        addLabeledField(content,"Descripción corta (opcional)","Ej.: Martillo con mango de fibra",desc);
+        addLabeledField(content,"Categoría",isCafe()?"Ej.: Café en Grano":"Ej.: Herramientas",cat);
+        addLabeledField(content,"Descripción corta (opcional)",isCafe()?"Ej.: Café de especialidad en grano entero":"Ej.: Martillo con mango de fibra",desc);
         sc.addView(content,new FrameLayout.LayoutParams(-1,-2));
         panel.addView(sc,new LinearLayout.LayoutParams(-1,0,1f));
         precacheCatalogInfo(name,price,stock,cat,desc);
@@ -4210,7 +4338,7 @@ public class MainActivity extends AppCompatActivity {
             try{quantity=Integer.parseInt(stock.getText().toString().trim());}
             catch(Exception ignored){}
             String category=cat.getText().toString().trim();
-            if(category.isEmpty())category="Herramientas";
+            if(category.isEmpty())category=isCafe()?"Café en Grano":"Herramientas";
             String description=desc.getText().toString().trim();
             dialog.dismiss();
             if(currentCatalogDialog==dialog){
@@ -4295,11 +4423,14 @@ public class MainActivity extends AppCompatActivity {
         };
  
         // 1) Análisis de la foto -> JSON estructurado (clave GRATIS).
-        String analysisPrompt="Analiza esta FOTO de un producto de ferretería. "+
+        String catList=isCafe()
+                ?"Café en Grano, Café Molido, Bebidas, Cafeteras, Pastelería, Insumos"
+                :"Herramientas, Eléctricos, Fijaciones, Pinturas, Plomería";
+        String analysisPrompt="Analiza esta FOTO de un producto de "+(isCafe()?"cafetería o venta de café":"ferretería")+". "+
                 "Devuelve SOLO un JSON con estas claves: "+
                 "{\"nombre\":\"\",\"categoria\":\"\",\"precio\":0,\"descripcion\":\"\"}. "+
                 "Reglas: nombre = nombre corto del producto en español. "+
-                "categoria = una de: Herramientas, Eléctricos, Fijaciones, Pinturas, Plomería. "+
+                "categoria = una de: "+catList+". "+
                 "precio = precio de mercado sugerido en soles (número, sin S/). "+
                 "descripcion = una frase corta (máx 90 caracteres) describiendo el producto para el catálogo.";
         GeminiClient.generateStructured(analysisPrompt,bmp,new GeminiClient.Callback(){
@@ -4316,7 +4447,7 @@ public class MainActivity extends AppCompatActivity {
         });
  
         // 2) Imagen de catálogo (clave de PAGO).
-        String imgPrompt="Foto de producto para catálogo de ferretería en Perú. "+
+        String imgPrompt="Foto de producto para catálogo de "+(isCafe()?"cafetería y café de especialidad":"ferretería")+" en Perú. "+
                 "Genera una imagen de estudio limpia del MISMO producto de la foto de referencia: "+
                 "fondo claro uniforme, buena luz, encuadre centrado, aspecto profesional de tienda. "+
                 "No agregues texto ni marcas de agua.";
@@ -4360,7 +4491,7 @@ public class MainActivity extends AppCompatActivity {
             final java.util.List<Sale> week=new java.util.ArrayList<>();
             long now=System.currentTimeMillis();
             for(Sale s:sales)if(now-s.when<7L*86400000L)week.add(s);
-            ReportPdf.build(week,salesWeekTotal(),new ReportPdf.Done(){
+            ReportPdf.build(week,salesWeekTotal(),"la última semana",new ReportPdf.Done(){
                 @Override public void onOk(final java.io.File file){
                     runOnUiThread(()->{
                         UIUtils.hideLoading(MainActivity.this);
@@ -4382,17 +4513,39 @@ public class MainActivity extends AppCompatActivity {
         }catch(Exception e){toast("No pude imprimir: "+e.getMessage());}
     }
 
-    private void exportPdf(final boolean toWhatsApp){
-        UIUtils.showLoading(this,toWhatsApp?"Preparando PDF para WhatsApp…":"Generando tu PDF…");
+    /** Pregunta el período (día / semana / mes) antes de exportar el PDF de ventas. */
+    private void exportPdf(final boolean openAfter){
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("¿De qué período quieres el reporte?")
+                .setItems(new String[]{"📅  Un día (hoy)","🗓  Una semana","📆  Un mes"},(d,w)->{
+                    long window;
+                    switch(w){
+                        case 1: window=7L*86400000L; break;
+                        case 2: window=30L*86400000L; break;
+                        default: window=86400000L;
+                    }
+                    exportSalesPdf(window,openAfter);
+                })
+                .setNegativeButton("Cancelar",null)
+                .show();
+    }
+
+    private void exportSalesPdf(final long windowMs,final boolean openAfter){
+        UIUtils.showLoading(this,openAfter?"Generando archivo PDF…":"Preparando PDF…");
         new Thread(()->{
-            final java.util.List<Sale> week=new java.util.ArrayList<>();
+            final java.util.List<Sale> sel=new java.util.ArrayList<>();
             long now=System.currentTimeMillis();
-            for(Sale s:sales)if(now-s.when<7L*86400000L)week.add(s);
-            ReportPdf.build(week,salesWeekTotal(),new ReportPdf.Done(){
+            double total=0;
+            for(Sale s:sales)if(now-s.when<windowMs){sel.add(s);total+=s.total;}
+            final double grand=total;
+            final String periodo=windowMs<=86400000L?"un día":(windowMs<=7L*86400000L?"una semana":"un mes");
+            ReportPdf.build(sel,grand,periodo,new ReportPdf.Done(){
                 @Override public void onOk(final java.io.File file){
                     runOnUiThread(()->{
                         UIUtils.hideLoading(MainActivity.this);
-                        sharePdf(file,toWhatsApp);
+                        if(openAfter)openPdfFile(file,"Abrir reporte en PDF");
+                        else sharePdfChooser(file,"Reporte de ventas · "+storeName(),
+                                "Te comparto el reporte de ventas de "+periodo+".");
                     });
                 }
                 @Override public void onError(final String message){
@@ -4405,19 +4558,59 @@ public class MainActivity extends AppCompatActivity {
         }).start();
     }
 
-    private void sharePdf(java.io.File file,boolean toWhatsApp){
+    /** Comparte un PDF por el selector del sistema (WhatsApp, Drive, correo…). */
+    private void sharePdfChooser(java.io.File file,String subject,String text){
         try{
             android.net.Uri uri=FileProvider.getUriForFile(this,getPackageName()+".fileprovider",file);
             Intent i=new Intent(Intent.ACTION_SEND);
             i.setType("application/pdf");
             i.putExtra(Intent.EXTRA_STREAM,uri);
-            i.putExtra(Intent.EXTRA_SUBJECT,"Reporte de ventas · Manos a la Obra");
-            i.putExtra(Intent.EXTRA_TEXT,"Te comparto el reporte de la última semana. Total: S/ "+money(salesWeekTotal()));
+            i.putExtra(Intent.EXTRA_SUBJECT,subject);
+            i.putExtra(Intent.EXTRA_TEXT,text);
             i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            if(toWhatsApp)i.setPackage("com.whatsapp");
-            try{startActivity(toWhatsApp?i:Intent.createChooser(i,"Compartir reporte"));}
-            catch(Exception e){toast("No encontré WhatsApp. Te muestro opciones.");startActivity(Intent.createChooser(i,"Compartir reporte"));}
+            try{startActivity(Intent.createChooser(i,"Compartir PDF"));}
+            catch(Exception e){toast("No pude compartir: "+e.getMessage());}
         }catch(Exception e){toast("No pude compartir: "+e.getMessage());}
+    }
+
+    /** 📦 Exporta TODO el inventario a PDF (con fotos miniatura) y ofrece abrirlo o compartirlo. */
+    private void exportInventoryPdf(){
+        if(products==null||products.isEmpty()){
+            toast("El inventario está vacío.");
+            return;
+        }
+        UIUtils.showLoading(this,"Generando el PDF del inventario…");
+        new Thread(()->{
+            final java.util.List<Product> snapshot=new java.util.ArrayList<>(products);
+            InventoryPdf.build(snapshot,new InventoryPdf.Done(){
+                @Override public void onOk(final java.io.File file){
+                    runOnUiThread(()->{
+                        UIUtils.hideLoading(MainActivity.this);
+                        askOpenOrShare(file);
+                    });
+                }
+                @Override public void onError(final String message){
+                    runOnUiThread(()->{
+                        UIUtils.hideLoading(MainActivity.this);
+                        toast("No pude crear el PDF. "+message);
+                    });
+                }
+            });
+        }).start();
+    }
+
+    /** Diálogo tras generar el PDF: abrirlo o compartirlo por donde el usuario elija. */
+    private void askOpenOrShare(final java.io.File file){
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("📄  PDF del inventario listo")
+                .setMessage("¿Qué quieres hacer con el archivo?")
+                .setItems(new String[]{"📂  Abrir el PDF","📤  Compartir…"},(d,w)->{
+                    if(w==0)openPdfFile(file,"Abrir inventario en PDF");
+                    else sharePdfChooser(file,"Inventario completo · "+storeName(),
+                            "Te comparto el inventario completo de "+storeName()+".");
+                })
+                .setNegativeButton("Cerrar",null)
+                .show();
     }
 
     /** Selector horizontal compacto de 7 días, con selección tonal y resumen por fecha. */
@@ -4532,38 +4725,19 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void exportAndOpenPdf(){
-        UIUtils.showLoading(this,"Generando archivo PDF…");
-        new Thread(()->{
-            final java.util.List<Sale> week=new java.util.ArrayList<>();
-            long now=System.currentTimeMillis();
-            for(Sale s:sales)if(now-s.when<7L*86400000L)week.add(s);
-            ReportPdf.build(week,salesWeekTotal(),new ReportPdf.Done(){
-                @Override public void onOk(final java.io.File file){
-                    runOnUiThread(()->{
-                        UIUtils.hideLoading(MainActivity.this);
-                        openPdfFile(file);
-                    });
-                }
-                @Override public void onError(final String message){
-                    runOnUiThread(()->{
-                        UIUtils.hideLoading(MainActivity.this);
-                        toast("No pude crear el PDF: "+message);
-                    });
-                }
-            });
-        }).start();
+        exportPdf(true);
     }
 
-    private void openPdfFile(java.io.File file){
+    private void openPdfFile(java.io.File file,String chooserTitle){
         try{
             android.net.Uri uri=FileProvider.getUriForFile(this,getPackageName()+".fileprovider",file);
             Intent viewIntent=new Intent(Intent.ACTION_VIEW);
             viewIntent.setDataAndType(uri,"application/pdf");
             viewIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(Intent.createChooser(viewIntent,"Abrir reporte en PDF"));
+            startActivity(Intent.createChooser(viewIntent,chooserTitle));
             toast("📄 PDF generado con éxito");
         }catch(Exception e){
-            sharePdf(file,false);
+            sharePdfChooser(file,"PDF · "+storeName(),"Te comparto el PDF.");
         }
     }
 
@@ -4608,7 +4782,7 @@ public class MainActivity extends AppCompatActivity {
         panel.setPadding(dp(22),dp(20),dp(22),dp(20));
         panel.setBackground(Glass.glassCard(this,PAPER,26,1f));
         panel.addView(label("Escribe tu venta",22,INK,true),params(-1,-2,0,0,0,dp(6)));
-        panel.addView(label("Ej.: 3 martillos, 2 clavos y un foco",16,MUTED,false),params(-1,-2,0,0,0,dp(14)));
+        panel.addView(label(isCafe()?"Ej.: 2 cappuccinos, 1 latte y un croissant":"Ej.: 3 martillos, 2 clavos y un foco",16,MUTED,false),params(-1,-2,0,0,0,dp(14)));
         final EditText input=new EditText(this);
         input.setTextSize(17);
         input.setTextColor(INK);

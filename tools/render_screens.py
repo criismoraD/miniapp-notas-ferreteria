@@ -2,16 +2,21 @@
 """Renderizador estático de referencia de los layouts de la MiniApp.
 
 Genera capturas 390x844 en screenshots/ usando EXACTAMENTE la paleta declarada
-en app/src/main/res/values/colors.xml (se parsea del archivo, no se duplica)
-y las fotos reales de producto de drawable-nodpi.
+en app/src/main/res/values/colors.xml y las fotos reales de producto de drawable-nodpi.
 
-Son renders de referencia (no hay emulador Android en este entorno):
-reproducen la estructura de los layouts para evaluar la estética.
+Soporta dos rubros:
+- Ferretería (Manos a la Obra) -> suave-0X-*.png / clasico-0X-*.png
+- Venta de Café (Café Don José) -> cafe-0X-*.png
 
-Uso: python3 tools/render_screens.py
+Uso:
+  python tools/render_screens.py          # Ferretería (Terracota & Crema)
+  python tools/render_screens.py cafe     # Venta de Café
+  python tools/render_screens.py clasico  # Ferretería Clásico CAT
+  python tools/render_screens.py all      # Genera todos
 """
 import os
 import re
+import sys
 import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -21,8 +26,17 @@ RES = os.path.join(ROOT, "app", "src", "main", "res")
 OUT = os.path.join(ROOT, "screenshots")
 
 W, H = 390, 844
-FONT_R = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+FONT_R = "arial.ttf"
+FONT_B = "arialbd.ttf"
+# Fallback linux / windows fonts
+for f_cand in ["C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/segoeui.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]:
+    if os.path.exists(f_cand):
+        FONT_R = f_cand
+        break
+for f_cand in ["C:/Windows/Fonts/arialbd.ttf", "C:/Windows/Fonts/segoeuib.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]:
+    if os.path.exists(f_cand):
+        FONT_B = f_cand
+        break
 
 
 def hx(s):
@@ -81,21 +95,32 @@ _fc = {}
 def font(size, bold=False):
     key = (size, bold)
     if key not in _fc:
-        _fc[key] = ImageFont.truetype(FONT_B if bold else FONT_R, size)
+        try:
+            _fc[key] = ImageFont.truetype(FONT_B if bold else FONT_R, size)
+        except Exception:
+            _fc[key] = ImageFont.load_default()
     return _fc[key]
 
 
 _patron = None
 _patron_cat = None
+_patron_cafe = None
 USE_CAT_PATTERN = False
+RUBRO = "ferreteria"  # "ferreteria" o "cafe"
 
 
 def patron():
-    global _patron, _patron_cat
+    global _patron, _patron_cat, _patron_cafe
     if USE_CAT_PATTERN:
         if _patron_cat is None:
             _patron_cat = Image.open(os.path.join(RES, "drawable-nodpi", "patron_ferreteria_cat.png")).convert("RGBA")
         return _patron_cat
+    if RUBRO == "cafe":
+        p_path = os.path.join(RES, "drawable-nodpi", "patron_cafe.png")
+        if os.path.exists(p_path):
+            if _patron_cafe is None:
+                _patron_cafe = Image.open(p_path).convert("RGBA")
+            return _patron_cafe
     if _patron is None:
         _patron = Image.open(os.path.join(RES, "drawable-nodpi", "patron_ferreteria.png")).convert("RGBA")
     return _patron
@@ -108,7 +133,7 @@ def new_screen():
     for y in range(-40, H, 520):
         for x in range(-60, W, 520):
             layer.paste(pat, (x, y))
-    im = Image.blend(im, layer, 0.25)
+    im = Image.blend(im, layer, 0.22 if RUBRO == "cafe" else 0.25)
     return im.convert("RGBA")
 
 
@@ -117,8 +142,12 @@ D = None  # current draw
 
 def tw(text, size, bold=False):
     d = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
-    l, t, r, b = d.textbbox((0, 0), text, font=font(size, bold))
-    return r - l, b - t
+    f = font(size, bold)
+    try:
+        l, t, r, b = d.textbbox((0, 0), text, font=f)
+        return r - l, b - t
+    except Exception:
+        return len(text) * int(size * 0.58), size
 
 
 def text(x, y, s, size, color, bold=False, anchor=None):
@@ -131,7 +160,8 @@ def rr(box, r, fill=None, stroke=None, w=2):
 
 def shadow(box, r, dy=4, alpha=42):
     pad = 26
-    bw = int(box[2] - box[0]); bh = int(box[3] - box[1])
+    bw = int(box[2] - box[0])
+    bh = int(box[3] - box[1])
     sh = Image.new("RGBA", (bw + pad * 2, bh + pad * 2), (0, 0, 0, 0))
     d = ImageDraw.Draw(sh)
     d.rounded_rectangle([pad, pad - dy, pad + bw, pad + bh + dy], radius=r, fill=(35, 38, 42, alpha))
@@ -141,10 +171,6 @@ def shadow(box, r, dy=4, alpha=42):
 
 def rivet(cx, cy, s=6):
     return
-    D.ellipse([cx - s, cy - s, cx + s, cy + s], fill=METAL_L, outline=METAL_D, width=1)
-    D.ellipse([cx - s + 1, cy - s + 1, cx + 1, cy + 1], fill=(238, 238, 234, 255))
-    D.line([cx - 3, cy, cx + 3, cy], fill=(52, 50, 46, 255), width=2)
-    D.line([cx, cy - 3, cx, cy + 3], fill=(52, 50, 46, 255), width=2)
 
 
 def plate(box, fill, stroke=None, r=16, w=0, rivets=False):
@@ -223,12 +249,6 @@ def i_receipt(cx, cy, s, color):
     D.line([cx - s * 0.4, cy + s * 0.35, cx + s * 0.1, cy + s * 0.35], fill=DARK, width=2)
 
 
-def i_pct(cx, cy, s, color, w=3):
-    D.line([cx - s * 0.7, cy + s * 0.7, cx + s * 0.7, cy - s * 0.7], fill=color, width=w)
-    D.ellipse([cx - s * 0.75, cy - s * 0.75, cx - s * 0.15, cy - s * 0.15], outline=color, width=w)
-    D.ellipse([cx + s * 0.15, cy + s * 0.15, cx + s * 0.75, cy + s * 0.75], outline=color, width=w)
-
-
 def i_folder(cx, cy, s, color):
     D.rounded_rectangle([cx - s * 0.8, cy - s * 0.5, cx + s * 0.8, cy + s * 0.65], radius=s * 0.15, fill=color)
     D.rounded_rectangle([cx - s * 0.8, cy - s * 0.75, cx - s * 0.1, cy - s * 0.4], radius=s * 0.1, fill=color)
@@ -244,22 +264,45 @@ def status_bar():
     for i, hgt in enumerate((4, 6, 8, 10)):
         bx = x - 66 + i * 5
         D.rectangle([bx, 29 - hgt, bx + 3, 29], fill=INK)
-    for i in range(3):
-        D.arc([x - 52 - (2 - i) * 5, 17 + i * 0, x - 36 + (2 - i) * 5, 33], start=200, end=340, fill=INK, width=2) if False else None
     D.arc([x - 52, 18, x - 36, 32], start=210, end=330, fill=INK, width=2)
     D.arc([x - 48, 22, x - 40, 30], start=210, end=330, fill=INK, width=2)
     D.ellipse([x - 45, 26, x - 43, 28], fill=INK)
 
 
-def header(sub="Ferretería · Chiclayo", title="Manos a la Obra"):
-    shadow([24, 62, 78, 116], 16)
-    rr([24, 62, 78, 116], 16, fill=AMBER)
-    text(51, 89, "M", 30, BTN_TXT, bold=True, anchor="mm")
-    text(92, 70, title, 19, INK, bold=True)
-    text(92, 95, sub, 14, MUTED)
-    shadow([W - 68, 64, W - 24, 108], 22)
-    D.ellipse([W - 68, 64, W - 24, 108], fill=AMBER)
-    i_person(W - 46, 86, 13, BTN_TXT)
+def header(sub=None, title=None):
+    if RUBRO == "cafe":
+        if title is None:
+            title = "Café Don José"
+        if sub is None:
+            sub = "Cafetería & Venta · Chiclayo"
+        mark_char = "☕"
+        rubro_btn_char = "☕"
+    else:
+        if title is None:
+            title = "Manos a la Obra"
+        if sub is None:
+            sub = "Ferretería · Chiclayo"
+        mark_char = "M"
+        rubro_btn_char = "🔨"
+
+    shadow([24, 62, 72, 110], 14)
+    rr([24, 62, 72, 110], 14, fill=AMBER)
+    text(48, 86, mark_char, 22 if RUBRO == "cafe" else 28, BTN_TXT, bold=True, anchor="mm")
+    text(82, 68, title, 17, INK, bold=True)
+    text(82, 92, sub, 12, MUTED)
+
+    # Botón selector de Rubro
+    rr([W - 132, 66, W - 92, 106], 20, fill=WHITE, stroke=HAIR, w=1)
+    text(W - 112, 86, rubro_btn_char, 16, INK, anchor="mm")
+
+    # Botón selector de Tema
+    rr([W - 86, 66, W - 46, 106], 20, fill=WHITE, stroke=HAIR, w=1)
+    text(W - 66, 86, "🎨", 16, INK, anchor="mm")
+
+    # Avatar
+    shadow([W - 40, 66, W - 4, 106], 18)
+    D.ellipse([W - 40, 66, W - 4, 106], fill=AMBER)
+    i_person(W - 22, 86, 10, BTN_TXT)
 
 
 def bottom_nav(active):
@@ -283,13 +326,17 @@ def section_title(y, s):
 
 
 def product_thumb(path, box):
-    im = Image.open(path).convert("RGBA")
     side = box[2] - box[0]
-    im = im.resize((side, side))
-    mask = Image.new("L", (side, side), 0)
-    ImageDraw.Draw(mask).rounded_rectangle([0, 0, side, side], radius=12, fill=255)
-    D.rounded_rectangle(box, radius=12, fill=CREAM)
-    screen_im.paste(im, (box[0], box[1]), mask)
+    if os.path.exists(path):
+        im = Image.open(path).convert("RGBA")
+        im = im.resize((side, side), Image.Resampling.LANCZOS)
+        mask = Image.new("L", (side, side), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, side, side], radius=12, fill=255)
+        D.rounded_rectangle(box, radius=12, fill=CREAM)
+        screen_im.paste(im, (box[0], box[1]), mask)
+    else:
+        D.rounded_rectangle(box, radius=12, fill=CREAM)
+        text(box[0] + side // 2, box[1] + side // 2, "☕" if RUBRO == "cafe" else "📦", 24, INK, anchor="mm")
 
 
 screen_im = None
@@ -298,18 +345,26 @@ screen_im = None
 # ------------------------------- pantallas -------------------------------
 def screen01():
     global D, screen_im
-    screen_im = new_screen(); D = ImageDraw.Draw(screen_im)
-    status_bar(); header()
+    screen_im = new_screen()
+    D = ImageDraw.Draw(screen_im)
+    status_bar()
+    header()
     text(26, 138, "¡Hola, Don José!", 26, INK, bold=True)
-    text(26, 172, "Así va tu negocio hoy", 15, MUTED)
+    sub_text = "Así va tu cafetería y venta de café hoy" if RUBRO == "cafe" else "Así va tu negocio hoy"
+    text(26, 172, sub_text, 15, MUTED)
 
     plate([28, 206, 362, 392], DARK, r=20)
     text(52, 230, "Ventas de hoy", 15, LABEL_DARK)
     pill([296, 226, 340, 254], AMBER)
     text(318, 240, "Hoy", 13, BTN_TXT, bold=True, anchor="mm")
-    text(52, 258, "S/ 94.00", 40, PLATE_ACCENT, bold=True)
+    total_sales = "S/ 115.00" if RUBRO == "cafe" else "S/ 94.00"
+    text(52, 258, total_sales, 40, PLATE_ACCENT, bold=True)
     D.line([52, 320, 338, 320], fill=PLATE_ACCENT, width=2)
-    cols = [("Ventas", "3", ON_DARK_TXT), ("Unidades", "156", ON_DARK_TXT), ("Esta semana", "S/ 206.50", PLATE_ACCENT)]
+    cols = [
+        ("Ventas", "5" if RUBRO == "cafe" else "3", ON_DARK_TXT),
+        ("Unidades", "18" if RUBRO == "cafe" else "156", ON_DARK_TXT),
+        ("Esta semana", "S/ 312.00" if RUBRO == "cafe" else "S/ 206.50", PLATE_ACCENT)
+    ]
     for i, (lab, val, vc) in enumerate(cols):
         cx = 52 + i * 100
         text(cx, 332, lab, 13, LABEL_DARK)
@@ -321,8 +376,10 @@ def screen01():
     D.ellipse([46, y + 26, 98, y + 78], fill=DARK)
     i_mic(72, y + 50, 13, AMBER)
     text(112, y + 24, "Registrar hablando", 17, BTN_TXT, bold=True)
-    text(112, y + 50, "Anota una venta sin usar", 13, SUB_ON_ACCENT)
-    text(112, y + 68, "el teclado", 13, SUB_ON_ACCENT)
+    line1 = "Anota un pedido de café" if RUBRO == "cafe" else "Anota una venta sin usar"
+    line2 = "sin usar el teclado" if RUBRO == "cafe" else "el teclado"
+    text(112, y + 50, line1, 13, SUB_ON_ACCENT)
+    text(112, y + 68, line2, 13, SUB_ON_ACCENT)
     i_chevron(334, y + 52, 10, BTN_TXT)
     # tarjeta topo: foto
     y2 = y + 116
@@ -330,8 +387,10 @@ def screen01():
     D.ellipse([46, y2 + 21, 98, y2 + 73], fill=AMBER)
     i_cam(72, y2 + 48, 13, INK)
     text(112, y2 + 20, "Leer notas o listas", 17, ON_DARK_TXT, bold=True)
-    text(112, y2 + 46, "Usa una foto para cargar", 13, LABEL_DARK)
-    text(112, y2 + 64, "los productos", 13, LABEL_DARK)
+    line3 = "Usa una foto para cargar"
+    line4 = "comandas y pedidos" if RUBRO == "cafe" else "los productos"
+    text(112, y2 + 46, line3, 13, LABEL_DARK)
+    text(112, y2 + 64, line4, 13, LABEL_DARK)
     i_chevron(334, y2 + 47, 10, PLATE_ACCENT)
 
     y3 = section_title(y2 + 118, "Acceso rápido")
@@ -347,10 +406,13 @@ def screen01():
 
 def screen02():
     global D, screen_im
-    screen_im = new_screen(); D = ImageDraw.Draw(screen_im)
-    status_bar(); header()
+    screen_im = new_screen()
+    D = ImageDraw.Draw(screen_im)
+    status_bar()
+    header()
     text(26, 132, "Inventario", 30, INK, bold=True)
-    text(26, 172, "Productos y existencias de tu tienda", 15, MUTED)
+    sub = "Productos y existencias de tu cafetería" if RUBRO == "cafe" else "Productos y existencias de tu tienda"
+    text(26, 172, sub, 15, MUTED)
 
     plate([24, 202, 206, 250], AMBER, r=14)
     i_plus(52, 226, 8, BTN_TXT, 3)
@@ -361,9 +423,24 @@ def screen02():
 
     rr([24, 266, 366, 314], 14, fill=WHITE, stroke=HAIR, w=2)
     i_search(48, 290, 10, MUTED)
-    text(70, 290, "Buscar productos", 15, MUTED, anchor="lm")
+    search_hint = "Buscar café o productos" if RUBRO == "cafe" else "Buscar productos"
+    text(70, 290, search_hint, 15, MUTED, anchor="lm")
 
-    chips = [("Todos", True), ("Herramientas", False), ("Eléctricos", False), ("Fijac…", False)]
+    if RUBRO == "cafe":
+        chips = [("Todos", True), ("Café en Grano", False), ("Café Molido", False), ("Bebidas", False)]
+        rows = [
+            ("product_cafe_grano.jpg", "Café Bourbon en Grano", "Café en Grano · 18 disp.", "S/ 32.00"),
+            ("product_cold_brew.jpg", "Cold Brew Botella 300ml", "Bebidas · 20 disp.", "S/ 13.50"),
+            ("product_cappuccino.jpg", "Cappuccino Artesanal", "Bebidas · 35 disp.", "S/ 11.00"),
+        ]
+    else:
+        chips = [("Todos", True), ("Herramientas", False), ("Eléctricos", False), ("Fijac…", False)]
+        rows = [
+            ("product_hammer.jpg", "Martillo de uña", "Herramientas · 8 disp.", "S/ 28.50"),
+            ("product_drill.jpg", "Taladro percutor", "Eléctricos · 4 disp.", "S/ 189.00"),
+            ("product_nails.jpg", "Clavos 2 pulgadas", "Fijaciones · 35 disp.", "S/ 5.00"),
+        ]
+
     x = 24
     for name, on in chips:
         wtxt, _ = tw(name, 15)
@@ -372,9 +449,6 @@ def screen02():
         text(x + bw / 2, 350, name, 15, BTN_TXT if on else INK, bold=on, anchor="mm")
         x += bw + 12
 
-    rows = [("product_hammer.jpg", "Martillo de uña", "Herramientas · 8 disp.", "S/ 28.50"),
-            ("product_drill.jpg", "Taladro percutor", "Eléctricos · 4 disp.", "S/ 189.00"),
-            ("product_nails.jpg", "Clavos 2 pulgadas", "Fijaciones · 35 disp.", "S/ 5.00")]
     y = 392
     for img, name, meta, price in rows:
         plate([24, y, 366, y + 126], WHITE, r=20)
@@ -392,18 +466,40 @@ def screen02():
 
 def screen03():
     global D, screen_im
-    screen_im = new_screen(); D = ImageDraw.Draw(screen_im)
-    status_bar(); header(sub="Ferretería · Chiclayo")
+    screen_im = new_screen()
+    D = ImageDraw.Draw(screen_im)
+    status_bar()
+    header()
     text(26, 128, "Tus ventas", 30, INK, bold=True)
     text(26, 168, "Hoy y tu última semana", 15, MUTED)
 
+    if RUBRO == "cafe":
+        total_str = "S/ 115.00"
+        sub_sales = "5 ventas · Semana S/ 312.00"
+        moves = [
+            ("2 Cappuccino + 1 Croissant", "10:42 a. m. · 3 productos", "S/ 29.50"),
+            ("1 Café Bourbon en Grano 250g", "10:18 a. m. · 1 producto", "S/ 32.00"),
+        ]
+    else:
+        total_str = "S/ 94.00"
+        sub_sales = "3 ventas · Semana S/ 206.50"
+        moves = [
+            ("3 bolsas de cemento", "10:42 a. m. · 3 productos", "S/ 75.00"),
+            ("6 clavos 2 pulgadas por S/ 1.00", "9:15 a. m. · 1 producto", "S/ 6.00"),
+        ]
+
     plate([24, 200, 366, 330], DARK, r=20)
     text(195, 222, "Ingresos de hoy", 15, LABEL_DARK, anchor="mt")
-    text(195, 244, "S/ 94.00", 40, PLATE_ACCENT, bold=True, anchor="mt")
-    text(195, 296, "3 ventas · Semana S/ 206.50", 14, ON_DARK_TXT, anchor="mt")
+    text(195, 244, total_str, 40, PLATE_ACCENT, bold=True, anchor="mt")
+    text(195, 296, sub_sales, 14, ON_DARK_TXT, anchor="mt")
 
     y = section_title(352, "Elige un día")
-    days = [("Mié 7", "S/ 0.00", False), ("Jue 8", "S/ 18.00", False), ("Vie 9", "S/ 9.50", False), ("Sáb 10", "S/ 94.00", True)]
+    days = [
+        ("Mié 7", "S/ 24.00" if RUBRO == "cafe" else "S/ 0.00", False),
+        ("Jue 8", "S/ 48.00" if RUBRO == "cafe" else "S/ 18.00", False),
+        ("Vie 9", "S/ 65.00" if RUBRO == "cafe" else "S/ 9.50", False),
+        ("Sáb 10", total_str, True)
+    ]
     x = 16
     for name, val, on in days:
         bw = 86
@@ -418,7 +514,7 @@ def screen03():
             text(x + bw / 2, y + 18, name, 15, INK, bold=True, anchor="mt")
             text(x + bw / 2, y + 56, val, 13, INK, anchor="mt")
         x += bw + 8
-    text(195, y + 108, "Semana S/ 206.50 · Toca un día para filtrar", 13, MUTED, anchor="mt")
+    text(195, y + 108, sub_sales.split("·")[1].strip() + " · Toca un día para filtrar", 13, MUTED, anchor="mt")
 
     y2 = section_title(y + 136, "Comparte tu reporte")
     plate([24, y2 + 4, 190, y2 + 56], AMBER, r=16)
@@ -427,8 +523,6 @@ def screen03():
     text(284, y2 + 30, "Exportar PDF", 16, INK, bold=True, anchor="mm")
 
     y3 = section_title(y2 + 82, "Movimientos recientes")
-    moves = [("3 bolsas de cemento", "10:42 a. m. · 3 productos", "S/ 75.00"),
-             ("6 clavos 2 pulgadas por S/ 1.00", "9:15 a. m. · 1 producto", "S/ 6.00")]
     y = y3 + 4
     for title_, meta, val in moves:
         plate([24, y, 366, y + 78], WHITE, r=16)
@@ -444,12 +538,13 @@ def screen03():
 
 def screen04():
     global D, screen_im
-    screen_im = new_screen(); D = ImageDraw.Draw(screen_im)
+    screen_im = new_screen()
+    D = ImageDraw.Draw(screen_im)
     # barra superior tenue
     for i in range(3):
         D.line([26, 66 + i * 7, 50, 66 + i * 7], fill=MUTED, width=3)
     rr([171, 46, 219, 94], 14, fill=AMBER)
-    text(195, 70, "M", 26, BTN_TXT, bold=True, anchor="mm")
+    text(195, 70, "☕" if RUBRO == "cafe" else "M", 22 if RUBRO == "cafe" else 26, BTN_TXT, bold=True, anchor="mm")
     i_search(315, 70, 11, MUTED)
     i_plus(352, 70, 10, MUTED, 3)
 
@@ -458,13 +553,31 @@ def screen04():
     text(48, 176, "Confirma y completa los datos del producto.", 13, MUTED)
 
     rr([48, 204, 342, 322], 16, fill=CREAM)
-    img = Image.open(os.path.join(RES, "drawable-nodpi", "product_hammer.jpg")).convert("RGBA").resize((150, 110))
-    screen_im.paste(img, (115, 210))
+    prod_img = "product_cafe_grano.jpg" if RUBRO == "cafe" else "product_hammer.jpg"
+    img_path = os.path.join(RES, "drawable-nodpi", prod_img)
+    if os.path.exists(img_path):
+        img = Image.open(img_path).convert("RGBA").resize((150, 110), Image.Resampling.LANCZOS)
+        screen_im.paste(img, (115, 210))
     rr([200, 214, 334, 240], 6, fill=AMBER)
     text(267, 227, "IA · FOTO MEJORADA", 10, BTN_TXT, bold=True, anchor="mm")
 
-    fields = [("Nombre del producto", "Martillo de uña"), ("Precio en soles (S/)", "28.50"),
-              ("Stock inicial", "8"), ("Categoría", "Herramientas")]
+    if RUBRO == "cafe":
+        fields = [
+            ("Nombre del producto", "Café Bourbon en Grano 250g"),
+            ("Precio en soles (S/)", "32.00"),
+            ("Stock inicial", "18"),
+            ("Categoría", "Café en Grano")
+        ]
+        desc_val = "Café de especialidad en grano entero notas chocolate"
+    else:
+        fields = [
+            ("Nombre del producto", "Martillo de uña"),
+            ("Precio en soles (S/)", "28.50"),
+            ("Stock inicial", "8"),
+            ("Categoría", "Herramientas")
+        ]
+        desc_val = "Mango de fibra y cabeza de acero"
+
     y = 338
     for lab, val in fields:
         text(48, y, lab, 15, INK, bold=True)
@@ -473,7 +586,7 @@ def screen04():
         y += 78
     text(48, y, "Descripción corta (opcional)", 15, INK, bold=True)
     rr([48, y + 24, 342, y + 76], 12, fill=WHITE, stroke=OUTLINE, w=2)
-    text(62, y + 40, "Mango de fibra y cabeza de acero", 14, INK, anchor="lm")
+    text(62, y + 40, desc_val, 14, INK, anchor="lm")
     y += 92
 
     plate([48, y, 186, y + 50], WHITE, r=14)
@@ -488,7 +601,8 @@ def screen04():
 
 def screen05():
     global D, screen_im
-    screen_im = new_screen(); D = ImageDraw.Draw(screen_im)
+    screen_im = new_screen()
+    D = ImageDraw.Draw(screen_im)
     # fondo de tienda atenuado
     D.rectangle([0, 0, W, H], fill=(138, 118, 90, 255))
     for sx in (0, W - 70):
@@ -509,30 +623,44 @@ def screen05():
     text(W / 2, py + 96, "Voz seleccionada · Español", 14, MUTED, anchor="mt")
 
     pill([px + 38, py + 124, px + pw - 38, py + 158], AMBER, r=17)
-    rivet(px + 50, py + 141, 4); rivet(px + pw - 50, py + 141, 4)
+    rivet(px + 50, py + 141, 4)
+    rivet(px + pw - 50, py + 141, 4)
     D.ellipse([px + 62, py + 137, px + 70, py + 145], fill=RED)
     text(px + 80, py + 141, "Conectado", 13, BTN_TXT, bold=True, anchor="lm")
     text(px + 162, py + 141, "· Escuchando…", 13, SUB_ON_ACCENT, anchor="lm")
 
+    if RUBRO == "cafe":
+        user_lines = ["¿Cuánto stock queda del café", "bourbon? ¿Puedes agregar 5", "bolsas más al inventario?"]
+        resp_lines = ["Quedan 18 bolsas de Café Bourbon", "en Grano de 250g disponibles.", "¿Agrego 5 unidades al stock?"]
+        p_title = "Inventario · Café Bourbon"
+        p_meta = "18 bolsas disponibles"
+        p_price = "S/ 32.00 por unidad"
+    else:
+        user_lines = ["¿Cuánto stock queda del", "martillo? ¿Puedes agregar más", "si hace falta?"]
+        resp_lines = ["Quedan 8 martillos de uña", "disponibles en el inventario.", "¿Agrego más unidades?"]
+        p_title = "Inventario · Martillo"
+        p_meta = "8 unidades disponibles"
+        p_price = "S/ 28.50 por unidad"
+
     text(px + 26, py + 176, "Tú dices", 14, MUTED)
     plate([px + 20, py + 198, px + pw - 20, py + 288], CREAM, r=16)
-    text(px + 36, py + 214, "¿Cuánto stock queda del", 14, INK)
-    text(px + 36, py + 236, "martillo? ¿Puedes agregar más", 14, INK)
-    text(px + 36, py + 258, "si hace falta?", 14, INK)
+    text(px + 36, py + 214, user_lines[0], 14, INK)
+    text(px + 36, py + 236, user_lines[1], 14, INK)
+    text(px + 36, py + 258, user_lines[2], 14, INK)
 
     text(px + 26, py + 308, "✦ Respuesta del asistente", 16, INK, bold=True)
     plate([px + 20, py + 334, px + pw - 20, py + 438], DARK, r=16)
-    text(px + 36, py + 350, "Quedan 8 martillos de uña", 15, PLATE_ACCENT, bold=True)
-    text(px + 36, py + 375, "disponibles en el inventario.", 15, PLATE_ACCENT, bold=True)
-    text(px + 36, py + 400, "¿Agrego más unidades?", 15, PLATE_ACCENT, bold=True)
+    text(px + 36, py + 350, resp_lines[0], 15, PLATE_ACCENT, bold=True)
+    text(px + 36, py + 375, resp_lines[1], 15, PLATE_ACCENT, bold=True)
+    text(px + 36, py + 400, resp_lines[2], 15, PLATE_ACCENT, bold=True)
 
     text(px + 26, py + 458, "En pantalla", 14, MUTED)
     plate([px + 20, py + 480, px + pw - 20, py + 560], WHITE, r=16)
     rr([px + 34, py + 496, px + 74, py + 536], 10, fill=AMBER)
     i_folder(px + 54, py + 516, 11, SUB_ON_ACCENT)
-    text(px + 88, py + 496, "Inventario · Martillo", 14, INK, bold=True)
-    text(px + 88, py + 518, "8 unidades disponibles", 13, MUTED)
-    text(px + 88, py + 538, "S/ 28.50 por unidad", 13, INK, bold=True)
+    text(px + 88, py + 496, p_title, 14, INK, bold=True)
+    text(px + 88, py + 518, p_meta, 13, MUTED)
+    text(px + 88, py + 538, p_price, 13, INK, bold=True)
 
     text(W / 2, py + 576, "Habla con naturalidad; interrumpe", 12, MUTED, anchor="mt")
     text(W / 2, py + 592, "cuando quieras.", 12, MUTED, anchor="mt")
@@ -558,22 +686,43 @@ CLASICO = {
 }
 
 
-def main():
-    import sys
-    global USE_CAT_PATTERN
-    prefix = "suave-"
-    if len(sys.argv) > 1 and sys.argv[1] == "clasico":
-        apply(CLASICO)
-        USE_CAT_PATTERN = True
-        prefix = "clasico-"
+def render_set(prefix, rubro_val="ferreteria", use_cat=False):
+    global RUBRO, USE_CAT_PATTERN
+    RUBRO = rubro_val
+    USE_CAT_PATTERN = use_cat
     os.makedirs(OUT, exist_ok=True)
-    jobs = [("suave-01-inicio.png", screen01), ("suave-02-inventario.png", screen02),
-            ("suave-03-ventas.png", screen03), ("suave-04-alta-producto.png", screen04),
-            ("suave-05-gemini-live.png", screen05)]
+    jobs = [
+        ("01-inicio.png", screen01),
+        ("02-inventario.png", screen02),
+        ("03-ventas.png", screen03),
+        ("04-alta-producto.png", screen04),
+        ("05-gemini-live.png", screen05)
+    ]
     for name, fn in jobs:
+        target = os.path.join(OUT, prefix + name)
         im = fn().convert("RGB")
-        im.save(os.path.join(OUT, prefix + name[len("suave-"):]))
-        print("rendered", name)
+        im.save(target)
+        print("Rendered:", target)
+
+
+def main():
+    mode = sys.argv[1].lower() if len(sys.argv) > 1 else "cafe"
+    if mode == "cafe":
+        render_set("cafe-", rubro_val="cafe")
+    elif mode == "clasico":
+        apply(CLASICO)
+        render_set("clasico-", rubro_val="ferreteria", use_cat=True)
+    elif mode == "suave":
+        apply(P)
+        render_set("suave-", rubro_val="ferreteria")
+    elif mode == "all":
+        apply(P)
+        render_set("suave-", rubro_val="ferreteria")
+        render_set("cafe-", rubro_val="cafe")
+        apply(CLASICO)
+        render_set("clasico-", rubro_val="ferreteria", use_cat=True)
+    else:
+        render_set("cafe-", rubro_val="cafe")
 
 
 if __name__ == "__main__":

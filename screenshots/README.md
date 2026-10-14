@@ -51,4 +51,21 @@ persistencia en `SharedPreferences "ferreteria"/skin` (`App.getSkin/setSkin`),
 cambiar. Capturas de ambos skins: `suave-0X-*.png` (terracota) y
 `clasico-0X-*.png` (CAT), generadas con `tools/render_screens.py [clasico]`.
 
-**Nota:** son renders estáticos de referencia, no capturas tomadas desde un APK ejecutándose. El entorno no dispone de Java/JAVA_HOME para compilar ni de un emulador Android.
+## Selector de Rubro de Negocio (☕ Café Don José / 🔨 Ferretería)
+
+Junto al selector de tema se incorporó un selector de rubro (botón **☕ / 🔨** en el encabezado) que permite alternar el giro completo del negocio en tiempo real:
+
+1. **Ferretería "Manos a la Obra"**: Catálogo de 15 productos ferreteros (martillos, taladros, tornillos, amoladoras, etc.), patrón de herramientas y asistente Gemini Live especializado en stock ferretero y lectura de proformas.
+2. **Venta de Café y Cafetería "Café Don José"**: Catálogo completo de 15 productos gourmet con fotos de estudio en `drawable-nodpi/` (Bourbon, Geisha de Altura, Espresso Blend, Cold Brew, Cappuccino, V60, Prensa Francesa, Croissants, etc.), categorías cafetaleras (`Café en Grano`, `Café Molido`, `Bebidas`, `Cafeteras`, `Pastelería`, `Insumos`), patrón de granos de café y asistente Gemini Live barístico adaptado a comandas, notas y pedidos de café.
+
+Persistencia aislada: cada rubro conserva sus productos, ventas, stock y configuraciones de forma independiente en SharedPreferences (`"ferreteria"` vs `"negocio_cafe"`).
+
+Capturas del rubro Cafetería & Venta de Café:
+
+- [Inicio Café — resumen de comandas y accesos](cafe-01-inicio.png)
+- [Inventario Café — catálogo gourmet con fotos reales e insumos](cafe-02-inventario.png)
+- [Ventas Café — comandas del día y facturación semanal](cafe-03-ventas.png)
+- [Alta de Producto Café — cámara IA con sugerencias cafetaleras](cafe-04-alta-producto.png)
+- [Gemini Live Barista — consulta de stock de café en tiempo real](cafe-05-gemini-live.png)
+
+Para regenerar capturas: `python tools/render_screens.py [suave|clasico|cafe|all]`

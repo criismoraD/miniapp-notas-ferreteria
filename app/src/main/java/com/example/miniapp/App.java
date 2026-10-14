@@ -18,6 +18,9 @@ public class App extends Application {
         return ctx;
     }
 
+    public static final int RUBRO_FERRETERIA = 0;
+    public static final int RUBRO_CAFE = 1;
+
     /** Skin activo: 0 = Terracota & Crema (defecto), 1 = Clásico CAT. */
     public static int getSkin() {
         if (ctx == null) return Glass.SKIN_TERRACOTA;
@@ -29,5 +32,22 @@ public class App extends Application {
         if (ctx == null) return;
         ctx.getSharedPreferences("ferreteria", MODE_PRIVATE)
                 .edit().putInt("skin", skin).apply();
+    }
+
+    /** Rubro activo: 0 = Ferretería (defecto), 1 = Venta de Café. */
+    public static int getRubro() {
+        if (ctx == null) return RUBRO_FERRETERIA;
+        return ctx.getSharedPreferences("ferreteria", MODE_PRIVATE)
+                .getInt("rubro", RUBRO_FERRETERIA);
+    }
+
+    public static void setRubro(int rubro) {
+        if (ctx == null) return;
+        ctx.getSharedPreferences("ferreteria", MODE_PRIVATE)
+                .edit().putInt("rubro", rubro).apply();
+    }
+
+    public static boolean isCafe() {
+        return getRubro() == RUBRO_CAFE;
     }
 }
