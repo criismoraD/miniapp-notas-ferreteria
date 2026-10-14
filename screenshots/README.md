@@ -51,4 +51,27 @@ persistencia en `SharedPreferences "ferreteria"/skin` (`App.getSkin/setSkin`),
 cambiar. Capturas de ambos skins: `suave-0X-*.png` (terracota) y
 `clasico-0X-*.png` (CAT), generadas con `tools/render_screens.py [clasico]`.
 
+## Selector de rubro (en la app)
+
+Además del tema visual, la app tiene un **selector de rubro** (botón ☕ en el
+encabezado) que cambia el giro del negocio. Por ahora ofrece dos rubros:
+**Ferretería** (por defecto) y **Venta de café**. Al elegir uno:
+
+- Se reemplaza el catálogo de ejemplo y las ventas de la semana por las del
+  nuevo rubro (catálogo generado en `MainActivity.seedCatalog()`).
+- Se regeneran las imágenes de catálogo del rubro (p. ej. las fotos de café en
+  `app/src/main/res/drawable-nodpi/product_cafe_*.jpg`).
+- El **botón/asistente de voz** (Gemini Live) cambia su instrucción de sistema
+  al nuevo negocio: deja de decir "ferretería" y pasa a "cafetería", y entiende
+  el catálogo y las categorías del café. Ver `Rubro.businessPhrase/Noun` y
+  `GeminiLiveClient.systemInstruction()`.
+- El subtítulo del encabezado ("Ferretería · Chiclayo" / "Venta de café ·
+  Chiclayo") y los prompts de IA de lectura de notas/fotos se vuelven
+  rubro-aware.
+
+Implementación: persistencia en `SharedPreferences "ferreteria"/rubro`
+(`App.getRubro/setRubro`), configuración del rubro en `Rubro.java`, y
+`recreate()` al cambiar para volver a sembrar el catálogo. El fondo de pantalla
+también es seleccionable por rubro vía `Rubro.patternDrawable()`.
+
 **Nota:** son renders estáticos de referencia, no capturas tomadas desde un APK ejecutándose. El entorno no dispone de Java/JAVA_HOME para compilar ni de un emulador Android.

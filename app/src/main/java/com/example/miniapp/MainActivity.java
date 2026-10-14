@@ -252,38 +252,21 @@ public class MainActivity extends AppCompatActivity {
         }
     }
     private void seed(){
-        products.add(new Product(1,"Martillo de uña","Herramientas",28.5,8,R.drawable.product_hammer));
-        products.add(new Product(2,"Taladro percutor","Eléctricos",189,4,R.drawable.product_drill));
-        products.add(new Product(3,"Clavos 2 pulgadas","Fijaciones",5,35,R.drawable.product_nails));
-        products.add(new Product(4,"Cinta métrica 5 m","Herramientas",18,12,R.drawable.product_tape));
-        products.add(new Product(5,"Pintura blanca 1 gal","Pinturas",48,6,R.drawable.product_paint));
-        products.add(new Product(6,"Destornillador plano","Herramientas",12,2,R.drawable.product_pliers));
-        products.add(new Product(7,"Foco LED 12 W","Eléctricos",9.5,24,R.drawable.product_bulb));
-        Product p8=new Product(8,"Tubo PVC ½ pulgada","Plomería",7,16,R.drawable.product_pvc);
-        p8.desc="Tubo de PVC para agua fría y desagüe";
-        products.add(p8);
-        Product p9=new Product(9,"Alicate universal","Herramientas",32,7,R.drawable.product_alicate);
-        p9.desc="Alicate universal con mangos aislados y corte reforzado";
-        products.add(p9);
-        Product p10=new Product(10,"Llave inglesa","Herramientas",22,3,R.drawable.product_wrench);
-        p10.desc="Llave inglesa ajustable de acero al cromo vanadio";
-        products.add(p10);
-        products.add(new Product(11,"Tornillos surtidos","Fijaciones",3,30,R.drawable.product_nails));
-        Product p12=new Product(12,"Llave de paso ½","Plomería",16,9,R.drawable.product_valve);
-        p12.desc="Válvula de bola esférica de latón para corte de agua";
-        products.add(p12);
-        Product p13=new Product(13,"Cola sintética 250 g","Fijaciones",8.5,20,R.drawable.product_glue);
-        p13.desc="Pegamento blanco extra fuerte para madera y carpintería";
-        products.add(p13);
-        Product p14=new Product(14,"Tarugos y tornillos surtidos","Fijaciones",6,40,R.drawable.product_tarugos);
-        p14.desc="Juego de tarugos de plástico y tornillos para pared";
-        products.add(p14);
-        Product p15=new Product(15,"Caño con llave de paso ½","Plomería",24,15,R.drawable.product_cano_llave_paso);
-        p15.desc="Grifo de latón para jardín o lavandería con llave integrada";
-        products.add(p15);
-
+        products.clear();
         android.content.SharedPreferences pref=getSharedPreferences("ferreteria",MODE_PRIVATE);
-        if(pref.getString("sales",null)==null)seedWeekSales();
+        int rubro=App.getRubro();
+        int dataRubro=pref.getInt("data_rubro",Rubro.FERRETERIA);
+        String storedProds=pref.getString("products",null);
+        // Si no hay catálogo guardado, o el guardado es de otro rubro,
+        // sembramos el catálogo de ejemplo del rubro actual desde cero.
+        if(storedProds==null || dataRubro!=rubro){
+            seedCatalog(rubro);
+            pref.edit().putInt("data_rubro",rubro).remove("sales").apply();
+            saveData();
+            seedWeekSales();
+            return;
+        }
+        // Cargar el catálogo y las ventas guardadas del rubro actual.
         String storedStock=pref.getString("stock",null);
         String storedSales=pref.getString("sales",null);
         try{
@@ -294,7 +277,6 @@ public class MainActivity extends AppCompatActivity {
                     for(Product p:products)if(p.id==o.getInt("id"))p.stock=o.getInt("stock");
                 }
             }
-            String storedProds=pref.getString("products",null);
             if(storedProds!=null){
                 org.json.JSONArray a=new org.json.JSONArray(storedProds);
                 for(int i=0;i<a.length();i++){
@@ -302,7 +284,7 @@ public class MainActivity extends AppCompatActivity {
                     Product foundP=null;
                     for(Product p:products)if(p.id==o.optInt("id",-1)){foundP=p;break;}
                     if(foundP==null){
-                        foundP=new Product(o.optInt("id",1),o.optString("name","Producto"),o.optString("cat","Herramientas"),o.optDouble("price",0),o.optInt("stock",0),R.drawable.product_hammer);
+                        foundP=new Product(o.optInt("id",1),o.optString("name","Producto"),o.optString("cat","Sin categoría"),o.optDouble("price",0),o.optInt("stock",0),resolveDrawable(o.optString("img","")));
                         products.add(foundP);
                     }
                     String d=o.optString("desc","");
@@ -322,6 +304,96 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         }catch(Exception ignored){}
+        if(pref.getString("sales",null)==null)seedWeekSales();
+    }
+
+    /** Resuelve el nombre de un drawable guardado; cae a un producto genérico si no existe. */
+    private int resolveDrawable(String name){
+        if(name!=null&&!name.isEmpty()){
+            int id=getResources().getIdentifier(name,"drawable",getPackageName());
+            if(id!=0)return id;
+        }
+        return R.drawable.product_hammer;
+    }
+
+    /** Catálogo de ejemplo según el rubro activo (reemplaza el anterior al cambiar de giro). */
+    private void seedCatalog(int rubro){
+        products.clear();
+        if(rubro==Rubro.CAFE){
+            Product p;
+            p=new Product(1,"Café en grano 1 kg","Granos y molido",38,9,R.drawable.product_cafe_grano);
+            p.desc="Mezcla de granos arábica y robusta, tueste medio";
+            products.add(p);
+            p=new Product(2,"Café molido 500 g","Granos y molido",22,14,R.drawable.product_cafe_molido);
+            p.desc="Molido medio, listo para cafetera de goteo";
+            products.add(p);
+            p=new Product(3,"Café orgánico de altura","Granos y molido",45,6,R.drawable.product_cafe_organico);
+            p.desc="Café de comercio justo, tueste claro, notas frutales";
+            products.add(p);
+            p=new Product(4,"Café descafeinado 250 g","Granos y molido",26,11,R.drawable.product_cafe_descafeinado);
+            p.desc="Descafeinado por método de agua, suave";
+            products.add(p);
+            p=new Product(5,"Capuchino en sobres","Café preparado",12,22,R.drawable.product_cafe_capuchino);
+            p.desc="Mezcla instantánea de café, leche y cacao";
+            products.add(p);
+            p=new Product(6,"Café instantáneo 200 g","Café preparado",18,18,R.drawable.product_cafe_instantaneo);
+            p.desc="Café soluble premium, disuelve al instante";
+            products.add(p);
+            p=new Product(7,"Té negro 100 bolsitas","Tés e infusiones",15,16,R.drawable.product_cafe_te);
+            p.desc="Té negro ceylán, caja con 100 infusions";
+            products.add(p);
+            p=new Product(8,"Té de hierbas (manzanilla)","Tés e infusiones",14,13,R.drawable.product_cafe_te_hierbas);
+            p.desc="Infusión de manzanilla y menta, sin cafeína";
+            products.add(p);
+            p=new Product(9,"Chocolate en polvo 400 g","Chocolate",16,15,R.drawable.product_cafe_chocolate);
+            p.desc="Cacao dulce para preparar chocolate caliente";
+            products.add(p);
+            p=new Product(10,"Leche entera en polvo 1 kg","Accesorios",19,12,R.drawable.product_cafe_leche);
+            p.desc="Leche en polvo para café y repostería";
+            products.add(p);
+            p=new Product(11,"French press de vidrio","Accesorios",35,7,R.drawable.product_cafe_frenchpress);
+            p.desc="Prensa francesa de vidrio borosilicato 600 ml";
+            products.add(p);
+            p=new Product(12,"Taza de cerámica","Accesorios",14,20,R.drawable.product_cafe_taza);
+            p.desc="Taza de cerámica esmaltada 300 ml";
+            products.add(p);
+            p=new Product(13,"Molinillo de café","Accesorios",48,4,R.drawable.product_cafe_molinillo);
+            p.desc="Molinillo eléctrico de acero con 12 niveles";
+            products.add(p);
+            p=new Product(14,"Galletas de avena","Snacks",8,30,R.drawable.product_cafe_galletas);
+            p.desc="Galletas de avena y chips de chocolate";
+            products.add(p);
+        }else{
+            products.add(new Product(1,"Martillo de uña","Herramientas",28.5,8,R.drawable.product_hammer));
+            products.add(new Product(2,"Taladro percutor","Eléctricos",189,4,R.drawable.product_drill));
+            products.add(new Product(3,"Clavos 2 pulgadas","Fijaciones",5,35,R.drawable.product_nails));
+            products.add(new Product(4,"Cinta métrica 5 m","Herramientas",18,12,R.drawable.product_tape));
+            products.add(new Product(5,"Pintura blanca 1 gal","Pinturas",48,6,R.drawable.product_paint));
+            products.add(new Product(6,"Destornillador plano","Herramientas",12,2,R.drawable.product_pliers));
+            products.add(new Product(7,"Foco LED 12 W","Eléctricos",9.5,24,R.drawable.product_bulb));
+            Product p8=new Product(8,"Tubo PVC ½ pulgada","Plomería",7,16,R.drawable.product_pvc);
+            p8.desc="Tubo de PVC para agua fría y desagüe";
+            products.add(p8);
+            Product p9=new Product(9,"Alicate universal","Herramientas",32,7,R.drawable.product_alicate);
+            p9.desc="Alicate universal con mangos aislados y corte reforzado";
+            products.add(p9);
+            Product p10=new Product(10,"Llave inglesa","Herramientas",22,3,R.drawable.product_wrench);
+            p10.desc="Llave inglesa ajustable de acero al cromo vanadio";
+            products.add(p10);
+            products.add(new Product(11,"Tornillos surtidos","Fijaciones",3,30,R.drawable.product_nails));
+            Product p12=new Product(12,"Llave de paso ½","Plomería",16,9,R.drawable.product_valve);
+            p12.desc="Válvula de bola esférica de latón para corte de agua";
+            products.add(p12);
+            Product p13=new Product(13,"Cola sintética 250 g","Fijaciones",8.5,20,R.drawable.product_glue);
+            p13.desc="Pegamento blanco extra fuerte para madera y carpintería";
+            products.add(p13);
+            Product p14=new Product(14,"Tarugos y tornillos surtidos","Fijaciones",6,40,R.drawable.product_tarugos);
+            p14.desc="Juego de tarugos de plástico y tornillos para pared";
+            products.add(p14);
+            Product p15=new Product(15,"Caño con llave de paso ½","Plomería",24,15,R.drawable.product_cano_llave_paso);
+            p15.desc="Grifo de latón para jardín o lavandería con llave integrada";
+            products.add(p15);
+        }
     }
     private void buildShell(){
         setContentView(R.layout.activity_main);
@@ -348,6 +420,8 @@ public class MainActivity extends AppCompatActivity {
         if(hdrLogo!=null)hdrLogo.setOnClickListener(v->onLogoTapped());
         View hdrTheme=findViewById(R.id.hdr_theme);
         if(hdrTheme!=null)hdrTheme.setOnClickListener(v->{Glass.pressBounce(hdrTheme);openThemePicker();});
+        View hdrRubro=findViewById(R.id.hdr_rubro);
+        if(hdrRubro!=null)hdrRubro.setOnClickListener(v->{Glass.pressBounce(hdrRubro);openRubroPicker();});
         applyThemeXml();
 
         bottomNav.setOnItemSelectedListener(item->{
@@ -378,9 +452,11 @@ public class MainActivity extends AppCompatActivity {
         getWindow().setNavigationBarColor(PAPER);
         root.setBackgroundColor(PAPER);
         View sc=findViewById(R.id.screen_content);
-        if(sc!=null)sc.setBackgroundResource(Glass.skin==Glass.SKIN_CLASICO?R.drawable.bg_tool_pattern_cat:R.drawable.bg_tool_pattern);
+        if(sc!=null)sc.setBackgroundResource(Rubro.patternDrawable(App.getRubro(),Glass.skin));
 
         setTxt(R.id.hdr_title,INK); setTxt(R.id.hdr_sub,MUTED);
+        TextView hdrSub=findViewById(R.id.hdr_sub);
+        if(hdrSub!=null)hdrSub.setText(Rubro.subtitle(App.getRubro()));
         setTxt(R.id.greet_title,INK); setTxt(R.id.greet_sub,MUTED);
         setTxt(R.id.sec_atajos,INK); setTxt(R.id.sec_acceso,INK);
 
@@ -471,6 +547,27 @@ public class MainActivity extends AppCompatActivity {
                 .setNegativeButton("Cancelar",(d,w)->d.dismiss())
                 .show();
     }
+
+    /** Selector de rubro: Ferretería por defecto, Venta de café ☕ como alternativa. */
+    private void openRubroPicker(){
+        String[] names={"Ferretería (actual)","Venta de café ☕"};
+        final int cur=App.getRubro();
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("Rubro del negocio")
+                .setMessage("Cambiar el rubro reemplaza el catálogo y las ventas de ejemplo por los del nuevo giro, y el asistente de voz aprende sobre ese negocio. También se generan las imágenes de catálogo correspondientes.")
+                .setSingleChoiceItems(names,cur,(d,w)->{
+                    d.dismiss();
+                    if(w!=cur){
+                        App.setRubro(w);
+                        recreate();   // reinicia: seed() siembra el catálogo del nuevo rubro
+                    }
+                })
+                .setNegativeButton("Cancelar",(d,w)->d.dismiss())
+                .show();
+    }
+
+    /** Sustantivo del giro actual para los prompts de IA ("ferretería" / "cafetería"). */
+    private String bizNoun(){ return Rubro.businessNoun(App.getRubro()); }
 
     /**
      * Rellena la tarjeta de KPIs del XML con DATOS REALES y animación de actualización.
@@ -590,7 +687,7 @@ public class MainActivity extends AppCompatActivity {
         names.setOrientation(LinearLayout.VERTICAL);
         names.setPadding(dp(12),0,0,0);
         names.addView(label("Manos a la Obra",17,INK,true));
-        names.addView(label("Ferretería · Chiclayo",12,MUTED,false));
+        names.addView(label(Rubro.subtitle(App.getRubro()),12,MUTED,false));
         row.addView(names,new LinearLayout.LayoutParams(0,-2,1));
 
         TextView themeBtn=label("🎨",18,INK,false);
@@ -2511,7 +2608,7 @@ public class MainActivity extends AppCompatActivity {
         cartPanel.setOnClickListener(v->openCartDialog());
     }
     private void checkout(){if(cart.isEmpty())return;int qty=0;double total=0;ArrayList<String> names=new ArrayList<>();for(Map.Entry<Integer,Integer> e:cart.entrySet()){for(Product p:products)if(p.id==e.getKey()){p.stock-=e.getValue();qty+=e.getValue();double unit=cartPrice.containsKey(e.getKey())?cartPrice.get(e.getKey()):p.price;total+=unit*e.getValue();names.add(e.getValue()+" "+p.name.toLowerCase(Locale.ROOT)+(cartPrice.containsKey(e.getKey())?" por S/ "+money(unit*e.getValue()):""));}}String time=new SimpleDateFormat("h:mm a",new Locale("es","PE")).format(new Date());sales.add(0,new Sale(android.text.TextUtils.join(", ",names),qty,total,time));cart.clear();cartPrice.clear();saveData();updateCart();show(current);toast("¡Venta anotada! S/ "+money(total));}
-    private void saveData(){try{org.json.JSONArray stock=new org.json.JSONArray(),sold=new org.json.JSONArray(),prods=new org.json.JSONArray();for(Product p:products){org.json.JSONObject o=new org.json.JSONObject();o.put("id",p.id);o.put("stock",p.stock);stock.put(o);org.json.JSONObject q=new org.json.JSONObject();q.put("id",p.id);q.put("name",p.name);q.put("cat",p.category);q.put("price",p.price);q.put("stock",p.stock);q.put("desc",p.desc==null?"":p.desc);if(p.photoPath!=null)q.put("photo",p.photoPath);if(p.catalogPath!=null)q.put("catimg",p.catalogPath);prods.put(q);}for(Sale s:sales){org.json.JSONObject o=new org.json.JSONObject();o.put("name",s.name);o.put("qty",s.qty);o.put("total",s.total);o.put("time",s.time);o.put("when",s.when);sold.put(o);}getSharedPreferences("ferreteria",MODE_PRIVATE).edit().putString("stock",stock.toString()).putString("sales",sold.toString()).putString("products",prods.toString()).apply();}catch(Exception ignored){}}
+    private void saveData(){try{org.json.JSONArray stock=new org.json.JSONArray(),sold=new org.json.JSONArray(),prods=new org.json.JSONArray();for(Product p:products){org.json.JSONObject o=new org.json.JSONObject();o.put("id",p.id);o.put("stock",p.stock);stock.put(o);org.json.JSONObject q=new org.json.JSONObject();q.put("id",p.id);q.put("name",p.name);q.put("cat",p.category);q.put("price",p.price);q.put("stock",p.stock);q.put("desc",p.desc==null?"":p.desc);q.put("img",getResources().getResourceEntryName(p.image));if(p.photoPath!=null)q.put("photo",p.photoPath);if(p.catalogPath!=null)q.put("catimg",p.catalogPath);prods.put(q);}for(Sale s:sales){org.json.JSONObject o=new org.json.JSONObject();o.put("name",s.name);o.put("qty",s.qty);o.put("total",s.total);o.put("time",s.time);o.put("when",s.when);sold.put(o);}getSharedPreferences("ferreteria",MODE_PRIVATE).edit().putString("stock",stock.toString()).putString("sales",sold.toString()).putString("products",prods.toString()).apply();}catch(Exception ignored){}}
     /* ---------- "Registrar hablando": dos caminos ---------- */
     // 1) Dictado por voz  → el teléfono transcribe y la IA arma los datos.
     // 2) Hablar con el modelo (Live) → conversación de audio en tiempo real.
@@ -2851,8 +2948,8 @@ public class MainActivity extends AppCompatActivity {
         String catalogo=inventoryNamesCsv();
         String tipo=noteFlow.equals("cliente")
                 ? "una lista de compras escrita por un cliente"
-                : "una proforma o apunte de ventas de la ferretería";
-        String prompt="Analiza esta imagen para una ferretería en Perú. "
+                : "una proforma o apunte de ventas de la "+bizNoun();
+        String prompt="Analiza esta imagen para una "+bizNoun()+" en Perú. "
                 +"Responde SOLO con JSON, sin texto extra, con esta forma exacta:\n"
                 +"{\"es_nota\":true|false,"
                 +"\"tipo_detectado\":\"proforma|lista_cliente|boleta|yape|otro\","
@@ -2862,10 +2959,10 @@ public class MainActivity extends AppCompatActivity {
                 +"\"lineas\":[{\"cantidad\":1,\"producto\":\"nombre tal como aparece\"}]}\n\n"
                 +"REGLAS IMPORTANTES:\n"
                 +"- es_nota = true SOLO si la imagen es realmente "+tipo+", "
-                +"con productos de ferretería escritos (a mano o impresos).\n"
+                +"con productos de "+bizNoun()+" escritos (a mano o impresos).\n"
                 +"- Si es un comprobante de pago (Yape, Plin, transferencia), un ticket, "
                 +"una boleta, una factura, una captura de pantalla, un meme, un paisaje, "
-                +"un rostro o cualquier cosa sin productos de ferretería, entonces "
+                +"un rostro o cualquier cosa sin productos de "+bizNoun()+", entonces "
                 +"es_nota = false y lineas = []. NO inventes productos.\n"
                 +"- En lineas pon SOLO lo que aparece escrito en la imagen, sin agregar nada. "
                 +"Si no hay productos, deja el arreglo vacío.\n"
@@ -2962,8 +3059,8 @@ public class MainActivity extends AppCompatActivity {
             case "yape": case "plin": nombreTipo="un comprobante de pago (Yape/Plin)";break;
             case "boleta": nombreTipo="una boleta o factura";break;
             case "proforma": nombreTipo="una proforma, pero no pude leer productos claros";break;
-            case "lista_cliente": nombreTipo="una lista, pero no tiene productos de ferretería";break;
-            default: nombreTipo="una imagen sin productos de ferretería";break;
+            case "lista_cliente": nombreTipo="una lista, pero no tiene productos de "+bizNoun();break;
+            default: nombreTipo="una imagen sin productos de "+bizNoun();break;
         }
         StringBuilder sb=new StringBuilder();
         sb.append("Esta imagen parece ").append(nombreTipo).append(".\n\n");
@@ -2977,7 +3074,7 @@ public class MainActivity extends AppCompatActivity {
             if(v.length()>220)v=v.substring(0,220)+"…";
             sb.append("\n\nTexto que alcancé a leer: ").append(v);
         }else{
-            sb.append("\n\nNo encontré ningún producto de ferretería en la imagen.");
+            sb.append("\n\nNo encontré ningún producto de "+bizNoun()+" en la imagen.");
         }
         AiLog.add("OCR","RECHAZO","tipo="+tipo+" motivo="+motivo);
         new android.app.AlertDialog.Builder(this)
@@ -2996,7 +3093,7 @@ public class MainActivity extends AppCompatActivity {
         if(voiceTranscript!=null)voiceTranscript.setText("Leyendo tu nota con IA…");
         String names="martillo, taladro, clavos, cinta métrica, pintura, destornillador, foco, tubo pvc, alicate, llave inglesa, tornillos, llave de paso";
         for(Product p:products)names+=", "+p.name;
-        String prompt="Eres un asistente de una ferretería en Perú. Lee esta nota ESCRITA A MANO. "
+        String prompt="Eres un asistente de una "+bizNoun()+" en Perú. Lee esta nota ESCRITA A MANO. "
                 +"Devuelve SOLO una lista con una línea por producto en el formato 'cantidad|nombre', "
                 +"por ejemplo: '3|martillo de uña' o '2|clavos'. Si no hay cantidad, usa 1. "
                 +"No agregues texto extra ni encabezados. Nombres de productos disponibles: "+names+".";
@@ -3392,16 +3489,26 @@ public class MainActivity extends AppCompatActivity {
         sales.clear();
         long now=System.currentTimeMillis();
         long day=86400000L;
-        sales.add(new Sale("3 bolsas de cemento",3,75,"10:42 a. m.",now-1000L*60*20));
-        sales.add(new Sale("6 clavos 2 pulgadas por S/ 1.00",6,1,"10:18 a. m.",now-1000L*60*65));
-        sales.add(new Sale("2 tornillos surtidos",2,18,"9:56 a. m.",now-1000L*60*120));
-        sales.add(new Sale("1 foco LED 12 W",1,9.5,"6:12 p. m.",now-1*day));
-        sales.add(new Sale("2 tubos PVC ½ pulgada",2,14,"11:05 a. m.",now-2*day));
-        sales.add(new Sale("1 pintura blanca 1 gal",1,48,"4:40 p. m.",now-3*day));
-        sales.add(new Sale("1 cinta métrica 5 m",1,18,"9:20 a. m.",now-4*day));
-        sales.add(new Sale("4 clavos 2 pulgadas por S/ 1.00",4,1,"5:15 p. m.",now-5*day));
-        sales.add(new Sale("1 llave inglesa",1,22,"12:30 p. m.",now-6*day));
+        // Toma algunos productos del catálogo actual para armar ventas creíbles
+        // del rubro (ferretería o café) sin hardcodear nombres.
+        java.util.List<Product> cat=new java.util.ArrayList<>(products);
+        sales.add(new Sale("3 "+pickName(cat,0,"productos")+" x S/ "+money(pickPrice(cat,0,25)),3,pickPrice(cat,0,25)*3,"10:42 a. m.",now-1000L*60*20));
+        sales.add(new Sale("6 "+pickName(cat,1,"unidades")+" por S/ "+money(pickPrice(cat,1,1)),6,pickPrice(cat,1,1),"10:18 a. m.",now-1000L*60*65));
+        sales.add(new Sale("2 "+pickName(cat,2,"productos")+" x S/ "+money(pickPrice(cat,2,9)),2,pickPrice(cat,2,9)*2,"9:56 a. m.",now-1000L*60*120));
+        sales.add(new Sale("1 "+pickName(cat,3,"producto"),1,pickPrice(cat,3,12),"6:12 p. m.",now-1*day));
+        sales.add(new Sale("2 "+pickName(cat,4,"productos")+" x S/ "+money(pickPrice(cat,4,7)),2,pickPrice(cat,4,7)*2,"11:05 a. m.",now-2*day));
+        sales.add(new Sale("1 "+pickName(cat,5,"producto"),1,pickPrice(cat,5,18),"4:40 p. m.",now-3*day));
+        sales.add(new Sale("1 "+pickName(cat,6,"producto"),1,pickPrice(cat,6,9.5),"9:20 a. m.",now-4*day));
+        sales.add(new Sale("4 "+pickName(cat,7,"unidades")+" por S/ "+money(pickPrice(cat,7,1)),4,pickPrice(cat,7,1),"5:15 p. m.",now-5*day));
+        sales.add(new Sale("1 "+pickName(cat,8,"producto"),1,pickPrice(cat,8,22),"12:30 p. m.",now-6*day));
         saveData();
+    }
+
+    private static String pickName(java.util.List<Product> cat,int i,String fallback){
+        return cat.isEmpty()?fallback:cat.get(Math.min(i,cat.size()-1)).name;
+    }
+    private static double pickPrice(java.util.List<Product> cat,int i,double fallback){
+        return cat.isEmpty()?fallback:cat.get(Math.min(i,cat.size()-1)).price;
     }
  
     /* ---------- CRUD de producto: alta manual y edición ---------- */
@@ -3912,7 +4019,7 @@ public class MainActivity extends AppCompatActivity {
 
         AiLog.add("Dictado","INFO","Texto reconocido: \""+raw+"\" | Actual: ["+curName+", P:"+curPrice+", S:"+curStock+"]");
 
-        String prompt="Eres el asistente de una ferretería en Perú llenando o actualizando una ficha de producto.\n"
+        String prompt="Eres el asistente de una "+bizNoun()+" en Perú llenando o actualizando una ficha de producto.\n"
                 +"ESTADO ACTUAL DEL FORMULARIO:\n"
                 +"- Nombre actual: "+(curName.isEmpty()?"(vacío)":curName)+"\n"
                 +"- Precio actual: "+(curPrice.isEmpty()?"(vacío)":curPrice)+"\n"
@@ -3926,7 +4033,7 @@ public class MainActivity extends AppCompatActivity {
                 +"CONSERVA EXACTAMENTE los demás campos con sus valores actuales. ¡NUNCA borres el nombre ni el precio si el dictado solo menciona el stock!\n"
                 +"3. Si el nombre actual no está vacío y el dictado no indica un nuevo nombre de producto, conserva el nombre actual tal cual. No uses la palabra 'Stock' o 'Precio' como nombre.\n"
                 +"4. precio y stock deben ser números.\n"
-                +"5. categoria debe ser una de: Herramientas, Eléctricos, Fijaciones, Pinturas, Plomería.";
+                +"5. categoria debe ser una de: "+Rubro.categories(App.getRubro())+".";
 
         GeminiClient.generateStructured(prompt,null,new GeminiClient.Callback(){
             @Override public void onSuccess(String jsonText){runOnUiThread(()->{
@@ -4295,11 +4402,11 @@ public class MainActivity extends AppCompatActivity {
         };
  
         // 1) Análisis de la foto -> JSON estructurado (clave GRATIS).
-        String analysisPrompt="Analiza esta FOTO de un producto de ferretería. "+
+        String analysisPrompt="Analiza esta FOTO de un producto de "+bizNoun()+". "+
                 "Devuelve SOLO un JSON con estas claves: "+
                 "{\"nombre\":\"\",\"categoria\":\"\",\"precio\":0,\"descripcion\":\"\"}. "+
                 "Reglas: nombre = nombre corto del producto en español. "+
-                "categoria = una de: Herramientas, Eléctricos, Fijaciones, Pinturas, Plomería. "+
+                "categoria = una de: "+Rubro.categories(App.getRubro())+". "+
                 "precio = precio de mercado sugerido en soles (número, sin S/). "+
                 "descripcion = una frase corta (máx 90 caracteres) describiendo el producto para el catálogo.";
         GeminiClient.generateStructured(analysisPrompt,bmp,new GeminiClient.Callback(){
@@ -4316,7 +4423,7 @@ public class MainActivity extends AppCompatActivity {
         });
  
         // 2) Imagen de catálogo (clave de PAGO).
-        String imgPrompt="Foto de producto para catálogo de ferretería en Perú. "+
+        String imgPrompt="Foto de producto para catálogo de "+bizNoun()+" en Perú. "+
                 "Genera una imagen de estudio limpia del MISMO producto de la foto de referencia: "+
                 "fondo claro uniforme, buena luz, encuadre centrado, aspecto profesional de tienda. "+
                 "No agregues texto ni marcas de agua.";

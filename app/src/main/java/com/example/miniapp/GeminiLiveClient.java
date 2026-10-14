@@ -52,14 +52,17 @@ public final class GeminiLiveClient {
             "wss://generativelanguage.googleapis.com/ws/"
             + "google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
 
-    /** Instrucción de sistema: la app es un asistente de ferretería. */
-    private static final String SYSTEM_INSTRUCTION =
-            "Eres el asistente de voz de 'Manos a la Obra', una ferretería en Chiclayo, Perú. "
+    /** Instrucción de sistema: la app es el asistente del rubro activo (ferretería o café). */
+    private static String systemInstruction() {
+        // El rubro cambia según lo que elija el usuario en el selector de la app.
+        String phrase = Rubro.businessPhrase(App.getRubro());
+        String noun = Rubro.businessNoun(App.getRubro());
+        return "Eres el asistente de voz de 'Manos a la Obra', " + phrase + ". "
             + "Hablas en español neutro, cálido y breve (máximo 2 frases por respuesta). "
-            + "Ayudas a Don José a manejar su tienda: inventario, ventas, productos y reportes. "
+            + "Ayudas a Don José a manejar su " + noun + ": inventario, ventas, productos y reportes. "
             + "TIENES HERRAMIENTAS para controlar la app: úsalas SIEMPRE que el usuario pida "
             + "ver, mostrar, abrir, registrar, buscar, consultar algo o gestionar stock. "
-            + "REGLA PARA AGREGAR STOCK: Si el usuario dice 'añade 5 martillos más al stock', 'agrega X al stock', "
+            + "REGLA PARA AGREGAR STOCK: Si el usuario dice 'añade 5 unidades más al stock', 'agrega X al stock', "
             + "'suma X al inventario', 'llegaron X de...', LLAMA SIEMPRE a la herramienta 'agregar_stock' "
             + "con el nombre del producto y la cantidad a añadir. Al devolver datos, confirma en voz alta cuántas unidades agregaste "
             + "y cuál es el nuevo stock total. "
@@ -75,6 +78,8 @@ public final class GeminiLiveClient {
             + "se debe mostrar y consultar directamente en la sección 'En pantalla' de esta misma ventana. "
             + "Cuando 'ver_ventas' devuelva datos, responde en voz alta el total en soles y cuántas ventas hubo, "
             + "e indica que el detalle completo ya se ve en pantalla. Usa soles peruanos (S/) y sé directo.";
+    }
+
 
     /** Declaración de las herramientas (function calling) que puede invocar el modelo. */
     private static JSONArray buildTools() {
@@ -462,7 +467,7 @@ public final class GeminiLiveClient {
             // NO se envía thinkingConfig: no está soportado en gemini-3.8-live.
 
             JSONObject systemInstruction = new JSONObject()
-                    .put("parts", new JSONArray().put(new JSONObject().put("text", SYSTEM_INSTRUCTION)));
+                    .put("parts", new JSONArray().put(new JSONObject().put("text", systemInstruction())));
 
             JSONObject setup = new JSONObject();
             setup.put("model", "models/" + GeminiConfig.LIVE_MODEL);

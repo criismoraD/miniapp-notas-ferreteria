@@ -30,4 +30,17 @@ public class App extends Application {
         ctx.getSharedPreferences("ferreteria", MODE_PRIVATE)
                 .edit().putInt("skin", skin).apply();
     }
+
+    /** Rubro activo: 0 = Ferretería (defecto), 1 = Venta de café. */
+    public static int getRubro() {
+        if (ctx == null) return Rubro.FERRETERIA;
+        return ctx.getSharedPreferences("ferreteria", MODE_PRIVATE)
+                .getInt("rubro", Rubro.FERRETERIA);
+    }
+
+    public static void setRubro(int rubro) {
+        if (ctx == null) return;
+        ctx.getSharedPreferences("ferreteria", MODE_PRIVATE)
+                .edit().putInt("rubro", rubro).apply();
+    }
 }
