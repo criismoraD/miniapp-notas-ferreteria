@@ -164,6 +164,97 @@ public final class GeminiLiveClient {
                             .put("required", new JSONArray().put("nombre").put("cantidad"))));
 
             decls.put(new JSONObject()
+                    .put("name", "registrar_venta")
+                    .put("description", "Registra una venta: añade un producto a las ventas, descuenta el stock y "
+                            + "guarda el ingreso. Úsala SIEMPRE que el usuario diga 'añade/añadir X a las ventas', "
+                            + "'vende/registrar venta de...', 'anota una venta de...', etc.")
+                    .put("parameters", new JSONObject()
+                            .put("type", "object")
+                            .put("properties", new JSONObject()
+                                    .put("nombre", new JSONObject()
+                                            .put("type", "string")
+                                            .put("description", "Nombre o descripción del producto a vender (por ejemplo: 'martillo')."))
+                                    .put("cantidad", new JSONObject()
+                                            .put("type", "integer")
+                                            .put("description", "Cantidad de unidades vendidas (por defecto 1)."))
+                                    .put("total", new JSONObject()
+                                            .put("type", "number")
+                                            .put("description", "Total en soles de la venta (opcional; si no se da, se calcula con el precio del producto)."))
+                                    .put("precio", new JSONObject()
+                                            .put("type", "number")
+                                            .put("description", "Precio unitario en soles (opcional; por defecto el precio del inventario).")))
+                            .put("required", new JSONArray().put("nombre"))));
+
+            decls.put(new JSONObject()
+                    .put("name", "cancelar_venta")
+                    .put("description", "Cancela o elimina una venta ya registrada, y repone el stock. "
+                            + "Úsala cuando el usuario diga 'cancela la venta', 'borra la última venta', "
+                            + "'anula la venta de...', 'cancelar venta del martillo', etc. "
+                            + "Si no se da 'nombre', cancela la venta más reciente.")
+                    .put("parameters", new JSONObject()
+                            .put("type", "object")
+                            .put("properties", new JSONObject()
+                                    .put("nombre", new JSONObject()
+                                            .put("type", "string")
+                                            .put("description", "Nombre del producto de la venta a cancelar (opcional). Si no se da, se cancela la última venta registrada.")))
+                            .put("required", new JSONArray())));
+
+            decls.put(new JSONObject()
+                    .put("name", "modificar_producto")
+                    .put("description", "Modifica un producto del inventario: nombre, precio, stock y/o categoría. "
+                            + "Úsala cuando el usuario pida cambiar precio, renombrar, ajustar stock o editar un producto.")
+                    .put("parameters", new JSONObject()
+                            .put("type", "object")
+                            .put("properties", new JSONObject()
+                                    .put("nombre", new JSONObject().put("type","string").put("description","Nombre del producto a modificar."))
+                                    .put("nuevo_nombre", new JSONObject().put("type","string").put("description","Nuevo nombre (opcional)."))
+                                    .put("precio", new JSONObject().put("type","number").put("description","Nuevo precio en soles (opcional)."))
+                                    .put("stock", new JSONObject().put("type","integer").put("description","Nuevo stock (opcional)."))
+                                    .put("categoria", new JSONObject().put("type","string").put("description","Nueva categoría (opcional).")))
+                            .put("required", new JSONArray().put("nombre"))));
+
+            decls.put(new JSONObject()
+                    .put("name", "eliminar_producto")
+                    .put("description", "Elimina un producto del inventario. Úsala cuando el usuario pida borrar/eliminar/quitar un producto.")
+                    .put("parameters", new JSONObject()
+                            .put("type", "object")
+                            .put("properties", new JSONObject()
+                                    .put("nombre", new JSONObject().put("type","string").put("description","Nombre del producto a eliminar.")))
+                            .put("required", new JSONArray().put("nombre"))));
+
+            decls.put(new JSONObject()
+                    .put("name", "ajustar_precio")
+                    .put("description", "Cambia el precio de un producto. Úsala cuando el usuario pida subir/bajar/cambiar el precio.")
+                    .put("parameters", new JSONObject()
+                            .put("type", "object")
+                            .put("properties", new JSONObject()
+                                    .put("nombre", new JSONObject().put("type","string").put("description","Nombre del producto."))
+                                    .put("precio", new JSONObject().put("type","number").put("description","Nuevo precio en soles.")))
+                            .put("required", new JSONArray().put("nombre").put("precio"))));
+
+            decls.put(new JSONObject()
+                    .put("name", "filtrar_inventario")
+                    .put("description", "Filtra y muestra productos por categoría, stock bajo o texto. "
+                            + "Úsala cuando el usuario pida ver productos de una categoría, stock bajo/cero, o filtro específico.")
+                    .put("parameters", new JSONObject()
+                            .put("type", "object")
+                            .put("properties", new JSONObject()
+                                    .put("categoria", new JSONObject().put("type","string").put("description","Categoría a filtrar (opcional)."))
+                                    .put("stock_bajo", new JSONObject().put("type","boolean").put("description","Si true, muestra productos con stock <= 3."))
+                                    .put("texto", new JSONObject().put("type","string").put("description","Texto a buscar (opcional).")))
+                            .put("required", new JSONArray())));
+
+            decls.put(new JSONObject()
+                    .put("name", "cierre_caja")
+                    .put("description", "Muestra el cierre/resumen de caja: ventas de hoy, de la semana, "
+                            + "cantidad de ventas y stock total. Úsala cuando el usuario pida cierre de caja, "
+                            + "resumen semanal o cómo va la semana.")
+                    .put("parameters", new JSONObject()
+                            .put("type", "object")
+                            .put("properties", new JSONObject())
+                            .put("required", new JSONArray())));
+
+            decls.put(new JSONObject()
                     .put("name", "iniciar_alta_producto")
                     .put("description", "Inicia el flujo interactivo para registrar un nuevo producto capturando su foto. "
                             + "Úsala SIEMPRE que el usuario diga 'quiero añadir un producto', 'agregar producto', 'nuevo producto', "

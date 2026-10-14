@@ -35,3 +35,9 @@ gradle_out.txt
 # Python (herramientas de render)
 __pycache__/
 *.pyc
+
+# Binarios y distribución (protección de claves)
+*.apk
+*.aab
+Distribucion_Portable/
+

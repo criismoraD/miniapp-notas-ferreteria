@@ -1225,6 +1225,13 @@ public class MainActivity extends AppCompatActivity {
                 case "buscar_producto":       return toolBuscarProducto(args);
                 case "registrar_producto":    return toolRegistrarProducto(args);
                 case "agregar_stock":         return toolAgregarStock(args);
+                case "registrar_venta":       return toolRegistrarVenta(args);
+                case "cancelar_venta":         return toolCancelarVenta(args);
+                case "modificar_producto":      return toolModificarProducto(args);
+                case "eliminar_producto":       return toolEliminarProducto(args);
+                case "ajustar_precio":         return toolAjustarPrecio(args);
+                case "filtrar_inventario":     return toolFiltrarInventario(args);
+                case "cierre_caja":            return toolCierreCaja(args);
                 case "iniciar_alta_producto": return toolIniciarAltaProducto(args);
                 case "ver_resumen":           return toolVerResumen(args);
                 case "abrir_pantalla":        return toolAbrirPantalla(args);
@@ -1449,6 +1456,260 @@ public class MainActivity extends AppCompatActivity {
         r.put("stock_anterior",stockAnterior);
         r.put("nuevo_stock",m.product.stock);
         r.put("mensaje","Se añadieron "+cantidad+" unidades a "+m.product.name+". El nuevo stock es de "+m.product.stock+" unidades.");
+        return r;
+    }
+
+    /** 🧾 Registra una venta: añade el producto a las ventas y descuenta stock. */
+    private org.json.JSONObject toolRegistrarVenta(org.json.JSONObject args) throws Exception{
+        String nombre=args==null?"":args.optString("nombre","").trim();
+        int cantidad=args==null?1:args.optInt("cantidad",1);
+        if(cantidad<=0)cantidad=1;
+        double totalArg=args==null?0:args.optDouble("total",0);
+        double precioArg=args==null?0:args.optDouble("precio",0);
+
+        org.json.JSONObject r=new org.json.JSONObject();
+        if(nombre.isEmpty()){
+            r.put("ok",false);
+            r.put("mensaje","Necesito el nombre del producto para registrar la venta.");
+            return r;
+        }
+        Match m=bestMatch(nombre);
+        if(m==null){
+            String msg="⚠️ No encontré \""+nombre+"\" en el inventario para registrar la venta.\n\n"
+                    +"Puedes decir «Quiero añadir un producto» para registrarlo.";
+            setLiveResult(msg);
+            r.put("ok",false);
+            r.put("mensaje","No encontré \""+nombre+"\" en el inventario.");
+            return r;
+        }
+        Product p=m.product;
+        if(p.stock<cantidad){
+            String msg="⚠️ Stock insuficiente para \""+p.name+"\".\n\n"
+                    +"Stock actual: "+p.stock+" un.  ·  Pedido: "+cantidad+" un.";
+            setLiveResult(msg);
+            r.put("ok",false);
+            r.put("mensaje","Stock insuficiente: solo quedan "+p.stock+" unidades de "+p.name+".");
+            return r;
+        }
+
+        double unitPrice=precioArg>0?precioArg:p.price;
+        double total=totalArg>0?totalArg:unitPrice*cantidad;
+        int stockAnterior=p.stock;
+        p.stock=Math.max(0,p.stock-cantidad);
+        String time=new SimpleDateFormat("h:mm a",new Locale("es","PE")).format(new Date());
+        sales.add(0,new Sale(p.name,cantidad,total,time));
+        saveData();
+        show(current);
+
+        StringBuilder sb=new StringBuilder();
+        sb.append("🧾  VENTA REGISTRADA\n");
+        sb.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+        sb.append("• Producto:       ").append(p.name).append("\n");
+        sb.append("• Cantidad:       ").append(cantidad).append(" un.\n");
+        sb.append("• Precio unitario: S/ ").append(money(unitPrice)).append("\n");
+        sb.append("• Total:          S/ ").append(money(total)).append("\n");
+        sb.append("• Stock anterior: ").append(stockAnterior).append(" un.\n");
+        sb.append("• Stock actual:   ").append(p.stock).append(" un.\n");
+        sb.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+        setLiveResult(sb.toString());
+        toast("🧾 Venta registrada: "+cantidad+" "+p.name+" · S/ "+money(total));
+
+        r.put("ok",true);
+        r.put("producto",p.name);
+        r.put("cantidad",cantidad);
+        r.put("total",money(total));
+        r.put("stock_anterior",stockAnterior);
+        r.put("nuevo_stock",p.stock);
+        r.put("mensaje","Registré la venta de "+cantidad+" "+p.name+" por S/ "+money(total)+". Stock restante: "+p.stock+" unidades.");
+        return r;
+    }
+
+    /** 🗑 Cancela una venta registrada y repone el stock. */
+    private org.json.JSONObject toolCancelarVenta(org.json.JSONObject args) throws Exception{
+        String nombre=args==null?"":args.optString("nombre","").trim();
+        org.json.JSONObject r=new org.json.JSONObject();
+        if(sales.isEmpty()){
+            setLiveResult("ℹ️ No hay ventas registradas para cancelar.");
+            r.put("ok",false);
+            r.put("mensaje","No hay ventas registradas.");
+            return r;
+        }
+        Sale target=null;
+        if(nombre.isEmpty()){
+            target=sales.get(0);
+        }else{
+            for(Sale s:sales){
+                if(norm(s.name).contains(norm(nombre))){target=s;break;}
+            }
+            if(target==null){
+                setLiveResult("⚠️ No encontré una venta de \""+nombre+"\" para cancelar.");
+                r.put("ok",false);
+                r.put("mensaje","No encontré una venta de "+nombre+".");
+                return r;
+            }
+        }
+
+        // Reponer stock de los productos de la venta.
+        for(String seg:target.name.split(",")){
+            String s=seg.trim();
+            int q=1;
+            java.util.regex.Matcher mq=java.util.regex.Pattern.compile("^\\s*(\\d+)").matcher(s);
+            if(mq.find()){try{q=Integer.parseInt(mq.group(1));}catch(Exception ignored){};s=s.replaceFirst("^\\s*\\d+\\s*","").trim();}
+            if(s.isEmpty())continue;
+            Match m=bestMatch(s);
+            if(m!=null)m.product.stock=Math.max(0,m.product.stock+q);
+        }
+        sales.remove(target);
+        saveData();
+        show(current);
+
+        StringBuilder sb=new StringBuilder();
+        sb.append("🗑  VENTA CANCELADA\n");
+        sb.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+        sb.append("• Venta:   ").append(target.name).append("\n");
+        sb.append("• Cantidad: ").append(target.qty).append(" un.\n");
+        sb.append("• Total:    S/ ").append(money(target.total)).append("\n");
+        sb.append("• Hora:     ").append(target.time).append("\n");
+        sb.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+        sb.append("Stock repuesto.");
+        setLiveResult(sb.toString());
+        toast("🗑 Venta cancelada: "+target.name);
+
+        r.put("ok",true);
+        r.put("venta",target.name);
+        r.put("cantidad",target.qty);
+        r.put("total",money(target.total));
+        r.put("mensaje","Cancelé la venta de "+target.name+" y repuse el stock.");
+        return r;
+    }
+
+    /** ✏️ Modifica un producto del inventario. */
+    private org.json.JSONObject toolModificarProducto(org.json.JSONObject args) throws Exception{
+        String nombre=args==null?"":args.optString("nombre","").trim();
+        org.json.JSONObject r=new org.json.JSONObject();
+        if(nombre.isEmpty()){r.put("ok",false);r.put("mensaje","Necesito el nombre del producto.");return r;}
+        Match m=bestMatch(nombre);
+        if(m==null){
+            setLiveResult("⚠️ No encontré \""+nombre+"\" para modificar.");
+            r.put("ok",false);r.put("mensaje","No encontré "+nombre+".");return r;
+        }
+        Product p=m.product;
+        String nn=args==null?"":args.optString("nuevo_nombre","").trim();
+        if(!nn.isEmpty())p.name=nn;
+        if(args!=null&&args.has("precio")){double pr=args.optDouble("precio",p.price);if(pr>=0)p.price=pr;}
+        if(args!=null&&args.has("stock")){int st=args.optInt("stock",p.stock);if(st>=0)p.stock=st;}
+        String cat=args==null?"":args.optString("categoria","").trim();
+        if(!cat.isEmpty())p.category=cat;
+        saveData();show(current);
+        StringBuilder sb=new StringBuilder();
+        sb.append("✏️  PRODUCTO MODIFICADO\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+        sb.append("• Nombre:  ").append(p.name).append("\n");
+        sb.append("• Precio:  S/ ").append(money(p.price)).append("\n");
+        sb.append("• Stock:   ").append(p.stock).append("\n");
+        sb.append("• Categoría: ").append(p.category).append("\n");
+        sb.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+        setLiveResult(sb.toString());
+        toast("✏️ "+p.name+" actualizado");
+        r.put("ok",true);r.put("producto",p.name);r.put("precio",money(p.price));r.put("stock",p.stock);r.put("categoria",p.category);
+        r.put("mensaje","Modifiqué "+p.name+": S/ "+money(p.price)+", stock "+p.stock+", categoría "+p.category+".");
+        return r;
+    }
+
+    /** 🗑 Elimina un producto del inventario. */
+    private org.json.JSONObject toolEliminarProducto(org.json.JSONObject args) throws Exception{
+        String nombre=args==null?"":args.optString("nombre","").trim();
+        org.json.JSONObject r=new org.json.JSONObject();
+        if(nombre.isEmpty()){r.put("ok",false);r.put("mensaje","Necesito el nombre del producto.");return r;}
+        Match m=bestMatch(nombre);
+        if(m==null){
+            setLiveResult("⚠️ No encontré \""+nombre+"\" para eliminar.");
+            r.put("ok",false);r.put("mensaje","No encontré "+nombre+".");return r;
+        }
+        String removed=m.product.name;
+        products.remove(m.product);
+        saveData();show(current);
+        setLiveResult("🗑  PRODUCTO ELIMINADO\n\n• "+removed);
+        toast("🗑 Eliminado: "+removed);
+        r.put("ok",true);r.put("producto",removed);r.put("mensaje","Eliminé "+removed+" del inventario.");
+        return r;
+    }
+
+    /** 💲 Cambia solo el precio de un producto. */
+    private org.json.JSONObject toolAjustarPrecio(org.json.JSONObject args) throws Exception{
+        String nombre=args==null?"":args.optString("nombre","").trim();
+        double precio=args==null?0:args.optDouble("precio",0);
+        org.json.JSONObject r=new org.json.JSONObject();
+        if(nombre.isEmpty()){r.put("ok",false);r.put("mensaje","Necesito el nombre del producto.");return r;}
+        Match m=bestMatch(nombre);
+        if(m==null){
+            setLiveResult("⚠️ No encontré \""+nombre+"\".");
+            r.put("ok",false);r.put("mensaje","No encontré "+nombre+".");return r;
+        }
+        if(precio<0)precio=0;
+        m.product.price=precio;
+        saveData();show(current);
+        setLiveResult("💲  PRECIO ACTUALIZADO\n\n• "+m.product.name+"\n• Nuevo precio: S/ "+money(precio));
+        toast("💲 "+m.product.name+" ahora S/ "+money(precio));
+        r.put("ok",true);r.put("producto",m.product.name);r.put("precio",money(precio));
+        r.put("mensaje","El precio de "+m.product.name+" ahora es S/ "+money(precio)+".");
+        return r;
+    }
+
+    /** 🔍 Filtra inventario por categoría, stock bajo o texto. */
+    private org.json.JSONObject toolFiltrarInventario(org.json.JSONObject args) throws Exception{
+        String cat=args==null?"":args.optString("categoria","").trim();
+        boolean stockBajo=args!=null&&args.optBoolean("stock_bajo",false);
+        String txt=args==null?"":args.optString("texto","").trim();
+        java.util.ArrayList<Product> vis=new java.util.ArrayList<>();
+        for(Product p:products){
+            boolean ok=true;
+            if(!cat.isEmpty()&&!norm(p.category).contains(norm(cat)))ok=false;
+            if(stockBajo&&(p.stock>3))ok=false;
+            if(!txt.isEmpty()&&!(norm(p.name).contains(norm(txt))||norm(p.category).contains(norm(txt))))ok=false;
+            if(ok)vis.add(p);
+        }
+        StringBuilder sb=new StringBuilder();
+        sb.append("📋  INVENTARIO FILTRADO");
+        if(!cat.isEmpty())sb.append(" · ").append(cat);
+        if(stockBajo)sb.append(" · stock bajo");
+        if(!txt.isEmpty())sb.append(" · \"").append(txt).append("\"");
+        sb.append("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+        sb.append("Total: ").append(vis.size()).append(" productos\n");
+        sb.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n");
+        if(vis.isEmpty())sb.append("No encontré productos con ese filtro.");
+        else{
+            int shown=0;
+            for(Product p:vis){
+                if(shown>=50){sb.append("… y ").append(vis.size()-shown).append(" más.\n");break;}
+                sb.append("• ").append(p.name).append("\n   Precio: S/ ").append(money(p.price))
+                  .append("  |  Stock: ").append(p.stock).append(" un.  |  ").append(p.category).append("\n\n");
+                shown++;
+            }
+        }
+        setLiveResult(sb.toString().trim());
+        org.json.JSONObject r=new org.json.JSONObject();
+        r.put("ok",true);r.put("cantidad",vis.size());r.put("mostrado_en_pantalla",true);
+        return r;
+    }
+
+    /** 💰 Cierre/resumen de caja. */
+    private org.json.JSONObject toolCierreCaja(org.json.JSONObject args) throws Exception{
+        double hoy=salesDayTotal(new Date());
+        int nHoy=salesDayCount(new Date());
+        double semana=salesWeekTotal();
+        int stockTotal=0;for(Product p:products)stockTotal+=p.stock;
+        StringBuilder sb=new StringBuilder();
+        sb.append("💰  CIERRE DE CAJA\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+        sb.append("Ventas hoy:   ").append(nHoy).append("  ·  S/ ").append(money(hoy)).append("\n");
+        sb.append("Ventas semana: S/ ").append(money(semana)).append("\n");
+        sb.append("Productos:     ").append(products.size()).append("\n");
+        sb.append("Stock total:   ").append(stockTotal).append(" un.\n");
+        sb.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+        setLiveResult(sb.toString());
+        org.json.JSONObject r=new org.json.JSONObject();
+        r.put("ok",true);r.put("ventas_hoy",nHoy);r.put("total_hoy",money(hoy));
+        r.put("total_semana",money(semana));r.put("productos",products.size());r.put("stock_total",stockTotal);
+        r.put("mensaje","Hoy: "+nHoy+" ventas por S/ "+money(hoy)+". Semana: S/ "+money(semana)+".");
         return r;
     }
 
