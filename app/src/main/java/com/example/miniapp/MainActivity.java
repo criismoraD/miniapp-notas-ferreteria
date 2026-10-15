@@ -74,7 +74,8 @@ public class MainActivity extends AppCompatActivity {
             PRIMARY_CONTAINER=Glass.PRIMARY_CONTAINER, LABEL_ON_DARK=Glass.LABEL_ON_DARK,
             MUTED_ON_DARK=Glass.MUTED_ON_DARK, CAT_BLACK=Glass.CAT_BLACK, CAT_YELLOW=Glass.CAT_YELLOW,
             GOLD=Glass.GOLD, GOLD_BRIGHT=Glass.GOLD_BRIGHT, GOLD_DEEP=Glass.GOLD_DEEP,
-            GOLD_SOFT=Glass.GOLD_SOFT, BLUE_SOFT=Glass.BLUE_SOFT, LIME=Glass.GOLD_BRIGHT, WHITE=Color.WHITE;
+            GOLD_SOFT=Glass.GOLD_SOFT, BLUE_SOFT=Glass.BLUE_SOFT, LIME=Glass.GOLD_BRIGHT, WHITE=Color.WHITE,
+            GREEN_OK=0xFF1B8A4B, RED_ALERT=0xFFC0392B;
     private LinearLayout root, body, cartPanel, homeXml;
     private BottomNavigationView bottomNav;
     private String current="Inicio", activeCategory="Todos", searchText="";
@@ -111,6 +112,11 @@ public class MainActivity extends AppCompatActivity {
     private ScrollView liveModelScroll;
     /** Panel "En pantalla": muestra lo que el asistente trae a la vista. */
     private TextView liveResultBox;
+
+    /** Botones de control del micrófono del modo Live. */
+    private androidx.appcompat.widget.AppCompatButton livePauseBtn, liveResumeBtn;
+    /** true cuando el usuario silenció el micrófono del asistente en vivo. */
+    private boolean livePaused=false;
     /** Contenedor de acciones interactivas dentro del diálogo de voz. */
     private LinearLayout liveActionContainer;
 
@@ -1192,7 +1198,21 @@ public class MainActivity extends AppCompatActivity {
         liveStatus=label("Conectando…",16,CORP_BLUE,true);
         liveStatus.setPadding(dp(14),dp(10),dp(14),dp(10));
         liveStatus.setBackground(Glass.glassGold(this,16));
-        panel.addView(liveStatus,params(-1,-2,0,0,0,dp(14)));
+        panel.addView(liveStatus,params(-1,-2,0,0,0,dp(10)));
+
+        // --- Control del micrófono: Pausar / Reanudar (siempre visibles) ---
+        LinearLayout micCtl=new LinearLayout(this);
+        micCtl.setOrientation(LinearLayout.HORIZONTAL);
+        livePauseBtn=liveMicButton("⏸  Pausar",ROYAL_BLUE);
+        liveResumeBtn=liveMicButton("▶  Reanudar",GREEN_OK);
+        micCtl.addView(livePauseBtn,new LinearLayout.LayoutParams(0,dp(50),1f));
+        LinearLayout.LayoutParams resLp=new LinearLayout.LayoutParams(0,dp(50),1f);
+        resLp.leftMargin=dp(10);
+        micCtl.addView(liveResumeBtn,resLp);
+        panel.addView(micCtl,params(-1,-2,0,0,0,dp(12)));
+        livePauseBtn.setOnClickListener(v->{Glass.pressBounce(livePauseBtn);setLivePaused(true);});
+        liveResumeBtn.setOnClickListener(v->{Glass.pressBounce(liveResumeBtn);setLivePaused(false);});
+        syncLiveMicButtons();
 
         // Transcripción del usuario y respuesta destacada del modelo.
         panel.addView(label("Tú dices",16,MUTED,true),params(-1,-2,0,0,0,dp(5)));
@@ -1256,6 +1276,8 @@ public class MainActivity extends AppCompatActivity {
         }
         liveDialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
             if(liveClient!=null){try{liveClient.close();}catch(Exception ignored){}liveClient=null;}
+            livePaused=false;
+            syncLiveMicButtons();
             setLiveStatus("Conectando…");
             startLiveConversation(voice);
         });
@@ -1270,8 +1292,10 @@ public class MainActivity extends AppCompatActivity {
         if(liveModelScroll!=null)liveModelScroll.scrollTo(0,0);
         liveClient=new GeminiLiveClient(GeminiConfig.FREE_API_KEY,voice.id,new GeminiLiveClient.Listener(){
             @Override public void onReady(){runOnUiThread(()->{
-                setLiveStatus("🟢 Conectado · Escuchando…");
-                if(liveOrb!=null){Glass.pulse(liveOrb,1400);}
+                setLiveStatus(livePaused
+                        ? "⏸  Micrófono en pausa · El asistente no te escucha"
+                        : "🟢 Conectado · Escuchando…");
+                if(liveOrb!=null){if(livePaused)liveOrb.animate().cancel();else Glass.pulse(liveOrb,1400);}
             });}
 
             @Override public void onUserSaid(String text){runOnUiThread(()->{
@@ -1290,7 +1314,9 @@ public class MainActivity extends AppCompatActivity {
                 modelBuf.setLength(0);
                 if(liveModelText!=null)liveModelText.setText("Te escucho. Tu respuesta aparecerá aquí…");
                 if(liveModelScroll!=null)liveModelScroll.scrollTo(0,0);
-                setLiveStatus("✋ Interrumpido · Escuchando…");
+                setLiveStatus(livePaused
+                        ? "⏸  Micrófono en pausa · El asistente no te escucha"
+                        : "✋ Interrumpido · Escuchando…");
             });}
 
             @Override public void onError(String message){runOnUiThread(()->{
@@ -1325,6 +1351,56 @@ public class MainActivity extends AppCompatActivity {
 
     private void setLiveStatus(String s){
         if(liveStatus!=null)liveStatus.setText(s);
+    }
+
+    /** Botón grande y visible de control del micrófono (Pausar / Reanudar). */
+    private androidx.appcompat.widget.AppCompatButton liveMicButton(String text,int bg){
+        androidx.appcompat.widget.AppCompatButton b=new androidx.appcompat.widget.AppCompatButton(this);
+        b.setText(text);
+        b.setAllCaps(false);
+        b.setTextSize(16);
+        b.setTextColor(WHITE);
+        b.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        b.setBackground(Glass.roundedBadge(this,bg,0,14));
+        b.setPadding(dp(6),0,dp(6),0);
+        // Una sola línea siempre: sin salto de texto y encogiendo la letra si hace falta.
+        b.setSingleLine(true);
+        b.setMaxLines(1);
+        b.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        b.setIncludeFontPadding(false);
+        b.setGravity(Gravity.CENTER);
+        b.setAutoSizeTextTypeUniformWithConfiguration(10,16,1,
+                android.util.TypedValue.COMPLEX_UNIT_SP);
+        return b;
+    }
+
+    /** Pausa o reanuda el micrófono del modo Live sin cerrar la sesión. */
+    private void setLivePaused(boolean p){
+        livePaused=p;
+        if(liveClient!=null){try{liveClient.setPaused(p);}catch(Exception ignored){}}
+        if(liveOrb!=null){if(p)liveOrb.animate().cancel();else Glass.pulse(liveOrb,1400);}
+        setLiveStatus(p
+                ? "⏸  Micrófono en pausa · El asistente no te escucha"
+                : "🟢 Escuchando… habla con naturalidad");
+        AiLog.add("Live",p?"INFO":"OK",p?"Micrófono pausado por el usuario":"Micrófono reanudado");
+        toast(p?"Micrófono en pausa":"Micrófono activo otra vez");
+        syncLiveMicButtons();
+    }
+
+    /** Resalta el botón del estado actual (Pausar o Reanudar). */
+    private void syncLiveMicButtons(){
+        if(livePauseBtn==null||liveResumeBtn==null)return;
+        if(livePaused){
+            livePauseBtn.setBackground(Glass.roundedBadge(this,LINE,0,14));
+            livePauseBtn.setTextColor(MUTED);
+            liveResumeBtn.setBackground(Glass.roundedBadge(this,GREEN_OK,0,14));
+            liveResumeBtn.setTextColor(WHITE);
+        }else{
+            livePauseBtn.setBackground(Glass.roundedBadge(this,ROYAL_BLUE,0,14));
+            livePauseBtn.setTextColor(WHITE);
+            liveResumeBtn.setBackground(Glass.roundedBadge(this,LINE,0,14));
+            liveResumeBtn.setTextColor(MUTED);
+        }
     }
 
     /** Muestra texto en el panel "En pantalla" del asistente en vivo. */
@@ -1976,7 +2052,9 @@ public class MainActivity extends AppCompatActivity {
 
     private void stopLiveConversation(){
         try{if(liveClient!=null){liveClient.close();liveClient=null;}}catch(Exception ignored){}
+        livePaused=false;
         liveOrb=null;liveStatus=null;liveUserText=null;liveModelText=null;liveModelScroll=null;liveResultBox=null;
+        livePauseBtn=null;liveResumeBtn=null;
         if(liveActionContainer!=null){liveActionContainer.removeAllViews();liveActionContainer=null;}
     }
 

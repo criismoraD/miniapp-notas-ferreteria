@@ -375,6 +375,11 @@ public final class GeminiLiveClient {
     private volatile boolean capturing = false;
     /** true mientras el modelo está hablando: pausa el envío para evitar eco. */
     private volatile boolean modelSpeaking = false;
+    /**
+     * true cuando el usuario pausó al asistente: se deja de mandar el micrófono
+     * y se corta el audio que esté sonando, pero la sesión sigue abierta.
+     */
+    private volatile boolean paused = false;
     /** Buffer de reproducción acumulado en bytes. */
     private final Object playLock = new Object();
     private ByteArrayOutputStream playBuffer = new ByteArrayOutputStream();
@@ -384,6 +389,30 @@ public final class GeminiLiveClient {
         this.apiKey = apiKey == null ? "" : apiKey.trim();
         this.voiceName = VoiceOption.isValid(voiceName) ? voiceName : VoiceOption.DEFAULT_ID;
         this.listener = listener;
+    }
+
+    /** true si el asistente está pausado por el usuario. */
+    public boolean isPaused() { return paused; }
+
+    /**
+     * Pausa o reanuda al asistente SIN cerrar la sesión.
+     * Al pausar: deja de enviar el micrófono y corta el audio que esté sonando.
+     * Al reanudar: vuelve a escuchar con la misma conversación.
+     */
+    public void setPaused(boolean value) {
+        paused = value;
+        if (paused) {
+            modelSpeaking = false;
+            synchronized (playLock) { playBuffer = new ByteArrayOutputStream(); }
+            try { if (player != null) player.pause(); } catch (Exception ignored) {}
+            try { if (player != null) player.flush(); } catch (Exception ignored) {}
+            try { if (player != null) player.play(); } catch (Exception ignored) {}
+            AiLog.add("LIVE", "INFO", "Micrófono en pausa (el asistente no escucha)");
+            status("⏸  Micrófono en pausa · El asistente no te escucha");
+        } else {
+            AiLog.add("LIVE", "INFO", "Micrófono reanudado");
+            status("🟢 Escuchando… habla con naturalidad");
+        }
     }
 
     /* ============================== Ciclo de vida ============================== */
@@ -568,7 +597,7 @@ public final class GeminiLiveClient {
 
                 if (sc.optBoolean("turnComplete", false)) {
                     modelSpeaking = false;
-                    status("Escuchando… habla con naturalidad");
+                    if (!paused) status("Escuchando… habla con naturalidad");
                 }
                 return;
             }
@@ -706,6 +735,8 @@ public final class GeminiLiveClient {
                     break;
                 }
                 if (n <= 0) continue;
+                // Pausado por el usuario: no mandamos nada al modelo.
+                if (paused) continue;
                 // Mientras el modelo habla NO enviamos: evita que se escuche a sí mismo.
                 if (modelSpeaking) continue;
                 try {
@@ -727,6 +758,8 @@ public final class GeminiLiveClient {
     /** Encola un bloque de PCM 24 kHz recibido del modelo. */
     private void queueAudio(byte[] pcm) {
         if (pcm == null || pcm.length == 0) return;
+        // En pausa descartamos el audio entrante: el asistente queda en silencio.
+        if (paused) return;
         modelSpeaking = true;
         status("El asistente está hablando…");
         synchronized (playLock) {
