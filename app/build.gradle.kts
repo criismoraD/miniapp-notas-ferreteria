@@ -38,17 +38,56 @@ android {
         buildConfig = true
     }
 
+    // Keystore de release. Las credenciales pueden venir de local.properties
+    // (RELEASE_STORE_FILE, RELEASE_STORE_PASSWORD, RELEASE_KEY_ALIAS,
+    // RELEASE_KEY_PASSWORD) o de variables de entorno. Si no hay ninguna, el
+    // build de release cae a la firma de debug.
+    val releaseStoreFile = (localProps.getProperty("RELEASE_STORE_FILE")
+        ?: System.getenv("RELEASE_STORE_FILE") ?: "").trim()
+    val releaseStorePassword = (localProps.getProperty("RELEASE_STORE_PASSWORD")
+        ?: System.getenv("RELEASE_STORE_PASSWORD") ?: "").trim()
+    val releaseKeyAlias = (localProps.getProperty("RELEASE_KEY_ALIAS")
+        ?: System.getenv("RELEASE_KEY_ALIAS") ?: "").trim()
+    val releaseKeyPassword = (localProps.getProperty("RELEASE_KEY_PASSWORD")
+        ?: System.getenv("RELEASE_KEY_PASSWORD") ?: "").trim()
+
+    signingConfigs {
+        if (releaseStoreFile.isNotEmpty() && releaseStorePassword.isNotEmpty()) {
+            create("release") {
+                storeFile = rootProject.file(releaseStoreFile)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
+            // Firma con el keystore del proyecto (carpeta keys/, ignorada por git).
+            // Si el keystore no está, se firma con la clave de debug para que el
+            // build no falle en equipos sin credenciales de release.
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            // Minificación y shrink de recursos para un APK más liviano.
+            isMinifyEnabled = true
+            isShrinkResources = true
         }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    // Lint vital (análisis bloqueante en release) requiere dependencias de lint
+    // que no siempre están en caché offline. Se desactiva para que
+    // `assembleRelease` funcione sin conexión.
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
     }
 }
 
