@@ -138,7 +138,11 @@ export function homeScreen(ctx, st = {}) {
     ctx.restore();
   });
   group(ctx, en(5), () => {
-    fillRR(ctx, 28, 560, 334, 94, 20, C.cocoa, SH_CARD);
+    const pn = st.pressNotes || 0;
+    ctx.translate(195, 607);
+    ctx.scale(1 - 0.04 * pn, 1 - 0.04 * pn);
+    ctx.translate(-195, -607);
+    fillRR(ctx, 28, 560, 334, 94, 20, mix(C.cocoa, C.cocoaDark, pn), SH_CARD);
     circle(ctx, 72, 607, 26, C.terra);
     icon(ctx, 'camera', 72, 607, 24, C.ink);
     text(ctx, 'Leer notas o listas', 112, 596, { font: 'R700', size: 17, color: C.onCocoa });
@@ -155,7 +159,7 @@ export function homeScreen(ctx, st = {}) {
     icon(ctx, 'sales', 232, 749, 24, C.onTerra);
     text(ctx, 'Mis ventas', 254, 755, { font: 'R700', size: 15, color: C.onTerra });
   });
-  bottomNav(ctx, 'Inicio');
+  bottomNav(ctx, st.nav || 'Inicio');
 }
 
 // ------------------------------------------------------------- VENTA POR VOZ
@@ -414,10 +418,10 @@ export function cobroScreen(ctx, st = {}) {
   fillRR(ctx, W / 2 - 22, y0 + 10, 44, 5, 3, C.hair);
   icon(ctx, 'card', 38, y0 + 44, 28, C.terra);
   text(ctx, 'Cobrar venta', 60, y0 + 53, { font: 'R700', size: 22 });
-  text(ctx, '5 productos  ·  Manos a la Obra', 24, y0 + 80, { font: 'R400', size: 14, color: C.muted });
+  text(ctx, `${st.count ?? 5} productos  ·  Manos a la Obra`, 24, y0 + 80, { font: 'R400', size: 14, color: C.muted });
   fillRR(ctx, 24, y0 + 96, 342, 58, 16, C.peachSoft);
   text(ctx, 'Total a cobrar:', 40, y0 + 131, { font: 'R700', size: 16 });
-  text(ctx, soles(95.5), 350, y0 + 133, { font: 'R700', size: 23, color: C.terraDeep, align: 'right' });
+  text(ctx, soles(st.total ?? 95.5), 350, y0 + 133, { font: 'R700', size: 23, color: C.terraDeep, align: 'right' });
   text(ctx, 'Método de pago', 24, y0 + 186, { font: 'R700', size: 15 });
   let x = 24;
   const sel = st.sel || {};
@@ -448,7 +452,7 @@ export function cobroScreen(ctx, st = {}) {
     const s = E.outBack(clamp(cg), 2.2);
     ctx.translate(350, y0 + 364);
     ctx.scale(s, s);
-    text(ctx, soles(4.5), 0, 8, { font: 'R700', size: 22, color: C.success, align: 'right' });
+    text(ctx, soles(st.changeValue ?? 4.5), 0, 8, { font: 'R700', size: 22, color: C.success, align: 'right' });
     ctx.restore();
   }, 16);
   // Botón confirmar
@@ -509,7 +513,7 @@ export function salesScreen(ctx, st = {}) {
   group(ctx, en(6), () => {
     text(ctx, 'Movimientos recientes', 26, 636, { font: 'R700', size: 20 });
     const rows = [
-      ['Martillos y clavos', '11:02 a. m. · 5 productos · Efectivo', 95.5, st.newRow ?? 1],
+      [st.rowName || 'Martillos y clavos', st.rowMeta || '11:02 a. m. · 5 productos · Efectivo', st.rowValue ?? 95.5, st.newRow ?? 1],
       ['3 bolsas de cemento', '10:42 a. m. · 3 productos', 75, 1],
     ];
     let y = 652;

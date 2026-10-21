@@ -20,7 +20,11 @@ from scipy.io import wavfile
 SR = 48000
 HERE = os.path.dirname(os.path.abspath(__file__))
 VIDEO = os.path.dirname(HERE)
-BUILD = os.path.join(VIDEO, 'build')
+PROJECT = 'anuncio'
+for _i, _a in enumerate(sys.argv[1:]):
+    if _a == '--project' and _i + 2 <= len(sys.argv[1:]):
+        PROJECT = sys.argv[1:][_i + 1]
+BUILD = os.path.join(VIDEO, 'build', PROJECT)
 rng = np.random.default_rng(1234)
 
 
@@ -407,6 +411,139 @@ def reverb(x, decay=1.4, wet=0.2):
     return y * wet
 
 
+def build_music_tutorial(dur, marks):
+    """Música del tutorial: amable y ligera (C–Am–F–G), más suave que el anuncio."""
+    n = int(dur * SR) + SR
+    drums, bass, harm, lead = Bus(n), Bus(n), Bus(n), Bus(n)
+    B = 0.5
+    S = B / 4
+    start = 4.0                       # entra el groove (paso 1 ≈ 3.75 s)
+    brk = 32.0                        # quiebre antes del cierre
+    close = marks['word']             # ~33.5 s: "Manos a la Obra"
+    final = close + 2.5               # acorde final tras "¡Escríbenos por WhatsApp!"
+    prog_main = ['C', 'Am', 'F', 'G']
+
+    # Intro: arpegio de pluck + pad
+    for name, a, b in [('C', 0.0, 2.0), ('Am', 2.0, start)]:
+        notes, root = CHORDS[name]
+        harm.add(pad_chord(notes, b - a + 0.3, 1400), a, 0.42)
+        tt, k = a, 0
+        while tt < b - 1e-6:
+            seq = [notes[0] + 12, notes[1] + 12, notes[2] + 12, notes[1] + 24]
+            lead.add(pluck(seq[k % 4], 0.5, 1.2), tt, 0.4, pan=0.35 if k % 2 else -0.35)
+            tt += B / 2
+            k += 1
+    for i in range(int(2.0 / S), int(start / S)):
+        drums.add(shaker(), i * S, 0.35 if i % 2 else 0.18, pan=0.35)
+
+    def chord_at(t):
+        if t < brk:
+            return prog_main[int((t - start) // 2) % 4]
+        if t < close:
+            return 'G'
+        for name, a, b in [('F', close, close + 1.0), ('G', close + 1.0, final)]:
+            if a <= t < b:
+                return name
+        return 'C'
+
+    segs = []
+    t = start
+    while t < brk - 1e-6:
+        segs.append((chord_at(t), t, min(t + 2, brk)))
+        t += 2
+    segs.append(('G', brk, close))
+    segs += [('F', close, close + 1.0), ('G', close + 1.0, final)]
+    for name, a, b in segs:
+        notes, root = CHORDS[name]
+        in_break = brk <= a < close
+        harm.add(pad_chord(notes, b - a + 0.25, 1200 if in_break else 1700), a, 0.4)
+        if in_break:
+            continue
+        # bajo: negras con rebote en contratiempo
+        for st, iv in [(0, 0), (6, 0), (8, 7), (14, 12)]:
+            tt = a + st * S
+            if tt < b - 1e-6:
+                bass.add(bass_note(root + iv, S * 2.2, 0.7), tt, 0.8)
+        # acordes de pluck en 2 y 4 (estilo "explainer")
+        for st in (4, 12):
+            tt = a + st * S
+            if tt < b - 1e-6:
+                for j, nn in enumerate(notes):
+                    harm.add(pluck(nn + 12, 0.4, 0.9), tt, 0.3, pan=(-0.3, 0.0, 0.3)[j % 3])
+        # marimba: motivo de 8 corcheas
+        motif = [0, 2, 1, 2, 3, 2, 1, 2]
+        for k2, ix in enumerate(motif):
+            tt = a + k2 * B / 2
+            if tt >= b - 1e-6:
+                break
+            seq = [notes[0] + 12, notes[1] + 12, notes[2] + 12, notes[0] + 24]
+            lead.add(marimba(seq[ix]), tt, 0.3 if k2 % 2 else 0.38, pan=0.4 if k2 % 2 else -0.4)
+
+    def groove(a, b, full=False):
+        i = 0
+        while a + i * S < b - 1e-6:
+            tt = a + i * S
+            st = i % 16
+            if st in (0, 8) or (full and st in (4, 12)):
+                drums.add(kick(0.85), tt, 0.85)
+            if st in (4, 12):
+                drums.add(clap(), tt, 0.55 if not full else 0.75)
+            if st % 2 == 0:
+                drums.add(hat(False), tt, 0.35, pan=-0.2)
+            if full and st in (2, 6, 10, 14):
+                drums.add(hat(True), tt, 0.45, pan=0.2)
+            drums.add(shaker(), tt + (0.012 if i % 2 else 0), 0.35 if i % 2 else 0.2, pan=0.4)
+            i += 1
+    groove(start, brk)
+    groove(close, final, full=True)
+    # pequeños rellenos al cambiar de paso (cada ~7 s) y redoble en el quiebre
+    for tt0 in (marks['step2'], marks['step3'], marks['step4'], marks['step5']):
+        for k in range(3):
+            drums.add(snare(), tt0 - 0.19 + k * S / 2 * 1.5, 0.22 + 0.08 * k)
+    tt = brk + 0.25
+    while tt < close - 1e-6:
+        drums.add(snare(), tt, 0.18 + 0.4 * (tt - brk) / (close - brk))
+        tt += S / 2
+    for tc in (start, close, final):
+        drums.add(crash(2.4), tc, 0.6 if tc == start else 0.85)
+    # resolución
+    notes, root = CHORDS['C']
+    harm.add(pad_chord(notes + [72], dur - final + 0.6, 2000), final, 0.6)
+    bass.add(bass_note(root, 1.4, 0.7), final, 1.0)
+    bass.add(kick(1.0), final, 0.9)
+    for j, nn in enumerate([72, 76, 79, 84]):
+        lead.add(bell(nn, 2.2, 1.6), final + j * 0.06, 0.36, pan=(-0.3, -0.1, 0.1, 0.3)[j])
+
+    # bombeo suave
+    pump = np.ones(n)
+    for a, b in ((start, brk), (close, final)):
+        for bt in np.arange(a, b - 1e-6, B * 2):
+            i = int(bt * SR)
+            k = int(0.35 * SR)
+            seg = 1 - 0.35 * np.exp(-np.arange(min(k, n - i)) / (0.08 * SR))
+            pump[i:i + len(seg)] = np.minimum(pump[i:i + len(seg)], seg)
+    bass.x *= pump[:, None]
+    harm.x *= pump[:, None] ** 0.8
+    mix = drums.x * 0.8 + bass.x * 0.9 + harm.x * 0.85 + lead.x * 0.85
+    mix = mix + reverb(mix, 1.3, 0.18)
+    fade_n = int(1.3 * SR)
+    end_i = int(dur * SR)
+    mix[end_i - fade_n:end_i] *= np.linspace(1, 0, fade_n)[:, None] ** 1.5
+    mix[end_i:] = 0
+    return mix[: int(dur * SR)]
+
+
+def sfx_step(c):
+    """Campanita al cambiar de paso."""
+    p = c.get('pitch', 1.0)
+    out = np.zeros(int(1.2 * SR))
+    for j, (dt, nn) in enumerate([(0.0, 84), (0.07, 91)]):
+        b = bell(nn + 12 * np.log2(p), 1.0, 1.3, 2.0, 4.0)
+        i = int(dt * SR)
+        out[i: i + len(b)] += b[: len(out) - i] * (1.0 if j == 0 else 0.7)
+    return out * 0.6
+
+
 # ------------------------------------------------------------------- efectos
 def sweep_noise(dur, f0, f1, q=1.2, env_peak=0.5, gain=1.0):
     n = int(dur * SR)
@@ -636,6 +773,9 @@ def sfx_logo(c):
     return out * 0.6
 
 
+MUSIC = {'anuncio': lambda dur, marks: build_music(dur, marks),
+         'tutorial': lambda dur, marks: build_music_tutorial(dur, marks)}
+
 SFX = {
     'whoosh': sfx_whoosh, 'swoosh_up': sfx_swoosh_up, 'swipe': sfx_swipe, 'pop': sfx_pop,
     'pop_big': lambda c: sfx_pop(c, True), 'tap': sfx_tap, 'boing': sfx_boing, 'scribble': sfx_scribble,
@@ -643,6 +783,7 @@ SFX = {
     'success': sfx_success, 'success_small': lambda c: sfx_success(c, True), 'confetti': sfx_confetti,
     'ticks': sfx_ticks, 'paper': sfx_paper, 'focus': sfx_focus, 'shutter': sfx_shutter, 'scan': sfx_scan,
     'typing': sfx_typing, 'coins': sfx_coins, 'blip': sfx_blip, 'logo': sfx_logo,
+    'step': lambda c: sfx_step(c),
 }
 
 
@@ -725,8 +866,8 @@ def main():
         v = v.mean(axis=1)
     v = np.pad(v, (0, max(0, n - len(v))))[:n]
 
-    print('· música…')
-    music = build_music(dur, marks)
+    print(f'[{PROJECT}] · música…')
+    music = MUSIC[PROJECT](dur, marks)
     music = np.pad(music, ((0, max(0, n - len(music))), (0, 0)))[:n]
 
     print('· efectos…')
@@ -757,7 +898,8 @@ def main():
     duck_m = 10 ** (-9.5 * act / 20)
     duck_s = 10 ** (-4 * act / 20)
 
-    mix = voice_st * 1.0 + music * 0.42 * duck_m[:, None] + sfx_x * 0.62 * duck_s[:, None]
+    music_gain = {'anuncio': 0.42, 'tutorial': 0.70}.get(PROJECT, 0.42)
+    mix = voice_st * 1.0 + music * music_gain * duck_m[:, None] + sfx_x * 0.62 * duck_s[:, None]
     mix[: int(0.004 * SR)] *= np.linspace(0, 1, int(0.004 * SR))[:, None]
 
     ff = ffmpeg_exe()
@@ -784,7 +926,7 @@ def main():
         mix = limiter_tp(mix, tp, 10 ** (-1.4 / 20))
     out = os.path.join(BUILD, 'mix_master.wav')
     wavfile.write(out, SR, mix.astype(np.float32))
-    wavfile.write(os.path.join(BUILD, 'stem_music.wav'), SR, (music * 0.42 * duck_m[:, None]).astype(np.float32))
+    wavfile.write(os.path.join(BUILD, 'stem_music.wav'), SR, (music * music_gain * duck_m[:, None]).astype(np.float32))
     wavfile.write(os.path.join(BUILD, 'stem_sfx.wav'), SR, (sfx_x * 0.62 * duck_s[:, None]).astype(np.float32))
     wavfile.write(os.path.join(BUILD, 'stem_voice.wav'), SR, voice_st.astype(np.float32))
     m1 = measure(out)

@@ -1,15 +1,15 @@
 // Storyboard del anuncio vertical (1080 × 1920, ~30 s).
 // Todas las animaciones se sincronizan con las marcas de la locución
 // (build/timeline.json) y emiten las señales de efectos de sonido (cues).
-import { C, IMG } from './lib/assets.mjs';
-import { clamp, E, lerp, prog, spring, popInOut, rgba, mix, soles, noise, TAU } from './lib/core.mjs';
-import { rr, fillRR, text, icon, circle, ring, sparkle, logoTile, speechBubble, tapRipple, glint, checkStroke, applyShadow, measure } from './lib/draw.mjs';
-import { drawPhone, appToCanvas } from './lib/phone.mjs';
-import * as UI from './lib/ui.mjs';
-import { drawDonJose, blinkAt } from './lib/donjose.mjs';
-import { W, H, bgCream, bgTerra, bgCocoa, particles, confetti, burstRings, sparkBurst, twinkles, circleReveal, stripeWipe, shake, vignette, pillTag } from './lib/fx.mjs';
-import { headline, typed, counter } from './lib/kinetic.mjs';
-import { notebook, noteList, pencil, listItemY } from './lib/paper.mjs';
+import { C, IMG } from '../lib/assets.mjs';
+import { clamp, E, lerp, prog, spring, popInOut, rgba, mix, soles, noise, TAU } from '../lib/core.mjs';
+import { rr, fillRR, text, icon, circle, ring, sparkle, logoTile, speechBubble, tapRipple, glint, checkStroke, applyShadow, measure } from '../lib/draw.mjs';
+import { drawPhone, appToCanvas } from '../lib/phone.mjs';
+import * as UI from '../lib/ui.mjs';
+import { drawDonJose, blinkAt } from '../lib/donjose.mjs';
+import { W, H, bgCream, bgTerra, bgCocoa, particles, confetti, burstRings, sparkBurst, twinkles, circleReveal, stripeWipe, shake, vignette, pillTag } from '../lib/fx.mjs';
+import { headline, typed, counter } from '../lib/kinetic.mjs';
+import { notebook, noteList, pencil, listItemY } from '../lib/paper.mjs';
 
 export function buildStoryboard(tl) {
   const seg = (id) => tl.segments.find((s) => s.id === id);
@@ -852,5 +852,5 @@ export function buildStoryboard(tl) {
   cue(T.ctaTap, 'tap', { gain: 0.8 });
   cues.sort((a, b) => a.t - b.t);
 
-  return { T, renderFrame, cues, duration: END };
+  return { T, renderFrame, cues, duration: END, output: 'manos-a-la-obra_anuncio_30s_9x16.mp4' };
 }

@@ -128,7 +128,29 @@ const PRODUCTS = {
   tape: ['product_tape.jpg', 1.1, 0.5, 0.5],
   drill: ['product_drill.jpg', 1.15, 0.5, 0.5],
   pliers: ['product_pliers.jpg', 1.1, 0.5, 0.5],
+  alicate: ['product_alicate.jpg', 1.1, 0.5, 0.5],
+  valve: ['product_valve.jpg', 1.1, 0.5, 0.5],
 };
+
+/** Recorta el ícono real de la app (adaptive icon, foreground xxxhdpi) a su cuadrado visible. */
+function cropAppIcon(img) {
+  const c = createCanvas(img.width, img.height);
+  const ctx = c.getContext('2d');
+  ctx.drawImage(img, 0, 0);
+  const d = ctx.getImageData(0, 0, c.width, c.height).data;
+  let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+  for (let y = 0; y < c.height; y++) {
+    for (let x = 0; x < c.width; x++) {
+      if (d[(y * c.width + x) * 4 + 3] > 40) {
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+    }
+  }
+  const size = Math.max(x1 - x0 + 1, y1 - y0 + 1);
+  const out = createCanvas(size, size);
+  out.getContext('2d').drawImage(c, x0, y0, size, size, 0, 0, size, size);
+  return out;
+}
 
 /** Convierte el patrón de herramientas (PNG crema) en un mosaico transparente teñido. */
 function tintPattern(img, color, size) {
@@ -161,6 +183,15 @@ export async function loadImages() {
     const img = await loadImage(path.join(nodpi, file));
     IMG[k] = coverCanvas(img, 240, 240, zoom, fx, fy);
   }
+  IMG.appIcon = cropAppIcon(await loadImage(path.join(RES, 'drawable-xxxhdpi', 'ic_launcher_foreground.png')));
+  const img = path.join(VIDEO, 'assets', 'img');
+  if (fs.existsSync(path.join(img, 'brocha_foto.jpg'))) {
+    const foto = await loadImage(path.join(img, 'brocha_foto.jpg'));
+    IMG.brochaFoto = coverCanvas(foto, 720, 1120, 1.0, 0.5, 0.55);
+    const cat = await loadImage(path.join(img, 'brocha_catalogo.jpg'));
+    IMG.brochaCat = coverCanvas(cat, 480, 360, 1.12, 0.5, 0.5);
+    IMG.brochaThumb = coverCanvas(cat, 240, 240, 1.25, 0.5, 0.48);
+  }
   const pat = await loadImage(path.join(nodpi, 'patron_ferreteria.png'));
   IMG.patTerra = tintPattern(pat, '#C05B36', 520);
   IMG.patCocoa = tintPattern(pat, '#46332B', 520);
@@ -174,8 +205,10 @@ export async function loadAll() {
   await loadImages();
 }
 
-export function loadTimeline() {
-  const p = path.join(BUILD, 'timeline.json');
-  if (!fs.existsSync(p)) throw new Error('Falta build/timeline.json: ejecuta primero tools/audio_prep.py');
+export const projectBuild = (project) => path.join(BUILD, project);
+
+export function loadTimeline(project = 'anuncio') {
+  const p = path.join(projectBuild(project), 'timeline.json');
+  if (!fs.existsSync(p)) throw new Error(`Falta ${p}: ejecuta primero tools/audio_prep.py --project ${project}`);
   return JSON.parse(fs.readFileSync(p, 'utf8'));
 }

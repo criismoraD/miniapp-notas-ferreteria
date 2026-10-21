@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Video promocional con motion graphics de la miniapp Manos a la Obra",
+  "description": "Videos promocionales con motion graphics de la miniapp Manos a la Obra (anuncio y tutorial)",
   "dependencies": {
     "@fontsource/caveat": "^5.3.0",
     "@fontsource/poppins": "^5.3.0",
@@ -11,11 +11,10 @@
     "@napi-rs/canvas": "^1.0.13"
   },
   "scripts": {
-    "audio:prep": "${PYTHON:-python3} tools/audio_prep.py",
-    "cues": "node src/render.mjs --cues",
-    "audio:mix": "${PYTHON:-python3} tools/audio_mix.py",
-    "render": "node src/render.mjs",
-    "stills": "node src/render.mjs --stills",
-    "build": "npm run audio:prep && npm run cues && npm run audio:mix && npm run render"
+    "build:anuncio": "PROJECT=anuncio npm run _build",
+    "build:tutorial": "PROJECT=tutorial npm run _build",
+    "build": "npm run build:anuncio && npm run build:tutorial",
+    "_build": "${PYTHON:-python3} tools/audio_prep.py --project $PROJECT && node src/render.mjs --project $PROJECT --cues && ${PYTHON:-python3} tools/audio_mix.py --project $PROJECT && node src/render.mjs --project $PROJECT",
+    "stills": "node src/render.mjs --stills"
   }
 }

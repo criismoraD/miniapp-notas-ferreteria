@@ -1,15 +1,15 @@
 // Renderizador: dibuja cada fotograma con @napi-rs/canvas y lo envía a ffmpeg.
 //
-//   node src/render.mjs --cues                 → solo escribe build/cues.json
-//   node src/render.mjs --stills 0.5,4.2,9     → PNG de control en build/stills/
-//   node src/render.mjs --from 4 --to 8        → fragmento de video (build/preview.mp4)
-//   node src/render.mjs                        → video completo (+ audio si existe build/mix.wav)
+//   node src/render.mjs [--project anuncio|tutorial] ...
+//     --cues                 → solo escribe build/<proyecto>/cues.json
+//     --stills 0.5,4.2,9     → PNG de control en build/<proyecto>/stills/
+//     --from 4 --to 8        → fragmento de video (build/<proyecto>/preview.mp4)
+//     (sin opciones)         → video completo en export/ (+ audio si existe mix_master.wav)
 import { createCanvas } from '@napi-rs/canvas';
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadAll, loadTimeline, BUILD, VIDEO } from './lib/assets.mjs';
-import { buildStoryboard } from './scenes.mjs';
+import { loadAll, loadTimeline, projectBuild, VIDEO } from './lib/assets.mjs';
 
 const argv = process.argv.slice(2);
 const arg = (name, def = null) => {
@@ -29,8 +29,11 @@ function ffmpegPath() {
   return 'ffmpeg';
 }
 
+const project = arg('project', 'anuncio');
+const BUILD = projectBuild(project);
+const { buildStoryboard } = await import(`./projects/${project}.mjs`);
 await loadAll();
-const tl = loadTimeline();
+const tl = loadTimeline(project);
 const sb = buildStoryboard(tl);
 fs.mkdirSync(BUILD, { recursive: true });
 fs.writeFileSync(path.join(BUILD, 'cues.json'), JSON.stringify({ duration: sb.duration, bpm: tl.bpm, marks: sb.T, cues: sb.cues }, null, 1));
@@ -70,7 +73,7 @@ const toF = Math.min(total, Math.round(parseFloat(arg('to', String(sb.duration))
 const partial = arg('from') || arg('to');
 const mix = path.join(BUILD, 'mix_master.wav');
 const withAudio = !partial && !arg('noaudio') && fs.existsSync(mix);
-const out = arg('out', partial ? path.join(BUILD, 'preview.mp4') : path.join(VIDEO, 'export', 'manos-a-la-obra_anuncio_30s_9x16.mp4'));
+const out = arg('out', partial ? path.join(BUILD, 'preview.mp4') : path.join(VIDEO, 'export', sb.output));
 fs.mkdirSync(path.dirname(out), { recursive: true });
 
 const ffArgs = [

@@ -233,3 +233,93 @@ export function wrap(ctx, str, font, size, maxW) {
   ctx.restore();
   return lines;
 }
+
+/** Ícono real de la app (robot asistente) con máscara tipo squircle. */
+export function appIcon(ctx, img, cx, cy, size, { shadow = true, scale = 1, rot = 0, alpha = 1, glow = 0 } = {}) {
+  if (scale <= 0.001 || alpha <= 0.001) return;
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.translate(cx, cy);
+  ctx.rotate(rot);
+  ctx.scale(scale, scale);
+  const r = size * 0.23;
+  if (glow > 0) {
+    const g = ctx.createRadialGradient(0, 0, size * 0.2, 0, 0, size * 1.25);
+    g.addColorStop(0, `rgba(70,110,255,${0.45 * glow})`);
+    g.addColorStop(0.5, `rgba(90,140,255,${0.16 * glow})`);
+    g.addColorStop(1, 'rgba(90,140,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(-size * 1.3, -size * 1.3, size * 2.6, size * 2.6);
+  }
+  if (shadow) {
+    ctx.save();
+    applyShadow(ctx, { color: 'rgba(16,26,90,0.38)', blur: size * 0.22, y: size * 0.09 });
+    rr(ctx, -size / 2, -size / 2, size, size, r);
+    ctx.fillStyle = '#2232B0';
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.save();
+  rr(ctx, -size / 2, -size / 2, size, size, r);
+  ctx.clip();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  // el arte tiene ~7 % de margen redondeado: se amplía levemente para llenar la máscara
+  const k = 1.06;
+  ctx.drawImage(img, (-size / 2) * k, (-size / 2) * k, size * k, size * k);
+  ctx.restore();
+  ctx.restore();
+}
+
+/** Mano de tutorial (punta del índice en x, y). press 0..1 la hunde un poco. */
+export function hand(ctx, x, y, { press = 0, alpha = 1, scale = 1, rot = -0.32 } = {}) {
+  if (alpha <= 0.001) return;
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  const k = scale * (1 - 0.08 * press);
+  ctx.scale(k, k);
+  const palm = () => {
+    ctx.beginPath();
+    ctx.roundRect(-13, 0, 26, 92, 13);          // índice
+    ctx.roundRect(-15, 58, 76, 92, 26);         // palma
+    ctx.roundRect(12, 46, 24, 54, 12);          // medio
+    ctx.roundRect(33, 54, 22, 50, 11);          // anular
+    ctx.roundRect(51, 66, 19, 44, 9.5);         // meñique
+  };
+  const thumb = () => {
+    ctx.save();
+    ctx.translate(-14, 108);
+    ctx.rotate(-0.75);
+    ctx.beginPath();
+    ctx.roundRect(-14, -46, 28, 60, 14);
+    ctx.restore();
+  };
+  // sombra suave
+  ctx.save();
+  ctx.translate(10, 16);
+  ctx.filter = 'blur(6px)';
+  ctx.fillStyle = 'rgba(30,18,12,0.22)';
+  palm(); ctx.fill();
+  thumb(); ctx.fill();
+  ctx.restore();
+  // contorno grueso y relleno encima (sin líneas internas)
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#2E2622';
+  ctx.lineWidth = 9;
+  palm(); ctx.stroke();
+  thumb(); ctx.stroke();
+  ctx.fillStyle = '#FFFFFF';
+  palm(); ctx.fill();
+  thumb(); ctx.fill();
+  // pliegues
+  ctx.strokeStyle = 'rgba(46,38,34,0.35)';
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  for (const [x0, y0, y1] of [[35, 64, 84], [53, 74, 92]]) {
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, y1); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.moveTo(-6, 22); ctx.lineTo(6, 22); ctx.stroke();
+  ctx.restore();
+}
