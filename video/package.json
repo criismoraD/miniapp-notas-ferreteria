@@ -1,0 +1,21 @@
+{
+  "name": "manos-a-la-obra-video",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Video promocional con motion graphics de la miniapp Manos a la Obra",
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.0",
+    "@fontsource/poppins": "^5.3.0",
+    "@fontsource/roboto": "^5.3.0",
+    "@napi-rs/canvas": "^1.0.13"
+  },
+  "scripts": {
+    "audio:prep": "${PYTHON:-python3} tools/audio_prep.py",
+    "cues": "node src/render.mjs --cues",
+    "audio:mix": "${PYTHON:-python3} tools/audio_mix.py",
+    "render": "node src/render.mjs",
+    "stills": "node src/render.mjs --stills",
+    "build": "npm run audio:prep && npm run cues && npm run audio:mix && npm run render"
+  }
+}
