@@ -1,8 +1,12 @@
-// Video tutorial "Así funciona Manos a la Obra" (1080 × 1920, ~38 s).
+// Video tutorial "Así funciona Manos a la Obra" (1080 × 1920, 30–40 s).
 // Muestra los flujos reales de la app paso a paso:
 //   1) alta de producto con foto + IA, 2) lectura de la lista del cliente,
-//   3) venta por dictado, 4) cobro + boleta PDF, 5) stock y ventas del día.
-import { C, IMG } from '../lib/assets.mjs';
+//   3) venta por dictado, 4) cobro + boleta PDF, 5) stock y ventas del día,
+// y cierra con el botón de WhatsApp y el número.
+// makeTutorial(tl, TH) arma el video con un "tema" (TH): este archivo trae la
+// versión de ferretería; tutorial-negocios.mjs la versión para cualquier negocio
+// (cada paso en un rubro distinto, con insignia de rubro y cambio de tienda).
+import { C, IMG, usePattern } from '../lib/assets.mjs';
 import { clamp, E, lerp, prog, spring, popInOut, rgba, mix, soles, noise, TAU } from '../lib/core.mjs';
 import { rr, fillRR, strokeRR, text, icon, circle, ring, sparkle, speechBubble, tapRipple, glint, checkStroke, applyShadow, measure, appIcon, hand } from '../lib/draw.mjs';
 import { drawPhone, appToCanvas } from '../lib/phone.mjs';
@@ -12,8 +16,12 @@ import { drawDonJose, blinkAt } from '../lib/donjose.mjs';
 import { W, H, bgCream, particles, confetti, burstRings, sparkBurst, twinkles, vignette, pillTag } from '../lib/fx.mjs';
 import { headline, typed, counter } from '../lib/kinetic.mjs';
 import { noteList, listItemY } from '../lib/paper.mjs';
+import { waButton } from '../lib/cta.mjs';
+import { glyph } from '../lib/glyphs.mjs';
+import { RUBROS, RUBROS_CARRUSEL } from '../lib/rubros.mjs';
 
-export function buildStoryboard(tl) {
+export function makeTutorial(tl, TH) {
+  usePattern(TH.pattern || 'herramientas');
   const seg = (id) => tl.segments.find((s) => s.id === id);
   const S0 = seg('n_intro');
   const S1 = seg('n_paso1');
@@ -23,8 +31,10 @@ export function buildStoryboard(tl) {
   const SL = seg('n_lista');
   const S4 = seg('n_paso4');
   const S5 = seg('n_paso5');
-  const SZ = seg('n_cierre');
+  const WA = seg('n_whatsapp');
   const END = tl.duration;
+  const SW = !!TH.switches;       // cambio de tienda entre pasos (versión general)
+  const P1 = TH.p1, P2 = TH.p2, SALE = TH.sale, P5 = TH.p5;
 
   const env = (name, t) => {
     const arr = tl.env[name];
@@ -66,6 +76,7 @@ export function buildStoryboard(tl) {
   T.step2 = S2.speechStart - 0.32;
   T.tapHome2 = T.step2 + 0.28;
   T.home2 = T.tapHome2 + 0.08;
+  T.sw2 = T.step2 + 0.12;          // (general) cambio de tienda: boutique → librería
   T.paperIn = S2.marks.cliente;
   T.tapNotes = S2.marks.lista + 0.4;
   T.cam2 = T.tapNotes + 0.22;
@@ -81,6 +92,7 @@ export function buildStoryboard(tl) {
   T.added = T.tapAdd + 0.16;
   // Paso 3
   T.step3 = S3.speechStart - 0.3;
+  T.sw3 = T.step3 + 0.02;          // (general) cambio de tienda: librería → cafetería
   T.tapVoz = S3.marks.vender + 0.18;
   T.dict = T.tapVoz + 0.2;
   T.tapPlay = S3.marks.habla + 0.05;
@@ -114,13 +126,14 @@ export function buildStoryboard(tl) {
   T.sales5 = T.tapVentas + 0.08;
   T.count5 = S5.marks.ventas - 0.05;
   T.row5 = T.count5 + 0.3;
-  // Cierre
-  T.outro = SZ.speechStart - 0.32;
-  T.logo = SZ.speechStart - 0.12;
-  T.word = SZ.marks.marca;
-  T.tag = SZ.marks.marca + 0.75;
-  T.cta = SZ.marks.escribenos - 0.14;
-  T.ctaTap = SZ.speechEnd + 0.4;
+  // Cierre: marca + WhatsApp con el número (los dígitos se encienden al decirlos)
+  T.outro = WA.speechStart - 0.75;
+  T.logo = T.outro + 0.2;
+  T.word = T.outro + 0.4;
+  T.tag = T.word + 0.6;
+  T.cta = WA.speechStart - 0.1;
+  T.digits = ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9'].map((k) => WA.marks[k]);
+  T.ctaTap = WA.speechEnd + 0.3;
   T.end = END;
 
   const STEPS = [
@@ -130,6 +143,12 @@ export function buildStoryboard(tl) {
     { n: 4, t0: T.step4, t1: T.step5, title: 'Cobra y comparte|*la boleta en PDF*' },
     { n: 5, t0: T.step5, t1: T.outro, title: 'Stock y ventas|*siempre al día*' },
   ];
+  // Rubro de la app en cada paso (en la intro, el del paso 1)
+  const BIZ = TH.biz;   // [paso1, paso2, paso3, paso4, paso5]
+  const bizAt = (t) => {
+    const i = STEPS.filter((s) => t >= s.t0).length - 1;
+    return BIZ[Math.max(0, i)];
+  };
 
   // ------------------------------------------------------------ teléfono
   const PH = { cx: 540, cy: 1192, sw: 520 };
@@ -146,28 +165,6 @@ export function buildStoryboard(tl) {
   const A = (ax, ay) => appToCanvas(PH, ax, ay);
 
   // ------------------------------------------------------------ mano (toques)
-  // Cada toque: [tiempo, x_app, y_app]
-  const TAPS = [
-    [T.tapIcon, U2.LAUNCHER_ICON.x, U2.LAUNCHER_ICON.y],
-    [T.tapInv, 195, 792],
-    [T.tapFoto, 292, 226],
-    [T.shot1, 195, 768],
-    [T.tapStock, 200, 538],
-    [T.tapSave, 270, 767],
-    [T.tapHome2, 65, 792],
-    [T.tapNotes, 230, 607],
-    [T.shot2, 195, 768],
-    [T.tapAdd, 195, 602],
-    [T.tapVoz, 230, 497],
-    [T.tapPlay, 111, U2.DICT_BTN_Y],
-    [T.tapSend, 308, U2.DICT_BTN_Y],
-    [T.tapCobrar, 300, 0],    // y se calcula con el diálogo
-    [T.tapConfirm, 195, 732],
-    [T.tapShare, 300, 0],
-    [T.tapWa, 58, 648],
-    [T.tapVentas, 325, 792],
-  ];
-  // posiciones dependientes de diálogos (se resuelven abajo)
   const saleDlgBtnY = () => {
     const lines = 5, btns = 3;
     const h = 92 + lines * 24 + btns * 44 + 18;
@@ -180,12 +177,30 @@ export function buildStoryboard(tl) {
     const y0 = 844 / 2 - h / 2 - 10;
     return y0 + 92 + lines * 24 + 10 + 1 * 44 + 19;  // "Compartir"
   };
-  TAPS[13][2] = saleDlgBtnY();
-  TAPS[15][2] = boletaDlgBtnY();
+  // Cada toque: [tiempo, x_app, y_app]
+  const TAPS = [
+    [T.tapIcon, U2.LAUNCHER_ICON.x, U2.LAUNCHER_ICON.y],
+    [T.tapInv, 195, 792],
+    [T.tapFoto, 292, 226],
+    [T.shot1, 195, 768],
+    [T.tapStock, 200, 538],
+    [T.tapSave, 270, 767],
+    ...(SW ? [] : [[T.tapHome2, 65, 792]]),   // en la versión general el paso 2 es otra tienda
+    [T.tapNotes, 230, 607],
+    [T.shot2, 195, 768],
+    [T.tapAdd, 195, 602],
+    [T.tapVoz, 230, 497],
+    [T.tapPlay, 111, U2.DICT_BTN_Y],
+    [T.tapSend, 308, U2.DICT_BTN_Y],
+    [T.tapCobrar, 300, saleDlgBtnY()],
+    [T.tapConfirm, 195, 732],
+    [T.tapShare, 300, boletaDlgBtnY()],
+    [T.tapWa, 58, 648],
+    [T.tapVentas, 325, 792],
+  ];
 
   function handState(t) {
     if (t < T.tapIcon - 0.75 || t > T.tapVentas + 0.6) return null;
-    // tramo actual
     let i = TAPS.findIndex((k) => k[0] >= t);
     if (i < 0) i = TAPS.length - 1;
     const cur = TAPS[i];
@@ -216,7 +231,6 @@ export function buildStoryboard(tl) {
       alpha = clamp((t - (cur[0] - 0.75)) / 0.3);
       pos = { x: lerp(tgt.x + 160, tgt.x, E.outCubic(alpha)), y: lerp(tgt.y + 200, tgt.y, E.outCubic(alpha)) };
     }
-    // pulsación
     let press = 0;
     for (const k of TAPS) {
       const d = t - k[0];
@@ -238,17 +252,8 @@ export function buildStoryboard(tl) {
   }
 
   // ------------------------------------------------------------ estados de la app
-  const INV0 = [U2.PRODUCTS.martillo, U2.PRODUCTS.taladro, U2.PRODUCTS.clavos];
-  const ROWS2 = [
-    { img: 'pvc', qty: 2, name: 'Tubo PVC ½ pulgada', stock: 16 },
-    { img: 'valve', qty: 1, name: 'Llave de paso ½', stock: 9 },
-    { img: 'bulb', qty: 3, name: 'Foco LED 12 W', stock: 24 },
-  ];
-  const SIM2 = [{ img: 'wrench', qty: 1, asked: 'llave francesa', name: 'Llave inglesa', stock: 3 }];
-  const DJ_WORDS = ['Vendí', 'dos', 'martillos', 'y', 'dos', 'alicates'];
-  const DJ_TIMES = [DJ.marks.vendi, DJ.marks.dos, DJ.marks.martillos, DJ.marks.martillos + 0.48, DJ.marks.dos2, DJ.marks.alicates];
-
-  let t = 0; // tiempo global usado por enterFrom (se asigna en screenAt)
+  const DJ_WORDS = TH.dj.words;
+  const DJ_TIMES = TH.dj.times(DJ.marks);
 
   function slide(c, p, drawA, drawB) {
     const k = E.inOutCubic(clamp(p));
@@ -265,38 +270,58 @@ export function buildStoryboard(tl) {
     drawA(c);
     c.save(); c.translate(0, 844 * (1 - k)); drawB(c); c.restore();
   }
+  /** Cambio de tienda (versión general): círculo que revela la app de otro rubro. */
+  function switchReveal(c, p, bizA, drawA, bizB, drawB) {
+    const k = E.inOutCubic(clamp(p));
+    if (k < 1) UI.withBiz(bizA, () => drawA(c));
+    if (k <= 0) return;
+    const r = 520 * k;
+    if (k < 1) {
+      c.save();
+      circle(c, 195, 430, r + 10, C.peach);
+      c.restore();
+    }
+    c.save();
+    c.beginPath();
+    c.arc(195, 430, Math.max(0, r), 0, TAU);
+    c.clip();
+    UI.withBiz(bizB, () => drawB(c));
+    c.restore();
+  }
 
   const home = (tt, extra = {}) => (c) => UI.homeScreen(c, { sales: 94, ...extra });
   const inventory1 = (tt) => (c) => U2.inventoryScreen(c, {
-    rows: tt >= T.saved ? [{ ...U2.PRODUCTS.brocha, hl: 1 - prog(tt, T.saved + 1.6, 0.6), badge: 'NUEVO' }, ...INV0] : INV0,
+    rows: tt >= T.saved ? [{ ...P1.newRow, hl: 1 - prog(tt, T.saved + 1.6, 0.6), badge: 'NUEVO' }, ...P1.inv0] : P1.inv0,
     insertP: tt >= T.saved ? prog(tt, T.saved, 0.45) : null,
     pressFoto: Math.sin(Math.PI * clamp((tt - T.tapFoto + 0.1) / 0.3)),
     enter: (i) => clamp(spring(tt - T.inv1 - 0.1 - i * 0.06, 2.6, 0.78)),
     toast: tt >= T.saved ? { text: 'Producto guardado en el inventario', p: Math.min(prog(tt, T.saved + 0.15, 0.2), 1 - prog(tt, T.saved + 1.3, 0.25)) } : null,
   });
-  const brochaPreview = (tt, frozen) => (c) => {
+  const productPreview = (tt, frozen) => (c) => {
     const j = frozen ? 0 : 1;
+    const img = IMG[P1.photo];
     c.save();
     c.translate(noise(tt * 1.4, 7) * 5 * j, noise(tt * 1.2, 8) * 5 * j);
-    c.drawImage(IMG.brochaFoto, -10, 50, 410, 410 * (IMG.brochaFoto.height / IMG.brochaFoto.width));
+    c.drawImage(img, -10, 50, 410, 410 * (img.height / img.width));
     c.restore();
   };
-  const cameraBrocha = (tt) => (c) => U2.systemCamera(c, {
-    preview: brochaPreview(tt, tt >= T.shot1),
+  const cameraProduct = (tt) => (c) => U2.systemCamera(c, {
+    preview: productPreview(tt, tt >= T.shot1),
     focus: (tt - (T.cam1 + 0.35)) / 0.35, fx: 205, fy: 400,
     flash: tt >= T.shot1 ? 1 - prog(tt, T.shot1, 0.3) : 0,
     shutter: Math.sin(Math.PI * clamp((tt - T.shot1 + 0.1) / 0.3)),
-    thumb: tt >= T.shot1 + 0.1 ? IMG.brochaThumb : null,
+    thumb: tt >= T.shot1 + 0.1 ? IMG[P1.thumb] : null,
   });
   const reviewState = (tt) => ({
     t: tt,
+    photo: P1.photo, catalog: P1.catalog,
     imgP: E.inOutCubic(prog(tt, T.review + 0.15, 0.55)),
     fields: {
-      name: typed('Brocha de 3 pulgadas', tt, T.fillName, T.fillName + 0.3),
-      price: typed('8.50', tt, T.fillPrice, T.fillPrice + 0.12),
-      stock: typed('12', tt, T.typeStock, T.typeStock + 0.16),
-      cat: typed('Pinturas', tt, T.fillCat, T.fillCat + 0.15),
-      desc: typed('Cerdas sintéticas para látex y esmalte', tt, T.fillDesc, T.fillDesc + 0.35),
+      name: typed(P1.fields.name, tt, T.fillName, T.fillName + 0.3),
+      price: typed(P1.fields.price, tt, T.fillPrice, T.fillPrice + 0.12),
+      stock: typed(P1.fields.stock, tt, T.typeStock, T.typeStock + 0.16),
+      cat: typed(P1.fields.cat, tt, T.fillCat, T.fillCat + 0.15),
+      desc: typed(P1.fields.desc, tt, T.fillDesc, T.fillDesc + 0.35),
     },
     ai: {
       name: prog(tt, T.fillName, 0.7), price: prog(tt, T.fillPrice, 0.7), cat: prog(tt, T.fillCat, 0.7), desc: prog(tt, T.fillDesc, 0.7),
@@ -314,7 +339,7 @@ export function buildStoryboard(tl) {
     c.translate(195 + noise(tt * 1.5, 3) * 5 * j, 372 + noise(tt * 1.3, 4) * 5 * j);
     c.rotate(-0.035 + noise(tt * 1.1, 5) * 0.012 * j);
     c.scale(0.56, 0.56);
-    noteList(c, {});
+    noteList(c, { ...P2.list });
     c.restore();
   };
   const cameraList = (tt) => (c) => U2.systemCamera(c, {
@@ -322,7 +347,7 @@ export function buildStoryboard(tl) {
     focus: (tt - (T.cam2 + 0.4)) / 0.35, fx: 190, fy: 360,
     flash: tt >= T.shot2 ? 1 - prog(tt, T.shot2, 0.3) : 0,
     shutter: Math.sin(Math.PI * clamp((tt - T.shot2 + 0.1) / 0.3)),
-    thumb: tt >= T.shot1 + 0.1 ? IMG.brochaThumb : null,
+    thumb: SW ? null : (tt >= T.shot1 + 0.1 ? IMG[P1.thumb] : null),
   });
   const dictState = (tt) => {
     const nWords = DJ_TIMES.filter((x) => tt >= x - 0.02).length;
@@ -337,41 +362,41 @@ export function buildStoryboard(tl) {
       sent: tt >= T.tapSend + 0.05,
     };
   };
+  let _c = null;
+  const _ctx = () => _c;
   const saleDialog = (tt) => ({
     p: prog(tt, T.saleDlg, 0.3) * (1 - prog(tt, T.tapCobrar + 0.08, 0.15)),
     title: 'Anoté tu venta',
     iconFn: (x, y) => { circle(_ctx(), x, y, 15, C.success); checkStroke(_ctx(), x, y, 20, 1, '#FFFFFF', 3.5); },
     lines: [
       { t: 'Productos:', bold: true, p: prog(tt, T.lines3[0], 0.25) },
-      { t: '• 2 martillo de uña', p: prog(tt, T.lines3[1], 0.25) },
-      { t: '• 2 alicate universal', p: prog(tt, T.lines3[2], 0.25) },
+      { t: SALE.lines[0], p: prog(tt, T.lines3[1], 0.25) },
+      { t: SALE.lines[1], p: prog(tt, T.lines3[2], 0.25) },
       { t: '', p: 1 },
-      { t: 'Total: S/ 121.00', bold: true, color: C.terraDeep, p: prog(tt, T.lines3[4], 0.25) },
+      { t: `Total: ${soles(SALE.total)}`, bold: true, color: C.terraDeep, p: prog(tt, T.lines3[4], 0.25) },
     ],
     buttons: ['Cerrar', 'Seguir vendiendo', 'Cobrar ahora'],
     press: { 2: Math.sin(Math.PI * clamp((tt - T.tapCobrar + 0.1) / 0.3)) },
   });
-  let _c = null;
-  const _ctx = () => _c;
   const salesState = (tt, final = false) => ({
     enter: final ? undefined : (i) => clamp(spring(tt - T.sales5 - 0.1 - i * 0.05, 2.6, 0.78)),
-    today: final ? 215 : counter(tt, T.count5, 0.9, 94, 215),
+    today: final ? 94 + SALE.total : counter(tt, T.count5, 0.9, 94, 94 + SALE.total),
     count: final || tt > T.count5 + 0.4 ? 4 : 3,
-    week: final ? 327.5 : counter(tt, T.count5, 0.9, 206.5, 327.5),
+    week: final ? 206.5 + SALE.total : counter(tt, T.count5, 0.9, 206.5, 206.5 + SALE.total),
     newRow: final ? 1 : prog(tt, T.row5, 0.5),
-    rowName: 'Martillos y alicates',
+    rowName: SALE.rowName,
     rowMeta: '11:02 a. m. · 4 productos · Efectivo',
-    rowValue: 121,
+    rowValue: SALE.total,
   });
   const cobroState = (tt) => {
     const sel = (a, b) => prog(tt, a, 0.12) * (b == null ? 1 : 1 - prog(tt, b, 0.12));
     return {
       under: (u) => UI.salesScreen(u, { today: 94, count: 3, week: 206.5, newRow: 0 }),
       sheet: prog(tt, T.cobro, 0.4),
-      total: 121, count: 4, changeValue: 29,
+      total: SALE.total, count: 4, changeValue: SALE.change,
       sel: { Yape: sel(T.sel[0], T.sel[1]), Plin: sel(T.sel[1], T.sel[2]), Tarjeta: sel(T.sel[2], T.sel[3]), Efectivo: sel(T.sel[3]) },
       cash: prog(tt, T.cash, 0.3),
-      received: typed('S/ 150.00', tt, T.typeCash, T.typeCash + 0.22),
+      received: typed(SALE.received, tt, T.typeCash, T.typeCash + 0.22),
       change: prog(tt, T.change, 0.3),
       press: Math.sin(Math.PI * clamp((tt - T.tapConfirm + 0.1) / 0.3)),
       paid: 0,
@@ -379,27 +404,41 @@ export function buildStoryboard(tl) {
   };
   const boletaDialog = (tt) => ({
     p: prog(tt, T.boleta, 0.3) * (1 - prog(tt, T.tapShare + 0.06, 0.15)),
-    title: 'Boleta B001-000125',
+    title: `Boleta ${SALE.boleta}`,
     iconFn: (x, y) => icon(_ctx(), 'receipt', x, y, 28, C.terra),
     lines: [
-      { t: 'Venta registrada por S/ 121.00' },
+      { t: `Venta registrada por ${soles(SALE.total)}` },
       { t: 'Método: Efectivo' },
-      { t: 'Recibido: S/ 150.00 · Vuelto: S/ 29.00', color: C.muted },
+      { t: `Recibido: ${SALE.received} · Vuelto: ${soles(SALE.change)}`, color: C.muted },
     ],
     buttons: ['Abrir PDF', 'Compartir', 'Cerrar'],
     press: { 1: Math.sin(Math.PI * clamp((tt - T.tapShare + 0.1) / 0.3)) },
   });
   const inventory5 = (tt) => (c) => U2.inventoryScreen(c, {
     rows: [
-      { ...U2.PRODUCTS.martillo, stockFrom: 8, stockTo: 6, stockP: tt > T.dec1 ? prog(tt, T.dec1, 0.5) : undefined, deltaP: (tt - T.dec1) / 1.1, delta: '−2', hl: Math.sin(Math.PI * clamp((tt - T.dec1) / 1.1)) },
-      { ...U2.PRODUCTS.alicate, stockFrom: 7, stockTo: 5, stockP: tt > T.dec2 ? prog(tt, T.dec2, 0.5) : undefined, deltaP: (tt - T.dec2) / 1.1, delta: '−2', hl: Math.sin(Math.PI * clamp((tt - T.dec2) / 1.1)) },
-      { ...U2.PRODUCTS.llave },
+      { ...P5.rows[0], stockP: tt > T.dec1 ? prog(tt, T.dec1, 0.5) : undefined, deltaP: (tt - T.dec1) / 1.1, delta: '−2', hl: Math.sin(Math.PI * clamp((tt - T.dec1) / 1.1)) },
+      { ...P5.rows[1], stockP: tt > T.dec2 ? prog(tt, T.dec2, 0.5) : undefined, deltaP: (tt - T.dec2) / 1.1, delta: '−2', hl: Math.sin(Math.PI * clamp((tt - T.dec2) / 1.1)) },
+      { ...P5.rows[2] },
     ],
     enter: (i) => clamp(spring(tt - T.inv5 - 0.1 - i * 0.06, 2.6, 0.78)),
   });
+  const noteState = (tt) => ({
+    p: prog(tt, T.result, 0.3) * (1 - prog(tt, T.tapAdd + 0.1, 0.15)),
+    rows: P2.rows.map((r, i) => ({ ...r, p: prog(tt, T.rows2[i], 0.3) })),
+    similar: P2.similar.map((r) => ({ ...r, p: prog(tt, T.sim2, 0.3) })),
+    buttonsP: prog(tt, T.btn2, 0.3),
+    pressAdd: Math.sin(Math.PI * clamp((tt - T.tapAdd + 0.1) / 0.3)),
+  });
+  const homeWithNotes = (tt) => (c) => {
+    UI.homeScreen(c, { sales: 94 });
+    U2.noteResultDialog(c, noteState(tt));
+    U2.toast(c, '3 productos añadidos al carrito', Math.min(prog(tt, T.added + 0.1, 0.2), 1 - prog(tt, T.added + 1.0, 0.25)));
+  };
+  const homeVoz = (tt) => (c) => UI.homeScreen(c, { sales: 94, press: Math.sin(Math.PI * clamp((tt - T.tapVoz + 0.1) / 0.3)) });
 
   function screenAt(c, tt) {
     _c = c;
+    UI.setBiz(bizAt(tt));
     // ---- Intro
     if (tt < T.open) {
       U2.launcherScreen(c, { t: tt, hl: prog(tt, T.iconHl, 0.4), press: Math.sin(Math.PI * clamp((tt - T.tapIcon + 0.1) / 0.3)) });
@@ -433,9 +472,9 @@ export function buildStoryboard(tl) {
       return;
     }
     if (tt < T.cam1) return slide(c, prog(tt, T.inv1, 0.36), home(tt, { nav: 'Inventario' }), inventory1(tt));
-    if (tt < T.ai1) return slideUp(c, prog(tt, T.cam1, 0.3), inventory1(tt), cameraBrocha(tt));
+    if (tt < T.ai1) return slideUp(c, prog(tt, T.cam1, 0.3), inventory1(tt), cameraProduct(tt));
     if (tt < T.review + 0.25) {
-      cameraBrocha(tt)(c);
+      cameraProduct(tt)(c);
       U2.aiOverlay(c, { t: tt, p: prog(tt, T.ai1, 0.25) * (1 - prog(tt, T.review, 0.25)), status: tt < T.ai1b ? 'Foto recibida. Preparando…' : 'La IA está leyendo tu producto…' });
       if (tt >= T.review) {
         c.save(); c.globalAlpha = prog(tt, T.review, 0.25); U2.reviewScreen(c, reviewState(tt)); c.restore();
@@ -445,8 +484,17 @@ export function buildStoryboard(tl) {
     }
     if (tt < T.saved) return U2.reviewScreen(c, reviewState(tt));
     // ---- Paso 2
-    if (tt < T.home2) return inventory1(tt)(c);
-    if (tt < T.cam2) return slide(c, prog(tt, T.home2, 0.36), inventory1(tt), home(tt, { pressNotes: Math.sin(Math.PI * clamp((tt - T.tapNotes + 0.1) / 0.3)) }));
+    if (SW) {
+      // otra tienda: la boutique da paso a la librería
+      if (tt < T.sw2) return UI.withBiz(BIZ[0], () => inventory1(tt)(c));
+      if (tt < T.cam2) {
+        const pn = Math.sin(Math.PI * clamp((tt - T.tapNotes + 0.1) / 0.3));
+        return switchReveal(c, prog(tt, T.sw2, 0.5), BIZ[0], inventory1(tt), BIZ[1], home(tt, { pressNotes: pn }));
+      }
+    } else {
+      if (tt < T.home2) return inventory1(tt)(c);
+      if (tt < T.cam2) return slide(c, prog(tt, T.home2, 0.36), inventory1(tt), home(tt, { pressNotes: Math.sin(Math.PI * clamp((tt - T.tapNotes + 0.1) / 0.3)) }));
+    }
     if (tt < T.ai2) return slideUp(c, prog(tt, T.cam2, 0.3), home(tt), cameraList(tt));
     if (tt < T.result + 0.25) {
       cameraList(tt)(c);
@@ -457,15 +505,16 @@ export function buildStoryboard(tl) {
       }
       return;
     }
-    if (tt < T.step3 + 0.3) {
-      UI.homeScreen(c, { sales: 94 });
-      U2.noteResultDialog(c, noteState(tt));
-      U2.toast(c, '3 productos añadidos al carrito', Math.min(prog(tt, T.added + 0.1, 0.2), 1 - prog(tt, T.added + 1.0, 0.25)));
-      return;
+    if (SW) {
+      // otra tienda: la librería da paso a la cafetería
+      if (tt < T.sw3) return UI.withBiz(BIZ[1], () => homeWithNotes(tt)(c));
+      if (tt < T.sw3 + 0.5) return switchReveal(c, prog(tt, T.sw3, 0.5), BIZ[1], homeWithNotes(tt), BIZ[2], homeVoz(tt));
+    } else if (tt < T.step3 + 0.3) {
+      return homeWithNotes(tt)(c);
     }
     // ---- Paso 3
     if (tt < T.cobro) {
-      UI.homeScreen(c, { sales: 94, press: Math.sin(Math.PI * clamp((tt - T.tapVoz + 0.1) / 0.3)) });
+      homeVoz(tt)(c);
       const ds = dictState(tt);
       ds.p = prog(tt, T.dict, 0.3) * (1 - prog(tt, T.saleDlg - 0.05, 0.2));
       U2.dictationDialog(c, ds);
@@ -478,35 +527,47 @@ export function buildStoryboard(tl) {
       UI.cobroScreen(c, { ...cobroState(tt), sheet: 1 - prog(tt, T.genBoleta, 0.25) });
       U2.loadingDialog(c, { t: tt, p: prog(tt, T.genBoleta, 0.2) * (1 - prog(tt, T.boleta - 0.05, 0.15)), text: 'Generando boleta…' });
       U2.alertDialog(c, boletaDialog(tt));
-      U2.shareSheet(c, { p: prog(tt, T.share, 0.35), press: 0, pressP: Math.sin(Math.PI * clamp((tt - T.tapWa + 0.1) / 0.3)) });
+      U2.shareSheet(c, { p: prog(tt, T.share, 0.35), press: 0, pressP: Math.sin(Math.PI * clamp((tt - T.tapWa + 0.1) / 0.3)), file: `Boleta ${SALE.boleta}.pdf` });
       return;
     }
     if (tt < T.inv5) {
       UI.salesScreen(c, { today: 94, count: 3, week: 206.5, newRow: 0 });
-      U2.shareSheet(c, { p: 1 - prog(tt, T.pdfFly + 0.25, 0.3), press: 0, pressP: Math.sin(Math.PI * clamp((tt - T.tapWa + 0.1) / 0.3)) });
+      U2.shareSheet(c, { p: 1 - prog(tt, T.pdfFly + 0.25, 0.3), press: 0, pressP: Math.sin(Math.PI * clamp((tt - T.tapWa + 0.1) / 0.3)), file: `Boleta ${SALE.boleta}.pdf` });
       return;
     }
     // ---- Paso 5
     if (tt < T.sales5) return slide(c, prog(tt, T.inv5, 0.36), (cc) => UI.salesScreen(cc, { today: 94, count: 3, week: 206.5, newRow: 0 }), inventory5(tt));
     if (tt < T.outro) return slide(c, prog(tt, T.sales5, 0.36), inventory5(tt), (cc) => UI.salesScreen(cc, salesState(tt)));
     // ---- Cierre
-    UI.homeScreen(c, { sales: 215, count: 4, units: 160, week: 327.5 });
+    UI.homeScreen(c, { sales: 94 + SALE.total, count: 4, units: 160, week: 206.5 + SALE.total });
   }
-  const noteState = (tt) => ({
-    p: prog(tt, T.result, 0.3) * (1 - prog(tt, T.tapAdd + 0.1, 0.15)),
-    rows: ROWS2.map((r, i) => ({ ...r, p: prog(tt, T.rows2[i], 0.3) })),
-    similar: SIM2.map((r) => ({ ...r, p: prog(tt, T.sim2, 0.3) })),
-    buttonsP: prog(tt, T.btn2, 0.3),
-    pressAdd: Math.sin(Math.PI * clamp((tt - T.tapAdd + 0.1) / 0.3)),
-  });
 
   // ------------------------------------------------------------ cabecera
+  /** Insignia de rubro (versión general): ícono de línea + nombre del rubro. */
+  function bizPill(ctx, x, y, r, s, alpha = 1) {
+    if (s <= 0.001 || alpha <= 0.001) return 0;
+    const R = RUBROS[r];
+    ctx.save();
+    ctx.font = '34px P700';
+    const tw = ctx.measureText(R.label).width;
+    const w = 76 + tw + 30, h = 76;
+    ctx.globalAlpha *= alpha;
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    fillRR(ctx, -w / 2, -h / 2, w, h, h / 2, C.white, { color: 'rgba(46,38,34,0.18)', blur: 18, y: 8 });
+    strokeRR(ctx, -w / 2, -h / 2, w, h, h / 2, rgba(C.terra, 0.35), 2.5);
+    circle(ctx, -w / 2 + 38, 0, 28, C.peachSoft);
+    glyph(ctx, R.glyph, -w / 2 + 38, 0, 36, { color: C.terraDeep, lw: 3.4 });
+    text(ctx, R.label, -w / 2 + 76, 12, { font: 'P700', size: 34, color: C.ink });
+    ctx.restore();
+    return w;
+  }
   function stepHeader(ctx, t) {
     const vis = prog(t, T.step1 - 0.1, 0.35) * (1 - prog(t, T.outro, 0.3));
     if (vis <= 0) return;
-    // barra de progreso de 5 segmentos
     ctx.save();
     ctx.globalAlpha *= vis;
+    // barra de progreso de 5 segmentos
     const segW = 120, gap = 14, x0 = 540 - (5 * segW + 4 * gap) / 2, y = 112;
     STEPS.forEach((s, i) => {
       const x = x0 + i * (segW + gap);
@@ -514,11 +575,28 @@ export function buildStoryboard(tl) {
       const f = clamp((t - s.t0) / (s.t1 - s.t0));
       if (f > 0) fillRR(ctx, x, y, segW * f, 12, 6, C.terra);
     });
-    // insignia con el número del paso
-    const cur = STEPS.filter((s) => t >= s.t0 - 0.05).pop() || STEPS[0];
+    // insignia con el número del paso (+ rubro en la versión general)
+    const ci = Math.max(0, STEPS.filter((s) => t >= s.t0 - 0.05).length - 1);
+    const cur = STEPS[ci];
     const flip = spring(t - cur.t0, 3.2, 0.5);
+    let px = 540;
+    if (TH.badges) {
+      const r = BIZ[ci];
+      const prevR = ci > 0 ? BIZ[ci - 1] : r;
+      ctx.save();
+      ctx.font = '34px P700';
+      const wCur = 76 + ctx.measureText(RUBROS[r].label).width + 30;
+      ctx.restore();
+      const total = 232 + 18 + wCur;
+      px = 540 - total / 2 + 116;
+      const bx = px + 116 + 18 + wCur / 2;
+      // el rubro cambia con un giro solo cuando cambia de tienda
+      const changed = r !== prevR || ci === 0;
+      const bs = changed ? spring(t - cur.t0 - 0.08, 3.0, 0.5) : 1;
+      bizPill(ctx, bx, 222, r, bs);
+    }
     ctx.save();
-    ctx.translate(540, 222);
+    ctx.translate(px, 222);
     ctx.scale(flip, flip);
     fillRR(ctx, -116, -38, 232, 76, 38, C.terra, { color: 'rgba(164,74,42,0.35)', blur: 18, y: 8 });
     text(ctx, `PASO ${cur.n}`, -14, 16, { font: 'P800', size: 40, color: C.onTerra, align: 'center', ls: 2 });
@@ -584,15 +662,14 @@ export function buildStoryboard(tl) {
     fillRR(ctx, -150, -200, 300, 70, 18, C.terra);
     ctx.fillStyle = C.terra; ctx.fillRect(-150, -150, 300, 20);
     text(ctx, 'BOLETA DE VENTA', 0, -158, { font: 'P700', size: 22, color: C.onTerra, align: 'center' });
-    text(ctx, 'B001-000125', 0, -100, { font: 'P600', size: 20, color: C.muted, align: 'center' });
-    const lines = [['2 Martillo de uña', '57.00'], ['2 Alicate universal', '64.00']];
-    lines.forEach(([a, b], i) => {
+    text(ctx, SALE.boleta, 0, -100, { font: 'P600', size: 20, color: C.muted, align: 'center' });
+    SALE.pdfLines.forEach(([a, b], i) => {
       text(ctx, a, -122, -50 + i * 40, { font: 'P500', size: 20 });
       text(ctx, b, 122, -50 + i * 40, { font: 'P600', size: 20, align: 'right' });
     });
     ctx.fillStyle = C.hair; ctx.fillRect(-122, 40, 244, 3);
     text(ctx, 'TOTAL', -122, 84, { font: 'P800', size: 24 });
-    text(ctx, 'S/ 121.00', 122, 84, { font: 'P800', size: 24, color: C.terraDeep, align: 'right' });
+    text(ctx, soles(SALE.total), 122, 84, { font: 'P800', size: 24, color: C.terraDeep, align: 'right' });
     fillRR(ctx, -60, 120, 120, 50, 12, '#D2453A');
     text(ctx, 'PDF', 0, 154, { font: 'P800', size: 26, color: '#FFFFFF', align: 'center' });
     ctx.restore();
@@ -607,7 +684,7 @@ export function buildStoryboard(tl) {
     ctx.translate(lerp(-500, 205, pin) - po * 700, 980 + po * 100);
     ctx.rotate(lerp(-0.8, -0.13, pin) - po * 0.4);
     ctx.scale(0.62, 0.62);
-    noteList(ctx, {});
+    noteList(ctx, { ...P2.list });
     ctx.restore();
   }
 
@@ -651,9 +728,9 @@ export function buildStoryboard(tl) {
       ctx.restore();
       // palabras sincronizadas
       ctx.font = '54px P700';
-      const words = ['“Vendí', 'dos', 'martillos', 'y', 'dos', 'alicates”'];
+      const words = DJ_WORDS.map((w, i) => (i === 0 ? '“' : '') + w + (i === DJ_WORDS.length - 1 ? '”' : ''));
       const space = ctx.measureText(' ').width;
-      const lines = [[0, 1, 2], [3, 4, 5]];
+      const lines = TH.dj.lines;
       lines.forEach((ln, li) => {
         const ws = ln.map((i) => ctx.measureText(words[i]).width);
         const tot = ws.reduce((a, b) => a + b, 0) + space * (ln.length - 1);
@@ -689,6 +766,21 @@ export function buildStoryboard(tl) {
     headline(ctx, { text: 'Así funciona', x: 540, y: 420, size: 86, color: C.ink, tIn: S0.marks.asi - 0.05, stagger: 0.08, tOut: T.step1 - 0.4 }, t);
     headline(ctx, { text: '*Manos a la Obra*', x: 540, y: 515, size: 86, color: C.ink, hl: C.terra, tIn: S0.marks.marca - 0.08, stagger: 0.08, tOut: T.step1 - 0.36 }, t);
   }
+  /** (general) Rubros que aparecen alrededor del teléfono con "en cualquier negocio". */
+  function introCarousel(ctx, t) {
+    if (!TH.carousel) return;
+    const t0 = S0.marks.negocio - 0.1;
+    const spots = [[150, 770, -0.05], [930, 840, 0.05], [150, 1060, 0.04], [930, 1130, -0.04], [150, 1350, -0.03], [930, 1420, 0.04]];
+    RUBROS_CARRUSEL.forEach((r, i) => {
+      const [x, y, rot] = spots[i];
+      const s = popInOut(t, t0 + i * 0.11, T.step1 - 0.45 + i * 0.03, 3.2, 0.45, 0.25);
+      if (s <= 0) return;
+      pillTag(ctx, x, y + Math.sin(t * 2.2 + i) * 7, RUBROS[r].label, {
+        scale: s, rot, size: 28, font: 'P700',
+        iconFn: (ix, iy, d) => { circle(ctx, ix, iy, d / 2, C.terra); glyph(ctx, RUBROS[r].glyph, ix, iy, d * 0.6, { color: C.onTerra, lw: 2.6 }); },
+      });
+    });
+  }
 
   function outro(ctx, t) {
     if (t < T.outro) return;
@@ -697,55 +789,33 @@ export function buildStoryboard(tl) {
     sparkBurst(ctx, t, T.logo + 0.08, 540, 400, { color: C.terra, dist: 280, n: 12, size: 26, seed: 12 });
     appIcon(ctx, IMG.appIcon, 540, 400 + Math.sin(t * 2) * 6, 270, { scale: ls, rot: (1 - ls) * 0.5, glow: 1 });
     headline(ctx, { text: 'Manos a la Obra', x: 540, y: 680, size: 100, color: C.ink, tIn: T.word, stagger: 0.07 }, t);
-    headline(ctx, { text: 'Tu ferretería, *en tu celular*', x: 540, y: 768, size: 50, font: 'P600', color: C.muted, hl: C.terra, tIn: T.tag, stagger: 0.05 }, t);
-    // botón de WhatsApp (ícono genérico de chat, sin logos de terceros)
-    const cs = spring(t - T.cta, 2.6, 0.45);
-    if (cs > 0) {
-      const cx = 540, cy = 935, w = 820, h = 136;
-      const idle = t > T.cta + 0.6 ? 1 + 0.02 * Math.sin((t - T.cta) * 5.5) : 1;
-      const press = Math.sin(Math.PI * clamp((t - T.ctaTap) / 0.28));
-      for (let k = 0; k < 3; k++) {
-        const ph = (t - T.cta - 0.5) * 0.9 - k / 3;
-        if (t < T.cta + 0.5 || ph < 0) continue;
-        const f = ph % 1;
+    headline(ctx, { text: TH.tagline, x: 540, y: 768, size: 50, font: 'P600', color: C.muted, hl: C.terra, tIn: T.tag, stagger: 0.05 }, t);
+    // (general) corona de rubros alrededor del ícono: la misma app para todos
+    if (TH.outroGlyphs) {
+      RUBROS_CARRUSEL.forEach((r, i) => {
+        const s = spring(t - T.logo - 0.3 - i * 0.07, 3.0, 0.5);
+        if (s <= 0) return;
+        const a = (-172 + i * 32.8) * Math.PI / 180;
+        const rad = 232 + 6 * Math.sin(t * 2 + i);
+        const x = 540 + Math.cos(a) * rad, y = 400 + Math.sin(a) * rad;
         ctx.save();
-        rr(ctx, cx - w / 2 - f * 56, cy - h / 2 - f * 56, w + f * 112, h + f * 112, h / 2 + f * 56);
-        ctx.strokeStyle = rgba('#25D366', (1 - f) * 0.5);
-        ctx.lineWidth = 6;
-        ctx.stroke();
+        ctx.translate(x, y);
+        ctx.scale(s, s);
+        ctx.save();
+        applyShadow(ctx, { color: 'rgba(46,38,34,0.18)', blur: 16, y: 6 });
+        circle(ctx, 0, 0, 38, C.white);
         ctx.restore();
-      }
-      ctx.save();
-      ctx.translate(cx, cy);
-      const k = cs * idle * (1 - 0.05 * press);
-      ctx.scale(k, k);
-      ctx.save();
-      applyShadow(ctx, { color: 'rgba(10,80,40,0.35)', blur: 36, y: 16 });
-      rr(ctx, -w / 2, -h / 2, w, h, h / 2);
-      const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
-      g.addColorStop(0, '#34E07A');
-      g.addColorStop(1, '#16A34F');
-      ctx.fillStyle = g;
-      ctx.fill();
-      ctx.restore();
-      ctx.save();
-      rr(ctx, -w / 2, -h / 2, w, h, h / 2);
-      ctx.clip();
-      glint(ctx, -w / 2, -h / 2, w, h, prog(t, T.cta + 0.55, 0.7), 0.55);
-      glint(ctx, -w / 2, -h / 2, w, h, prog(t, T.cta + 1.9, 0.7), 0.45);
-      ctx.restore();
-      circle(ctx, -w / 2 + 76, 0, 48, '#FFFFFF');
-      icon(ctx, 'chat', -w / 2 + 76, 3, 52, '#1DB45A');
-      for (let i = 0; i < 3; i++) circle(ctx, -w / 2 + 62 + i * 14, -2, 4, '#FFFFFF');
-      text(ctx, 'Escríbenos por WhatsApp', 50, 17, { font: 'P700', size: 48, color: '#FFFFFF', align: 'center' });
-      ctx.restore();
-      tapRipple(ctx, cx + 250, cy + 10, prog(t, T.ctaTap - 0.12, 0.6), '#FFFFFF', 100);
+        ring(ctx, 0, 0, 38, rgba(C.terra, 0.3), 2.5);
+        glyph(ctx, RUBROS[r].glyph, 0, 0, 44, { color: C.terraDeep, lw: 3.4 });
+        ctx.restore();
+      });
     }
+    // botón de WhatsApp con el número (ícono genérico de chat, sin logos de terceros)
+    waButton(ctx, t, { cx: 540, cy: 935, w: 880, h: 196, tIn: T.cta, tTap: T.ctaTap, digits: T.digits });
   }
 
   // ------------------------------------------------------------ fotograma
   function renderFrame(ctx, tt) {
-    t = tt;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1;
     bgCream(ctx, tt);
@@ -755,6 +825,7 @@ export function buildStoryboard(tl) {
     const ph = phoneAt(tt);
     drawPhone(ctx, { ...ph, screen: (c) => screenAt(c, tt) });
     if (tt < T.outro) drawHand(ctx, tt);
+    introCarousel(ctx, tt);
     // llamadas del paso 1 (campos llenados por la IA)
     const fy = (ay) => A(342, ay).y;
     callout(ctx, tt, T.review + 0.55, T.tapStock - 0.1, 938, A(0, 262).y, 'Foto de catálogo', { kind: 'ai', size: 25 });
@@ -766,14 +837,14 @@ export function buildStoryboard(tl) {
     callout(ctx, tt, T.rows2[2] + 0.15, T.tapAdd, 938, A(0, 250).y, '3 en stock', { size: 27 });
     callout(ctx, tt, T.sim2 + 0.15, T.tapAdd, 938, A(0, 640).y, '1 parecido', { kind: 'swap', size: 27 });
     // paso 3
-    callout(ctx, tt, T.lines3[4] + 0.1, T.tapCobrar, 938, A(0, 250).y, 'S/ 121.00', { kind: 'money', size: 30 });
+    callout(ctx, tt, T.lines3[4] + 0.1, T.tapCobrar, 938, A(0, 250).y, soles(SALE.total), { kind: 'money', size: 30 });
     // paso 4
-    callout(ctx, tt, T.change + 0.1, T.tapConfirm + 0.2, 938, A(0, 470).y, 'Vuelto S/ 29', { kind: 'money', size: 27 });
+    callout(ctx, tt, T.change + 0.1, T.tapConfirm + 0.2, 938, A(0, 470).y, `Vuelto S/ ${Number.isInteger(SALE.change) ? SALE.change : SALE.change.toFixed(2)}`, { kind: 'money', size: 27 });
     pdfCard(ctx, tt);
     // paso 5
-    callout(ctx, tt, T.dec1 + 0.1, T.tapVentas, 938, A(0, 455).y, 'Martillo  −2', { kind: 'minus', size: 27 });
-    callout(ctx, tt, T.dec2 + 0.1, T.tapVentas, 938, A(0, 597).y, 'Alicate  −2', { kind: 'minus', size: 27 });
-    callout(ctx, tt, T.count5 + 0.5, T.outro, 938, A(0, 180).y, 'Hoy S/ 215', { kind: 'money', size: 27 });
+    callout(ctx, tt, T.dec1 + 0.1, T.tapVentas, 938, A(0, 455).y, P5.callouts[0], { kind: 'minus', size: 27 });
+    callout(ctx, tt, T.dec2 + 0.1, T.tapVentas, 938, A(0, 597).y, P5.callouts[1], { kind: 'minus', size: 27 });
+    callout(ctx, tt, T.count5 + 0.5, T.outro, 938, A(0, 180).y, `Hoy S/ ${Math.round(94 + SALE.total)}`, { kind: 'money', size: 27 });
     donJose(ctx, tt);
     outro(ctx, tt);
     vignette(ctx, 0.12);
@@ -788,6 +859,7 @@ export function buildStoryboard(tl) {
   for (const k of TAPS) cue(k[0], 'tap', { gain: 0.75, pan: (A(k[1], k[2]).x - 540) / 900 });
   cue(T.open, 'swoosh_up', { gain: 0.5 });
   cue(T.splash + 0.05, 'shimmer', { gain: 0.35 });
+  if (TH.carousel) RUBROS_CARRUSEL.forEach((r, i) => cue(S0.marks.negocio - 0.1 + i * 0.11, 'pop', { gain: 0.42, pitch: 1 + i * 0.08, pan: i % 2 ? 0.5 : -0.5 }));
   STEPS.forEach((s, i) => {
     cue(s.t0, 'whoosh', { gain: 0.45, dur: 0.45 });
     cue(s.t0 + 0.05, 'step', { gain: 0.6, pitch: 1 + i * 0.06 });
@@ -808,7 +880,10 @@ export function buildStoryboard(tl) {
   cue(T.typeStock, 'typing', { dur: 0.16, gain: 0.35 });
   cue(T.saved, 'success_small', { gain: 0.6 });
   // paso 2
-  cue(T.home2, 'swipe', { gain: 0.4 });
+  if (SW) {
+    cue(T.sw2, 'swoosh_up', { gain: 0.5 });
+    cue(T.sw2 + 0.12, 'shimmer', { gain: 0.4 });
+  } else cue(T.home2, 'swipe', { gain: 0.4 });
   cue(T.paperIn, 'paper', { gain: 0.55, pan: -0.5 });
   cue(T.cam2, 'swipe', { gain: 0.45 });
   cue(T.cam2 + 0.45, 'focus', { gain: 0.5 });
@@ -820,6 +895,10 @@ export function buildStoryboard(tl) {
   cue(T.sim2, 'pop', { gain: 0.5, pitch: 0.85 });
   cue(T.added, 'success_small', { gain: 0.55 });
   // paso 3
+  if (SW) {
+    cue(T.sw3, 'swoosh_up', { gain: 0.5 });
+    cue(T.sw3 + 0.12, 'shimmer', { gain: 0.4 });
+  }
   cue(T.dict, 'swipe', { gain: 0.4 });
   cue(T.listen, 'mic_on', { gain: 0.55 });
   cue(T.djIn, 'pop', { gain: 0.5, pitch: 0.8, pan: -0.5 });
@@ -844,10 +923,62 @@ export function buildStoryboard(tl) {
   cue(T.outro, 'whoosh', { gain: 0.7, dur: 0.6 });
   cue(T.logo + 0.04, 'impact', { gain: 0.55 });
   cue(T.logo + 0.06, 'logo', { gain: 0.7 });
+  if (TH.outroGlyphs) RUBROS_CARRUSEL.forEach((r, i) => cue(T.logo + 0.35 + i * 0.07, 'pop', { gain: 0.3, pitch: 1.1 + i * 0.07 }));
   cue(T.cta, 'pop_big', { gain: 0.75 });
   cue(T.cta + 0.05, 'shimmer', { gain: 0.5 });
+  T.digits.forEach((td, i) => cue(td, 'blip', { gain: 0.2, pitch: 1 + (i % 3) * 0.08 + Math.floor(i / 3) * 0.12 }));
   cue(T.ctaTap, 'tap', { gain: 0.75 });
   cues.sort((a, b) => a.t - b.t);
 
-  return { T, renderFrame, cues, duration: END, output: 'manos-a-la-obra_tutorial_38s_9x16.mp4' };
+  return { T, renderFrame, cues, duration: END, output: TH.output };
 }
+
+// ------------------------------------------------------------ tema: ferretería
+const P = U2.PRODUCTS;
+export const TUT_FERRETERIA = {
+  output: 'manos-a-la-obra_tutorial-ferreteria_39s_9x16.mp4',
+  pattern: 'herramientas',
+  biz: ['ferreteria', 'ferreteria', 'ferreteria', 'ferreteria', 'ferreteria'],
+  tagline: 'Tu ferretería, *en tu celular*',
+  // paso 1: brocha fotografiada → foto de catálogo + datos
+  p1: {
+    photo: 'brochaFoto', catalog: 'brochaCat', thumb: 'brochaThumb',
+    fields: { name: 'Brocha de 3 pulgadas', price: '8.50', stock: '12', cat: 'Pinturas', desc: 'Cerdas sintéticas para látex y esmalte' },
+    newRow: P.brocha,
+    inv0: [P.martillo, P.taladro, P.clavos],
+  },
+  // paso 2: lista del cliente
+  p2: {
+    list: { title: 'Pedido · Sra. Rosa', items: ['2 tubos PVC ½"', '1 llave inglesa', '1 foco LED 12 W', '1 pintura blanca 1 gal'] },
+    rows: [
+      { img: 'pvc', qty: 2, name: 'Tubo PVC ½ pulgada', stock: 16 },
+      { img: 'valve', qty: 1, name: 'Llave de paso ½', stock: 9 },
+      { img: 'bulb', qty: 3, name: 'Foco LED 12 W', stock: 24 },
+    ],
+    similar: [{ img: 'wrench', qty: 1, asked: 'llave francesa', name: 'Llave inglesa', stock: 3 }],
+  },
+  // paso 3: dictado (misma cantidad para ambos productos, como exige matchProducts)
+  dj: {
+    words: ['Vendí', 'dos', 'martillos', 'y', 'dos', 'alicates'],
+    lines: [[0, 1, 2], [3, 4, 5]],
+    times: (m) => [m.vendi, m.dos, m.item1, m.item1 + 0.48, m.dos2, m.item2],
+  },
+  // pasos 3–4: venta, cobro y boleta
+  sale: {
+    lines: ['• 2 martillo de uña', '• 2 alicate universal'],
+    total: 121, received: 'S/ 150.00', change: 29, boleta: 'B001-000125',
+    pdfLines: [['2 Martillo de uña', '57.00'], ['2 Alicate universal', '64.00']],
+    rowName: 'Martillos y alicates',
+  },
+  // paso 5: stock que se descuenta
+  p5: {
+    rows: [
+      { ...P.martillo, stockFrom: 8, stockTo: 6 },
+      { ...P.alicate, stockFrom: 7, stockTo: 5 },
+      { ...P.llave },
+    ],
+    callouts: ['Martillo  −2', 'Alicate  −2'],
+  },
+};
+
+export const buildStoryboard = (tl) => makeTutorial(tl, TUT_FERRETERIA);

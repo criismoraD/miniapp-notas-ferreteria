@@ -1,17 +1,24 @@
-// Storyboard del anuncio vertical (1080 × 1920, ~30 s).
+// Storyboard del anuncio vertical (1080 × 1920, ~35 s).
 // Todas las animaciones se sincronizan con las marcas de la locución
-// (build/timeline.json) y emiten las señales de efectos de sonido (cues).
-import { C, IMG } from '../lib/assets.mjs';
+// (build/<proyecto>/timeline.json) y emiten las señales de efectos de sonido (cues).
+// makeAnuncio(tl, TH) arma el anuncio con un "tema" (TH): este archivo trae la
+// versión de ferretería; anuncio-negocios.mjs la versión para cualquier negocio.
+import { C, IMG, usePattern } from '../lib/assets.mjs';
 import { clamp, E, lerp, prog, spring, popInOut, rgba, mix, soles, noise, TAU } from '../lib/core.mjs';
-import { rr, fillRR, text, icon, circle, ring, sparkle, logoTile, speechBubble, tapRipple, glint, checkStroke, applyShadow, measure } from '../lib/draw.mjs';
+import { rr, fillRR, text, icon, circle, ring, sparkle, appIcon, speechBubble, tapRipple, glint, checkStroke, applyShadow, measure } from '../lib/draw.mjs';
 import { drawPhone, appToCanvas } from '../lib/phone.mjs';
 import * as UI from '../lib/ui.mjs';
 import { drawDonJose, blinkAt } from '../lib/donjose.mjs';
 import { W, H, bgCream, bgTerra, bgCocoa, particles, confetti, burstRings, sparkBurst, twinkles, circleReveal, stripeWipe, shake, vignette, pillTag } from '../lib/fx.mjs';
 import { headline, typed, counter } from '../lib/kinetic.mjs';
 import { notebook, noteList, pencil, listItemY } from '../lib/paper.mjs';
+import { waButton } from '../lib/cta.mjs';
+import { glyph } from '../lib/glyphs.mjs';
+import { RUBROS } from '../lib/rubros.mjs';
 
-export function buildStoryboard(tl) {
+export function makeAnuncio(tl, TH) {
+  usePattern(TH.pattern || 'herramientas');
+  UI.setBiz(TH.biz || 'ferreteria');
   const seg = (id) => tl.segments.find((s) => s.id === id);
   const A = seg('dj_cuentas');
   const B = seg('n_marca');
@@ -51,8 +58,8 @@ export function buildStoryboard(tl) {
   T.drop = B.speechStart;
   T.logo = T.drop + 0.02;
   T.word = B.marks.marca - 0.06;
-  T.lock = B.marks.ferreteria - 0.18;
-  T.phoneUp = B.marks.ferreteria - 0.02;
+  T.lock = B.marks.rubro - 0.18;
+  T.phoneUp = B.marks.rubro - 0.02;
   T.homeIn = T.phoneUp + 0.22;
   T.pills = [0, 1, 2, 3].map((i) => B.marks.celular - 0.62 + i * 0.2);
   T.pillsOut = HB.speechStart - 0.38;
@@ -65,7 +72,7 @@ export function buildStoryboard(tl) {
   T.h3Out = D.speechStart - 0.42;
   T.phoneShift = D.speechStart - 0.5;
   T.djIn = D.speechStart - 0.38;
-  T.item1 = D.marks.una_fin - 0.05;
+  T.item1 = TH.item1(D.marks);
   T.item2 = D.speechEnd - 0.22;
   T.djOut = L.speechStart - 0.12;
   T.done = L.speechStart;
@@ -114,6 +121,7 @@ export function buildStoryboard(tl) {
   T.vende = Z.marks.vende - 0.07;
   T.anota = Z.marks.anota - 0.07;
   T.cta = WA.speechStart - 0.12;
+  T.digits = ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9'].map((k) => WA.marks[k]);
   T.ctaTap = WA.speechEnd + 0.22;
   T.end = END;
 
@@ -140,8 +148,8 @@ export function buildStoryboard(tl) {
   }
   const djWords1 = ['¡Uy,', 'otra', 'vez', 'no', 'me', 'cuadran', 'las', 'cuentas!'];
   const djTimes1 = wordTimes(djWords1, { 0: A.marks.uy, 1: A.marks.otra, 5: A.marks.cuadran, 7: A.marks.cuentas }, A);
-  const djWords2 = ['“Tres', 'martillos', 'de', 'uña', 'y', 'dos', 'cajas', 'de', 'clavos”'];
-  const djTimes2 = wordTimes(djWords2, { 0: D.marks.tres, 1: D.marks.martillos, 5: D.marks.dos, 6: D.marks.cajas, 8: D.marks.clavos }, D);
+  const djWords2 = TH.djWords2;
+  const djTimes2 = wordTimes(djWords2, TH.djAnchors2(D.marks), D);
 
   /** Dibuja palabras en líneas (ya ajustadas) con aparición al ser dichas. */
   function syncWords(ctx, words, times, t, { x, y, maxW, font = 'P700', size = 46, lh = 1.25, color = C.ink, align = 'left' }) {
@@ -181,7 +189,7 @@ export function buildStoryboard(tl) {
   }
 
   // ======================================================== ESCENA 1
-  const nbLines = ['Martillo x3 ....... 85.50', 'Clavos x2 ............. 10', 'Foco LED ............. ¿?', 'Cemento x3 .......... 75'];
+  const nbLines = TH.nbLines;
   function pencilPos(ctx, t) {
     // posiciones de inicio/fin de cada renglón en coords locales del cuaderno
     ctx.save();
@@ -189,7 +197,7 @@ export function buildStoryboard(tl) {
     const segs = nbLines.map((s, i) => ({ t0: T.lines[i].t0, t1: T.lines[i].t0 + T.lines[i].dur, x0: -210, x1: -210 + ctx.measureText(s).width, y: -168 + i * 70 - 12 }));
     ctx.font = '58px CV700';
     const ty = -390 + 222 + 4 * 70 + 12;
-    segs.push({ t0: T.total, t1: T.total + 0.42, x0: -210, x1: -210 + ctx.measureText('Total:  170.50').width, y: ty + 6 });
+    segs.push({ t0: T.total, t1: T.total + 0.42, x0: -210, x1: -210 + ctx.measureText(TH.nbTotal).width, y: ty + 6 });
     ctx.restore();
     const rest = { x: 360, y: -300 };
     if (t < segs[0].t0) {
@@ -280,8 +288,9 @@ export function buildStoryboard(tl) {
     ctx.scale(k, k);
     notebook(ctx, {
       t,
+      title: TH.nbTitle,
       lines: nbLines.map((s, i) => ({ text: s, ...T.lines[i] })),
-      total: { t0: T.total, dur: 0.42 },
+      total: { t0: T.total, dur: 0.42, text: TH.nbTotal },
       strike: { t0: T.strike, dur: 0.28 },
       circle: { t0: T.circleTot, dur: 0.45 },
     });
@@ -334,6 +343,67 @@ export function buildStoryboard(tl) {
   }
 
   // ======================================================== ESCENA 2
+  // Palabra rotativa ("Tu bodega / boutique / … / negocio"): índice actual y dibujo.
+  function rotIndex(t, t0, step, n) {
+    return Math.max(0, Math.min(n - 1, Math.floor((t - t0) / step)));
+  }
+  function rotatorLine(ctx, t, { x, y, size, prefix, words, t0, step }) {
+    if (t < t0 - 0.01) return;
+    ctx.save();
+    ctx.font = `${size}px P800`;
+    ctx.letterSpacing = '-1.5px';
+    const space = ctx.measureText(' ').width;
+    const pw = ctx.measureText(prefix).width;
+    const n = words.length;
+    const i = rotIndex(t, t0, step, n);
+    const local = t - t0 - i * step;
+    const trans = 0.13;   // duración del giro entre palabras
+    const k = i === 0 ? 1 : E.inOutCubic(clamp(local / trans));
+    const wPrev = ctx.measureText(words[Math.max(0, i - 1)]).width;
+    const wCur = ctx.measureText(words[i]).width;
+    const ww = lerp(wPrev, wCur, k);
+    const total = pw + space + ww;
+    const x0 = x - total / 2;
+    const pIn = E.outCubic(prog(t, t0, 0.55));
+    // prefijo con máscara (como headline)
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x0 - size * 0.3, y - size * 1.05, pw + size * 0.6, size * 1.4);
+    ctx.clip();
+    ctx.fillStyle = C.onTerra;
+    ctx.fillText(prefix, x0, y + (1 - pIn) * size * 1.15);
+    ctx.restore();
+    // palabra: la anterior sube y la nueva entra desde abajo
+    const wx = x0 + pw + space;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(wx - size * 0.3, y - size * 1.0, Math.max(wPrev, wCur) + size * 0.6, size * 1.32);
+    ctx.clip();
+    const last = i === n - 1;
+    const col = last ? C.peach : '#FFE2D2';
+    if (i > 0 && k < 1) {
+      ctx.fillStyle = '#FFE2D2';
+      ctx.globalAlpha *= 1 - k;
+      ctx.fillText(words[i - 1], wx, y - k * size * 1.05);
+      ctx.globalAlpha = 1;
+    }
+    const dy = i === 0 ? (1 - pIn) * size * 1.15 : (1 - k) * size * 1.05;
+    ctx.fillStyle = col;
+    ctx.fillText(words[i], wx, y + dy);
+    ctx.restore();
+    // subrayado al llegar a la última palabra
+    if (last) {
+      const mp = E.outCubic(clamp((local - trans) / 0.4));
+      if (mp > 0) {
+        ctx.fillStyle = rgba(C.peach, 0.9);
+        ctx.beginPath();
+        ctx.roundRect(wx, y + size * 0.14, wCur * mp, size * 0.09, size * 0.045);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
   function sc2(ctx, t) {
     bgTerra(ctx, t, 540, 700);
     particles(ctx, t, '#FFF1E6', 0.55);
@@ -361,7 +431,7 @@ export function buildStoryboard(tl) {
     if (lk <= 0) {
       headline(ctx, { text: 'Manos a la Obra', x: 540, y: 948, size: 112, color: C.onTerra, tIn: T.word, stagger: 0.08, dur: 0.5 }, t);
       const sp = E.outCubic(prog(t, T.word + 0.45, 0.4)) * (1 - prog(t, T.lock - 0.15, 0.15));
-      text(ctx, 'La app de tu ferretería', 540, 1032 + (1 - sp) * 20, { font: 'P500', size: 46, color: C.peachSoft, align: 'center', alpha: sp });
+      text(ctx, TH.brandSub, 540, 1032 + (1 - sp) * 20, { font: 'P500', size: 46, color: C.peachSoft, align: 'center', alpha: sp });
     } else {
       // el nombre grande se encoge y desaparece; el pequeño sale "desde detrás" del logo
       const out = E.inCubic(clamp(lk / 0.35));
@@ -384,13 +454,30 @@ export function buildStoryboard(tl) {
         ctx.restore();
       }
     }
-    logoTile(ctx, logoX, logoY + Math.sin(t * 2) * 6 * (1 - lk), logoSize, { bg: C.onTerra, fg: C.terra, scale: ls, rot: (1 - ls) * -0.6 });
-    headline(ctx, { text: 'Tu ferretería|*en tu celular*', x: 540, y: 410, size: 98, color: C.onTerra, hl: C.peach, tIn: T.lock + 0.22, stagger: 0.08 }, t);
+    // Logo: el ícono real de la app (robot asistente) con aro crema para despegarlo del fondo
+    const lsz = logoSize * ls;
+    if (lsz > 1) {
+      ctx.save();
+      ctx.translate(logoX, logoY + Math.sin(t * 2) * 6 * (1 - lk));
+      ctx.rotate((1 - ls) * -0.6);
+      fillRR(ctx, -lsz * 0.54, -lsz * 0.54, lsz * 1.08, lsz * 1.08, lsz * 0.27, C.onTerra, { color: 'rgba(40,22,14,0.35)', blur: lsz * 0.3, y: lsz * 0.1 });
+      ctx.restore();
+    }
+    appIcon(ctx, IMG.appIcon, logoX, logoY + Math.sin(t * 2) * 6 * (1 - lk), logoSize, { shadow: false, scale: ls, rot: (1 - ls) * -0.6 });
+    if (TH.rotator) {
+      rotatorLine(ctx, t, { x: 540, y: 410, size: 98, prefix: 'Tu', words: TH.rotator.map((r) => r.word), t0: T.lock + 0.22, step: TH.rotStep || 0.21 });
+      headline(ctx, { text: '*en tu celular*', x: 540, y: 410 + 98 * 1.08, size: 98, color: C.onTerra, hl: C.peach, tIn: T.lock + 0.3, stagger: 0.08 }, t);
+    } else {
+      headline(ctx, { text: TH.headline2, x: 540, y: 410, size: 98, color: C.onTerra, hl: C.peach, tIn: T.lock + 0.22, stagger: 0.08 }, t);
+    }
 
-    // Teléfono que sube con la pantalla de Inicio
+    // Teléfono que sube con la pantalla de Inicio (en la versión general cambia de rubro con la palabra)
     const pp = spring(t - T.phoneUp, 1.7, 0.66);
     if (pp > 0) {
       const ph = { cx: 540, cy: lerp(2800, 1270, pp), sw: 500, rot: lerp(0.2, 0, pp) };
+      // el rubro del teléfono cambia a mitad del giro de la palabra
+      const biz = TH.rotator ? TH.rotator[rotIndex(t - 0.07, T.lock + 0.22, TH.rotStep || 0.21, TH.rotator.length)].biz : (TH.biz2 || 'ferreteria');
+      UI.setBiz(biz);
       drawPhone(ctx, { ...ph, screen: (c) => UI.homeScreen(c, { enter: (i) => clamp(spring(t - T.homeIn - i * 0.06, 2.4, 0.7)), sales: counter(t, T.homeIn + 0.35, 0.9, 0, 94) }) });
     }
     // Etiquetas de funciones
@@ -411,13 +498,11 @@ export function buildStoryboard(tl) {
   }
 
   // ======================================================== ESCENA 3
-  const ITEMS3 = [
-    { img: 'hammer', name: 'Martillo de uña', qty: 3, unit: 28.5 },
-    { img: 'nails', name: 'Clavos 2 pulgadas', qty: 2, unit: 5 },
-  ];
+  const ITEMS3 = TH.items3;
+  const TOTAL3 = ITEMS3.reduce((a, it) => a + it.qty * it.unit, 0);
   function voiceState(t, final = false) {
     if (final) {
-      return { t, listen: 0, level: 0, transcript: djWords2.join(' '), items: ITEMS3.map((it) => ({ ...it, p: 1 })), total: 95.5, totalP: 1, done: 1 };
+      return { t, listen: 0, level: 0, transcript: djWords2.join(' '), items: ITEMS3.map((it) => ({ ...it, p: 1 })), total: TOTAL3, totalP: 1, done: 1 };
     }
     const listen = clamp((t - T.listen) / 0.3) * (1 - clamp((t - (L.speechStart - 0.15)) / 0.3));
     const lvl = Math.max(env('donjose', t) * 1.1, 0.12 + 0.06 * Math.sin(t * 13));
@@ -427,7 +512,7 @@ export function buildStoryboard(tl) {
       transcript: t >= D.speechStart - 0.05 ? djWords2.slice(0, nWords).join(' ') : '',
       caret: listen > 0.5,
       items: ITEMS3.map((it, i) => ({ ...it, p: clamp(prog(t, i ? T.item2 : T.item1, 0.5)) })),
-      total: counter(t, T.count, 0.85, 0, 95.5),
+      total: counter(t, T.count, 0.85, 0, TOTAL3),
       totalP: prog(t, T.totalIn, 0.45),
       done: prog(t, T.done, 0.5),
       enter: (i) => clamp(spring(t - T.voiceIn - 0.05 - i * 0.07, 2.6, 0.75)),
@@ -448,6 +533,7 @@ export function buildStoryboard(tl) {
     return { cx: lerp(540, 618, sh), cy: lerp(1270, 1300, sh), sw: lerp(500, 456, sh) };
   }
   function sc3(ctx, t) {
+    UI.setBiz(TH.biz3 || 'ferreteria');
     bgCream(ctx, t);
     headline(ctx, { text: 'Registra ventas|*solo hablando*', x: 540, y: 300, size: 96, color: C.ink, hl: C.terra, marker: C.peachSoft, tIn: T.h3In, tOut: T.h3Out }, t);
     const ph = phone3(t);
@@ -501,7 +587,7 @@ export function buildStoryboard(tl) {
     headline(ctx, { text: '¡Y listo!', x: 540, y: 330, size: 130, color: C.terra, tIn: T.h3bIn, stagger: 0.1, dur: 0.5 }, t);
     headline(ctx, { text: 'El total, *al instante*', x: 540, y: 440, size: 66, font: 'P700', color: C.ink, hl: C.terraDeep, tIn: L.marks.total - 0.1, stagger: 0.07 }, t);
     const bs = popInOut(t, T.badge3, null, 3.0, 0.5);
-    pillTag(ctx, 540, 590, 'Venta registrada · S/ 95.50', {
+    pillTag(ctx, 540, 590, `Venta registrada · ${soles(TOTAL3)}`, {
       scale: bs, size: 36, bg: C.cocoa, color: C.onCocoa, font: 'P700',
       iconFn: (ix, iy, d) => { circle(ctx, ix, iy, d / 2, C.success); checkStroke(ctx, ix, iy, d * 0.62, clamp((t - T.badge3 - 0.1) / 0.3), '#FFFFFF', 6); },
     });
@@ -509,12 +595,7 @@ export function buildStoryboard(tl) {
   }
 
   // ======================================================== ESCENA 4
-  const ROWS4 = [
-    { img: 'pvc', name: 'Tubo PVC ½"', qty: 2 },
-    { img: 'wrench', name: 'Llave inglesa', qty: 1 },
-    { img: 'bulb', name: 'Foco LED 12 W', qty: 1 },
-    { img: 'paint', name: 'Pintura blanca 1 gal', qty: 1 },
-  ];
+  const ROWS4 = TH.rows4;
   // momento en que el escaneo pasa por cada renglón de la lista
   const scanAt = (i) => {
     const frac = (listItemY(i) - 20 - (-370 + 40)) / 680;
@@ -531,6 +612,7 @@ export function buildStoryboard(tl) {
         cc.fillStyle = '#6B5A4F';
         cc.fillRect(-700, -900, 1400, 1800);
         noteList(cc, {
+          ...TH.list,
           hl: [0, 1, 2, 3].map((i) => prog(t, scanAt(i), 0.3)),
           scan: (t - T.scan0) / (T.scan1 - T.scan0),
         });
@@ -544,6 +626,7 @@ export function buildStoryboard(tl) {
       chipText: t > T.scan1 ? '¡Lista leída!' : 'Leyendo con IA…',
       sheet: prog(t, T.sheet, 0.45),
       rows: ROWS4.map((r, i) => ({ ...r, p: prog(t, T.rows[i], 0.4) })),
+      thumbImg: TH.camThumb,
     });
   }
   function phone4(t) {
@@ -562,7 +645,7 @@ export function buildStoryboard(tl) {
       ctx.save();
       ctx.translate(lerp(1600, 540, pp) - po * 1100, 930 - po * 180);
       ctx.rotate(lerp(0.7, 0.06, pp) - po * 0.5);
-      noteList(ctx, {});
+      noteList(ctx, { ...TH.list });
       ctx.restore();
     }
     const ph = phone4(t);
@@ -584,21 +667,23 @@ export function buildStoryboard(tl) {
   function screen5(c, t) {
     const sel = (a, b) => prog(t, a, 0.18) * (b == null ? 1 : 1 - prog(t, b, 0.18));
     const cobro = (cc) => UI.cobroScreen(cc, {
+      total: TOTAL3, count: ITEMS3.reduce((a, it) => a + it.qty, 0), changeValue: TH.cash5.change,
       under: (u) => UI.voiceScreen(u, finalVoice),
       sheet: prog(t, T.sheet5, 0.45),
       sel: { Yape: sel(T.yape, T.plin), Plin: sel(T.plin, T.efec), Efectivo: sel(T.efec) },
       cash: prog(t, T.cash, 0.3),
-      received: typed('S/ 100.00', t, T.typing, T.typing + 0.22),
+      received: typed(TH.cash5.received, t, T.typing, T.typing + 0.22),
       change: prog(t, T.change, 0.35),
       press: Math.sin(Math.PI * clamp((t - T.confirm + 0.04) / 0.26)),
       paid: prog(t, T.paid, 0.35),
     });
     const sales = (cc) => UI.salesScreen(cc, {
       enter: (i) => clamp(spring(t - T.sales - 0.12 - i * 0.05, 2.6, 0.75)),
-      today: counter(t, T.today, 0.9, 94, 189.5),
+      today: counter(t, T.today, 0.9, 94, 94 + TOTAL3),
       count: t > T.today + 0.35 ? 4 : 3,
-      week: counter(t, T.today, 0.9, 206.5, 302),
+      week: counter(t, T.today, 0.9, 206.5, 206.5 + TOTAL3),
       newRow: prog(t, T.today + 0.35, 0.5),
+      rowName: TH.sale.rowName, rowMeta: TH.sale.rowMeta, rowValue: TOTAL3,
     });
     const s0 = T.sales, s1 = T.sales + 0.38;
     if (t < s0) cobro(c);
@@ -610,6 +695,7 @@ export function buildStoryboard(tl) {
   }
   const PH5 = { cx: 540, cy: 1250, sw: 500 };
   function sc5(ctx, t) {
+    UI.setBiz(TH.biz5 || 'ferreteria');
     bgCream(ctx, t);
     headline(ctx, { text: 'Cobra con', x: 540, y: 300, size: 100, color: C.ink, tIn: T.h5In, tOut: T.h5Out }, t);
     // chips de medios de pago
@@ -687,7 +773,15 @@ export function buildStoryboard(tl) {
     burstRings(ctx, t, T.logo6, 540, 410, { color: '#FFE6D8', maxR: 620, n: 3, lw: 12 });
     sparkBurst(ctx, t, T.logo6 + 0.05, 540, 410, { color: '#FFF4EC', dist: 300, n: 10, size: 28, seed: 9 });
     const ls = spring(t - T.logo6, 2.5, 0.45);
-    logoTile(ctx, 540, 410 + Math.sin(t * 2) * 6, 210, { bg: C.onTerra, fg: C.terra, scale: ls, rot: (1 - ls) * 0.5 });
+    if (ls > 0.01) {
+      ctx.save();
+      ctx.translate(540, 410 + Math.sin(t * 2) * 6);
+      ctx.rotate((1 - ls) * 0.5);
+      ctx.scale(ls, ls);
+      fillRR(ctx, -114, -114, 228, 228, 58, C.onTerra, { color: 'rgba(40,22,14,0.35)', blur: 60, y: 22 });
+      ctx.restore();
+    }
+    appIcon(ctx, IMG.appIcon, 540, 410 + Math.sin(t * 2) * 6, 210, { shadow: false, scale: ls, rot: (1 - ls) * 0.5 });
     headline(ctx, { text: 'Manos a la Obra', x: 540, y: 650, size: 106, color: C.onTerra, tIn: T.word6, stagger: 0.07 }, t);
     headline(ctx, { text: 'Vende más,', x: 540, y: 792, size: 84, color: C.onTerra, font: 'P700', tIn: T.vende, stagger: 0.07 }, t);
     headline(ctx, { text: '*anota menos.*', x: 540, y: 890, size: 84, font: 'P700', color: C.onTerra, hl: C.peach, tIn: T.anota, stagger: 0.07 }, t);
@@ -695,52 +789,13 @@ export function buildStoryboard(tl) {
     // teléfonos de fondo (Inicio y Ventas)
     const p1 = spring(t - T.phones6, 1.7, 0.62);
     const p2 = spring(t - T.phones6 - 0.12, 1.7, 0.62);
-    drawPhone(ctx, { cx: 330, cy: lerp(2900, 1745, p1) + Math.sin(t * 1.6) * 8, sw: 420, rot: -0.11, screen: (c) => UI.homeScreen(c, { sales: 189.5, count: 4, units: 161, week: 302 }) });
-    drawPhone(ctx, { cx: 752, cy: lerp(2900, 1785, p2) + Math.sin(t * 1.6 + 1) * 8, sw: 420, rot: 0.1, screen: (c) => UI.salesScreen(c, { today: 189.5, count: 4, week: 302 }) });
+    const [b1, b2] = TH.phones6 || ['ferreteria', 'ferreteria'];
+    const today = 94 + TOTAL3, week = 206.5 + TOTAL3;
+    drawPhone(ctx, { cx: 330, cy: lerp(2900, 1745, p1) + Math.sin(t * 1.6) * 8, sw: 420, rot: -0.11, screen: (c) => UI.withBiz(b1, () => UI.homeScreen(c, { sales: today, count: 4, units: 161, week })) });
+    drawPhone(ctx, { cx: 752, cy: lerp(2900, 1785, p2) + Math.sin(t * 1.6 + 1) * 8, sw: 420, rot: 0.1, screen: (c) => UI.withBiz(b2, () => UI.salesScreen(c, { today, count: 4, week, rowName: TH.sale.rowName, rowMeta: TH.sale.rowMeta, rowValue: TOTAL3 })) });
 
-    // Llamada a la acción: WhatsApp
-    const cs = spring(t - T.cta, 2.6, 0.45);
-    if (cs > 0) {
-      const cx = 540, cy = 1140, w = 840, h = 144;
-      const idle = t > T.cta + 0.6 ? 1 + 0.022 * Math.sin((t - T.cta) * 5.5) : 1;
-      const press = Math.sin(Math.PI * clamp((t - T.ctaTap) / 0.28));
-      // pulsos
-      for (let k = 0; k < 3; k++) {
-        const ph = ((t - T.cta - 0.5) * 0.9 - k / 3);
-        if (t < T.cta + 0.5 || ph < 0) continue;
-        const f = ph % 1;
-        ctx.save();
-        rr(ctx, cx - w / 2 - f * 60, cy - h / 2 - f * 60, w + f * 120, h + f * 120, h / 2 + f * 60);
-        ctx.strokeStyle = rgba('#7CF0A8', (1 - f) * 0.55);
-        ctx.lineWidth = 6;
-        ctx.stroke();
-        ctx.restore();
-      }
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.scale(cs * idle * (1 - 0.05 * press), cs * idle * (1 - 0.05 * press));
-      ctx.save();
-      applyShadow(ctx, { color: 'rgba(10,60,30,0.45)', blur: 40, y: 18 });
-      rr(ctx, -w / 2, -h / 2, w, h, h / 2);
-      const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
-      g.addColorStop(0, '#34E07A');
-      g.addColorStop(1, '#16A34F');
-      ctx.fillStyle = g;
-      ctx.fill();
-      ctx.restore();
-      ctx.save();
-      rr(ctx, -w / 2, -h / 2, w, h, h / 2);
-      ctx.clip();
-      glint(ctx, -w / 2, -h / 2, w, h, prog(t, T.cta + 0.55, 0.7), 0.55);
-      glint(ctx, -w / 2, -h / 2, w, h, prog(t, T.cta + 1.9, 0.7), 0.45);
-      ctx.restore();
-      circle(ctx, -w / 2 + 78, 0, 50, '#FFFFFF');
-      icon(ctx, 'chat', -w / 2 + 78, 3, 54, '#1DB45A');
-      for (let i = 0; i < 3; i++) circle(ctx, -w / 2 + 64 + i * 14, -2, 4, '#FFFFFF');
-      text(ctx, 'Escríbenos por WhatsApp', 52, 17, { font: 'P700', size: 50, color: '#FFFFFF', align: 'center' });
-      ctx.restore();
-      tapRipple(ctx, cx + 250, cy + 10, prog(t, T.ctaTap - 0.12, 0.6), '#FFFFFF', 100);
-    }
+    // Llamada a la acción: WhatsApp con el número (los dígitos se encienden al decirlos)
+    waButton(ctx, t, { cx: 540, cy: 1118, w: 900, h: 196, tIn: T.cta, tTap: T.ctaTap, digits: T.digits });
   }
 
   // ======================================================== COMPOSICIÓN
@@ -849,8 +904,46 @@ export function buildStoryboard(tl) {
   cue(T.anota, 'pop', { gain: 0.45, pitch: 1.15 });
   cue(T.cta, 'pop_big', { gain: 0.8 });
   cue(T.cta + 0.05, 'shimmer', { gain: 0.55 });
+  T.digits.forEach((td, i) => cue(td, 'blip', { gain: 0.22, pitch: 1 + (i % 3) * 0.08 + Math.floor(i / 3) * 0.12 }));
   cue(T.ctaTap, 'tap', { gain: 0.8 });
   cues.sort((a, b) => a.t - b.t);
 
-  return { T, renderFrame, cues, duration: END, output: 'manos-a-la-obra_anuncio_30s_9x16.mp4' };
+  return { T, renderFrame, cues, duration: END, output: TH.output };
 }
+
+// ------------------------------------------------------------ tema: ferretería
+export const AD_FERRETERIA = {
+  output: 'manos-a-la-obra_anuncio-ferreteria_35s_9x16.mp4',
+  pattern: 'herramientas',
+  biz: 'ferreteria',
+  // escena 1: el cuaderno que no cuadra
+  nbTitle: 'Ventas · sábado',
+  nbLines: ['Martillo x3 ....... 85.50', 'Clavos x2 ............. 10', 'Foco LED ............. ¿?', 'Cemento x3 .......... 75'],
+  nbTotal: 'Total:  170.50',
+  // escena 2: marca
+  brandSub: 'La app de tu ferretería',
+  headline2: 'Tu ferretería|*en tu celular*',
+  // escena 3: venta por voz
+  djWords2: ['“Tres', 'martillos', 'de', 'uña', 'y', 'dos', 'cajas', 'de', 'clavos”'],
+  djAnchors2: (m) => ({ 0: m.tres, 1: m.martillos, 5: m.dos, 6: m.cajas, 8: m.clavos }),
+  item1: (m) => m.una_fin - 0.05,
+  items3: [
+    { img: 'hammer', name: 'Martillo de uña', qty: 3, unit: 28.5 },
+    { img: 'nails', name: 'Clavos 2 pulgadas', qty: 2, unit: 5 },
+  ],
+  // escena 4: lista del cliente
+  list: { title: 'Pedido · Sra. Rosa', items: ['2 tubos PVC ½"', '1 llave inglesa', '1 foco LED 12 W', '1 pintura blanca 1 gal'] },
+  rows4: [
+    { img: 'pvc', name: 'Tubo PVC ½"', qty: 2 },
+    { img: 'wrench', name: 'Llave inglesa', qty: 1 },
+    { img: 'bulb', name: 'Foco LED 12 W', qty: 1 },
+    { img: 'paint', name: 'Pintura blanca 1 gal', qty: 1 },
+  ],
+  camThumb: 'paint',
+  // escena 5: cobro y ventas
+  cash5: { received: 'S/ 100.00', change: 4.5 },
+  sale: { rowName: 'Martillos y clavos', rowMeta: '11:02 a. m. · 5 productos · Efectivo' },
+  phones6: ['ferreteria', 'ferreteria'],
+};
+
+export const buildStoryboard = (tl) => makeAnuncio(tl, AD_FERRETERIA);

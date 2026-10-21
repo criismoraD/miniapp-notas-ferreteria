@@ -3,6 +3,7 @@ import { GlobalFonts, loadImage, createCanvas, Path2D } from '@napi-rs/canvas';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { commerceTile } from './glyphs.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const VIDEO = path.resolve(here, '../..');
@@ -130,6 +131,24 @@ const PRODUCTS = {
   pliers: ['product_pliers.jpg', 1.1, 0.5, 0.5],
   alicate: ['product_alicate.jpg', 1.1, 0.5, 0.5],
   valve: ['product_valve.jpg', 1.1, 0.5, 0.5],
+  // rubro "Venta de Café" de la app
+  americano: ['product_americano.jpg', 1.3, 0.42, 0.62],
+  queque: ['product_queque_zanahoria.jpg', 1.3, 0.45, 0.62],
+  latte: ['product_latte.jpg', 1.25, 0.47, 0.58],
+  cappuccino: ['product_cappuccino.jpg', 1.25, 0.5, 0.55],
+  croissant: ['product_croissant.jpg', 1.25, 0.62, 0.5],
+};
+
+// Fotos de producto (generadas con IA) para los ejemplos de otros rubros:
+// video/assets/img/negocios/<archivo>  [archivo, zoom, fx, fy]
+const NEGOCIOS = {
+  jean: ['jean.jpg', 1.12, 0.5, 0.5],
+  casaca: ['casaca.jpg', 1.08, 0.5, 0.5],
+  zapatillas: ['zapatillas.jpg', 1.15, 0.5, 0.5],
+  cuaderno: ['cuaderno.jpg', 1.2, 0.5, 0.5],
+  colores: ['colores.jpg', 1.15, 0.5, 0.45],
+  lapices: ['lapices.jpg', 1.12, 0.5, 0.5],
+  tajador: ['tajador.jpg', 1.3, 0.5, 0.5],
 };
 
 /** Recorta el ícono real de la app (adaptive icon, foreground xxxhdpi) a su cuadrado visible. */
@@ -192,11 +211,31 @@ export async function loadImages() {
     IMG.brochaCat = coverCanvas(cat, 480, 360, 1.12, 0.5, 0.5);
     IMG.brochaThumb = coverCanvas(cat, 240, 240, 1.25, 0.5, 0.48);
   }
+  const neg = path.join(img, 'negocios');
+  if (fs.existsSync(neg)) {
+    for (const [k, [file, zoom, fx, fy]] of Object.entries(NEGOCIOS)) {
+      IMG[k] = coverCanvas(await loadImage(path.join(neg, file)), 240, 240, zoom, fx, fy);
+    }
+    const foto = await loadImage(path.join(neg, 'polo_foto.jpg'));
+    IMG.poloFoto = coverCanvas(foto, 720, 1120, 1.0, 0.5, 0.5);
+    const cat = await loadImage(path.join(neg, 'polo_catalogo.jpg'));
+    IMG.poloCat = coverCanvas(cat, 480, 360, 1.0, 0.5, 0.5);
+    IMG.poloThumb = coverCanvas(cat, 240, 240, 1.3, 0.5, 0.5);
+  }
+  // Patrones de fondo: herramientas (el de la app) o íconos de comercio (cualquier rubro)
   const pat = await loadImage(path.join(nodpi, 'patron_ferreteria.png'));
-  IMG.patTerra = tintPattern(pat, '#C05B36', 520);
-  IMG.patCocoa = tintPattern(pat, '#46332B', 520);
-  IMG.patCream = tintPattern(pat, '#FFF6F0', 520);
-  IMG.patPeach = tintPattern(pat, '#F0A987', 520);
+  const colors = { patTerra: '#C05B36', patCocoa: '#46332B', patCream: '#FFF6F0', patPeach: '#F0A987' };
+  for (const [k, col] of Object.entries(colors)) {
+    PATTERNS.herramientas[k] = tintPattern(pat, col, 520);
+    PATTERNS.comercio[k] = commerceTile(col, 520);
+  }
+  usePattern('herramientas');
+}
+
+const PATTERNS = { herramientas: {}, comercio: {} };
+/** Elige el patrón de fondo de los videos y de la app: 'herramientas' | 'comercio'. */
+export function usePattern(kind) {
+  Object.assign(IMG, PATTERNS[kind]);
 }
 
 export async function loadAll() {

@@ -4,7 +4,7 @@
 import { C, IMG } from './assets.mjs';
 import { clamp, E, lerp, rgba, soles, mix, TAU } from './core.mjs';
 import { rr, fillRR, strokeRR, text, icon, imageRR, circle, ring, measure, checkStroke, applyShadow, sparkle, appIcon } from './draw.mjs';
-import { appBackground, statusBar, header, bottomNav, gestureBar } from './ui.mjs';
+import { appBackground, statusBar, header, bottomNav, gestureBar, BIZ } from './ui.mjs';
 
 export const W = 390;
 export const H = 844;
@@ -225,7 +225,7 @@ export function inventoryScreen(ctx, st = {}) {
     icon(ctx, 'search', 48, 290, 22, C.muted);
     text(ctx, 'Buscar productos', 70, 295, { font: 'R400', size: 15, color: C.muted });
     let x = 24;
-    [['Todos', true], ['Herramientas', false], ['Eléctricos', false], ['Fijac…', false]].forEach(([name, on]) => {
+    BIZ.chips.map((name, i) => [name, i === 0]).forEach(([name, on]) => {
       const bw = measure(ctx, name, on ? 'R700' : 'R400', 15) + 36;
       fillRR(ctx, x, 330, bw, 40, 20, on ? C.terra : C.white, SH_SOFT);
       text(ctx, name, x + bw / 2, 355, { font: on ? 'R700' : 'R400', size: 15, color: on ? C.onTerra : C.ink, align: 'center' });
@@ -413,8 +413,7 @@ export function reviewScreen(ctx, st = {}) {
   statusBar(ctx);
   ctx.fillStyle = C.muted;
   for (let i = 0; i < 3; i++) ctx.fillRect(26, 65 + i * 7, 24, 3);
-  fillRR(ctx, 171, 46, 48, 48, 14, C.terra);
-  text(ctx, 'M', 195, 71, { font: 'R700', size: 26, color: C.onTerra, align: 'center', base: 'middle' });
+  appIcon(ctx, IMG.appIcon, 195, 70, 48, { shadow: true });
   icon(ctx, 'search', 315, 70, 24, C.muted);
   icon(ctx, 'add', 352, 70, 26, C.muted);
   group(ctx, en(0), () => {
@@ -427,14 +426,17 @@ export function reviewScreen(ctx, st = {}) {
     ctx.save();
     rr(ctx, 110, 208, 170, 110, 10);
     ctx.clip();
-    ctx.drawImage(IMG.brochaFoto, 110, 208 - 40, 170, 170 * (IMG.brochaFoto.height / IMG.brochaFoto.width) * 0.62);
+    // foto original recortada tipo "cover" (sin deformar) en el marco de 170 × 110
+    const photo = IMG[st.photo || 'brochaFoto'];
+    const sh = photo.width * (110 / 170);
+    ctx.drawImage(photo, 0, (photo.height - sh) * 0.5, photo.width, sh, 110, 208, 170, 110);
     if (ip > 0) {
       ctx.save();
       ctx.beginPath();
       const sx = 110 - 60 + ip * 290;
       ctx.moveTo(110, 208); ctx.lineTo(sx, 208); ctx.lineTo(sx - 60, 318); ctx.lineTo(110, 318); ctx.closePath();
       ctx.clip();
-      ctx.drawImage(IMG.brochaCat, 110, 208, 170, 110);
+      ctx.drawImage(IMG[st.catalog || 'brochaCat'], 110, 208, 170, 110);
       ctx.restore();
       if (ip < 1) {
         const sx2 = 110 - 60 + ip * 290;
@@ -532,7 +534,7 @@ export function dictationDialog(ctx, st = {}) {
     fillRR(ctx, 36, sy + 88, 318, 104, 16, C.cream);
     const tr = st.transcript || '—';
     wrapLines(ctx, tr, 'R400', 17, 290).forEach((l, i) => text(ctx, l, 52, sy + 118 + i * 23, { font: 'R400', size: 17 }));
-    text(ctx, 'Ej.: «Vendí dos martillos y un taladro»', 40, sy + 222, { font: 'R400', size: 15, color: C.muted });
+    text(ctx, BIZ.dictExample, 40, sy + 222, { font: 'R400', size: 15, color: C.muted });
     const by = sy + 242;
     const pp = st.pressPlay || 0;
     ctx.save();

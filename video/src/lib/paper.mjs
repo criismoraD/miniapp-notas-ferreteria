@@ -112,7 +112,7 @@ export function notebook(ctx, o) {
     ctx.beginPath(); ctx.ellipse(x, y0 + 16, 8, 24, 0, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
   }
   // título
-  handLine(ctx, 'Ventas · sábado', x0 + 110, y0 + 118, 1, { font: 'CV700', size: 56 });
+  handLine(ctx, o.title || 'Ventas · sábado', x0 + 110, y0 + 118, 1, { font: 'CV700', size: 56 });
   let tip = null;
   (o.lines || []).forEach((ln, i) => {
     const p = prog(t, ln.t0, ln.dur);
@@ -125,7 +125,7 @@ export function notebook(ctx, o) {
     const p0 = prog(t, o.total.t0 - 0.2, 0.2);
     scribbleLine(ctx, x0 + 330, ty - 52, x0 + w - 60, ty - 54, p0, INK, 4, 2);
     const p = prog(t, o.total.t0, o.total.dur);
-    const r = handLine(ctx, 'Total:  170.50', x0 + 110, ty + 18, p, { font: 'CV700', size: 58 });
+    const r = handLine(ctx, o.total.text || 'Total:  170.50', x0 + 110, ty + 18, p, { font: 'CV700', size: 58 });
     if (p > 0 && p < 1 && r) tip = { x: r.head, y: ty + 6 };
   }
   if (o.strike) {
@@ -190,8 +190,8 @@ export function noteList(ctx, o = {}) {
   ctx.fillStyle = 'rgba(240,169,135,0.75)';
   ctx.fillRect(-110, -28, 220, 56);
   ctx.restore();
-  handLine(ctx, 'Pedido · Sra. Rosa', x0 + 56, y0 + 124, 1, { font: 'CV700', size: 58 });
-  LIST_ITEMS.forEach((s, i) => {
+  handLine(ctx, o.title || 'Pedido · Sra. Rosa', x0 + 56, y0 + 124, 1, { font: 'CV700', size: 58 });
+  (o.items || LIST_ITEMS).forEach((s, i) => {
     const by = y0 + 236 + i * 105;
     const hp = (o.hl || [])[i] || 0;
     if (hp > 0) {

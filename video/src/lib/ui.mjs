@@ -2,7 +2,24 @@
 // fieles a los layouts de tools/render_screens.py, con estados animables.
 import { C, IMG } from './assets.mjs';
 import { clamp, E, lerp, prog, rgba, soles, mix } from './core.mjs';
-import { rr, fillRR, strokeRR, text, icon, imageRR, circle, ring, measure, checkStroke, applyShadow, sparkle } from './draw.mjs';
+import { rr, fillRR, strokeRR, text, icon, imageRR, circle, ring, measure, checkStroke, applyShadow, sparkle, appIcon } from './draw.mjs';
+import { RUBROS } from './rubros.mjs';
+
+/**
+ * Rubro activo de la app dibujada (nombre de la tienda, saludo, categorías…).
+ * Por defecto Ferretería, igual que la app. Los storyboards lo cambian con
+ * setBiz() / withBiz() para mostrar otros negocios.
+ */
+export const BIZ = { ...RUBROS.ferreteria };
+export function setBiz(r) {
+  Object.assign(BIZ, RUBROS.ferreteria, typeof r === 'string' ? RUBROS[r] : r);
+}
+/** Ejecuta fn con el rubro r y luego restaura el anterior. */
+export function withBiz(r, fn) {
+  const prev = { ...BIZ };
+  setBiz(r);
+  try { return fn(); } finally { Object.assign(BIZ, prev); }
+}
 
 export const W = 390;
 export const H = 844;
@@ -57,10 +74,10 @@ export function statusBar(ctx, color = C.ink) {
 }
 
 export function header(ctx) {
-  fillRR(ctx, 24, 62, 48, 48, 14, C.terra, SH_SOFT);
-  text(ctx, 'M', 48, 87, { font: 'R700', size: 28, color: C.onTerra, align: 'center', base: 'middle' });
-  text(ctx, 'Manos a la Obra', 82, 84, { font: 'R700', size: 17 });
-  text(ctx, 'Ferretería · Chiclayo', 82, 104, { font: 'R400', size: 12, color: C.muted });
+  // logo: ícono real de la app (robot asistente)
+  appIcon(ctx, IMG.appIcon, 48, 86, 48, { shadow: true });
+  text(ctx, BIZ.name, 82, 84, { font: 'R700', size: 17 });
+  text(ctx, BIZ.sub, 82, 104, { font: 'R400', size: 12, color: C.muted });
   ctx.save();
   applyShadow(ctx, SH_SOFT);
   circle(ctx, 344, 86, 22, C.terra);
@@ -104,7 +121,7 @@ export function homeScreen(ctx, st = {}) {
   statusBar(ctx);
   group(ctx, en(0), () => header(ctx));
   group(ctx, en(1), () => {
-    text(ctx, '¡Hola, Don José!', 26, 162, { font: 'R700', size: 26 });
+    text(ctx, BIZ.greeting, 26, 162, { font: 'R700', size: 26 });
     text(ctx, 'Así va tu negocio hoy', 26, 188, { font: 'R400', size: 15, color: C.muted });
   });
   group(ctx, en(2), () => {
@@ -353,7 +370,7 @@ export function cameraScreen(ctx, st = {}) {
   const sp = st.shutter || 0;
   ring(ctx, 195, 760, 36, '#FFFFFF', 5);
   circle(ctx, 195, 760, 28 - sp * 6, sp > 0 ? mix('#FFFFFF', C.peach, sp) : '#FFFFFF');
-  imageRR(ctx, IMG.paint, 52, 740, 40, 40, 10);
+  imageRR(ctx, IMG[st.thumbImg || 'paint'], 52, 740, 40, 40, 10);
   strokeRR(ctx, 52, 740, 40, 40, 10, 'rgba(255,255,255,0.7)', 2);
   icon(ctx, 'camera', 338, 760, 30, '#F6EDE7', 0.85);
 
@@ -418,7 +435,7 @@ export function cobroScreen(ctx, st = {}) {
   fillRR(ctx, W / 2 - 22, y0 + 10, 44, 5, 3, C.hair);
   icon(ctx, 'card', 38, y0 + 44, 28, C.terra);
   text(ctx, 'Cobrar venta', 60, y0 + 53, { font: 'R700', size: 22 });
-  text(ctx, `${st.count ?? 5} productos  ·  Manos a la Obra`, 24, y0 + 80, { font: 'R400', size: 14, color: C.muted });
+  text(ctx, `${st.count ?? 5} productos  ·  ${BIZ.name}`, 24, y0 + 80, { font: 'R400', size: 14, color: C.muted });
   fillRR(ctx, 24, y0 + 96, 342, 58, 16, C.peachSoft);
   text(ctx, 'Total a cobrar:', 40, y0 + 131, { font: 'R700', size: 16 });
   text(ctx, soles(st.total ?? 95.5), 350, y0 + 133, { font: 'R700', size: 23, color: C.terraDeep, align: 'right' });
@@ -514,7 +531,7 @@ export function salesScreen(ctx, st = {}) {
     text(ctx, 'Movimientos recientes', 26, 636, { font: 'R700', size: 20 });
     const rows = [
       [st.rowName || 'Martillos y clavos', st.rowMeta || '11:02 a. m. · 5 productos · Efectivo', st.rowValue ?? 95.5, st.newRow ?? 1],
-      ['3 bolsas de cemento', '10:42 a. m. · 3 productos', 75, 1],
+      [...BIZ.salesRow2, 1],
     ];
     let y = 652;
     rows.forEach(([n, m, v, p]) => {

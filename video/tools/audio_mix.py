@@ -226,6 +226,17 @@ CHORDS = {
 }
 
 
+def closing_chords(close, final, step=1.0, cycle=('F', 'G', 'Am', 'F')):
+    """Acordes del cierre: ciclo F–G–Am–F de 1 s y dominante (G) hasta la resolución."""
+    out, t, i = [], close, 0
+    while t < final - 1.5 - 1e-6:
+        out.append((cycle[i % len(cycle)], t, min(t + step, final - 1.5)))
+        t += step
+        i += 1
+    out.append(('G', t, final))
+    return out
+
+
 def build_music(dur, marks):
     n = int(dur * SR) + SR
     drums, bass, harm, lead, fx = Bus(n), Bus(n), Bus(n), Bus(n), Bus(n)
@@ -233,9 +244,10 @@ def build_music(dur, marks):
     S = B / 4  # semicorchea
 
     drop = marks['drop']        # 4.0
-    brk = 24.0                  # quiebre (compás de 2/4)
     close = marks['logo6'] - 0.02  # ~25.0: cierre
-    final = 29.5                # resolución tras el CTA
+    brk = close - 1.0           # quiebre (compás de 2/4)
+    final = dur - 1.4           # resolución tras el CTA con el número
+    closing = closing_chords(close, final)
 
     # ---- Intro (0 → drop): pizzicato en La menor, tic-tac de woodblock
     intro_prog = [('Am', 0, 2), ('Am', 2, 3), ('E7', 3, drop)]
@@ -271,8 +283,7 @@ def build_music(dur, marks):
             return seq[int((t - drop) // 2) % 4]
         if t < close:
             return 'Am'
-        for name, a, b in [('F', close, close + 1), ('G', close + 1, close + 2), ('Am', close + 2, close + 3),
-                           ('F', close + 3, close + 3.5), ('G', close + 3.5, final)]:
+        for name, a, b in closing:
             if a <= t < b:
                 return name
         return 'C'
@@ -284,9 +295,7 @@ def build_music(dur, marks):
         segs.append((prog_at(t), t, t + 2))
         t += 2
     segs.append(('Am', brk, close))
-    for name, a, b in [('F', close, close + 1), ('G', close + 1, close + 2), ('Am', close + 2, close + 3),
-                       ('F', close + 3, close + 3.5), ('G', close + 3.5, final)]:
-        segs.append((name, a, b))
+    segs += closing
 
     for name, a, b in segs:
         notes, root = CHORDS[name]
@@ -417,10 +426,11 @@ def build_music_tutorial(dur, marks):
     drums, bass, harm, lead = Bus(n), Bus(n), Bus(n), Bus(n)
     B = 0.5
     S = B / 4
-    start = 4.0                       # entra el groove (paso 1 ≈ 3.75 s)
-    brk = 32.0                        # quiebre antes del cierre
-    close = marks['word']             # ~33.5 s: "Manos a la Obra"
-    final = close + 2.5               # acorde final tras "¡Escríbenos por WhatsApp!"
+    start = marks['step1'] + 0.25     # entra el groove con el paso 1
+    close = marks['word']             # aparece "Manos a la Obra" en el cierre
+    brk = close - 1.25                # quiebre antes del cierre
+    final = max(close + 2.5, dur - 1.35)   # acorde final tras el número de WhatsApp
+    closing = closing_chords(close, final, cycle=('F', 'G', 'Am', 'G'))
     prog_main = ['C', 'Am', 'F', 'G']
 
     # Intro: arpegio de pluck + pad
@@ -441,7 +451,7 @@ def build_music_tutorial(dur, marks):
             return prog_main[int((t - start) // 2) % 4]
         if t < close:
             return 'G'
-        for name, a, b in [('F', close, close + 1.0), ('G', close + 1.0, final)]:
+        for name, a, b in closing:
             if a <= t < b:
                 return name
         return 'C'
@@ -452,7 +462,7 @@ def build_music_tutorial(dur, marks):
         segs.append((chord_at(t), t, min(t + 2, brk)))
         t += 2
     segs.append(('G', brk, close))
-    segs += [('F', close, close + 1.0), ('G', close + 1.0, final)]
+    segs += closing
     for name, a, b in segs:
         notes, root = CHORDS[name]
         in_break = brk <= a < close
@@ -773,6 +783,8 @@ def sfx_logo(c):
     return out * 0.6
 
 
+# Música por tipo de video: los proyectos *-negocios usan la misma que su par.
+KIND = 'tutorial' if PROJECT.startswith('tutorial') else 'anuncio'
 MUSIC = {'anuncio': lambda dur, marks: build_music(dur, marks),
          'tutorial': lambda dur, marks: build_music_tutorial(dur, marks)}
 
@@ -867,7 +879,7 @@ def main():
     v = np.pad(v, (0, max(0, n - len(v))))[:n]
 
     print(f'[{PROJECT}] · música…')
-    music = MUSIC[PROJECT](dur, marks)
+    music = MUSIC[KIND](dur, marks)
     music = np.pad(music, ((0, max(0, n - len(music))), (0, 0)))[:n]
 
     print('· efectos…')
@@ -898,7 +910,7 @@ def main():
     duck_m = 10 ** (-9.5 * act / 20)
     duck_s = 10 ** (-4 * act / 20)
 
-    music_gain = {'anuncio': 0.42, 'tutorial': 0.70}.get(PROJECT, 0.42)
+    music_gain = {'anuncio': 0.42, 'tutorial': 0.70}[KIND]
     mix = voice_st * 1.0 + music * music_gain * duck_m[:, None] + sfx_x * 0.62 * duck_s[:, None]
     mix[: int(0.004 * SR)] *= np.linspace(0, 1, int(0.004 * SR))[:, None]
 

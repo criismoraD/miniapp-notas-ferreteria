@@ -1,8 +1,8 @@
 // "Don José", el ferretero: personaje vectorial plano con lip-sync,
 // parpadeo, mirada y expresiones (frustrado / feliz).
-import { C } from './assets.mjs';
+import { C, IMG } from './assets.mjs';
 import { clamp, TAU } from './core.mjs';
-import { rr } from './draw.mjs';
+import { rr, appIcon } from './draw.mjs';
 
 const SKIN = '#D9A27A';
 const SKIN_SH = '#C08260';
@@ -73,15 +73,11 @@ export function drawDonJose(ctx, o) {
   ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(-86, 236); ctx.lineTo(-128, 156); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(86, 236); ctx.lineTo(128, 156); ctx.stroke();
-  // parche con logo
+  // parche con el logo de la app (ícono del robot)
   ctx.fillStyle = C.onTerra;
-  rr(ctx, -30, 250, 60, 60, 16);
+  rr(ctx, -36, 244, 72, 72, 20);
   ctx.fill();
-  ctx.font = '44px P800';
-  ctx.fillStyle = C.terra;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('M', 0, 283);
+  appIcon(ctx, IMG.appIcon, 0, 280, 60, { shadow: false });
   // bolsillo con lápiz
   ctx.save();
   ctx.translate(96, 404);

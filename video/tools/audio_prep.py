@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Prepara la locución de un video (por defecto el anuncio; `--project tutorial`).
+"""Prepara la locución de un video (por defecto el anuncio; `--project <nombre>`).
+
+Proyectos: anuncio, tutorial (ferretería) y anuncio-negocios, tutorial-negocios
+(versiones para cualquier rubro).
 
 1. Acelera levemente la narración (rubberband, sin cambiar el tono).
 2. La corta por frases (en los silencios) y acorta las pausas internas largas.
@@ -39,119 +42,176 @@ ENV_RATE = 100         # envolventes a 100 Hz
 # cortes se ajustan solos al silencio más cercano. Las marcas (en segundos del
 # audio original) sirven para sincronizar animaciones.
 # --------------------------------------------------------------------------
+# Cierre común a los cuatro videos: el número de WhatsApp, dígito por dígito.
+WA_SEG = dict(id="n_whatsapp", src="cierre_whatsapp.wav", speaker="narradora",
+              text="Escríbenos al WhatsApp: 997 489 442.",
+              cut=(0.0, 7.04), max_pause=0.24,
+              marks={"escribenos": 0.31, "whatsapp": 1.04,
+                     "d1": 2.12, "d2": 2.42, "d3": 2.78,
+                     "d4": 3.82, "d5": 4.38, "d6": 4.78,
+                     "d7": 5.54, "d8": 5.96, "d9": 6.32})
+WA_TEMPO = 1.1   # los dígitos del TTS son lentos: se aceleran un poco más que la narración
+
+AD_SEGMENTS = [
+    dict(id="dj_cuentas", src="donjose_cuentas.wav", speaker="donjose",
+         text="¡Uy, otra vez no me cuadran las cuentas!",
+         cut=(0.0, 3.68),
+         marks={"uy": 0.30, "otra": 0.97, "cuadran": 2.15, "cuentas": 2.86}),
+    dict(id="n_marca", src="narracion.wav", speaker="narradora",
+         text="Con Manos a la Obra, tu ferretería cabe en tu celular.",
+         cut=(2.95, 6.87),
+         marks={"marca": 3.45, "marca_fin": 4.42, "rubro": 4.64, "celular": 6.10}),
+    dict(id="n_hablando", src="narracion.wav", speaker="narradora",
+         text="Registra tus ventas solo hablando.",
+         cut=(6.87, 9.16),
+         marks={"registra": 7.03, "solo": 8.09, "hablando": 8.44}),
+    dict(id="dj_pedido", src="donjose_pedido.wav", speaker="donjose",
+         text="Tres martillos de uña y dos cajas de clavos.",
+         cut=(0.0, 3.64),
+         marks={"tres": 0.28, "martillos": 0.82, "una_fin": 1.71, "dos": 1.89,
+                "cajas": 2.10, "clavos": 2.55}),
+    dict(id="n_listo", src="narracion.wav", speaker="narradora",
+         text="¡Y listo, el total al instante!",
+         cut=(9.16, 11.88),
+         marks={"listo": 9.50, "total": 10.15, "instante": 10.95}),
+    dict(id="n_foto", src="narracion.wav", speaker="narradora",
+         text="Tómale foto a tu lista escrita a mano, y la inteligencia artificial la lee por ti.",
+         cut=(11.88, 16.89),
+         marks={"foto": 12.49, "lista": 13.03, "mano": 13.85, "ia": 14.59,
+                "artificial": 15.30, "lee": 15.86}),
+    dict(id="n_cobra", src="narracion.wav", speaker="narradora",
+         text="Cobra con Yape, Plin o efectivo, y revisa cuánto vendiste hoy.",
+         cut=(16.89, 22.11),
+         marks={"cobra": 17.21, "yape": 17.86, "plin": 18.49, "efectivo": 19.20,
+                "revisa": 20.08, "cuanto": 20.76, "hoy": 21.62}),
+    dict(id="n_cierre", src="narracion.wav", speaker="narradora",
+         text="Manos a la Obra: vende más, anota menos.",
+         cut=(22.11, 25.93),
+         marks={"marca": 22.43, "vende": 23.75, "anota": 24.79}),
+    WA_SEG,
+]
+AD_SCHEDULE = {
+    "dj_cuentas": dict(at=0.30),
+    "n_marca": dict(gap=0.30, grid=BEAT),     # el "drop" musical cae en un tiempo fuerte
+    "n_hablando": dict(gap=0.28, grid=GRID),
+    "dj_pedido": dict(gap=0.22, grid=GRID),
+    "n_listo": dict(gap=0.20, grid=GRID),
+    "n_foto": dict(gap=0.32, grid=GRID),
+    "n_cobra": dict(gap=0.32, grid=GRID),
+    "n_cierre": dict(gap=0.36, grid=GRID),
+    "n_whatsapp": dict(gap=0.18, grid=GRID),
+}
+
+TUT_SEGMENTS = [
+    dict(id="n_intro", src="tutorial_narracion.wav", speaker="narradora",
+         text="Así funciona Manos a la Obra.",
+         cut=(0.0, 2.84),
+         marks={"asi": 0.28, "marca": 1.40}),
+    dict(id="n_paso1", src="tutorial_narracion.wav", speaker="narradora",
+         text="Primero, agrega tus productos con una foto: la inteligencia artificial completa sus datos.",
+         cut=(2.84, 9.03),
+         marks={"primero": 3.19, "productos": 4.47, "foto": 5.33, "ia": 6.26,
+                "completa": 7.53, "datos": 8.12}),
+    dict(id="n_paso2", src="tutorial_narracion.wav", speaker="narradora",
+         text="¿Un cliente trae su lista escrita a mano? Tómale foto, y la aplicación encuentra cada producto.",
+         cut=(9.03, 15.68),
+         marks={"cliente": 9.60, "lista": 10.26, "mano": 11.26, "foto": 12.50,
+                "aplicacion": 13.35, "encuentra": 13.95, "producto": 14.78}),
+    dict(id="n_paso3", src="tutorial_narracion.wav", speaker="narradora",
+         text="Para vender, solo habla.",
+         cut=(15.68, 18.10),
+         marks={"vender": 16.30, "solo": 16.97, "habla": 17.30}),
+    dict(id="dj_venta", src="tutorial_donjose.wav", speaker="donjose",
+         text="Vendí dos martillos y dos alicates.",
+         cut=(0.0, 3.76),
+         marks={"vendi": 0.28, "dos": 0.99, "item1": 1.18, "dos2": 1.80, "item2": 2.27}),
+    dict(id="n_lista", src="tutorial_narracion.wav", speaker="narradora",
+         text="¡Y la venta queda lista!",
+         cut=(18.10, 20.08),
+         marks={"venta": 18.72, "lista": 19.25}),
+    dict(id="n_paso4", src="tutorial_narracion.wav", speaker="narradora",
+         text="Cobra como prefieras, y comparte la boleta en PDF.",
+         cut=(20.08, 24.12),
+         marks={"cobra": 20.47, "prefieras": 21.13, "comparte": 22.04, "boleta": 22.58, "pdf": 22.92}),
+    dict(id="n_paso5", src="tutorial_narracion.wav", speaker="narradora",
+         text="El stock se descuenta solo, y ves tus ventas del día.",
+         cut=(24.12, 28.0),
+         marks={"stock": 24.65, "descuenta": 25.10, "solo": 25.75, "ventas": 26.90, "dia": 27.32}),
+    # El cierre de los tutoriales es solo el WhatsApp (el nombre ya está en pantalla y
+    # en la intro): así ambos quedan por debajo de los 40 s.
+    WA_SEG,
+]
+TUT_SCHEDULE = {
+    "n_intro": dict(at=0.55),
+    "n_paso1": dict(gap=0.84, grid=GRID),
+    "n_paso2": dict(gap=1.05, grid=GRID),
+    "n_paso3": dict(gap=0.95, grid=GRID),
+    "dj_venta": dict(gap=0.30, grid=GRID),
+    "n_lista": dict(gap=0.25, grid=GRID),
+    "n_paso4": dict(gap=0.50, grid=GRID),
+    "n_paso5": dict(gap=0.95, grid=GRID),
+    "n_whatsapp": dict(gap=0.85, grid=GRID),
+}
+
+
+def swap(segments, **new):
+    """Copia una lista de segmentos reemplazando los indicados por id."""
+    return [new.get(s["id"], s) for s in segments]
+
+
 PROJECTS = {
-    # Anuncio de 30 s (primer video)
+    # Anuncio de ferretería (primer video)
     "anuncio": dict(
-        narr_tempo=1.04, max_inner_pause=0.22, outro_tail=1.55,
-        sources={"narracion.wav": "narr", "donjose_cuentas.wav": "dj", "donjose_pedido.wav": "dj"},
-        segments=[
-            dict(id="dj_cuentas", src="donjose_cuentas.wav", speaker="donjose",
-                 text="¡Uy, otra vez no me cuadran las cuentas!",
-                 cut=(0.0, 3.68),
-                 marks={"uy": 0.30, "otra": 0.97, "cuadran": 2.15, "cuentas": 2.86}),
-            dict(id="n_marca", src="narracion.wav", speaker="narradora",
-                 text="Con Manos a la Obra, tu ferretería cabe en tu celular.",
-                 cut=(2.95, 6.87),
-                 marks={"marca": 3.45, "marca_fin": 4.42, "ferreteria": 4.64, "celular": 6.10}),
-            dict(id="n_hablando", src="narracion.wav", speaker="narradora",
-                 text="Registra tus ventas solo hablando.",
-                 cut=(6.87, 9.16),
-                 marks={"registra": 7.03, "solo": 8.09, "hablando": 8.44}),
-            dict(id="dj_pedido", src="donjose_pedido.wav", speaker="donjose",
-                 text="Tres martillos de uña y dos cajas de clavos.",
-                 cut=(0.0, 3.64),
-                 marks={"tres": 0.28, "martillos": 0.82, "una_fin": 1.71, "dos": 1.89,
-                        "cajas": 2.10, "clavos": 2.55}),
-            dict(id="n_listo", src="narracion.wav", speaker="narradora",
-                 text="¡Y listo, el total al instante!",
-                 cut=(9.16, 11.88),
-                 marks={"listo": 9.50, "total": 10.15, "instante": 10.95}),
-            dict(id="n_foto", src="narracion.wav", speaker="narradora",
-                 text="Tómale foto a tu lista escrita a mano, y la inteligencia artificial la lee por ti.",
-                 cut=(11.88, 16.89),
-                 marks={"foto": 12.49, "lista": 13.03, "mano": 13.85, "ia": 14.59,
-                        "artificial": 15.30, "lee": 15.86}),
-            dict(id="n_cobra", src="narracion.wav", speaker="narradora",
-                 text="Cobra con Yape, Plin o efectivo, y revisa cuánto vendiste hoy.",
-                 cut=(16.89, 22.11),
-                 marks={"cobra": 17.21, "yape": 17.86, "plin": 18.49, "efectivo": 19.20,
-                        "revisa": 20.08, "cuanto": 20.76, "hoy": 21.62}),
-            dict(id="n_cierre", src="narracion.wav", speaker="narradora",
-                 text="Manos a la Obra: vende más, anota menos.",
-                 cut=(22.11, 25.93),
-                 marks={"marca": 22.43, "vende": 23.75, "anota": 24.79}),
-            dict(id="n_whatsapp", src="narracion.wav", speaker="narradora",
-                 text="¡Escríbenos por WhatsApp!",
-                 cut=(25.93, 27.56),
-                 marks={"escribenos": 26.17, "whatsapp": 26.75}),
-        ],
-        schedule={
-            "dj_cuentas": dict(at=0.30),
-            "n_marca": dict(gap=0.30, grid=BEAT),     # el "drop" musical cae en un tiempo fuerte
-            "n_hablando": dict(gap=0.28, grid=GRID),
-            "dj_pedido": dict(gap=0.22, grid=GRID),
-            "n_listo": dict(gap=0.20, grid=GRID),
-            "n_foto": dict(gap=0.32, grid=GRID),
-            "n_cobra": dict(gap=0.32, grid=GRID),
-            "n_cierre": dict(gap=0.36, grid=GRID),
-            "n_whatsapp": dict(gap=0.18, grid=GRID),
-        },
+        narr_tempo=1.04, max_inner_pause=0.22, outro_tail=1.3,
+        sources={"narracion.wav": "narr", "donjose_cuentas.wav": "dj", "donjose_pedido.wav": "dj",
+                 "cierre_whatsapp.wav": ("narr", WA_TEMPO)},
+        segments=AD_SEGMENTS,
+        schedule=AD_SCHEDULE,
     ),
-    # Video tutorial "Así funciona" (~37 s)
+    # Tutorial "Así funciona" de ferretería (segundo video)
     "tutorial": dict(
-        narr_tempo=1.0, max_inner_pause=0.26, outro_tail=2.2,
-        sources={"tutorial_narracion.wav": "narr", "tutorial_donjose.wav": "dj"},
-        segments=[
-            dict(id="n_intro", src="tutorial_narracion.wav", speaker="narradora",
-                 text="Así funciona Manos a la Obra.",
-                 cut=(0.0, 2.84),
-                 marks={"asi": 0.28, "marca": 1.40}),
-            dict(id="n_paso1", src="tutorial_narracion.wav", speaker="narradora",
-                 text="Primero, agrega tus productos con una foto: la inteligencia artificial completa sus datos.",
-                 cut=(2.84, 9.03),
-                 marks={"primero": 3.19, "productos": 4.47, "foto": 5.33, "ia": 6.26,
-                        "completa": 7.53, "datos": 8.12}),
-            dict(id="n_paso2", src="tutorial_narracion.wav", speaker="narradora",
-                 text="¿Un cliente trae su lista escrita a mano? Tómale foto, y la aplicación encuentra cada producto.",
-                 cut=(9.03, 15.68),
-                 marks={"cliente": 9.60, "lista": 10.26, "mano": 11.26, "foto": 12.50,
-                        "aplicacion": 13.35, "encuentra": 13.95, "producto": 14.78}),
-            dict(id="n_paso3", src="tutorial_narracion.wav", speaker="narradora",
-                 text="Para vender, solo habla.",
-                 cut=(15.68, 18.10),
-                 marks={"vender": 16.30, "solo": 16.97, "habla": 17.30}),
-            dict(id="dj_venta", src="tutorial_donjose.wav", speaker="donjose",
-                 text="Vendí dos martillos y dos alicates.",
-                 cut=(0.0, 3.76),
-                 marks={"vendi": 0.28, "dos": 0.99, "martillos": 1.18, "dos2": 1.80, "alicates": 2.27}),
-            dict(id="n_lista", src="tutorial_narracion.wav", speaker="narradora",
-                 text="¡Y la venta queda lista!",
-                 cut=(18.10, 20.08),
-                 marks={"venta": 18.72, "lista": 19.25}),
-            dict(id="n_paso4", src="tutorial_narracion.wav", speaker="narradora",
-                 text="Cobra como prefieras, y comparte la boleta en PDF.",
-                 cut=(20.08, 24.12),
-                 marks={"cobra": 20.47, "prefieras": 21.13, "comparte": 22.04, "boleta": 22.58, "pdf": 22.92}),
-            dict(id="n_paso5", src="tutorial_narracion.wav", speaker="narradora",
-                 text="El stock se descuenta solo, y ves tus ventas del día.",
-                 cut=(24.12, 28.0),
-                 marks={"stock": 24.65, "descuenta": 25.10, "solo": 25.75, "ventas": 26.90, "dia": 27.32}),
-            dict(id="n_cierre", src="tutorial_narracion.wav", speaker="narradora",
-                 text="Manos a la Obra. ¡Escríbenos por WhatsApp!",
-                 cut=(28.0, 31.40),
-                 marks={"marca": 28.41, "escribenos": 29.89, "whatsapp": 30.60}),
-        ],
-        schedule={
-            "n_intro": dict(at=0.55),
-            "n_paso1": dict(gap=1.05, grid=GRID),
-            "n_paso2": dict(gap=1.25, grid=GRID),
-            "n_paso3": dict(gap=1.05, grid=GRID),
-            "dj_venta": dict(gap=0.30, grid=GRID),
-            "n_lista": dict(gap=0.30, grid=GRID),
-            "n_paso4": dict(gap=0.55, grid=GRID),
-            "n_paso5": dict(gap=1.10, grid=GRID),
-            "n_cierre": dict(gap=0.85, grid=GRID),
-        },
+        narr_tempo=1.04, max_inner_pause=0.26, outro_tail=1.4,
+        sources={"tutorial_narracion.wav": "narr", "tutorial_donjose.wav": "dj",
+                 "cierre_whatsapp.wav": ("narr", WA_TEMPO)},
+        segments=TUT_SEGMENTS,
+        schedule=TUT_SCHEDULE,
+    ),
+    # Anuncio para cualquier negocio
+    "anuncio-negocios": dict(
+        narr_tempo=1.04, max_inner_pause=0.22, outro_tail=1.3,
+        sources={"narracion.wav": "narr", "negocios_marca.wav": "narr", "donjose_cuentas.wav": "dj",
+                 "negocios_donjose.wav": "dj", "cierre_whatsapp.wav": ("narr", WA_TEMPO)},
+        segments=swap(
+            AD_SEGMENTS,
+            n_marca=dict(id="n_marca", src="negocios_marca.wav", speaker="narradora",
+                         text="Con Manos a la Obra, tu negocio cabe en tu celular.",
+                         cut=(0.0, 4.20),
+                         marks={"marca": 0.44, "marca_fin": 1.60, "rubro": 1.96, "celular": 3.12}),
+            dj_pedido=dict(id="dj_pedido", src="negocios_donjose.wav", speaker="donjose",
+                           text="Vendí dos americanos y dos queques.",
+                           cut=(0.0, 3.24),
+                           marks={"vendi": 0.31, "dos": 0.66, "item1": 0.84, "y": 1.52,
+                                  "dos2": 1.62, "item2": 2.08}),
+        ),
+        schedule=AD_SCHEDULE,
+    ),
+    # Tutorial para cualquier negocio (boutique, librería y cafetería)
+    "tutorial-negocios": dict(
+        narr_tempo=1.04, max_inner_pause=0.26, outro_tail=1.4,
+        sources={"tutorial_narracion.wav": "narr", "negocios_intro.wav": "narr",
+                 "negocios_donjose.wav": "dj", "cierre_whatsapp.wav": ("narr", WA_TEMPO)},
+        segments=swap(
+            TUT_SEGMENTS,
+            n_intro=dict(id="n_intro", src="negocios_intro.wav", speaker="narradora",
+                         text="Así funciona Manos a la Obra, en cualquier negocio.",
+                         cut=(0.0, 4.40),
+                         marks={"asi": 0.27, "marca": 1.20, "negocio": 2.71}),
+            dj_venta=dict(id="dj_venta", src="negocios_donjose.wav", speaker="donjose",
+                          text="Vendí dos americanos y dos queques.",
+                          cut=(0.0, 3.24),
+                          marks={"vendi": 0.31, "dos": 0.66, "item1": 0.84, "dos2": 1.62, "item2": 2.08}),
+        ),
+        schedule=TUT_SCHEDULE,
     ),
 }
 
@@ -261,9 +321,10 @@ class TimeMap:
         return p[-1][1] + (t - p[-1][0])
 
 
-def compress_pauses(x, t0, t1, fade=0.012):
+def compress_pauses(x, t0, t1, fade=0.012, max_pause=None):
     """Extrae x[t0:t1] acortando pausas internas largas. Devuelve audio y TimeMap
     (tiempo fuente absoluto -> tiempo relativo al inicio del recorte)."""
+    max_pause = MAX_INNER_PAUSE if max_pause is None else max_pause
     seg = x[int(t0 * SR): int(t1 * SR)].copy()
     sil = [s for s in find_silences(seg, thr_db=-40.0, min_len=0.12)
            if s[0] > 0.05 and s[1] < (len(seg) / SR) - 0.05]
@@ -271,9 +332,9 @@ def compress_pauses(x, t0, t1, fade=0.012):
     pieces, cursor, out_t = [], 0.0, 0.0
     tm.add(t0, 0.0)
     for a, b in sil:
-        if b - a <= MAX_INNER_PAUSE:
+        if b - a <= max_pause:
             continue
-        keep = MAX_INNER_PAUSE
+        keep = max_pause
         cut_a = a + keep / 2
         cut_b = b - keep / 2
         piece = seg[int(cursor * SR): int(cut_a * SR)]
@@ -331,12 +392,14 @@ def main():
     hp = butter(2, 75, btype="highpass", fs=SR, output="sos")
 
     sources = {}
-    for name, kind in CFG["sources"].items():
+    for name, spec in CFG["sources"].items():
+        # spec: "narr" | "dj" | (tipo, tempo propio)
+        kind, tempo = spec if isinstance(spec, tuple) else (spec, NARR_TEMPO if spec == "narr" else 1.0)
         path = os.path.join(RAW, name)
-        if kind == "narr" and abs(NARR_TEMPO - 1.0) > 1e-6:
+        if abs(tempo - 1.0) > 1e-6:
             fast = os.path.join(BUILD, name.replace(".wav", "_tempo.wav"))
-            stretch(path, fast, NARR_TEMPO)
-            sources[name] = (load_wav(fast), 1.0 / NARR_TEMPO)
+            stretch(path, fast, tempo)
+            sources[name] = (load_wav(fast), 1.0 / tempo)
         else:
             sources[name] = (load_wav(path), 1.0)
     sil_cache = {k: find_silences(v[0], min_len=0.06) for k, v in sources.items()}
@@ -354,7 +417,7 @@ def main():
         s0, s1 = speech_bounds(x, win_a, win_b)
         pre, post = 0.04, 0.08
         t0, t1 = max(0.0, s0 - pre), min(total, s1 + post)
-        audio, tm = compress_pauses(x, t0, t1)
+        audio, tm = compress_pauses(x, t0, t1, max_pause=seg.get("max_pause"))
         audio = sosfilt(hp, audio).astype(np.float32)
         audio = normalize_speech(fade_edges(audio))
 

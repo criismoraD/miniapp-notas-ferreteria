@@ -165,36 +165,6 @@ export function glint(ctx, x, y, w, h, p, alpha = 0.45) {
   ctx.restore();
 }
 
-/** Logo de la app: baldosa terracota con "M" crema (o invertido). */
-export function logoTile(ctx, cx, cy, size, { bg = C.terra, fg = C.onTerra, shadow = true, rot = 0, scale = 1 } = {}) {
-  if (scale <= 0.001) return;
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.rotate(rot);
-  ctx.scale(scale, scale);
-  const r = size * 0.29;
-  if (shadow) {
-    ctx.save();
-    applyShadow(ctx, { color: 'rgba(40,22,14,0.35)', blur: size * 0.35, y: size * 0.12 });
-    rr(ctx, -size / 2, -size / 2, size, size, r);
-    ctx.fillStyle = bg;
-    ctx.fill();
-    ctx.restore();
-  }
-  rr(ctx, -size / 2, -size / 2, size, size, r);
-  const g = ctx.createLinearGradient(0, -size / 2, 0, size / 2);
-  g.addColorStop(0, bg);
-  g.addColorStop(1, bg);
-  ctx.fillStyle = g;
-  ctx.fill();
-  ctx.font = `${size * 0.62}px P800`;
-  ctx.fillStyle = fg;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('M', 0, size * 0.045);
-  ctx.restore();
-}
-
 /** Burbuja de diálogo con cola. tail: {x, y} punta absoluta. */
 export function speechBubble(ctx, x, y, w, h, r, tail, fill, sh) {
   ctx.save();
