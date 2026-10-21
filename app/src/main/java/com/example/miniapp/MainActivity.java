@@ -303,7 +303,14 @@ public class MainActivity extends AppCompatActivity {
                 org.json.JSONArray a=new org.json.JSONArray(storedSales);
                 for(int i=0;i<a.length();i++){
                     org.json.JSONObject o=a.getJSONObject(i);
-                    sales.add(new Sale(o.getString("name"),o.getInt("qty"),o.getDouble("total"),o.getString("time"),o.optLong("when",System.currentTimeMillis())));
+                    Sale s=new Sale(o.getString("name"),o.getInt("qty"),o.getDouble("total"),o.getString("time"),o.optLong("when",System.currentTimeMillis()));
+                    s.payMethod=o.optString("pay","Efectivo");
+                    s.received=o.optDouble("rec",0);
+                    s.change=o.optDouble("chg",0);
+                    s.code=o.optString("code","");
+                    org.json.JSONArray ln=o.optJSONArray("lines");
+                    if(ln!=null)for(int j=0;j<ln.length();j++){org.json.JSONObject lo=ln.getJSONObject(j);s.addLine(lo.optString("n",""),lo.optInt("q",0),lo.optDouble("u",0));}
+                    sales.add(s);
                 }
             }
         }catch(Exception ignored){}
@@ -1028,6 +1035,7 @@ public class MainActivity extends AppCompatActivity {
         section("Elige un día",null);
         weeklyStrip();
         reportButtons();
+        boletaConfigButton();
         section("Movimientos recientes",null);
 
         // Solo las ventas del día elegido.
@@ -1080,6 +1088,9 @@ public class MainActivity extends AppCompatActivity {
         txt.addView(name);
         txt.addView(label(s.time+"  ·  "+s.qty+" producto"+(s.qty==1?"":"s"),13,MUTED,false),
                 params(-1,-2,0,dp(3),0,0));
+        String meta=s.payMethod==null?"":s.payMethod;
+        if(s.code!=null&&!s.code.isEmpty())meta=(meta.isEmpty()?"":meta+"  ·  ")+s.code;
+        if(!meta.isEmpty())txt.addView(label(meta,12,MUTED,false),params(-1,-2,0,dp(2),0,0));
         row.addView(txt,new LinearLayout.LayoutParams(0,-2,1));
 
         TextView total=label("S/ "+money(s.total),16,INK,true);
@@ -1087,7 +1098,75 @@ public class MainActivity extends AppCompatActivity {
         row.addView(total);
         row.setLayoutParams(params(-1,-2,0,0,0,dp(8)));
         Glass.animateInStaggered(row,index+1);
+        // Tocar la venta vuelve a abrir su boleta en PDF.
+        if(s.code!=null&&!s.code.isEmpty())row.setOnClickListener(v->openSaleBoleta(s));
         return row;
+    }
+
+    /** Regenera el PDF de una venta ya registrada y lo abre. */
+    private void openSaleBoleta(final Sale s){
+        UIUtils.showLoading(this,"Generando boleta…");
+        new Thread(()->{
+            BoletaPdf.build(s,storeName(),storeAddress(),storeRuc(),storePhone(),new BoletaPdf.Done(){
+                @Override public void onOk(final java.io.File file){
+                    runOnUiThread(()->{
+                        UIUtils.hideLoading(MainActivity.this);
+                        openPdfFile(file,"Abrir boleta en PDF");
+                    });
+                }
+                @Override public void onError(final String message){
+                    runOnUiThread(()->{
+                        UIUtils.hideLoading(MainActivity.this);
+                        toast("No pude crear el PDF. "+message);
+                    });
+                }
+            });
+        }).start();
+    }
+
+    /** Diálogo para cargar los datos de empresa que salen en la boleta. */
+    private void showBoletaConfig(){
+        final LinearLayout box=new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(20),dp(8),dp(20),dp(4));
+        final EditText ruc=field(box,"RUC",storeRuc());
+        final EditText phone=field(box,"Teléfono",storePhone());
+        final EditText address=field(box,"Dirección",storeAddress());
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("🧾 Datos de la boleta")
+                .setMessage("Estos datos aparecen al pie de cada comprobante.")
+                .setView(box)
+                .setPositiveButton("Guardar",(d,w)->{
+                    prefs().edit()
+                            .putString("ruc",ruc.getText().toString().trim())
+                            .putString("phone",phone.getText().toString().trim())
+                            .putString("address",address.getText().toString().trim())
+                            .apply();
+                    toast("Datos de la boleta guardados");
+                })
+                .setNegativeButton("Cancelar",null)
+                .show();
+    }
+
+    /** Botón para editar los datos de empresa que salen en la boleta. */
+    private void boletaConfigButton(){
+        MaterialButton btn=materialActionButton("Datos de la boleta",R.drawable.ic_file_24,false);
+        btn.setOnClickListener(v->showBoletaConfig());
+        body.addView(btn,params(-1,-2,0,0,0,dp(8)));
+    }
+
+    /** Campo de texto con etiqueta dentro del diálogo de datos de la boleta. */
+    private EditText field(LinearLayout box,String hint,String value){
+        box.addView(label(hint,14,MUTED,true),params(-1,-2,0,dp(10),0,dp(4)));
+        EditText e=new EditText(this);
+        e.setText(value);
+        e.setTextSize(16);
+        e.setTextColor(INK);
+        e.setHint(hint);
+        e.setSingleLine(true);
+        e.setBackground(Glass.glassCard(this,Color.WHITE,14,1f));
+        box.addView(e,params(-1,dp(48),0,0,0,dp(4)));
+        return e;
     }
     /* ---------- Módulo de DEBUG de IA (reemplaza a "Configuración") ---------- */
     private void morePage(){
@@ -1691,13 +1770,26 @@ public class MainActivity extends AppCompatActivity {
         }
 
         double unitPrice=precioArg>0?precioArg:p.price;
-        double total=totalArg>0?totalArg:unitPrice*cantidad;
+        double total=round2(totalArg>0?totalArg:unitPrice*cantidad);
+        unitPrice=round2(unitPrice);
+        // Si el modelo dio un total explícito ("por S/ 60") y no un precio unitario,
+        // el unitario se deriva del total para que las líneas cuadren con el cobro.
+        if(totalArg>0&&precioArg<=0){
+            unitPrice=round2(total/cantidad);
+        }
         int stockAnterior=p.stock;
         p.stock=Math.max(0,p.stock-cantidad);
         String time=new SimpleDateFormat("h:mm a",new Locale("es","PE")).format(new Date());
-        sales.add(0,new Sale(p.name,cantidad,total,time));
+        Sale sale=new Sale(p.name,cantidad,total,time);
+        sale.payMethod="Efectivo";
+        sale.received=total;
+        sale.change=0;
+        sale.code=nextBoletaCode();
+        sale.addLine(p.name,cantidad,unitPrice);
+        sales.add(0,sale);
         saveData();
         show(current);
+        emitBoleta(sale);
 
         StringBuilder sb=new StringBuilder();
         sb.append("🧾  VENTA REGISTRADA\n");
@@ -1748,14 +1840,24 @@ public class MainActivity extends AppCompatActivity {
         }
 
         // Reponer stock de los productos de la venta.
-        for(String seg:target.name.split(",")){
-            String s=seg.trim();
-            int q=1;
-            java.util.regex.Matcher mq=java.util.regex.Pattern.compile("^\\s*(\\d+)").matcher(s);
-            if(mq.find()){try{q=Integer.parseInt(mq.group(1));}catch(Exception ignored){};s=s.replaceFirst("^\\s*\\d+\\s*","").trim();}
-            if(s.isEmpty())continue;
-            Match m=bestMatch(s);
-            if(m!=null)m.product.stock=Math.max(0,m.product.stock+q);
+        // Se prefieren las líneas exactas de la boleta; si no hay, se parsea el texto.
+        boolean repuesto=false;
+        if(!target.lines.isEmpty()){
+            for(Sale.Line ln:target.lines){
+                if(ln==null||ln.name==null||ln.name.trim().isEmpty()||ln.qty<=0)continue;
+                Match m=bestMatch(ln.name);
+                if(m!=null){m.product.stock=Math.max(0,m.product.stock+ln.qty);repuesto=true;}
+            }
+        }else{
+            for(String seg:target.name.split(",")){
+                String s=seg.trim();
+                int q=1;
+                java.util.regex.Matcher mq=java.util.regex.Pattern.compile("^\\s*(\\d+)").matcher(s);
+                if(mq.find()){try{q=Integer.parseInt(mq.group(1));}catch(Exception ignored){};s=s.replaceFirst("^\\s*\\d+\\s*","").trim();}
+                if(s.isEmpty())continue;
+                Match m=bestMatch(s);
+                if(m!=null){m.product.stock=Math.max(0,m.product.stock+q);repuesto=true;}
+            }
         }
         sales.remove(target);
         saveData();
@@ -1769,7 +1871,7 @@ public class MainActivity extends AppCompatActivity {
         sb.append("• Total:    S/ ").append(money(target.total)).append("\n");
         sb.append("• Hora:     ").append(target.time).append("\n");
         sb.append("━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
-        sb.append("Stock repuesto.");
+        sb.append(repuesto?"Stock repuesto.":"No se repuso stock (producto no encontrado).");
         setLiveResult(sb.toString());
         toast("🗑 Venta cancelada: "+target.name);
 
@@ -2710,8 +2812,95 @@ public class MainActivity extends AppCompatActivity {
         charge.setOnClickListener(v->checkout());
         cartPanel.setOnClickListener(v->openCartDialog());
     }
-    private void checkout(){if(cart.isEmpty())return;int qty=0;double total=0;ArrayList<String> names=new ArrayList<>();for(Map.Entry<Integer,Integer> e:cart.entrySet()){for(Product p:products)if(p.id==e.getKey()){p.stock-=e.getValue();qty+=e.getValue();double unit=cartPrice.containsKey(e.getKey())?cartPrice.get(e.getKey()):p.price;total+=unit*e.getValue();names.add(e.getValue()+" "+p.name.toLowerCase(Locale.ROOT)+(cartPrice.containsKey(e.getKey())?" por S/ "+money(unit*e.getValue()):""));}}String time=new SimpleDateFormat("h:mm a",new Locale("es","PE")).format(new Date());sales.add(0,new Sale(android.text.TextUtils.join(", ",names),qty,total,time));cart.clear();cartPrice.clear();saveData();updateCart();show(current);toast("¡Venta anotada! S/ "+money(total));}
-    private void saveData(){try{org.json.JSONArray stock=new org.json.JSONArray(),sold=new org.json.JSONArray(),prods=new org.json.JSONArray();for(Product p:products){org.json.JSONObject o=new org.json.JSONObject();o.put("id",p.id);o.put("stock",p.stock);stock.put(o);org.json.JSONObject q=new org.json.JSONObject();q.put("id",p.id);q.put("name",p.name);q.put("cat",p.category);q.put("price",p.price);q.put("stock",p.stock);q.put("desc",p.desc==null?"":p.desc);if(p.photoPath!=null)q.put("photo",p.photoPath);if(p.catalogPath!=null)q.put("catimg",p.catalogPath);prods.put(q);}for(Sale s:sales){org.json.JSONObject o=new org.json.JSONObject();o.put("name",s.name);o.put("qty",s.qty);o.put("total",s.total);o.put("time",s.time);o.put("when",s.when);sold.put(o);}prefs().edit().putString("stock",stock.toString()).putString("sales",sold.toString()).putString("products",prods.toString()).apply();}catch(Exception ignored){}}
+    /** Punto de entrada del cobro: abre el diálogo de pago. */
+    private void checkout(){
+        if(cart.isEmpty()){toast("El carrito está vacío");return;}
+        openCobroDialog();
+    }
+
+    /** Datos de empresa que aparecen en la boleta (configurables). */
+    private String storeRuc(){return prefs().getString("ruc","");}
+    private String storePhone(){return prefs().getString("phone","");}
+    private String storeAddress(){return prefs().getString("address",storeSubtitle());}
+
+    /** Siguiente número correlativo de boleta. */
+    private String nextBoletaCode(){
+        int seq=prefs().getInt("boletaSeq",0)+1;
+        prefs().edit().putInt("boletaSeq",seq).apply();
+        return "B001-"+String.format(Locale.US,"%06d",seq);
+    }
+
+    /** Abre el diálogo de cobro con el total del carrito. */
+    private void openCobroDialog(){
+        final double total=cartTotalValue();
+        int qty=0;
+        for(Map.Entry<Integer,Integer> e:cart.entrySet())qty+=e.getValue();
+        final int qtyFinal=qty;
+        CobroDialog.show(this,storeName(),total,qtyFinal,(method,received,change)->registerSale(method,received,change,total,qtyFinal));
+    }
+
+    /** Registra la venta cobrada: descuenta stock, guarda y emite la boleta. */
+    private void registerSale(String method,double received,double change,double total,int qty){
+        ArrayList<String> names=new ArrayList<>();
+        ArrayList<Sale.Line> lines=new ArrayList<>();
+        for(Map.Entry<Integer,Integer> e:cart.entrySet()){
+            int pid=e.getKey();
+            int q=e.getValue();
+            for(Product p:products){
+                if(p.id!=pid)continue;
+                double unit=cartPrice.containsKey(pid)?cartPrice.get(pid):0;
+                double finalUnit=round2(unit>0?unit:p.price);
+                p.stock=Math.max(0,p.stock-q);
+                names.add(q+" "+p.name.toLowerCase(Locale.ROOT)+(unit>0?" por S/ "+money(finalUnit*q):""));
+                lines.add(new Sale.Line(p.name,q,finalUnit));
+            }
+        }
+        String time=new SimpleDateFormat("h:mm a",new Locale("es","PE")).format(new Date());
+        Sale sale=new Sale(android.text.TextUtils.join(", ",names),qty,total,time);
+        sale.payMethod=method;
+        sale.received=received;
+        sale.change=change;
+        sale.code=nextBoletaCode();
+        for(Sale.Line l:lines)sale.addLine(l.name,l.qty,l.unit);
+        sales.add(0,sale);
+        cart.clear();
+        cartPrice.clear();
+        saveData();
+        updateCart();
+        show(current);
+        toast("¡Venta anotada! "+sale.code+" · S/ "+money(total));
+        emitBoleta(sale);
+    }
+
+    /** Genera el PDF de la boleta y ofrece abrirlo o compartirlo. */
+    private void emitBoleta(final Sale sale){
+        UIUtils.showLoading(this,"Generando boleta…");
+        new Thread(()->{
+            BoletaPdf.build(sale,storeName(),storeAddress(),storeRuc(),storePhone(),new BoletaPdf.Done(){
+                @Override public void onOk(final java.io.File file){
+                    runOnUiThread(()->{
+                        UIUtils.hideLoading(MainActivity.this);
+                        new android.app.AlertDialog.Builder(MainActivity.this)
+                                .setTitle("🧾 Boleta "+sale.code)
+                                .setMessage("Venta registrada por S/ "+money(sale.total)+"\nMétodo: "+sale.payMethod
+                                        +("\nEfectivo".equals(sale.payMethod)?("\nRecibido: S/ "+money(sale.received)+"  ·  Vuelto: S/ "+money(sale.change)):""))
+                                .setPositiveButton("Abrir PDF",(d,w)->openPdfFile(file,"Abrir boleta en PDF"))
+                                .setNeutralButton("Compartir",(d,w)->sharePdfChooser(file,"Boleta "+sale.code,
+                                        "Boleta de venta "+sale.code+" · "+storeName()))
+                                .setNegativeButton("Cerrar",null)
+                                .show();
+                    });
+                }
+                @Override public void onError(final String message){
+                    runOnUiThread(()->{
+                        UIUtils.hideLoading(MainActivity.this);
+                        toast("No pude crear el PDF. "+message);
+                    });
+                }
+            });
+        }).start();
+    }
+    private void saveData(){try{org.json.JSONArray stock=new org.json.JSONArray(),sold=new org.json.JSONArray(),prods=new org.json.JSONArray();for(Product p:products){org.json.JSONObject o=new org.json.JSONObject();o.put("id",p.id);o.put("stock",p.stock);stock.put(o);org.json.JSONObject q=new org.json.JSONObject();q.put("id",p.id);q.put("name",p.name);q.put("cat",p.category);q.put("price",p.price);q.put("stock",p.stock);q.put("desc",p.desc==null?"":p.desc);if(p.photoPath!=null)q.put("photo",p.photoPath);if(p.catalogPath!=null)q.put("catimg",p.catalogPath);prods.put(q);}for(Sale s:sales){org.json.JSONObject o=new org.json.JSONObject();o.put("name",s.name);o.put("qty",s.qty);o.put("total",s.total);o.put("time",s.time);o.put("when",s.when);o.put("pay",s.payMethod);o.put("rec",s.received);o.put("chg",s.change);o.put("code",s.code);org.json.JSONArray ln=new org.json.JSONArray();for(Sale.Line l:s.lines){org.json.JSONObject lo=new org.json.JSONObject();lo.put("n",l.name);lo.put("q",l.qty);lo.put("u",l.unit);ln.put(lo);}o.put("lines",ln);sold.put(o);}prefs().edit().putString("stock",stock.toString()).putString("sales",sold.toString()).putString("products",prods.toString()).apply();}catch(Exception ignored){}}
     /* ---------- "Registrar hablando": dos caminos ---------- */
     // 1) Dictado por voz  → el teléfono transcribe y la IA arma los datos.
     // 2) Hablar con el modelo (Live) → conversación de audio en tiempo real.
@@ -2829,8 +3018,16 @@ public class MainActivity extends AppCompatActivity {
     private ArrayList<String> matchProducts(String raw){String text=raw.toLowerCase(new Locale("es","PE"));double forcedTotal=parseSpokenTotal(text);boolean byKilo=text.matches(".*\\b(kilo|kilos|kilogramo|medio kilo|medios? kilos?)\\b.*");int quantity=parseSpokenQty(text,byKilo?1:10);ArrayList<String> found=new ArrayList<>();for(Product p:products){String key=p.name.toLowerCase(Locale.ROOT);String first=key.split(" ")[0];if(text.contains(key)||text.contains(first)&&first.length()>4){int added=0;for(int i=0;i<quantity&&p.stock>(cart.containsKey(p.id)?cart.get(p.id):0);i++){add(p);added++;}if(added>0){if(forcedTotal>0)cartPrice.put(p.id,forcedTotal/added);found.add(added+" "+p.name.toLowerCase(Locale.ROOT)+(forcedTotal>0?" por S/ "+money(forcedTotal):""));}}}return found;}
     private int parseSpokenQty(String text,int cap){String[] words={"diez","nueve","ocho","siete","seis","cinco","cuatro","tres","dos","una","uno","un"};int[] values={10,9,8,7,6,5,4,3,2,1,1,1};for(int i=0;i<words.length;i++)if(text.matches(".*\\b"+words[i]+"\\b.*"))return values[i];java.util.regex.Matcher m=java.util.regex.Pattern.compile("\\b(\\d+)\\b").matcher(text);if(m.find())try{return Math.max(1,Math.min(cap,Integer.parseInt(m.group(1))));}catch(Exception ignored){}return 1;}
     private double parseSpokenTotal(String text){java.util.regex.Matcher m=java.util.regex.Pattern.compile("(\\d+(?:[.,]\\d+)?)\\s*(sol|soles|s\\/\\s*\\.?|luca|lucas)").matcher(text);double best=0;while(m.find()){try{double v=Double.parseDouble(m.group(1).replace(",","."));if(v>best)best=v;}catch(Exception ignored){}}if(best>0)return best;String[] words={"diez","nueve","ocho","siete","seis","cinco","cuatro","tres","dos","una","uno","un"};int[] values={10,9,8,7,6,5,4,3,2,1,1,1};for(int i=0;i<words.length;i++){if(text.matches(".*\\b"+words[i]+"\\b\\s*(sol|soles|s\\/\\s*\\.?|luca|lucas)\\b.*"))return values[i];}if(text.matches(".*\\bun\\s+sol\\b.*"))return 1;return 0;}
-    private String cartTotal(){double total=0;for(Map.Entry<Integer,Integer> e:cart.entrySet()){double unit=cartPrice.containsKey(e.getKey())?cartPrice.get(e.getKey()):0;boolean hasUnit=unit>0;for(Product p:products)if(p.id==e.getKey())total+=hasUnit?unit*e.getValue():p.price*e.getValue();}return "S/ "+money(total);}
-    private double cartTotalValue(){double total=0;for(Map.Entry<Integer,Integer> e:cart.entrySet()){double unit=cartPrice.containsKey(e.getKey())?cartPrice.get(e.getKey()):0;boolean hasUnit=unit>0;for(Product p:products)if(p.id==e.getKey())total+=hasUnit?unit*e.getValue():p.price*e.getValue();}return total;}
+    private String cartTotal(){return "S/ "+money(cartTotalValue());}
+    /**
+     * Total del carrito. Usa exactamente la misma regla que {@code registerSale}:
+     * precio de voz si hay override, si no el de catálogo, y cada línea se redondea
+     * a céntimos ANTES de multiplicar por la cantidad, para que la suma de las
+     * líneas sea siempre igual al total cobrado.
+     */
+    private double cartTotalValue(){double total=0;for(Map.Entry<Integer,Integer> e:cart.entrySet()){double unit=cartPrice.containsKey(e.getKey())?cartPrice.get(e.getKey()):0;boolean hasUnit=unit>0;for(Product p:products)if(p.id==e.getKey())total+=round2(hasUnit?unit:p.price)*e.getValue();}return round2(total);}
+    /** Redondea a céntimos para que el total mostrado, el cobrado y el vuelto no difieran en un centavo. */
+    private double round2(double n){return Math.round(n*100.0)/100.0;}
     private void stopListening(){if(pulse!=null){pulse.cancel();pulse=null;}if(recognizer!=null){try{recognizer.cancel();recognizer.destroy();}catch(Exception ignored){}recognizer=null;}if(voiceOrb!=null){voiceOrb.setScaleX(1f);voiceOrb.setScaleY(1f);}}
     private TextView label(String text,int size,int color,boolean bold){
         TextView v=new TextView(this);

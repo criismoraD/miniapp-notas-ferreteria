@@ -31,6 +31,11 @@ build_err.txt
 build_log.txt
 build_out.txt
 gradle_out.txt
+build2.txt
+emu_wait.txt
+
+# --- Clases compiladas de pruebas manuales (tools/) ---
+tools/*.class
 
 # Python (herramientas de render)
 __pycache__/
