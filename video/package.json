@@ -1,0 +1,24 @@
+{
+  "name": "manos-a-la-obra-video",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Videos promocionales con motion graphics de la miniapp Manos a la Obra (anuncio y tutorial, versión ferretería y versión para cualquier negocio)",
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.0",
+    "@fontsource/poppins": "^5.3.0",
+    "@fontsource/roboto": "^5.3.0",
+    "@napi-rs/canvas": "^1.0.13"
+  },
+  "scripts": {
+    "build:anuncio": "PROJECT=anuncio npm run _build",
+    "build:tutorial": "PROJECT=tutorial npm run _build",
+    "build:anuncio-negocios": "PROJECT=anuncio-negocios npm run _build",
+    "build:tutorial-negocios": "PROJECT=tutorial-negocios npm run _build",
+    "build": "npm run build:anuncio && npm run build:tutorial && npm run build:anuncio-negocios && npm run build:tutorial-negocios",
+    "_build": "${PYTHON:-python3} tools/audio_prep.py --project $PROJECT && node src/render.mjs --project $PROJECT --cues && ${PYTHON:-python3} tools/audio_mix.py --project $PROJECT && node src/render.mjs --project $PROJECT",
+    "stills": "node src/render.mjs --stills",
+    "preview": "node preview/server.mjs",
+    "portadas": "node preview/server.mjs --portadas"
+  }
+}

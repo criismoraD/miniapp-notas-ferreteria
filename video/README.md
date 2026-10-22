@@ -1,0 +1,134 @@
+# Videos promocionales · Manos a la Obra (9:16)
+
+Videos verticales con motion graphics para redes sociales (Reels / TikTok / Shorts / Estados).
+Todo es **código**: la interfaz de la app, el personaje, los íconos y las transiciones se dibujan
+en vectores; la música y los efectos se sintetizan; solo la locución viene de TTS.
+
+Los cuatro usan como logo el **ícono real de la app** (robot asistente,
+`res/drawable-xxxhdpi/ic_launcher_foreground.png`): en la marca, en la cabecera de la app dibujada
+y en el mandil de Don José. Todos cierran con el botón **«Escríbenos por WhatsApp» y el número
+997 489 442**, que la locución dice dígito por dígito mientras cada dígito se enciende en pantalla.
+
+| Video | Archivo | Duración |
+|---|---|---|
+| **Anuncio · ferretería** | [`export/manos-a-la-obra_anuncio-ferreteria_35s_9x16.mp4`](export/manos-a-la-obra_anuncio-ferreteria_35s_9x16.mp4) | 34.9 s |
+| **Tutorial «Así funciona» · ferretería** | [`export/manos-a-la-obra_tutorial-ferreteria_39s_9x16.mp4`](export/manos-a-la-obra_tutorial-ferreteria_39s_9x16.mp4) | 38.7 s |
+| **Anuncio · cualquier negocio** | [`export/manos-a-la-obra_anuncio-negocios_35s_9x16.mp4`](export/manos-a-la-obra_anuncio-negocios_35s_9x16.mp4) | 34.9 s |
+| **Tutorial «Así funciona» · cualquier negocio** | [`export/manos-a-la-obra_tutorial-negocios_39s_9x16.mp4`](export/manos-a-la-obra_tutorial-negocios_39s_9x16.mp4) | 39.5 s |
+
+Todos: 1080×1920, 30 fps, H.264 High + AAC 48 kHz, −14 LUFS / ≤ −1.2 dBTP.
+
+## Anuncio · ferretería (35 s)
+
+| Tiempo | Escena | Locución |
+|---|---|---|
+| 0–4 s | Cuaderno de ventas que no cuadra, Don José frustrado | **Don José:** «¡Uy, otra vez no me cuadran las cuentas!» |
+| 4–7.5 s | Ícono de la app, «Tu ferretería en tu celular», pantalla de Inicio | Con Manos a la Obra, tu ferretería cabe en tu celular. |
+| 7.5–15.5 s | Venta por voz: transcripción, ítems y total | Registra tus ventas solo hablando. **Don José:** «Tres martillos de uña y dos cajas de clavos.» ¡Y listo, el total al instante! |
+| 15.5–20 s | Foto de la lista escrita a mano + lectura con IA | Tómale foto a tu lista escrita a mano, y la inteligencia artificial la lee por ti. |
+| 20–25 s | Cobro (Yape, Plin, efectivo + vuelto) y reporte del día | Cobra con Yape, Plin o efectivo, y revisa cuánto vendiste hoy. |
+| 25–34.9 s | Cierre de marca + botón de WhatsApp con el número | Manos a la Obra: vende más, anota menos. Escríbenos al WhatsApp: 997 489 442. |
+
+## Anuncio · cualquier negocio (35 s)
+
+Misma estructura, sin nada exclusivo de ferretería: fondo con íconos de comercio y ejemplos de
+varios rubros.
+
+| Tiempo | Escena | Locución |
+|---|---|---|
+| 0–4 s | Cuaderno de ventas sueltas (y un fiado) que no cuadra | **Don José:** «¡Uy, otra vez no me cuadran las cuentas!» |
+| 4–7.6 s | Ícono + «Tu *bodega · boutique · librería · cafetería · botica · ferretería* → **negocio** en tu celular»: con cada palabra el teléfono cambia de tienda | Con Manos a la Obra, tu negocio cabe en tu celular. |
+| 7.6–15.5 s | Venta por voz en una cafetería (2 americanos + 2 queques = S/ 33.00) | Registra tus ventas solo hablando. **Don José:** «Vendí dos americanos y dos queques.» ¡Y listo, el total al instante! |
+| 15.5–20 s | Lista de útiles escrita a mano leída con IA (librería) | Tómale foto a tu lista escrita a mano, y la inteligencia artificial la lee por ti. |
+| 20–25 s | Cobro (efectivo S/ 50.00, vuelto S/ 17.00) y ventas del día | Cobra con Yape, Plin o efectivo, y revisa cuánto vendiste hoy. |
+| 25–34.9 s | Cierre con dos negocios distintos (bodega y cafetería) + WhatsApp | Manos a la Obra: vende más, anota menos. Escríbenos al WhatsApp: 997 489 442. |
+
+## Tutorial «Así funciona» · ferretería (39 s)
+
+Recorre los flujos reales de `MainActivity.java`:
+
+| Tiempo | Paso | Lo que se ve | Locución |
+|---|---|---|---|
+| 0–3.5 s | Intro | Se toca el ícono en la pantalla de inicio de Android → splash → Inicio | «Así funciona Manos a la Obra.» |
+| 3.5–9.7 s | 1 · Agrega productos con una foto | Inventario → **Foto con IA** → cámara → «Procesando con IA…» → **Revisar producto** con foto mejorada (IA · FOTO MEJORADA), nombre, precio sugerido, categoría y descripción → stock → Guardar | «Primero, agrega tus productos con una foto: la inteligencia artificial completa sus datos.» |
+| 9.7–16.2 s | 2 · Lee la lista de tu cliente | **Leer notas o listas** abre la cámara → «Leyendo tu nota con IA…» → «Podemos darle (3)» + «algo parecido» (llave francesa → Llave inglesa) → Añadir al carrito | «¿Un cliente trae su lista escrita a mano? Tómale foto, y la aplicación encuentra cada producto.» |
+| 16.2–23.4 s | 3 · Registra ventas hablando | **Registrar hablando** → «Cuéntame tu venta» → dictado → «Anoté tu venta» (2 martillo de uña, 2 alicate universal · S/ 121.00) | «Para vender, solo habla.» **Don José:** «Vendí dos martillos y dos alicates.» «¡Y la venta queda lista!» |
+| 23.4–27.7 s | 4 · Cobra y comparte la boleta | Cobro (Efectivo, recibido S/ 150.00, vuelto S/ 29.00) → «Generando boleta…» → Boleta B001-000125 → Compartir PDF | «Cobra como prefieras, y comparte la boleta en PDF.» |
+| 27.7–31.3 s | 5 · Stock y ventas | Inventario: martillo 8 → 6 y alicate 7 → 5 · Ventas de hoy S/ 94.00 → S/ 215.00 | «El stock se descuenta solo, y ves tus ventas del día.» |
+| 31.3–38.7 s | Cierre | Ícono + nombre + «Tu ferretería, en tu celular» + botón de WhatsApp con el número | «Escríbenos al WhatsApp: 997 489 442.» |
+
+## Tutorial «Así funciona» · cualquier negocio (39.5 s)
+
+Los mismos cinco pasos, pero cada uno en una tienda distinta (insignia de rubro junto a «PASO n/5»
+y cambio de tienda con una transición circular):
+
+| Tiempo | Paso | Rubro y ejemplo | Locución |
+|---|---|---|---|
+| 0–4.8 s | Intro | Ícono de la app + rubros alrededor del teléfono (bodega, boutique, librería, cafetería, botica, ferretería) | «Así funciona Manos a la Obra, en cualquier negocio.» |
+| 4.8–10.9 s | 1 · Agrega productos con una foto | **Boutique:** foto de un polo → foto de catálogo + «Polo de algodón», S/ 25.00, categoría Polos | igual que el tutorial de ferretería |
+| 10.9–17.5 s | 2 · Lee la lista de tu cliente | **Librería:** lista de útiles → cuadernos, colores y lápices + «sacapuntas → Tajador» | ″ |
+| 17.5–24.2 s | 3 · Registra ventas hablando | **Cafetería** (rubro real «Venta de Café» de la app): «Vendí dos americanos y dos queques» → S/ 33.00 | ″ + **Don José:** «Vendí dos americanos y dos queques.» |
+| 24.2–28.4 s | 4 · Cobra y comparte la boleta | Efectivo S/ 50.00, vuelto S/ 17.00, Boleta B001-000126 en PDF | ″ |
+| 28.4–32 s | 5 · Stock y ventas | Americano 40 → 38, queque 18 → 16 · Hoy S/ 127.00 | ″ |
+| 32–39.5 s | Cierre | Ícono con la corona de rubros + «Tu negocio, en tu celular» + WhatsApp | «Escríbenos al WhatsApp: 997 489 442.» |
+
+Las frases de Don José se eligieron para que el dictado clásico (`matchProducts`) las procese igual que
+en la app real: una sola cantidad para todos los productos y nombres cuya primera palabra tiene más de
+4 letras («americanos» → Americano…, «queques» → Queque…).
+
+La app trae de fábrica dos rubros (Ferretería y Venta de Café, botón 🔨/☕ de la cabecera); los
+ejemplos de boutique y librería muestran la misma interfaz con otros productos y categorías.
+
+## Vista previa en el navegador
+
+```bash
+cd video
+npm run preview        # http://localhost:8080   (otro puerto: PORT=3000 npm run preview)
+```
+
+Página con los cuatro videos en dos grupos (ferretería · cualquier negocio): reproductor con portada,
+duración, peso y botón de descarga. Solo necesita Node, sin `npm install`: `preview/server.mjs` no usa
+dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/anuncio.mp4`,
+`/tutorial.mp4`, `/anuncio-negocios.mp4` y `/tutorial-negocios.mp4` (`.jpg` para la portada;
+`?descargar=1` baja el archivo). Si se vuelve a renderizar un video, `npm run portadas` regenera las
+portadas (necesita ffmpeg, p. ej. `PYTHON=python3` con `imageio-ffmpeg`).
+
+## Cómo regenerarlos
+
+Requisitos: Node 18+ y Python 3.10+ con `numpy scipy imageio-ffmpeg` (ffmpeg con librubberband
+viene incluido en `imageio-ffmpeg`).
+
+```bash
+cd video
+npm install
+pip install numpy scipy imageio-ffmpeg
+PYTHON=python3 npm run build            # los cuatro
+PYTHON=python3 npm run build:tutorial   # o build:anuncio, build:anuncio-negocios, build:tutorial-negocios
+```
+
+Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios`, por defecto `anuncio`):
+
+| Comando | Qué hace |
+|---|---|
+| `python tools/audio_prep.py --project tutorial` | Recorta y ubica las locuciones (`assets/audio/raw/`) en la grilla de 120 BPM → `build/<proyecto>/voice.wav` y `timeline.json` (marcas por palabra y envolventes para el lip-sync) |
+| `node src/render.mjs --project tutorial --cues` | Genera `build/<proyecto>/cues.json` (momento exacto de cada efecto de sonido) |
+| `python tools/audio_mix.py --project tutorial` | Sintetiza música + efectos, ducking bajo la voz, limitador y normalización → `mix_master.wav` |
+| `node src/render.mjs --project tutorial` | Dibuja los fotogramas y los codifica con ffmpeg → `export/…mp4` |
+| `node src/render.mjs --project tutorial --stills 4.2,12.6` | Fotogramas PNG de control en `build/<proyecto>/stills/` |
+| `node src/render.mjs --project tutorial --from 7 --to 15` | Previsualiza un tramo → `build/<proyecto>/preview.mp4` |
+
+## Estructura
+
+- `src/projects/anuncio.mjs`, `src/projects/tutorial.mjs` — storyboards (`makeAnuncio` / `makeTutorial`) con el tema de ferretería: tiempos clave derivados de las marcas de la locución, escenas, toques de la mano, transiciones y señales de SFX.
+- `src/projects/anuncio-negocios.mjs`, `src/projects/tutorial-negocios.mjs` — los mismos storyboards con el tema «cualquier negocio» (textos, productos, rubros por escena y extras: palabra rotativa, insignias de rubro, carrusel y corona de rubros).
+- `src/lib/rubros.mjs` — datos de cada rubro (nombre de la tienda, saludo, categorías, ejemplo de dictado). `src/lib/glyphs.mjs` — íconos de línea de los rubros y patrón de fondo de comercio.
+- `src/lib/cta.mjs` — botón de WhatsApp con el número (dígitos sincronizados con la voz).
+- `src/lib/ui.mjs`, `src/lib/ui2.mjs` — pantallas de la app redibujadas en vectores (Inicio, Inventario, Revisar producto, overlay de IA, dictado, resultado de la lista, Cobro, Boleta, Compartir, Ventas, launcher de Android) con la paleta de `colors.xml` y los íconos de `res/drawable`; el rubro activo se cambia con `setBiz()`.
+- `src/lib/phone.mjs` — maqueta del teléfono · `donjose.mjs` — personaje con lip-sync · `paper.mjs` — cuaderno y lista a mano · `fx.mjs` — fondos, confeti, transiciones · `kinetic.mjs` — tipografía cinética · `draw.mjs` — primitivas, ícono de la app y mano de tutorial.
+- `tools/audio_prep.py`, `tools/audio_mix.py` — audio (configuración por proyecto). `tools/analyze_audio.py`, `tools/sheet.py` — utilidades de revisión.
+- `preview/server.mjs` — página de vista previa (Node sin dependencias, con Range para el streaming) · `preview/portadas/` — portada 720×1280 de cada video.
+- `assets/audio/raw/` — locuciones TTS (narradora y Don José), incluido `cierre_whatsapp.wav` con el número.
+- `assets/img/brocha_*.jpg` y `assets/img/negocios/` — fotos de producto generadas para las demos (brocha, polo, ropa y útiles escolares). Las de ferretería y cafetería son las de la app (`res/drawable-nodpi/`).
+
+Fuentes: Poppins, Roboto y Caveat (SIL OFL, vía `@fontsource`).
+Los botones de WhatsApp usan un ícono genérico de chat (sin logotipos de terceros).
