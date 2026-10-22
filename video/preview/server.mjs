@@ -31,7 +31,7 @@ const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.HOST || '0.0.0.0';
 
 const GRUPOS = [
-  { id: 'cea', titulo: 'GROUP CEA · Tesis', icono: '/cea-isotipo.webp', nota: 'Serie para tesistas con el búho de GROUP CEA. Video 1: «¿Cómo elaborar un marco teórico?».' },
+  { id: 'cea', titulo: 'GROUP CEA · Tesis', icono: '/cea-isotipo.webp', nota: 'Serie para tesistas con el búho de GROUP CEA: marco teórico y tema de tesis.' },
   { id: 'ferreteria', titulo: 'Manos a la Obra · Ferretería', icono: '/icono.png', app: true, nota: 'Don José, martillos, alicates y la lista de la Sra. Rosa.' },
   { id: 'negocios', titulo: 'Manos a la Obra · Cualquier negocio', icono: '/icono.png', app: true, nota: 'Bodega, boutique, librería, cafetería, botica…: la misma app en cualquier rubro.' },
 ];
@@ -42,6 +42,11 @@ const VIDEOS = [
     slug: 'cea-marco-teorico', grupo: 'cea', tipo: 'Video 1', titulo: '¿Cómo elaborar un marco teórico?', portada: 5.4,
     archivo: 'group-cea_marco-teorico_44s_9x16.mp4',
     desc: 'El búho acompaña los 3 pasos: antecedentes, bases teóricas y conceptos clave; cierra con el logo, el WhatsApp 997 489 442 y grupoceaperu.com.',
+  },
+  {
+    slug: 'cea-tema-tesis', grupo: 'cea', tipo: 'Video 2', titulo: '¿Cómo elegir el tema de tu tesis?', portada: 2.3,
+    archivo: 'group-cea_tema-tesis_45s_9x16.mp4',
+    desc: 'De la lluvia de ideas al tema delimitado: identifica un problema, verifica la información y pásalo por el embudo (fenómeno, población, lugar, periodo).',
   },
   {
     slug: 'anuncio', grupo: 'ferreteria', tipo: 'Anuncio', titulo: 'Anuncio · ferretería', portada: 6.9,
@@ -326,7 +331,7 @@ function pagina(req) {
 <link rel="icon" href="/icono.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Videos · Manos a la Obra y GROUP CEA">
-<meta property="og:description" content="GROUP CEA: ¿Cómo elaborar un marco teórico? · Manos a la Obra: anuncio y tutorial de la app.">
+<meta property="og:description" content="GROUP CEA: marco teórico y tema de tesis · Manos a la Obra: anuncio y tutorial de la app.">
 <meta property="og:image" content="${esc(origen(req))}/poster.jpg">
 <style>${CSS}</style>
 </head>

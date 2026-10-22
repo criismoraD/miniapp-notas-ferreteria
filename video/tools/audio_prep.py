@@ -210,6 +210,58 @@ CEA_MT_SCHEDULE = {
 }
 
 
+# GROUP CEA · Video 2 «¿Cómo elegir el tema de tu tesis?» — misma voz (voice-02) y mismo búho.
+# Guion adaptado de 55–60 s a ≤ 45 s. Marcas medidas con tools/align_words.py (tiempo del archivo).
+CEA_TT_SEGMENTS = [
+    dict(id="s1_gancho", src="cea2_s1_gancho.wav", speaker="narradora",
+         text="¿Todavía no sabes qué tema elegir para tu tesis? "
+              "¡Cuidado! Un tema demasiado amplio puede complicar toda tu investigación.",
+         cut=(0.0, 99.0), max_pause=0.30,
+         marks={"todavia": 0.28, "tema": 1.41, "elegir": 1.63, "tesis": 2.73, "pregunta_fin": 3.10,
+                "cuidado": 3.68, "un": 4.56, "demasiado": 5.20, "amplio": 5.85, "complicar": 6.70,
+                "investigacion": 7.75}),
+    dict(id="s2_problema", src="cea2_s2_problema.wav", speaker="narradora",
+         text="Primero, identifica una situación que merezca ser investigada. "
+              "Puede surgir de tu entorno profesional, de una organización o de estudios anteriores.",
+         cut=(0.0, 99.0),
+         marks={"primero": 0.26, "identifica": 0.94, "situacion": 1.89, "merezca": 2.63,
+                "investigada": 3.25, "puede": 4.51, "surgir": 4.74, "entorno": 5.16, "profesional": 5.60,
+                "de_una": 6.31, "organizacion": 6.80, "o": 8.17, "estudios": 8.33, "anteriores": 8.85}),
+    dict(id="s3_verifica", src="cea2_s3_verifica.wav", speaker="narradora",
+         text="Segundo, comprueba que existan fuentes académicas confiables y que puedas acceder a los datos. "
+              "Un tema interesante también debe ser viable.",
+         cut=(0.0, 99.0),
+         marks={"segundo": 0.35, "comprueba": 1.29, "existan": 1.87, "fuentes": 2.48, "academicas": 2.80,
+                "confiables": 3.51, "y": 4.50, "puedas": 4.85, "acceder": 5.10, "datos": 5.75, "un": 6.72,
+                "interesante": 7.11, "tambien": 8.05, "debe": 8.53, "viable": 9.07}),
+    dict(id="s4_delimita", src="cea2_s4_delimita.wav", speaker="narradora",
+         text="Tercero, delimita qué estudiarás, en quiénes, dónde y, cuando corresponda, en qué periodo. "
+              "Por ejemplo, pasa de la satisfacción laboral en general a la de los trabajadores "
+              "de una empresa específica.",
+         cut=(0.0, 99.0),
+         marks={"tercero": 0.26, "delimita": 1.26, "que": 2.05, "en": 3.38, "quienes": 3.52, "donde": 4.67,
+                "cuando": 5.59, "en_que": 7.25, "periodo": 7.70, "por": 8.77, "ejemplo": 8.92, "pasa": 9.78,
+                "satisfaccion": 10.32, "laboral": 10.86, "general": 11.42, "trabajadores": 12.83,
+                "empresa": 13.85, "especifica": 14.52}),
+    dict(id="s5_cierre", src="cea2_s5_cierre.wav", speaker="narradora",
+         text="Un tema bien delimitado te ayuda a formular mejores objetivos y preguntas de investigación.",
+         cut=(0.0, 99.0),
+         marks={"un": 0.26, "delimitado": 0.96, "ayuda": 2.11, "formular": 2.40, "mejores": 3.14,
+                "objetivos": 3.63, "preguntas": 4.63, "investigacion": 5.16}),
+    dict(id="s6_cta", src="cea2_s6_cta.wav", speaker="narradora",
+         text="Guarda este video y síguenos para aprender más.",
+         cut=(0.0, 99.0),
+         marks={"guarda": 0.28, "video": 0.95, "siguenos": 1.68, "aprender": 2.58, "mas": 3.18}),
+]
+CEA_TT_SCHEDULE = {
+    "s1_gancho": dict(at=0.35),
+    "s2_problema": dict(gap=0.32, grid=GRID / 4),
+    "s3_verifica": dict(gap=0.32, grid=GRID / 4),
+    "s4_delimita": dict(gap=0.30, grid=GRID / 4),
+    "s5_cierre": dict(gap=0.34, grid=GRID / 4),
+    "s6_cta": dict(gap=0.28, grid=GRID / 4),
+}
+
 PROJECTS = {
     # Anuncio de ferretería (primer video)
     "anuncio": dict(
@@ -270,6 +322,13 @@ PROJECTS = {
         sources={s["src"]: "narr" for s in CEA_MT_SEGMENTS},
         segments=CEA_MT_SEGMENTS,
         schedule=CEA_MT_SCHEDULE,
+    ),
+    # GROUP CEA · «¿Cómo elegir el tema de tu tesis?» (misma voz; un poco más ágil para no pasar de 45 s)
+    "cea-tema-tesis": dict(
+        narr_tempo=1.18, max_inner_pause=0.15, outro_tail=1.55,
+        sources={s["src"]: "narr" for s in CEA_TT_SEGMENTS},
+        segments=CEA_TT_SEGMENTS,
+        schedule=CEA_TT_SCHEDULE,
     ),
 }
 

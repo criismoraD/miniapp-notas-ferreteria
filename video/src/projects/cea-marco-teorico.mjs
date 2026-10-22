@@ -17,6 +17,7 @@ import { sparkBurst, burstRings, circleReveal, shake, twinkles } from '../lib/fx
 import { headline } from '../lib/kinetic.mjs';
 import { CEA, LOGO, registerCeaFonts, loadCeaLogos, bgNavy, bgPaper, brandBug, stepHeader, goldGrad, drawLogo } from '../lib/cea/brand.mjs';
 import { loadBuho, drawBuho } from '../lib/cea/buho.mjs';
+import { endCard as drawEndCard, owlBubble } from '../lib/cea/cierre.mjs';
 import { ICONS, iconBadge, curve, pointOn, arrow, paperSheet, textBars, pill, stamp, questionMark } from '../lib/cea/academic.mjs';
 
 registerCeaFonts();
@@ -1009,138 +1010,10 @@ export function buildStoryboard(tl) {
     temple(t);
   }
 
-  // ------------------------------------------------------------ 6 · cierre de marca
-  function globe(cx, cy, r) {
-    ctx.save();
-    ctx.strokeStyle = goldGrad(ctx, cx - r, cy, cx + r, cy);
-    ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(cx, cy, r * 0.45, r, 0, 0, TAU); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy); ctx.stroke();
-    for (const k of [-0.5, 0.5]) {
-      const hw = r * Math.sqrt(1 - k * k);
-      ctx.beginPath(); ctx.moveTo(cx - hw, cy + r * k); ctx.lineTo(cx + hw, cy + r * k); ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  function waBtn(cx, cy, k, t) {
-    if (k <= 0.001) return;
-    ctx.save();
-    ctx.font = '27px M700';
-    const w1 = ctx.measureText('Escríbenos al WhatsApp').width;
-    ctx.font = '66px M900';
-    ctx.letterSpacing = '3px';
-    const w2 = ctx.measureText('997 489 442').width;
-    ctx.letterSpacing = '0px';
-    const w = Math.round(146 + Math.max(w1, w2) + 66), h = 136;   // ancho según el contenido
-    ctx.translate(cx, cy);
-    ctx.scale(k, k);
-    ctx.shadowColor = 'rgba(1,37,93,0.35)';
-    ctx.shadowBlur = 26;
-    ctx.shadowOffsetY = 10;
-    rr(ctx, -w / 2, -h / 2, w, h, h / 2);
-    ctx.fillStyle = CEA.navy;
-    ctx.fill();
-    ctx.shadowColor = 'transparent';
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = goldGrad(ctx, -w / 2, 0, w / 2, 0);
-    ctx.stroke();
-    // brillo que recorre el botón
-    const gp = ((t - T.wa - 0.4) % 2.4) / 0.9;
-    if (gp > 0 && gp < 1) {
-      ctx.save();
-      rr(ctx, -w / 2, -h / 2, w, h, h / 2);
-      ctx.clip();
-      const gx = -w / 2 - 120 + (w + 240) * gp;
-      const g = ctx.createLinearGradient(gx - 90, 0, gx + 90, 0);
-      g.addColorStop(0, 'rgba(255,255,255,0)');
-      g.addColorStop(0.5, 'rgba(255,255,255,0.16)');
-      g.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(-w / 2, -h / 2, w, h);
-      ctx.restore();
-    }
-    ctx.beginPath(); ctx.arc(-w / 2 + 72, 0, 48, 0, TAU);
-    ctx.fillStyle = '#25D366';
-    ctx.fill();
-    icon(ctx, 'chat', -w / 2 + 72, 3, 50, '#FFFFFF');
-    ctx.textBaseline = 'middle';
-    ctx.textAlign = 'left';
-    ctx.font = '27px M700';
-    ctx.fillStyle = CEA.goldBright;
-    ctx.fillText('Escríbenos al WhatsApp', -w / 2 + 148, -30);
-    ctx.font = '66px M900';
-    ctx.letterSpacing = '3px';
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillText('997 489 442', -w / 2 + 144, 24);
-    ctx.restore();
-  }
-
-  function webPill(cx, cy, k) {
-    if (k <= 0.001) return;
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(k, k);
-    ctx.font = '38px M800';
-    const label = 'grupoceaperu.com';
-    const w = ctx.measureText(label).width + 128, h = 84;
-    ctx.shadowColor = 'rgba(1,37,93,0.22)';
-    ctx.shadowBlur = 18;
-    ctx.shadowOffsetY = 6;
-    rr(ctx, -w / 2, -h / 2, w, h, h / 2);
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fill();
-    ctx.shadowColor = 'transparent';
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = CEA.navy;
-    ctx.stroke();
-    globe(-w / 2 + 54, 0, 22);
-    ctx.fillStyle = CEA.navy;
-    ctx.textBaseline = 'middle';
-    ctx.fillText(label, -w / 2 + 92, 3);
-    ctx.restore();
-  }
-
-  function endCard(t) {
-    bgPaper(ctx, t);
-    const img = LOGO.full;
-    const lw = 560;
-    const lh = (lw * img.height) / img.width;
-    const lx = 540 - lw / 2, ly = 470 - lh / 2;
-    const band = ([a, b], p, mode) => {
-      if (p <= 0) return;
-      const sy = a * img.height, sh = (b - a) * img.height;
-      const dy = ly + a * lh, dh = (b - a) * lh;
-      ctx.save();
-      if (mode === 'pop') {
-        const cy = dy + dh / 2;
-        ctx.translate(540, cy);
-        ctx.scale(lerp(0.6, 1, p), lerp(0.6, 1, p));
-        ctx.translate(-540, -cy);
-        ctx.globalAlpha *= clamp(p * 2);
-      } else if (mode === 'wipe') {
-        ctx.beginPath(); ctx.rect(lx - 10, dy - 10, (lw + 20) * clamp(p), dh + 20); ctx.clip();
-      } else if (mode === 'grow') {
-        ctx.beginPath(); ctx.rect(540 - (lw / 2 + 10) * clamp(p), dy - 10, (lw + 20) * clamp(p), dh + 20); ctx.clip();
-      } else {
-        ctx.globalAlpha *= clamp(p);
-        ctx.translate(0, (1 - clamp(p)) * 18);
-      }
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, 0, sy, img.width, sh, lx, dy, lw, dh);
-      ctx.restore();
-    };
-    band(LOGO.bands.iso, spring(t - T.logo, 2.6, 0.55), 'pop');
-    band(LOGO.bands.word, E.outCubic(prog(t, T.logo + 0.3, 0.5)), 'wipe');
-    band(LOGO.bands.rule, E.outCubic(prog(t, T.logo + 0.55, 0.45)), 'grow');
-    band(LOGO.bands.tag, E.outCubic(prog(t, T.logo + 0.72, 0.5)), 'fade');
-    sparkBurst(ctx, t, T.marca, 540, ly + lh * 0.32, { n: 14, dist: 380, color: CEA.gold, seed: 71, size: 22, dur: 0.9 });
-    burstRings(ctx, t, T.marca, 540, ly + lh * 0.32, { color: CEA.goldLight, n: 2, maxR: 400, lw: 6 });
-    headline(ctx, { text: 'Tu tesis, *paso a paso.*', x: 540, y: 842, size: 80, font: 'PF800', color: CEA.navy, hl: CEA.gold, tIn: T.slogan, stagger: 0.12, ls: 0 }, t);
-    waBtn(540, 985, t > T.wa ? spring(t - T.wa, 3, 0.5) : 0, t);
-    webPill(540, 1118, t > T.web ? spring(t - T.web, 3, 0.5) : 0);
-  }
+  // ------------------------------------------------------------ 6 · cierre de marca (lib/cea/cierre.mjs)
+  const endCard = (t) => drawEndCard(ctx, t, {
+    tLogo: T.logo, tMarca: T.marca, slogan: 'Tu tesis, *paso a paso.*', tSlogan: T.slogan, tWa: T.wa, tWeb: T.web,
+  });
 
   // ------------------------------------------------------------ búho
   // Expresión del búho a lo largo del video (cambia de vez en cuando, siguiendo la locución)
@@ -1165,41 +1038,6 @@ export function buildStoryboard(tl) {
   const SPARKS = [M1.paso - 0.05, M3.relacionarla - 0.05, T.roofHit, M6.tesis - 0.2];
   const OWL = { x: 540, y: 1716, w: 470 };
 
-  function bubble(t) {
-    if (t < T.bubble) return;
-    const k = spring(t - T.bubble, 3, 0.5);
-    ctx.save();
-    ctx.translate(850, 1318);
-    ctx.rotate(0.03 * Math.sin(t * 2));
-    ctx.scale(k, k);
-    const w = 330, h = 108, r = 40;
-    ctx.beginPath();
-    ctx.moveTo(-w / 2 + r, -h / 2);
-    ctx.arcTo(w / 2, -h / 2, w / 2, h / 2, r);
-    ctx.arcTo(w / 2, h / 2, -w / 2, h / 2, r);
-    ctx.lineTo(-w / 2 + 96, h / 2);
-    ctx.lineTo(-w / 2 + 6, h / 2 + 62);       // cola hacia el búho
-    ctx.lineTo(-w / 2 + 52, h / 2);
-    ctx.arcTo(-w / 2, h / 2, -w / 2, -h / 2, r);
-    ctx.arcTo(-w / 2, -h / 2, w / 2, -h / 2, r);
-    ctx.closePath();
-    ctx.shadowColor = 'rgba(0,6,20,0.3)';
-    ctx.shadowBlur = 20;
-    ctx.shadowOffsetY = 8;
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fill();
-    ctx.shadowColor = 'transparent';
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = goldGrad(ctx, -w / 2, 0, w / 2, 0);
-    ctx.stroke();
-    ctx.font = '46px M800';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = CEA.navy;
-    ctx.fillText('¡Síguenos!', 0, 3);
-    ctx.restore();
-  }
-
   function drawOwl(t) {
     const enter = spring(t + 0.45, 2.4, 0.6);
     const onEnd = t > T.end + 0.3;
@@ -1207,7 +1045,7 @@ export function buildStoryboard(tl) {
     for (const tk of SPARKS) {
       sparkBurst(ctx, t, tk, OWL.x, OWL.y - 260, { n: 9, dist: 300, color: tk > T.end ? CEA.gold : CEA.goldBright, seed: Math.round(tk * 10), size: 18, dur: 0.65 });
     }
-    bubble(t);
+    owlBubble(ctx, t, T.bubble, '¡Síguenos!');
   }
 
   // ------------------------------------------------------------ fotograma

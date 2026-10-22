@@ -785,7 +785,9 @@ def sfx_logo(c):
 
 def build_music_cea(dur, marks):
     """Música de GROUP CEA: corporativa e inspiradora en Do (C–G–Am–F), con intro en menor
-    (la pregunta), quiebre emotivo en «¡Y recuerda!», subida hacia el templo y final con el logo."""
+    (la pregunta), quiebre emotivo en «¡Y recuerda!», subida hacia el templo y final con el logo.
+    Marcas opcionales: 'warn' (golpe grave y pulso tenso Am–F–E7 en la intro, p. ej. «¡Cuidado!»)
+    y 'build' (inicio de la subida; por defecto 4 s después del quiebre)."""
     n = int(dur * SR) + SR
     drums, bass, harm, lead = Bus(n), Bus(n), Bus(n), Bus(n)
     B = 0.5
@@ -793,9 +795,10 @@ def build_music_cea(dur, marks):
     lift = marks['morph']          # «¡Aquí te explicamos…!»: la música se ilumina
     start = marks['step1']         # entra el groove con el paso 1
     rec = marks['recuerda']        # quiebre
-    bld = rec + 4.0                # subida (pila tachada → templo)
+    bld = marks.get('build', rec + 4.0)   # subida (pila tachada → templo)
     end = marks['end']             # cierre de marca
     final = marks['final']         # acorde final
+    warn = marks.get('warn')       # opcional: advertencia en la intro
 
     def arp(name, a, b, gain=0.34, step=B / 2, inst=pluck):
         notes, _ = CHORDS[name]
@@ -807,9 +810,14 @@ def build_music_cea(dur, marks):
             tt += step
             k += 1
 
-    # 1) pregunta: Am → F, pad y campanitas espaciadas
-    mid = min(lift, 2.2)
-    for name, a, b in [('Am', 0.0, mid), ('F', mid, lift)]:
+    # 1) pregunta: Am → F, pad y campanitas espaciadas (con advertencia: Am → F → E7)
+    if warn is not None and 0.5 < warn < lift - 0.5:
+        mid2 = warn + (lift - warn) * 0.55
+        intro = [('Am', 0.0, warn), ('F', warn, mid2), ('E7', mid2, lift)]
+    else:
+        mid = min(lift, 2.2)
+        intro = [('Am', 0.0, mid), ('F', mid, lift)]
+    for name, a, b in intro:
         if b - a < 0.05:
             continue
         notes, _ = CHORDS[name]
@@ -818,16 +826,25 @@ def build_music_cea(dur, marks):
         while tt < b - 1e-6:
             lead.add(bell(notes[2] + 12, 1.4, 1.4, 3.5, 3.0), tt, 0.13, pan=-0.25)
             tt += B * 2
-    # 2) respuesta: C → G con arpegio y shaker
-    half = lift + (start - lift) / 2
-    for name, a, b in [('C', lift, half), ('G', half, start)]:
-        harm.add(pad_chord(CHORDS[name][0], b - a + 0.3, 1500), a, 0.42)
-        arp(name, a, b, 0.3)
-    i = 0
-    while lift + i * S < start - 1e-6:
-        drums.add(shaker(), lift + i * S, 0.3 if i % 2 else 0.16, pan=0.35)
-        i += 1
-    drums.add(crash(1.6), lift, 0.35)
+    if warn is not None and 0.5 < warn < lift - 0.5:
+        drums.add(kick(1.0), warn, 0.9)                       # golpe grave
+        bass.add(bass_note(CHORDS['F'][1], 1.6, 0.6), warn, 0.9)
+        drums.add(crash(1.6), warn, 0.22)
+        tt = warn + B
+        while tt < lift - 1e-6:                               # pulso tenso hasta el paso 1
+            drums.add(hat(False), tt, 0.2, pan=0.25)
+            tt += B / 2
+    # 2) respuesta: C → G con arpegio y shaker (si hay tiempo entre la intro y el paso 1)
+    if start - lift > 0.3:
+        half = lift + (start - lift) / 2
+        for name, a, b in [('C', lift, half), ('G', half, start)]:
+            harm.add(pad_chord(CHORDS[name][0], b - a + 0.3, 1500), a, 0.42)
+            arp(name, a, b, 0.3)
+        i = 0
+        while lift + i * S < start - 1e-6:
+            drums.add(shaker(), lift + i * S, 0.3 if i % 2 else 0.16, pan=0.35)
+            i += 1
+        drums.add(crash(1.6), lift, 0.35)
 
     # 3) groove principal: C–G–Am–F, 2 s por acorde
     prog_main = ['C', 'G', 'Am', 'F']

@@ -272,9 +272,15 @@ export function stepHeader(ctx, t, { n, total = 3, title, tIn, tOut = null, y = 
   ctx.font = '76px M800';
   ctx.letterSpacing = '-1px';
   ctx.textBaseline = 'alphabetic';
-  const sp = ctx.measureText(' ').width;
-  const ws = words.map((w) => ctx.measureText(w).width);
-  const totalW = ws.reduce((p, c) => p + c, 0) + sp * (words.length - 1);
+  let sp = ctx.measureText(' ').width;
+  let ws = words.map((w) => ctx.measureText(w).width);
+  let totalW = ws.reduce((p, c) => p + c, 0) + sp * (words.length - 1);
+  if (totalW > 940) {                       // títulos largos: se reduce el cuerpo para que quepan
+    ctx.font = `${Math.floor(76 * 940 / totalW)}px M800`;
+    sp = ctx.measureText(' ').width;
+    ws = words.map((w) => ctx.measureText(w).width);
+    totalW = ws.reduce((p, c) => p + c, 0) + sp * (words.length - 1);
+  }
   let x = W / 2 - totalW / 2;
   const by = y + 118 - pOut * 40;
   words.forEach((w, i) => {

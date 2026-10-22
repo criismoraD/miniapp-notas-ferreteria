@@ -130,6 +130,124 @@ export const ICONS = {
     ctx.fillStyle = '#FFFFFF';
     rr(ctx, -s * 0.34, -s * 0.22, s * 0.5, s * 0.6, s * 0.06); ctx.fill(); ctx.stroke();
   },
+  // ---- video 2 · elegir el tema
+  briefcase(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    rr(ctx, -s * 0.4, -s * 0.2, s * 0.8, s * 0.52, s * 0.07); ctx.stroke();
+    rr(ctx, -s * 0.14, -s * 0.34, s * 0.28, s * 0.14, s * 0.05); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-s * 0.4, s * 0.02); ctx.lineTo(s * 0.4, s * 0.02); ctx.stroke();
+    ctx.fillStyle = goldGrad(ctx, -s * 0.08, 0, s * 0.08, 0);
+    rr(ctx, -s * 0.08, -s * 0.03, s * 0.16, s * 0.12, s * 0.03); ctx.fill();
+  },
+  building(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    rr(ctx, -s * 0.26, -s * 0.4, s * 0.52, s * 0.8, s * 0.04); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-s * 0.42, s * 0.4); ctx.lineTo(s * 0.42, s * 0.4); ctx.stroke();
+    ctx.fillStyle = goldGrad(ctx, -s * 0.2, 0, s * 0.2, 0);
+    for (const y of [-0.26, -0.1, 0.06]) for (const x of [-0.15, 0.04]) { rr(ctx, s * x, s * y, s * 0.11, s * 0.09, s * 0.02); ctx.fill(); }
+    rr(ctx, -s * 0.07, s * 0.2, s * 0.14, s * 0.2, s * 0.02); ctx.stroke();
+  },
+  people(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    ctx.beginPath(); ctx.arc(-s * 0.16, -s * 0.16, s * 0.13, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.arc(-s * 0.16, s * 0.34, s * 0.25, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+    ctx.strokeStyle = CEA.goldLight;
+    ctx.beginPath(); ctx.arc(s * 0.2, -s * 0.1, s * 0.11, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.arc(s * 0.2, s * 0.34, s * 0.21, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+  },
+  pin(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    ctx.beginPath();
+    ctx.moveTo(0, s * 0.42);
+    ctx.bezierCurveTo(-s * 0.1, s * 0.22, -s * 0.3, s * 0.06, -s * 0.3, -s * 0.12);
+    ctx.arc(0, -s * 0.12, s * 0.3, Math.PI, 0);
+    ctx.bezierCurveTo(s * 0.3, s * 0.06, s * 0.1, s * 0.22, 0, s * 0.42);
+    ctx.closePath(); ctx.stroke();
+    ctx.fillStyle = goldGrad(ctx, -s * 0.1, 0, s * 0.1, 0);
+    ctx.beginPath(); ctx.arc(0, -s * 0.12, s * 0.11, 0, TAU); ctx.fill();
+  },
+  calendar(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    rr(ctx, -s * 0.36, -s * 0.3, s * 0.72, s * 0.66, s * 0.07); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-s * 0.36, -s * 0.1); ctx.lineTo(s * 0.36, -s * 0.1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-s * 0.18, -s * 0.4); ctx.lineTo(-s * 0.18, -s * 0.22); ctx.moveTo(s * 0.18, -s * 0.4); ctx.lineTo(s * 0.18, -s * 0.22); ctx.stroke();
+    ctx.fillStyle = goldGrad(ctx, -s * 0.2, 0, s * 0.2, 0);
+    for (const [x, y] of [[-0.22, 0.02], [-0.05, 0.02], [0.12, 0.02], [-0.22, 0.17], [-0.05, 0.17]]) { rr(ctx, s * x, s * y, s * 0.1, s * 0.09, s * 0.02); ctx.fill(); }
+  },
+  database(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    const rx = s * 0.32, ry = s * 0.1;
+    ctx.beginPath(); ctx.ellipse(0, -s * 0.28, rx, ry, 0, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-rx, -s * 0.28); ctx.lineTo(-rx, s * 0.28); ctx.ellipse(0, s * 0.28, rx, ry, 0, Math.PI, 0, true); ctx.lineTo(rx, -s * 0.28); ctx.stroke();
+    ctx.strokeStyle = CEA.goldLight;
+    for (const y of [-0.08, 0.1]) { ctx.beginPath(); ctx.ellipse(0, s * y, rx, ry, 0, 0, Math.PI); ctx.stroke(); }
+  },
+  folder(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.4, s * 0.32); ctx.lineTo(-s * 0.4, -s * 0.3); ctx.lineTo(-s * 0.12, -s * 0.3); ctx.lineTo(-s * 0.04, -s * 0.2);
+    ctx.lineTo(s * 0.4, -s * 0.2); ctx.lineTo(s * 0.4, s * 0.32); ctx.closePath(); ctx.stroke();
+    ctx.fillStyle = goldGrad(ctx, -s * 0.3, 0, s * 0.3, 0);
+    rr(ctx, -s * 0.3, -s * 0.08, s * 0.6, s * 0.07, s * 0.03); ctx.fill();
+    ctx.globalAlpha *= 0.7;
+    rr(ctx, -s * 0.3, s * 0.06, s * 0.42, s * 0.06, s * 0.03); ctx.fill();
+  },
+  lock(ctx, s, color = WHITE, open = 0) {
+    lineStyle(ctx, s, color);
+    ctx.save();
+    ctx.translate(s * 0.2 * open, -s * 0.06 * open);
+    ctx.beginPath(); ctx.arc(0, -s * 0.08, s * 0.18, Math.PI, 0); ctx.lineTo(s * 0.18, s * 0.02); ctx.moveTo(-s * 0.18, -s * 0.08); ctx.lineTo(-s * 0.18, s * 0.02); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = goldGrad(ctx, -s * 0.3, 0, s * 0.3, 0);
+    rr(ctx, -s * 0.3, s * 0.0, s * 0.6, s * 0.42, s * 0.07); ctx.fill();
+    ctx.fillStyle = CEA.navyDeep;
+    ctx.beginPath(); ctx.arc(0, s * 0.17, s * 0.06, 0, TAU); ctx.fill();
+    rr(ctx, -s * 0.025, s * 0.18, s * 0.05, s * 0.12, s * 0.02); ctx.fill();
+  },
+  target(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    ctx.beginPath(); ctx.arc(0, 0, s * 0.36, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, s * 0.22, 0, TAU); ctx.stroke();
+    ctx.fillStyle = goldGrad(ctx, -s * 0.1, 0, s * 0.1, 0);
+    ctx.beginPath(); ctx.arc(0, 0, s * 0.09, 0, TAU); ctx.fill();
+    ctx.strokeStyle = CEA.goldLight;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(s * 0.34, -s * 0.34); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(s * 0.24, -s * 0.4); ctx.lineTo(s * 0.34, -s * 0.34); ctx.lineTo(s * 0.4, -s * 0.24); ctx.stroke();
+  },
+  question(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    ctx.beginPath();
+    rr(ctx, -s * 0.4, -s * 0.34, s * 0.8, s * 0.56, s * 0.14);
+    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-s * 0.18, s * 0.22); ctx.lineTo(-s * 0.26, s * 0.4); ctx.lineTo(-s * 0.02, s * 0.22); ctx.stroke();
+    ctx.save();
+    ctx.fillStyle = goldGrad(ctx, -s * 0.15, 0, s * 0.15, 0);
+    ctx.font = `${s * 0.5}px M900`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('?', 0, -s * 0.04);
+    ctx.restore();
+  },
+  warning(ctx, s, color = CEA.red, mark = '#FFFFFF') {
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = s * 0.08;
+    ctx.beginPath(); ctx.moveTo(0, -s * 0.4); ctx.lineTo(s * 0.44, s * 0.36); ctx.lineTo(-s * 0.44, s * 0.36); ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.strokeStyle = color;
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = mark;
+    rr(ctx, -s * 0.04, -s * 0.16, s * 0.08, s * 0.3, s * 0.04); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, s * 0.24, s * 0.05, 0, TAU); ctx.fill();
+    ctx.restore();
+  },
+  trend(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    ctx.beginPath(); ctx.moveTo(-s * 0.4, s * 0.36); ctx.lineTo(s * 0.4, s * 0.36); ctx.stroke();
+    ctx.strokeStyle = CEA.red;
+    ctx.beginPath(); ctx.moveTo(-s * 0.34, s * 0.16); ctx.lineTo(-s * 0.1, -s * 0.02); ctx.lineTo(s * 0.06, s * 0.06); ctx.lineTo(s * 0.32, -s * 0.26); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(s * 0.18, -s * 0.28); ctx.lineTo(s * 0.33, -s * 0.27); ctx.lineTo(s * 0.32, -s * 0.12); ctx.stroke();
+  },
 };
 
 /** Ícono dentro de una insignia circular azul con anillo dorado. */

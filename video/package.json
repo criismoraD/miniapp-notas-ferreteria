@@ -18,6 +18,7 @@
     "build:anuncio-negocios": "PROJECT=anuncio-negocios npm run _build",
     "build:tutorial-negocios": "PROJECT=tutorial-negocios npm run _build",
     "build:cea-marco-teorico": "PROJECT=cea-marco-teorico npm run _build",
+    "build:cea-tema-tesis": "PROJECT=cea-tema-tesis npm run _build",
     "build": "npm run build:anuncio && npm run build:tutorial && npm run build:anuncio-negocios && npm run build:tutorial-negocios",
     "_build": "${PYTHON:-python3} tools/audio_prep.py --project $PROJECT && node src/render.mjs --project $PROJECT --cues && ${PYTHON:-python3} tools/audio_mix.py --project $PROJECT && node src/render.mjs --project $PROJECT",
     "stills": "node src/render.mjs --stills",

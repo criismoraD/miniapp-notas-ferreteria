@@ -48,6 +48,34 @@ se generaron con IA a partir de ella, conservando el personaje, y se recortaron 
 apoyado abajo y del mismo ancho en todas, para que el cambio de expresión no salte). La tabla `BUHO_KEYS` del
 storyboard dice qué expresión va en cada momento; para cambiar una expresión basta reemplazar su PNG.
 
+## GROUP CEA · «¿Cómo elegir el tema de tu tesis?» (45 s)
+
+[`export/group-cea_tema-tesis_45s_9x16.mp4`](export/group-cea_tema-tesis_45s_9x16.mp4) — video 2 de la serie, con el mismo
+búho, la misma voz (`voice-02`), los mismos colores y el mismo cierre que el video 1 (estilo visual del guion: embudo
+animado, tarjetas y tema de investigación delimitado).
+
+Guion adaptado de 55–60 s a 44,7 s (voz acelerada un 18 % y pausas internas de 0,15 s como máximo):
+
+| Tiempo | Escena | Búho | Locución |
+|---|---|---|---|
+| 0–7.3 s | Gancho: hoja «Capítulo 2 · TEMA DE TESIS» rodeada de 20 ideas (redes sociales, clima laboral, inteligencia artificial…) que caen en una lista desordenada (tachones, «¿?», flechas) · «¡CUIDADO!» · «Educación» sale de la lista, crece hasta no caber en la pantalla («DEMASIADO AMPLIO») y se enreda | curioso → sorprendido → serio | ¿Todavía no sabes qué tema elegir para tu tesis? ¡Cuidado! Un tema demasiado amplio puede complicar toda tu investigación. |
+| 7.3–15.3 s | Paso 1 · Identifica un problema: panel de indicadores de una empresa; se resalta la rotación de personal (38 %) y sale el problema «¿Por qué renuncian los trabajadores?»; tarjetas de origen: entorno profesional, una organización, estudios anteriores | feliz → pensativo → sorprendido → feliz | Primero, identifica una situación que merezca ser investigada. Puede surgir de tu entorno profesional, de una organización o de estudios anteriores. |
+| 15.3–23.1 s | Paso 2 · Verifica la información: una lupa revisa artículos, bases de datos y documentos (✓); «Fuentes académicas confiables» ✓; «Acceso a los datos» con un candado que se abre ✓; medidor de viabilidad → sello «¡VIABLE!» | pensativo → feliz → guiño | Segundo, comprueba que existan fuentes académicas confiables y que puedas acceder a los datos. Un tema interesante también debe ser viable. |
+| 23.1–34.8 s | Paso 3 · Delimita el tema: embudo con cuatro filtros que se encienden con la voz (fenómeno ¿qué estudiarás?, población ¿en quiénes?, lugar ¿dónde?, periodo ¿cuándo? «si corresponde»); ejemplo: «Satisfacción laboral» (en general) cae por el embudo, suma «trabajadores», «Empresa ABC · Chiclayo» y «2025», y sale el «TEMA DELIMITADO» | feliz → curioso → emocionado | Tercero, delimita qué estudiarás, en quiénes, dónde y, cuando corresponda, en qué periodo. Por ejemplo, pasa de la satisfacción laboral en general a la de los trabajadores de una empresa específica. |
+| 34.8–39.9 s | «Un tema bien delimitado»: la tarjeta del tema lleva a «Objetivos» (general, específicos) y «Preguntas» (¿qué…?, ¿cómo…?, ¿por qué…?) | feliz → emocionado | Un tema bien delimitado te ayuda a formular mejores objetivos y preguntas de investigación. |
+| 39.9–44.7 s | Logo completo de GROUP CEA, «Te acompañamos en tu investigación.», botón «Escríbenos al WhatsApp · 997 489 442» y grupoceaperu.com; el búho dice «¡Guárdalo!» y luego «¡Síguenos!» | feliz → guiño | Guarda este video y síguenos para aprender más. |
+
+Cambios al texto para no pasar de 45 s: «escoger un tema demasiado amplio» → «un tema demasiado amplio»; «de un problema
+identificado en estudios anteriores» → «de estudios anteriores»; «los datos necesarios» → «los datos»; «viable de
+investigar» → «viable»; y el ejemplo «puedes pasar de estudiar la satisfacción laboral en general a investigar la
+satisfacción laboral de los trabajadores de una empresa específica» → «pasa de la satisfacción laboral en general a la
+de los trabajadores de una empresa específica» (en pantalla se ve el tema completo). «Empresa ABC · Chiclayo · 2025»
+es un ejemplo de relleno. La música usa la misma base que el video 1, con un golpe grave y un pulso tenso en
+«¡Cuidado!» (marca `warn`) y el quiebre emotivo en la conclusión.
+
+Las marcas de cada palabra se midieron con `tools/align_words.py` (alineación sin reconocimiento de voz: núcleos
+silábicos + DTW contra las sílabas del texto, con la puntuación anclada a las pausas).
+
 ## Anuncio · ferretería (35 s)
 
 | Tiempo | Escena | Locución |
@@ -118,7 +146,7 @@ npm run preview        # http://localhost:8080   (otro puerto: PORT=3000 npm run
 
 Página con todos los videos por grupo (GROUP CEA · ferretería · cualquier negocio): reproductor con portada,
 duración, peso y botón de descarga. Solo necesita Node, sin `npm install`: `preview/server.mjs` no usa
-dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/cea-marco-teorico.mp4`, `/anuncio.mp4`,
+dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/anuncio.mp4`,
 `/tutorial.mp4`, `/anuncio-negocios.mp4` y `/tutorial-negocios.mp4` (`.jpg` para la portada;
 `?descargar=1` baja el archivo). Si se vuelve a renderizar un video, `npm run portadas` regenera las
 portadas (necesita ffmpeg, p. ej. `PYTHON=python3` con `imageio-ffmpeg`).
@@ -135,9 +163,10 @@ pip install numpy scipy imageio-ffmpeg
 PYTHON=python3 npm run build            # los cuatro
 PYTHON=python3 npm run build:tutorial   # o build:anuncio, build:anuncio-negocios, build:tutorial-negocios
 PYTHON=python3 npm run build:cea-marco-teorico   # GROUP CEA · video 1
+PYTHON=python3 npm run build:cea-tema-tesis      # GROUP CEA · video 2
 ```
 
-Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico`, por defecto `anuncio`):
+Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis`, por defecto `anuncio`):
 
 | Comando | Qué hace |
 |---|---|
@@ -147,6 +176,7 @@ Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negoci
 | `node src/render.mjs --project tutorial` | Dibuja los fotogramas y los codifica con ffmpeg → `export/…mp4` |
 | `node src/render.mjs --project tutorial --stills 4.2,12.6` | Fotogramas PNG de control en `build/<proyecto>/stills/` |
 | `node src/render.mjs --project tutorial --from 7 --to 15` | Previsualiza un tramo → `build/<proyecto>/preview.mp4` |
+| `python tools/align_words.py clip.wav "texto"` | Inicio de cada palabra de una locución nueva (para las `marks` de `audio_prep.py`) |
 
 ## Estructura
 
@@ -156,9 +186,9 @@ Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negoci
 - `src/lib/cta.mjs` — botón de WhatsApp con el número (dígitos sincronizados con la voz).
 - `src/lib/ui.mjs`, `src/lib/ui2.mjs` — pantallas de la app redibujadas en vectores (Inicio, Inventario, Revisar producto, overlay de IA, dictado, resultado de la lista, Cobro, Boleta, Compartir, Ventas, launcher de Android) con la paleta de `colors.xml` y los íconos de `res/drawable`; el rubro activo se cambia con `setBiz()`.
 - `src/lib/phone.mjs` — maqueta del teléfono · `donjose.mjs` — personaje con lip-sync · `paper.mjs` — cuaderno y lista a mano · `fx.mjs` — fondos, confeti, transiciones · `kinetic.mjs` — tipografía cinética · `draw.mjs` — primitivas, ícono de la app y mano de tutorial.
-- `tools/audio_prep.py`, `tools/audio_mix.py` — audio (configuración por proyecto). `tools/analyze_audio.py`, `tools/sheet.py` — utilidades de revisión.
-- `src/projects/cea-marco-teorico.mjs` — storyboard del video 1 de GROUP CEA. `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión, flotación, rebote al hablar y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos, flechas animadas, hojas, píldoras y sellos.
-- `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia) y `buho/` con el búho de la marca en 7 expresiones (PNG con transparencia); `assets/audio/raw/cea_*.wav` — locución por escena.
+- `tools/audio_prep.py`, `tools/audio_mix.py` — audio (configuración por proyecto). `tools/align_words.py` — marcas por palabra de una locución. `tools/analyze_audio.py`, `tools/sheet.py` — utilidades de revisión.
+- `src/projects/cea-marco-teorico.mjs`, `src/projects/cea-tema-tesis.mjs` — storyboards de los videos 1 y 2 de GROUP CEA. `src/lib/cea/cierre.mjs` — cierre de marca común (logo por bandas, titular, botón de WhatsApp, web y globo del búho). `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión, flotación, rebote al hablar y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos (libros, artículos, base de datos, maletín, edificio, personas, ubicación, calendario, candado, diana…), flechas animadas, hojas, píldoras y sellos.
+- `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia) y `buho/` con el búho de la marca en 7 expresiones (PNG con transparencia); `assets/audio/raw/cea_*.wav` y `cea2_*.wav` — locución por escena de los videos 1 y 2.
 - `preview/server.mjs` — página de vista previa (Node sin dependencias, con Range para el streaming) · `preview/portadas/` — portada 720×1280 de cada video.
 - `assets/audio/raw/` — locuciones TTS (narradora y Don José), incluido `cierre_whatsapp.wav` con el número.
 - `assets/img/brocha_*.jpg` y `assets/img/negocios/` — fotos de producto generadas para las demos (brocha, polo, ropa y útiles escolares). Las de ferretería y cafetería son las de la app (`res/drawable-nodpi/`).
