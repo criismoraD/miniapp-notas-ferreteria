@@ -25,6 +25,7 @@
     "preview": "node preview/server.mjs",
     "portadas": "node preview/server.mjs --portadas",
     "build:cea-metodologia": "PROJECT=cea-metodologia npm run _build",
-    "build:cea-resultados": "PROJECT=cea-resultados npm run _build"
+    "build:cea-resultados": "PROJECT=cea-resultados npm run _build",
+    "build:cea-sustentacion": "PROJECT=cea-sustentacion npm run _build"
   }
 }

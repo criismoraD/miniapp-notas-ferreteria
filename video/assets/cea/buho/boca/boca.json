@@ -27,6 +27,13 @@
     "h": 223,
     "tipo": "abierta"
   },
+  "emocionado": {
+    "x": 254,
+    "y": 420,
+    "w": 254,
+    "h": 252,
+    "tipo": "cerrada"
+  },
   "feliz": {
     "x": 258,
     "y": 420,
@@ -41,6 +48,13 @@
     "h": 234,
     "tipo": "abierta"
   },
+  "idea": {
+    "x": 258,
+    "y": 420,
+    "w": 246,
+    "h": 242,
+    "tipo": "cerrada"
+  },
   "pensativo": {
     "x": 255,
     "y": 416,
@@ -54,6 +68,13 @@
     "w": 239,
     "h": 218,
     "tipo": "abierta"
+  },
+  "riendo": {
+    "x": 258,
+    "y": 419,
+    "w": 248,
+    "h": 239,
+    "tipo": "cerrada"
   },
   "serio": {
     "x": 259,

@@ -886,7 +886,8 @@ def build_music_cea(dur, marks):
     drums.add(crash(2.4), start, 0.6)
 
     # 4) quiebre emotivo: Am → F, sin batería, melodía de campanas
-    for name, a, b in [('Am', rec, rec + 2.0), ('F', rec + 2.0, bld)]:
+    brk = marks.get('brk', 2.0)    # duración del Am (más corta si el cierre del contenido es breve)
+    for name, a, b in [('Am', rec, rec + brk), ('F', rec + brk, bld)]:
         notes, root = CHORDS[name]
         harm.add(pad_chord(notes, b - a + 0.4, 1300), a, 0.5)
         bass.add(bass_note(root, b - a, 0.5), a, 0.55)

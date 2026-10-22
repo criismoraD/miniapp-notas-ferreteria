@@ -298,6 +298,29 @@ export const ICONS = {
     ctx.moveTo(s * 0.13, -s * 0.12); ctx.lineTo(s * 0.13, s * 0.32);
     ctx.stroke();
   },
+  // ---- video 5 · sustentación
+  slides(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    rr(ctx, -s * 0.42, -s * 0.32, s * 0.84, s * 0.52, s * 0.05); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, s * 0.2); ctx.lineTo(0, s * 0.32); ctx.moveTo(-s * 0.14, s * 0.42); ctx.lineTo(0, s * 0.32); ctx.lineTo(s * 0.14, s * 0.42); ctx.stroke();
+    ctx.fillStyle = goldGrad(ctx, -s * 0.3, 0, s * 0.3, 0);
+    for (const [x, h] of [[-0.25, 0.14], [-0.07, 0.26], [0.11, 0.19]]) { rr(ctx, s * x, s * (0.1 - h), s * 0.13, s * h, s * 0.02); ctx.fill(); }
+  },
+  stopwatch(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    ctx.beginPath(); ctx.arc(0, s * 0.07, s * 0.33, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -s * 0.26); ctx.lineTo(0, -s * 0.36); ctx.moveTo(-s * 0.1, -s * 0.38); ctx.lineTo(s * 0.1, -s * 0.38); ctx.stroke();
+    ctx.strokeStyle = CEA.goldLight;
+    ctx.beginPath(); ctx.moveTo(0, s * 0.07); ctx.lineTo(s * 0.13, -s * 0.09); ctx.stroke();
+  },
+  flag(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    ctx.beginPath(); ctx.moveTo(-s * 0.26, s * 0.42); ctx.lineTo(-s * 0.26, -s * 0.4); ctx.stroke();
+    ctx.fillStyle = goldGrad(ctx, -s * 0.26, 0, s * 0.34, 0);
+    ctx.beginPath(); ctx.moveTo(-s * 0.23, -s * 0.38);
+    ctx.quadraticCurveTo(0, -s * 0.48, s * 0.34, -s * 0.34); ctx.lineTo(s * 0.34, s * 0.02);
+    ctx.quadraticCurveTo(0, s * 0.12, -s * 0.23, 0); ctx.closePath(); ctx.fill();
+  },
   // ---- video 4 · analizar resultados
   clipboard(ctx, s, color = WHITE) {
     lineStyle(ctx, s, color);

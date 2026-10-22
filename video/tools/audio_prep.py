@@ -346,6 +346,58 @@ CEA_RES_SEGMENTS = [
          marks={"sigue": 0.27, "grupo": 0.83, "cea": 1.36, "aprender": 1.99, "mas": 2.32}),
 ]
 
+# GROUP CEA · video 5 «¿Cómo prepararte para sustentar tu tesis?» (guion de 60 s condensado a ≤ 45 s;
+# marcas en tiempo de archivo: DTW + revisión con energía y sibilantes)
+CEA_SUS_SEGMENTS = [
+    dict(id="s1_gancho", src="cea5_s1_gancho.wav", speaker="narradora",
+         text="¿Se acerca tu sustentación y te preocupa no saber qué responder? "
+              "Prepararte con anticipación marca la diferencia.",
+         cut=(0.0, 99.0), max_pause=0.30,
+         marks={"se": 0.28, "acerca": 0.42, "sustentacion": 0.78, "te": 2.00, "preocupa": 2.09, "no": 2.83,
+                "saber": 3.04, "responder": 3.47, "pregunta_fin": 4.08, "prepararte": 4.76, "anticipacion": 5.35,
+                "marca": 6.47, "diferencia": 7.03}),
+    dict(id="s2_domina", src="cea5_s2_domina.wav", speaker="narradora",
+         text="Primero, repasa tu problema, objetivos, metodología y resultados. "
+              "Comprende por qué tomaste cada decisión; no te limites a memorizar diapositivas.",
+         cut=(0.0, 99.0),
+         marks={"primero": 0.30, "repasa": 1.04, "problema": 1.70, "objetivos": 2.59, "metodologia": 3.64,
+                "resultados": 4.62, "comprende": 5.96, "por": 6.53, "tomaste": 7.04, "cada": 7.50, "decision": 7.72,
+                "no": 8.87, "limites": 9.08, "memorizar": 9.55, "diapositivas": 10.39}),
+    dict(id="s3_diapositivas", src="cea5_s3_diapositivas.wav", speaker="narradora",
+         text="Segundo, usa diapositivas claras, con poco texto y gráficos legibles. "
+              "Organiza la presentación para explicar el proceso de investigación y destacar tus hallazgos.",
+         cut=(0.0, 99.0),
+         marks={"segundo": 0.29, "usa": 1.17, "diapositivas": 1.47, "claras": 2.40, "con": 3.17, "poco": 3.47,
+                "texto": 3.79, "graficos": 4.46, "legibles": 4.94, "organiza": 6.14, "presentacion": 6.88,
+                "explicar": 7.75, "proceso": 8.37, "investigacion": 8.84, "destacar": 10.04, "hallazgos": 10.82}),
+    dict(id="s4_preguntas", src="cea5_s4_preguntas.wav", speaker="narradora",
+         text="Tercero, practica preguntas sobre tu metodología, resultados, limitaciones y conclusiones. "
+              "Ensaya respuestas claras, sustentadas en tu investigación y dentro del tiempo establecido.",
+         cut=(0.0, 99.0),
+         marks={"tercero": 0.28, "practica": 1.24, "preguntas": 1.58, "metodologia": 2.54, "resultados": 3.81,
+                "limitaciones": 4.99, "conclusiones": 6.14, "ensaya": 7.49, "respuestas": 7.91, "claras": 8.66,
+                "sustentadas": 9.43, "investigacion": 10.28, "dentro": 11.50, "tiempo": 12.13, "establecido": 12.37}),
+    dict(id="s5_cierre", src="cea5_s5_cierre.wav", speaker="narradora",
+         text="La seguridad se construye con preparación y práctica.",
+         cut=(0.0, 99.0),
+         marks={"la": 0.28, "seguridad": 0.50, "construye": 1.63, "preparacion": 2.26, "practica": 3.28}),
+    dict(id="s6_cta", src="cea5_s6_cta.wav", speaker="narradora",
+         text="En Grupo Cea podemos orientarte para preparar tus diapositivas y practicar tu sustentación. "
+              "¡Escríbenos!",
+         cut=(0.0, 99.0),
+         marks={"en": 0.26, "grupo": 0.44, "cea": 0.80, "podemos": 1.30, "orientarte": 1.71, "preparar": 2.62,
+                "diapositivas": 3.23, "practicar": 4.21, "sustentacion": 4.78, "escribenos": 5.93}),
+]
+
+CEA_SUS_SCHEDULE = {
+    "s1_gancho": dict(at=0.35),
+    "s2_domina": dict(gap=0.32, grid=GRID / 4),
+    "s3_diapositivas": dict(gap=0.32, grid=GRID / 4),
+    "s4_preguntas": dict(gap=0.32, grid=GRID / 4),
+    "s5_cierre": dict(gap=0.36, grid=GRID / 4),
+    "s6_cta": dict(gap=0.30, grid=GRID / 4),
+}
+
 CEA_RES_SCHEDULE = {
     "s1_gancho": dict(at=0.35),
     "s2_organiza": dict(gap=0.32, grid=GRID / 4),
@@ -433,6 +485,13 @@ PROJECTS = {
         sources={s["src"]: "narr" for s in CEA_MT_SEGMENTS},
         segments=CEA_MT_SEGMENTS,
         schedule=CEA_MT_SCHEDULE,
+    ),
+    # GROUP CEA · video 5 «¿Cómo prepararte para sustentar tu tesis?» (guion condensado; voz un 22 % más ágil)
+    "cea-sustentacion": dict(
+        narr_tempo=1.22, max_inner_pause=0.15, outro_tail=1.5,
+        sources={s["src"]: "narr" for s in CEA_SUS_SEGMENTS},
+        segments=CEA_SUS_SEGMENTS,
+        schedule=CEA_SUS_SCHEDULE,
     ),
     # GROUP CEA · video 4 «¿Cómo analizar los resultados de tu tesis?» (guion condensado; voz un 21 % más ágil)
     "cea-resultados": dict(
