@@ -79,6 +79,20 @@ en la app real: una sola cantidad para todos los productos y nombres cuya primer
 La app trae de fábrica dos rubros (Ferretería y Venta de Café, botón 🔨/☕ de la cabecera); los
 ejemplos de boutique y librería muestran la misma interfaz con otros productos y categorías.
 
+## Vista previa en el navegador
+
+```bash
+cd video
+npm run preview        # http://localhost:8080   (otro puerto: PORT=3000 npm run preview)
+```
+
+Página con los cuatro videos en dos grupos (ferretería · cualquier negocio): reproductor con portada,
+duración, peso y botón de descarga. Solo necesita Node, sin `npm install`: `preview/server.mjs` no usa
+dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/anuncio.mp4`,
+`/tutorial.mp4`, `/anuncio-negocios.mp4` y `/tutorial-negocios.mp4` (`.jpg` para la portada;
+`?descargar=1` baja el archivo). Si se vuelve a renderizar un video, `npm run portadas` regenera las
+portadas (necesita ffmpeg, p. ej. `PYTHON=python3` con `imageio-ffmpeg`).
+
 ## Cómo regenerarlos
 
 Requisitos: Node 18+ y Python 3.10+ con `numpy scipy imageio-ffmpeg` (ffmpeg con librubberband
@@ -112,6 +126,7 @@ Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negoci
 - `src/lib/ui.mjs`, `src/lib/ui2.mjs` — pantallas de la app redibujadas en vectores (Inicio, Inventario, Revisar producto, overlay de IA, dictado, resultado de la lista, Cobro, Boleta, Compartir, Ventas, launcher de Android) con la paleta de `colors.xml` y los íconos de `res/drawable`; el rubro activo se cambia con `setBiz()`.
 - `src/lib/phone.mjs` — maqueta del teléfono · `donjose.mjs` — personaje con lip-sync · `paper.mjs` — cuaderno y lista a mano · `fx.mjs` — fondos, confeti, transiciones · `kinetic.mjs` — tipografía cinética · `draw.mjs` — primitivas, ícono de la app y mano de tutorial.
 - `tools/audio_prep.py`, `tools/audio_mix.py` — audio (configuración por proyecto). `tools/analyze_audio.py`, `tools/sheet.py` — utilidades de revisión.
+- `preview/server.mjs` — página de vista previa (Node sin dependencias, con Range para el streaming) · `preview/portadas/` — portada 720×1280 de cada video.
 - `assets/audio/raw/` — locuciones TTS (narradora y Don José), incluido `cierre_whatsapp.wav` con el número.
 - `assets/img/brocha_*.jpg` y `assets/img/negocios/` — fotos de producto generadas para las demos (brocha, polo, ropa y útiles escolares). Las de ferretería y cafetería son las de la app (`res/drawable-nodpi/`).
 

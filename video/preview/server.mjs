@@ -1,0 +1,395 @@
+#!/usr/bin/env node
+// Vista previa web de los cuatro videos de export/ — sin dependencias, solo Node 18+.
+//
+//   npm run preview     → página en http://0.0.0.0:8080 (se cambia con PORT y HOST)
+//   npm run portadas    → regenera preview/portadas/*.jpg con ffmpeg y termina
+//
+// Rutas:
+//   /                         página con los dos grupos (ferretería · cualquier negocio)
+//   /<video>.mp4              video con soporte de Range (206); ?descargar=1 lo baja como archivo
+//   /<video>.jpg              portada (fotograma fijo, 720×1280)
+//   /video.mp4, /poster.jpg   alias del anuncio de ferretería (enlaces compartidos antes)
+//   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
+//   <video> = anuncio | tutorial | anuncio-negocios | tutorial-negocios
+//
+// Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
+// ffmpeg (FFMPEG, imageio-ffmpeg vía PYTHON/python3, o ffmpeg del PATH), se genera al arrancar.
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pipeline } from 'node:stream';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const VIDEO_DIR = path.resolve(HERE, '..');
+const EXPORT_DIR = path.join(VIDEO_DIR, 'export');
+const POSTER_DIR = path.join(HERE, 'portadas');
+const ICON = path.resolve(VIDEO_DIR, '..', 'app/src/main/res/drawable-xxxhdpi/ic_launcher_foreground.png');
+const PORT = Number(process.env.PORT) || 8080;
+const HOST = process.env.HOST || '0.0.0.0';
+
+const GRUPOS = [
+  { id: 'ferreteria', titulo: 'Ferretería', nota: 'Don José, martillos, alicates y la lista de la Sra. Rosa.' },
+  { id: 'negocios', titulo: 'Para cualquier negocio', nota: 'Bodega, boutique, librería, cafetería, botica…: la misma app en cualquier rubro.' },
+];
+
+// portada = segundo del fotograma que se usa como portada
+const VIDEOS = [
+  {
+    slug: 'anuncio', grupo: 'ferreteria', tipo: 'Anuncio', titulo: 'Anuncio · ferretería', portada: 6.9,
+    archivo: 'manos-a-la-obra_anuncio-ferreteria_35s_9x16.mp4',
+    desc: 'Del cuaderno que no cuadra a la venta por voz, la foto de la lista, el cobro y el WhatsApp.',
+  },
+  {
+    slug: 'tutorial', grupo: 'ferreteria', tipo: 'Tutorial', titulo: 'Tutorial «Así funciona» · ferretería', portada: 8.3,
+    archivo: 'manos-a-la-obra_tutorial-ferreteria_39s_9x16.mp4',
+    desc: 'Los 5 pasos de la app: productos con foto, lista del cliente, venta hablando, boleta en PDF y stock.',
+  },
+  {
+    slug: 'anuncio-negocios', grupo: 'negocios', tipo: 'Anuncio', titulo: 'Anuncio · cualquier negocio', portada: 7.3,
+    archivo: 'manos-a-la-obra_anuncio-negocios_35s_9x16.mp4',
+    desc: 'La misma historia con ejemplos de varios rubros: cafetería, librería, bodega…',
+  },
+  {
+    slug: 'tutorial-negocios', grupo: 'negocios', tipo: 'Tutorial', titulo: 'Tutorial «Así funciona» · cualquier negocio', portada: 9.6,
+    archivo: 'manos-a-la-obra_tutorial-negocios_39s_9x16.mp4',
+    desc: 'Los 5 pasos, cada uno en una tienda distinta: boutique, librería y cafetería.',
+  },
+];
+const POR_SLUG = new Map(VIDEOS.map((v) => [v.slug, v]));
+const ALIAS = { 'video.mp4': 'anuncio.mp4', 'poster.jpg': 'anuncio.jpg', 'favicon.ico': 'icono.png' };
+
+// ---------------------------------------------------------------- utilidades
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const coma = (n, d = 1) => n.toFixed(d).replace('.', ',');
+const hora = () => new Date().toISOString().slice(11, 19);
+const archivoDe = (v) => path.join(EXPORT_DIR, v.archivo);
+const portadaDe = (v) => path.join(POSTER_DIR, `${v.slug}.jpg`);
+const statArchivo = (f) => {
+  try {
+    const s = fs.statSync(f);
+    return s.isFile() ? s : null;
+  } catch {
+    return null;
+  }
+};
+
+// Duración leyendo la caja mvhd del MP4 (sin ffprobe).
+function duracionMp4(file) {
+  const fd = fs.openSync(file, 'r');
+  try {
+    const size = fs.fstatSync(fd).size;
+    const h = Buffer.alloc(16);
+    const caja = (pos) => {
+      fs.readSync(fd, h, 0, 16, pos);
+      let len = h.readUInt32BE(0);
+      let cab = 8;
+      if (len === 1) { len = Number(h.readBigUInt64BE(8)); cab = 16; } else if (len === 0) len = size - pos;
+      return { tipo: h.toString('latin1', 4, 8), len, cab };
+    };
+    for (let pos = 0; pos + 8 <= size;) {
+      const b = caja(pos);
+      if (b.len < b.cab) return null;
+      if (b.tipo === 'moov') {
+        for (let p = pos + b.cab; p + 8 <= pos + b.len;) {
+          const c = caja(p);
+          if (c.len < c.cab) return null;
+          if (c.tipo === 'mvhd') {
+            const m = Buffer.alloc(32);
+            fs.readSync(fd, m, 0, 32, p + c.cab);
+            return m[0] === 1
+              ? Number(m.readBigUInt64BE(24)) / m.readUInt32BE(20)
+              : m.readUInt32BE(16) / m.readUInt32BE(12);
+          }
+          p += c.len;
+        }
+        return null;
+      }
+      pos += b.len;
+    }
+    return null;
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function datos(v) {
+  const st = statArchivo(archivoDe(v));
+  if (!st) return null;
+  let dur = null;
+  try { dur = duracionMp4(archivoDe(v)); } catch { /* se muestra sin duración */ }
+  return { mb: st.size / 1e6, dur, portada: !!statArchivo(portadaDe(v)) };
+}
+
+// ---------------------------------------------------------------- portadas (ffmpeg opcional)
+let ffCache;
+function ffmpegPath() {
+  if (ffCache !== undefined) return ffCache;
+  const funciona = (exe) => spawnSync(exe, ['-hide_banner', '-version'], { stdio: 'ignore' }).status === 0;
+  const candidatos = [];
+  if (process.env.FFMPEG) candidatos.push(process.env.FFMPEG);
+  for (const py of [process.env.PYTHON, 'python3', 'python'].filter(Boolean)) {
+    try {
+      candidatos.push(execFileSync(py, ['-c', 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())'], { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim());
+      break;
+    } catch { /* probar el siguiente intérprete */ }
+  }
+  candidatos.push('ffmpeg');
+  ffCache = candidatos.find(funciona) ?? null;
+  return ffCache;
+}
+
+function generarPortada(v, ff) {
+  const src = archivoDe(v);
+  if (!statArchivo(src)) return false;
+  fs.mkdirSync(POSTER_DIR, { recursive: true });
+  const tmp = path.join(POSTER_DIR, `.${v.slug}.tmp.jpg`);
+  const r = spawnSync(ff, [
+    '-hide_banner', '-loglevel', 'error', '-y', '-ss', String(v.portada), '-i', src,
+    '-frames:v', '1', '-vf', 'scale=720:-2:flags=lanczos', '-q:v', '3', '-update', '1', tmp,
+  ], { stdio: ['ignore', 'ignore', 'pipe'] });
+  if (r.status !== 0 || !statArchivo(tmp)) {
+    fs.rmSync(tmp, { force: true });
+    console.warn(`  ! no se pudo generar la portada de ${v.slug}: ${String(r.stderr || r.error || '').trim().split('\n').pop()}`);
+    return false;
+  }
+  fs.renameSync(tmp, portadaDe(v));
+  return true;
+}
+
+function prepararPortadas(todas) {
+  const pendientes = VIDEOS.filter((v) => todas || !statArchivo(portadaDe(v)));
+  if (!pendientes.length) return true;
+  const ff = ffmpegPath();
+  if (!ff) {
+    console.warn(`  ! sin ffmpeg: faltan las portadas de ${pendientes.map((v) => v.slug).join(', ')} (la página funciona igual, sin portada)`);
+    return false;
+  }
+  let ok = true;
+  for (const v of pendientes) {
+    const hecho = generarPortada(v, ff);
+    if (hecho) console.log(`  portada ${v.slug}.jpg ← fotograma de ${coma(v.portada)} s`);
+    ok = ok && hecho;
+  }
+  return ok;
+}
+
+// ---------------------------------------------------------------- respuestas
+function noEncontrado(res) {
+  res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+  res.end('No encontrado\n');
+}
+
+function parsearRango(cabecera, size) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(String(cabecera).trim());
+  if (!m || (m[1] === '' && m[2] === '')) return null; // varios rangos o mal formado → archivo completo
+  let start;
+  let end;
+  if (m[1] === '') { // bytes=-N → los últimos N bytes
+    const n = Number(m[2]);
+    if (n === 0) return 'fuera';
+    start = Math.max(0, size - n);
+    end = size - 1;
+  } else {
+    start = Number(m[1]);
+    end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1);
+  }
+  if (start >= size || start > end) return 'fuera';
+  return { start, end };
+}
+
+function enviarArchivo(req, res, file, { tipo, descarga = null, cache = 'no-cache' }) {
+  const st = statArchivo(file);
+  if (!st) return noEncontrado(res);
+  const size = st.size;
+  const etag = `"${size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
+  const lastModified = st.mtime.toUTCString();
+  const validadores = { ETag: etag, 'Last-Modified': lastModified, 'Cache-Control': cache };
+  const headers = { ...validadores, 'Content-Type': tipo, 'Accept-Ranges': 'bytes' };
+  if (descarga) headers['Content-Disposition'] = `attachment; filename="${descarga}"`;
+
+  let start = 0;
+  let end = size - 1;
+  let status = 200;
+  const rango = req.headers.range;
+  const ifRange = req.headers['if-range'];
+  if (rango && (!ifRange || ifRange === etag || ifRange === lastModified)) {
+    const r = parsearRango(rango, size);
+    if (r === 'fuera') {
+      res.writeHead(416, { ...headers, 'Content-Range': `bytes */${size}` });
+      return res.end();
+    }
+    if (r) {
+      ({ start, end } = r);
+      status = 206;
+      headers['Content-Range'] = `bytes ${start}-${end}/${size}`;
+    }
+  } else if (!rango && req.headers['if-none-match'] === etag) {
+    res.writeHead(304, validadores);
+    return res.end();
+  }
+  headers['Content-Length'] = size === 0 ? 0 : end - start + 1;
+  res.writeHead(status, headers);
+  if (req.method === 'HEAD' || size === 0) return res.end();
+  pipeline(fs.createReadStream(file, { start, end }), res, (err) => {
+    if (err && err.code !== 'ERR_STREAM_PREMATURE_CLOSE') console.warn(`  ! ${req.url}: ${err.message}`);
+  });
+}
+
+// ---------------------------------------------------------------- página
+const CSS = `
+:root{--terra:#C05B36;--terra-osc:#A64A29;--crema:#F7F3EE;--cacao:#46332B;--tinta:#2E2622;--durazno:#F0A987}
+*{box-sizing:border-box}
+body{margin:0;background:var(--crema);color:var(--tinta);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:var(--cacao);color:var(--crema)}
+.marca{max-width:1160px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;gap:14px}
+.icono{width:58px;height:58px;border-radius:23%;overflow:hidden;flex:none;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.icono img{width:100%;height:100%;display:block;transform:scale(1.06)}
+h1{margin:0;font-size:1.45rem;letter-spacing:.2px}
+.sub{margin:2px 0 0;color:var(--durazno);font-size:.95rem}
+.wa{display:inline-block;margin-top:7px;color:var(--crema);border:1px solid rgba(240,169,135,.5);background:rgba(240,169,135,.14);border-radius:999px;padding:2px 11px;font-size:.85rem;font-weight:600}
+main{max-width:1160px;margin:0 auto;padding:6px 20px 30px}
+section{margin-top:26px}
+.sec h2{margin:0;color:var(--terra);font-size:1.25rem}
+.sec p{margin:2px 0 14px;color:#6b5a52;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,360px));gap:20px}
+.card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 12px rgba(46,38,34,.09);display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{background:var(--terra);color:#fff;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.chip.tut{background:var(--cacao)}
+.info{color:#7a6a62;font-size:.85rem;font-variant-numeric:tabular-nums}
+h3{margin:0;font-size:1.05rem}
+video{display:block;width:100%;aspect-ratio:9/16;background:#1d1714;border-radius:12px}
+.card p{margin:0;color:#5a4a43;font-size:.92rem}
+.btn{margin-top:auto;display:block;text-align:center;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 14px}
+.btn:hover,.btn:focus-visible{background:var(--terra-osc)}
+.falta{aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;text-align:center;background:#f1e9e2;border-radius:12px;color:#7a6a62;padding:16px}
+footer{max-width:1160px;margin:0 auto;padding:0 20px 28px;color:#8a7a72;font-size:.85rem}
+@media (max-width:620px){.grid{grid-template-columns:1fr}.marca{padding:14px 16px}main{padding:4px 16px 24px}footer{padding:0 16px 24px}}
+`;
+
+// Solo un video sonando a la vez.
+const JS = `const vids=[...document.querySelectorAll('video')];
+for(const v of vids)v.addEventListener('play',()=>{for(const o of vids)if(o!==v)o.pause();});`;
+
+function origen(req) {
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || `localhost:${PORT}`).split(',')[0].trim();
+  const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim()
+    || (/\.e2b\.(app|dev)$/.test(host.split(':')[0]) ? 'https' : 'http');
+  return `${proto}://${host}`;
+}
+
+function tarjeta(v) {
+  const d = datos(v);
+  const info = d ? [d.dur != null ? `${coma(d.dur)} s` : null, `${coma(d.mb)} MB`].filter(Boolean).join(' · ') : 'no disponible';
+  const medio = d
+    ? `<video controls playsinline preload="metadata"${d.portada ? ` poster="/${v.slug}.jpg"` : ''} src="/${v.slug}.mp4"></video>`
+    : `<div class="falta">Falta el archivo<br><code>export/${esc(v.archivo)}</code></div>`;
+  const boton = d ? `\n    <a class="btn" href="/${v.slug}.mp4?descargar=1" download="${esc(v.archivo)}">Descargar MP4</a>` : '';
+  return `
+  <article class="card">
+    <div class="top"><span class="chip${v.tipo === 'Tutorial' ? ' tut' : ''}">${esc(v.tipo)}</span><span class="info">${info}</span></div>
+    <h3>${esc(v.titulo)}</h3>
+    ${medio}
+    <p>${esc(v.desc)}</p>${boton}
+  </article>`;
+}
+
+function pagina(req) {
+  const grupos = GRUPOS.map((g) => `
+<section>
+  <div class="sec"><h2>${esc(g.titulo)}</h2><p>${esc(g.nota)}</p></div>
+  <div class="grid">${VIDEOS.filter((v) => v.grupo === g.id).map(tarjeta).join('')}
+  </div>
+</section>`).join('');
+  return `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manos a la Obra · Videos</title>
+<meta name="theme-color" content="#46332B">
+<link rel="icon" href="/icono.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manos a la Obra · Videos">
+<meta property="og:description" content="Anuncio y tutorial de la app, en versión ferretería y para cualquier negocio.">
+<meta property="og:image" content="${esc(origen(req))}/poster.jpg">
+<style>${CSS}</style>
+</head>
+<body>
+<header>
+  <div class="marca">
+    <span class="icono"><img src="/icono.png" alt="" onerror="this.parentNode.remove()"></span>
+    <div>
+      <h1>Manos a la Obra</h1>
+      <p class="sub">Videos verticales 9:16 · voz en español</p>
+      <span class="wa">WhatsApp 997 489 442</span>
+    </div>
+  </div>
+</header>
+<main>${grupos}
+</main>
+<footer>1080×1920 · 30 fps · H.264 + AAC · −14 LUFS — archivos en <code>video/export/</code></footer>
+<script>${JS}</script>
+</body>
+</html>
+`;
+}
+
+function enviarPagina(req, res) {
+  const html = pagina(req);
+  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'Content-Length': Buffer.byteLength(html) });
+  res.end(html);
+}
+
+// ---------------------------------------------------------------- servidor
+const server = http.createServer((req, res) => {
+  const t0 = Date.now();
+  res.on('close', () => {
+    const rango = req.headers.range ? ` [${req.headers.range}]` : '';
+    const corte = res.writableFinished ? '' : ' (interrumpida)';
+    console.log(`${hora()} ${req.method} ${req.url} → ${res.statusCode}${rango}${corte} ${Date.now() - t0} ms`);
+  });
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { Allow: 'GET, HEAD', 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Método no permitido\n');
+  }
+  let url;
+  try {
+    url = new URL(req.url, 'http://localhost');
+  } catch {
+    return noEncontrado(res);
+  }
+  let nombre = url.pathname.replace(/^\/+/, '');
+  nombre = ALIAS[nombre] ?? nombre;
+
+  if (nombre === '' || nombre === 'index.html') return enviarPagina(req, res);
+  if (nombre === 'icono.png') return enviarArchivo(req, res, ICON, { tipo: 'image/png', cache: 'public, max-age=3600' });
+  const m = /^([a-z-]+)\.(mp4|jpg)$/.exec(nombre);
+  const v = m && POR_SLUG.get(m[1]);
+  if (!v) return noEncontrado(res);
+  if (m[2] === 'jpg') return enviarArchivo(req, res, portadaDe(v), { tipo: 'image/jpeg' });
+  const descargar = url.searchParams.has('descargar') && url.searchParams.get('descargar') !== '0';
+  return enviarArchivo(req, res, archivoDe(v), { tipo: 'video/mp4', descarga: descargar ? v.archivo : null });
+});
+
+if (process.argv.includes('--portadas')) {
+  process.exit(prepararPortadas(true) ? 0 : 1);
+}
+
+prepararPortadas(false);
+server.on('error', (e) => {
+  console.error(`No se pudo abrir ${HOST}:${PORT}: ${e.message}`);
+  process.exit(1);
+});
+server.listen(PORT, HOST, () => {
+  console.log(`Vista previa de los videos en http://${HOST}:${PORT}`);
+  for (const v of VIDEOS) {
+    const d = datos(v);
+    console.log(d
+      ? `  /${v.slug}.mp4  ${d.dur != null ? coma(d.dur, 2) + ' s' : 'duración ?'} · ${coma(d.mb)} MB · portada ${d.portada ? 'sí' : 'no'}`
+      : `  /${v.slug}.mp4  FALTA export/${v.archivo}`);
+  }
+});
+for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { server.close(); process.exit(0); });
