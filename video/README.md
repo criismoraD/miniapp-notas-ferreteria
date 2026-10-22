@@ -1,4 +1,4 @@
-# Videos promocionales · Manos a la Obra (9:16)
+# Videos promocionales (9:16) · Manos a la Obra y GROUP CEA
 
 Videos verticales con motion graphics para redes sociales (Reels / TikTok / Shorts / Estados).
 Todo es **código**: la interfaz de la app, el personaje, los íconos y las transiciones se dibujan
@@ -17,6 +17,29 @@ y en el mandil de Don José. Todos cierran con el botón **«Escríbenos por Wha
 | **Tutorial «Así funciona» · cualquier negocio** | [`export/manos-a-la-obra_tutorial-negocios_39s_9x16.mp4`](export/manos-a-la-obra_tutorial-negocios_39s_9x16.mp4) | 39.5 s |
 
 Todos: 1080×1920, 30 fps, H.264 High + AAC 48 kHz, −14 LUFS / ≤ −1.2 dBTP.
+
+## GROUP CEA · «¿Cómo elaborar un marco teórico?» (44 s)
+
+[`export/group-cea_marco-teorico_44s_9x16.mp4`](export/group-cea_marco-teorico_44s_9x16.mp4) — video 1 de la serie de
+tesis de GROUP CEA (grupoceaperu.com/tesis), con el mismo motor. Lo narra **la asesora**, un personaje vectorial con
+lip-sync, cejas y mirada expresivas, gestos (cuenta 1-2-3, señala, piensa, pulgar arriba, saluda) y un libro con el
+isotipo. Usa los logos oficiales (`assets/cea/`) y los colores de marca medidos en ellos: azul marino `#01255D` y
+dorado `#9E7024 → #D29D40`.
+
+Guion adaptado de 60 s a 44 s (voz TTS `voice-02`, acelerada un 16 % sin cambiar el tono):
+
+| Tiempo | Escena | Locución |
+|---|---|---|
+| 0–7.1 s | Gancho: hoja en blanco «Capítulo II · MARCO TEÓRICO»; los «?» se vuelven libros, artículos, birrete, lupa y comillas · «PASO A PASO» | ¿Estás elaborando tu tesis y no sabes cómo hacer el marco teórico? ¡Aquí te explicamos cómo organizarlo, paso a paso! |
+| 7.1–16 s | Paso 1 · Busca antecedentes: buscador; 3 tesis y 3 artículos que se ordenan por año en una matriz (autor/año, tema, método, resultados) | Primero, busca antecedentes. Revisa tesis y artículos científicos sobre tu tema: qué se investigó, con qué métodos, y qué resultados obtuvieron. |
+| 16–25.4 s | Paso 2 · Bases teóricas: Variable 1 y Variable 2 unidas por una teoría y un modelo; «copiar y pegar» prohibido → foco con «Comprender» y «Relacionar» | Segundo, identifica las teorías y modelos que explican tus variables. No se trata de copiar información, sino de comprenderla y relacionarla con tu investigación. |
+| 25.4–31.7 s | Paso 3 · Conceptos clave: definiciones, fuentes confiables (revistas indexadas, repositorios, libros), citas que vuelan a su lugar y sello APA 7.ª | Tercero, define los conceptos clave con fuentes académicas confiables, y cita correctamente a los autores. |
+| 31.7–39.5 s | ¡Y recuerda!: pila de textos copiados tachada → templo con «MARCO TEÓRICO» como base, columnas Antecedentes · Teorías · Conceptos y techo «TU INVESTIGACIÓN» | ¡Y recuerda! Un buen marco teórico no es una colección de textos copiados, sino una base científica que sustenta tu investigación. |
+| 39.5–44.3 s | Logo completo de GROUP CEA, «Tu tesis, paso a paso.», «Síguenos» y grupoceaperu.com | Sigue a GROUP CEA para aprender más sobre tu tesis. |
+
+Para no pasar de 45 s se resumieron las escenas 2 y 3 y se omitió la segunda frase de la escena 4 («Recuerda que
+cada apartado debe contribuir a comprender tu problema de investigación»). En el texto del TTS la marca se escribe
+«Grup Cea» para que suene «grup sea».
 
 ## Anuncio · ferretería (35 s)
 
@@ -86,9 +109,9 @@ cd video
 npm run preview        # http://localhost:8080   (otro puerto: PORT=3000 npm run preview)
 ```
 
-Página con los cuatro videos en dos grupos (ferretería · cualquier negocio): reproductor con portada,
+Página con todos los videos por grupo (GROUP CEA · ferretería · cualquier negocio): reproductor con portada,
 duración, peso y botón de descarga. Solo necesita Node, sin `npm install`: `preview/server.mjs` no usa
-dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/anuncio.mp4`,
+dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/cea-marco-teorico.mp4`, `/anuncio.mp4`,
 `/tutorial.mp4`, `/anuncio-negocios.mp4` y `/tutorial-negocios.mp4` (`.jpg` para la portada;
 `?descargar=1` baja el archivo). Si se vuelve a renderizar un video, `npm run portadas` regenera las
 portadas (necesita ffmpeg, p. ej. `PYTHON=python3` con `imageio-ffmpeg`).
@@ -104,9 +127,10 @@ npm install
 pip install numpy scipy imageio-ffmpeg
 PYTHON=python3 npm run build            # los cuatro
 PYTHON=python3 npm run build:tutorial   # o build:anuncio, build:anuncio-negocios, build:tutorial-negocios
+PYTHON=python3 npm run build:cea-marco-teorico   # GROUP CEA · video 1
 ```
 
-Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios`, por defecto `anuncio`):
+Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico`, por defecto `anuncio`):
 
 | Comando | Qué hace |
 |---|---|
@@ -126,9 +150,11 @@ Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negoci
 - `src/lib/ui.mjs`, `src/lib/ui2.mjs` — pantallas de la app redibujadas en vectores (Inicio, Inventario, Revisar producto, overlay de IA, dictado, resultado de la lista, Cobro, Boleta, Compartir, Ventas, launcher de Android) con la paleta de `colors.xml` y los íconos de `res/drawable`; el rubro activo se cambia con `setBiz()`.
 - `src/lib/phone.mjs` — maqueta del teléfono · `donjose.mjs` — personaje con lip-sync · `paper.mjs` — cuaderno y lista a mano · `fx.mjs` — fondos, confeti, transiciones · `kinetic.mjs` — tipografía cinética · `draw.mjs` — primitivas, ícono de la app y mano de tutorial.
 - `tools/audio_prep.py`, `tools/audio_mix.py` — audio (configuración por proyecto). `tools/analyze_audio.py`, `tools/sheet.py` — utilidades de revisión.
+- `src/projects/cea-marco-teorico.mjs` — storyboard del video 1 de GROUP CEA. `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» · `src/lib/cea/asesora.mjs` — la asesora (lip-sync, parpadeo, cejas, brazo con cinemática inversa y poses) · `src/lib/cea/academic.mjs` — íconos académicos, flechas animadas, hojas, píldoras y sellos.
+- `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia); `assets/audio/raw/cea_*.wav` — locución de la asesora por escena.
 - `preview/server.mjs` — página de vista previa (Node sin dependencias, con Range para el streaming) · `preview/portadas/` — portada 720×1280 de cada video.
 - `assets/audio/raw/` — locuciones TTS (narradora y Don José), incluido `cierre_whatsapp.wav` con el número.
 - `assets/img/brocha_*.jpg` y `assets/img/negocios/` — fotos de producto generadas para las demos (brocha, polo, ropa y útiles escolares). Las de ferretería y cafetería son las de la app (`res/drawable-nodpi/`).
 
-Fuentes: Poppins, Roboto y Caveat (SIL OFL, vía `@fontsource`).
+Fuentes: Poppins, Roboto, Caveat, Montserrat y Playfair Display (SIL OFL, vía `@fontsource`).
 Los botones de WhatsApp usan un ícono genérico de chat (sin logotipos de terceros).

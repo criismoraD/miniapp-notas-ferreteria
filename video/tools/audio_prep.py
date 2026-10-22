@@ -159,6 +159,57 @@ def swap(segments, **new):
     return [new.get(s["id"], s) for s in segments]
 
 
+# GROUP CEA · Video 1 «¿Cómo elaborar un marco teórico?» — la asesora animada narra todo
+# (voz TTS voice-02, un clip por escena). Guion adaptado de 60 s a ≤ 45 s.
+CEA_MT_SEGMENTS = [
+    dict(id="s1_gancho", src="cea_s1_gancho.wav", speaker="narradora",
+         text="¿Estás elaborando tu tesis y no sabes cómo hacer el marco teórico? "
+              "¡Aquí te explicamos cómo organizarlo, paso a paso!",
+         cut=(0.0, 99.0), max_pause=0.30,
+         marks={"estas": 0.33, "tesis": 1.58, "sabes": 2.27, "marco": 3.48, "pregunta_fin": 4.30,
+                "aqui": 4.87, "explicamos": 5.38, "organizarlo": 6.31, "paso": 7.38}),
+    dict(id="s2_antecedentes", src="cea_s2_antecedentes.wav", speaker="narradora",
+         text="Primero, busca antecedentes. Revisa tesis y artículos científicos sobre tu tema: "
+              "qué se investigó, con qué métodos, y qué resultados obtuvieron.",
+         cut=(0.0, 99.0),
+         marks={"primero": 0.29, "busca": 1.07, "antecedentes": 1.48, "revisa": 2.79, "tesis": 3.36,
+                "articulos": 3.82, "tema": 5.65, "investigo": 6.49, "metodos": 7.82,
+                "resultados": 9.07, "obtuvieron": 10.10}),
+    dict(id="s3_bases", src="cea_s3_bases.wav", speaker="narradora",
+         text="Segundo, identifica las teorías y modelos que explican tus variables. "
+              "No se trata de copiar información, sino de comprenderla y relacionarla con tu investigación.",
+         cut=(0.0, 99.0),
+         marks={"segundo": 0.28, "identifica": 1.38, "teorias": 2.33, "modelos": 3.13, "variables": 4.46,
+                "no_copiar": 5.47, "copiar": 6.48, "sino": 7.84, "comprenderla": 8.41,
+                "relacionarla": 9.34, "investigacion": 10.55}),
+    dict(id="s4_conceptos", src="cea_s4_conceptos.wav", speaker="narradora",
+         text="Tercero, define los conceptos clave con fuentes académicas confiables, "
+              "y cita correctamente a los autores.",
+         cut=(0.0, 99.0),
+         marks={"tercero": 0.39, "define": 1.33, "conceptos": 2.05, "clave": 2.68, "fuentes": 3.22,
+                "confiables": 4.46, "cita": 5.29, "autores": 6.90}),
+    dict(id="s5_cierre", src="cea_s5_cierre.wav", speaker="narradora",
+         text="¡Y recuerda! Un buen marco teórico no es una colección de textos copiados, "
+              "sino una base científica que sustenta tu investigación.",
+         cut=(0.0, 99.0),
+         marks={"recuerda": 0.27, "buen": 1.46, "marco": 1.89, "no_es": 2.98, "coleccion": 3.74,
+                "copiados": 4.85, "sino": 5.68, "base": 6.38, "cientifica": 6.73, "sustenta": 7.58,
+                "investigacion": 8.28}),
+    dict(id="s6_cta", src="cea_s6_cta.wav", speaker="narradora",
+         text="Sigue a GROUP CEA para aprender más sobre tu tesis.",   # el TTS lee «Grup Cea»
+         cut=(0.0, 99.0),
+         marks={"sigue": 0.28, "marca": 0.88, "aprender": 1.70, "tesis": 3.30}),
+]
+CEA_MT_SCHEDULE = {
+    "s1_gancho": dict(at=0.35),
+    "s2_antecedentes": dict(gap=0.36, grid=GRID / 4),
+    "s3_bases": dict(gap=0.36, grid=GRID / 4),
+    "s4_conceptos": dict(gap=0.34, grid=GRID / 4),
+    "s5_cierre": dict(gap=0.38, grid=GRID / 4),
+    "s6_cta": dict(gap=0.30, grid=GRID / 4),
+}
+
+
 PROJECTS = {
     # Anuncio de ferretería (primer video)
     "anuncio": dict(
@@ -212,6 +263,13 @@ PROJECTS = {
                           marks={"vendi": 0.31, "dos": 0.66, "item1": 0.84, "dos2": 1.62, "item2": 2.08}),
         ),
         schedule=TUT_SCHEDULE,
+    ),
+    # GROUP CEA · «¿Cómo elaborar un marco teórico?» (voz pausada: se acelera un 16 %)
+    "cea-marco-teorico": dict(
+        narr_tempo=1.16, max_inner_pause=0.18, outro_tail=1.45,
+        sources={s["src"]: "narr" for s in CEA_MT_SEGMENTS},
+        segments=CEA_MT_SEGMENTS,
+        schedule=CEA_MT_SCHEDULE,
     ),
 }
 
