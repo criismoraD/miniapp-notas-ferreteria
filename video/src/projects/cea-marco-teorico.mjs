@@ -1,6 +1,7 @@
 // GROUP CEA · Video 1 «¿Cómo elaborar un marco teórico?» (1080 × 1920, ≈ 44 s).
-// Narra «la asesora» (personaje vectorial con lip-sync). Escenas, sincronizadas con la locución:
-//  1) Gancho: hoja en blanco con «MARCO TEÓRICO»; los signos ? se vuelven libros y artículos.
+// Presenta el búho de GROUP CEA (PNG que cambia de expresión de vez en cuando). Escenas, sincronizadas
+// con la locución:
+//  1) Gancho: hoja en blanco «Capítulo 1 · MARCO TEÓRICO»; los signos ? se vuelven libros y artículos.
 //  2) Paso 1 · Busca antecedentes: buscador; tesis y artículos que se ordenan por año en una
 //     matriz de antecedentes (autor/año, tema, método, resultados).
 //  3) Paso 2 · Bases teóricas: dos variables conectadas por una teoría y un modelo;
@@ -8,18 +9,19 @@
 //  4) Paso 3 · Conceptos clave: definiciones, fuentes confiables, citas y sello APA.
 //  5) Cierre: «¡Y recuerda!», pila de textos copiados tachada → templo: el marco teórico es la base
 //     que sostiene «tu investigación».
-//  6) Logo GROUP CEA + «Tu tesis, paso a paso.» + «Síguenos».
+//  6) Logo GROUP CEA + «Tu tesis, paso a paso.» + WhatsApp 997 489 442 + grupoceaperu.com;
+//     el búho dice «¡Síguenos!».
 import { clamp, E, lerp, prog, spring, popInOut, rgba, noise, TAU } from '../lib/core.mjs';
-import { rr, circle, ring, checkStroke } from '../lib/draw.mjs';
+import { rr, circle, ring, checkStroke, icon } from '../lib/draw.mjs';
 import { sparkBurst, burstRings, circleReveal, shake, twinkles } from '../lib/fx.mjs';
 import { headline } from '../lib/kinetic.mjs';
-import { blinkAt } from '../lib/donjose.mjs';
 import { CEA, LOGO, registerCeaFonts, loadCeaLogos, bgNavy, bgPaper, brandBug, stepHeader, goldGrad, drawLogo } from '../lib/cea/brand.mjs';
-import { drawAsesora, armAt } from '../lib/cea/asesora.mjs';
+import { loadBuho, drawBuho } from '../lib/cea/buho.mjs';
 import { ICONS, iconBadge, curve, pointOn, arrow, paperSheet, textBars, pill, stamp, questionMark } from '../lib/cea/academic.mjs';
 
 registerCeaFonts();
 await loadCeaLogos();
+await loadBuho();
 
 const goldBg = (c, x0, x1) => goldGrad(c, x0, 0, x1, 0);
 
@@ -37,7 +39,7 @@ export function buildStoryboard(tl) {
     if (i0 < 0 || i0 >= arr.length - 1) return 0;
     return lerp(arr[i0], arr[i0 + 1], i - i0);
   };
-  const mouthAt = (t) => clamp((Math.max(env(t), env(t - 0.03) * 0.85) - 0.34) / 0.46);
+  const talkAt = (t) => clamp((Math.max(env(t), env(t - 0.05), env(t - 0.1) * 0.9) - 0.3) / 0.5);
 
   // ------------------------------------------------------------ tiempos
   const T = {};
@@ -97,9 +99,10 @@ export function buildStoryboard(tl) {
   T.end = S6.speechStart - 0.42;
   T.logo = T.end + 0.3;
   T.marca = M6.marca;
-  T.slogan = M6.aprender - 0.28;
-  T.follow = M6.aprender + 0.35;
-  T.web = M6.tesis - 0.3;
+  T.bubble = M6.sigue + 0.05;
+  T.slogan = M6.marca + 0.35;
+  T.wa = M6.aprender + 0.05;
+  T.web = M6.aprender + 0.45;
   T.final = END - 1.35;
 
   let ctx = null;
@@ -140,7 +143,7 @@ export function buildStoryboard(tl) {
     ctx.letterSpacing = '8px';
     ctx.textAlign = 'center';
     ctx.fillStyle = rgba(CEA.muted, capA);
-    ctx.fillText('CAPÍTULO II', 0, -150);
+    ctx.fillText('CAPÍTULO 1', 0, -150);
     ctx.fillStyle = goldGrad(ctx, -60, 0, 60, 0);
     rr(ctx, -40 * capA, -128, 80 * capA, 5, 2.5); ctx.fill();
     const lines = ['MARCO', 'TEÓRICO'];
@@ -1007,12 +1010,104 @@ export function buildStoryboard(tl) {
   }
 
   // ------------------------------------------------------------ 6 · cierre de marca
+  function globe(cx, cy, r) {
+    ctx.save();
+    ctx.strokeStyle = goldGrad(ctx, cx - r, cy, cx + r, cy);
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx, cy, r * 0.45, r, 0, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy); ctx.stroke();
+    for (const k of [-0.5, 0.5]) {
+      const hw = r * Math.sqrt(1 - k * k);
+      ctx.beginPath(); ctx.moveTo(cx - hw, cy + r * k); ctx.lineTo(cx + hw, cy + r * k); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function waBtn(cx, cy, k, t) {
+    if (k <= 0.001) return;
+    ctx.save();
+    ctx.font = '27px M700';
+    const w1 = ctx.measureText('Escríbenos al WhatsApp').width;
+    ctx.font = '66px M900';
+    ctx.letterSpacing = '3px';
+    const w2 = ctx.measureText('997 489 442').width;
+    ctx.letterSpacing = '0px';
+    const w = Math.round(146 + Math.max(w1, w2) + 66), h = 136;   // ancho según el contenido
+    ctx.translate(cx, cy);
+    ctx.scale(k, k);
+    ctx.shadowColor = 'rgba(1,37,93,0.35)';
+    ctx.shadowBlur = 26;
+    ctx.shadowOffsetY = 10;
+    rr(ctx, -w / 2, -h / 2, w, h, h / 2);
+    ctx.fillStyle = CEA.navy;
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = goldGrad(ctx, -w / 2, 0, w / 2, 0);
+    ctx.stroke();
+    // brillo que recorre el botón
+    const gp = ((t - T.wa - 0.4) % 2.4) / 0.9;
+    if (gp > 0 && gp < 1) {
+      ctx.save();
+      rr(ctx, -w / 2, -h / 2, w, h, h / 2);
+      ctx.clip();
+      const gx = -w / 2 - 120 + (w + 240) * gp;
+      const g = ctx.createLinearGradient(gx - 90, 0, gx + 90, 0);
+      g.addColorStop(0, 'rgba(255,255,255,0)');
+      g.addColorStop(0.5, 'rgba(255,255,255,0.16)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(-w / 2, -h / 2, w, h);
+      ctx.restore();
+    }
+    ctx.beginPath(); ctx.arc(-w / 2 + 72, 0, 48, 0, TAU);
+    ctx.fillStyle = '#25D366';
+    ctx.fill();
+    icon(ctx, 'chat', -w / 2 + 72, 3, 50, '#FFFFFF');
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.font = '27px M700';
+    ctx.fillStyle = CEA.goldBright;
+    ctx.fillText('Escríbenos al WhatsApp', -w / 2 + 148, -30);
+    ctx.font = '66px M900';
+    ctx.letterSpacing = '3px';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText('997 489 442', -w / 2 + 144, 24);
+    ctx.restore();
+  }
+
+  function webPill(cx, cy, k) {
+    if (k <= 0.001) return;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(k, k);
+    ctx.font = '38px M800';
+    const label = 'grupoceaperu.com';
+    const w = ctx.measureText(label).width + 128, h = 84;
+    ctx.shadowColor = 'rgba(1,37,93,0.22)';
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 6;
+    rr(ctx, -w / 2, -h / 2, w, h, h / 2);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = CEA.navy;
+    ctx.stroke();
+    globe(-w / 2 + 54, 0, 22);
+    ctx.fillStyle = CEA.navy;
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, -w / 2 + 92, 3);
+    ctx.restore();
+  }
+
   function endCard(t) {
     bgPaper(ctx, t);
     const img = LOGO.full;
-    const lw = 640;
+    const lw = 560;
     const lh = (lw * img.height) / img.width;
-    const lx = 540 - lw / 2, ly = 600 - lh / 2;
+    const lx = 540 - lw / 2, ly = 470 - lh / 2;
     const band = ([a, b], p, mode) => {
       if (p <= 0) return;
       const sy = a * img.height, sh = (b - a) * img.height;
@@ -1040,111 +1135,79 @@ export function buildStoryboard(tl) {
     band(LOGO.bands.word, E.outCubic(prog(t, T.logo + 0.3, 0.5)), 'wipe');
     band(LOGO.bands.rule, E.outCubic(prog(t, T.logo + 0.55, 0.45)), 'grow');
     band(LOGO.bands.tag, E.outCubic(prog(t, T.logo + 0.72, 0.5)), 'fade');
-    sparkBurst(ctx, t, T.marca, 540, ly + lh * 0.32, { n: 14, dist: 400, color: CEA.gold, seed: 71, size: 22, dur: 0.9 });
-    burstRings(ctx, t, T.marca, 540, ly + lh * 0.32, { color: CEA.goldLight, n: 2, maxR: 420, lw: 6 });
-    headline(ctx, { text: 'Tu tesis, *paso a paso.*', x: 540, y: 1012, size: 82, font: 'PF800', color: CEA.navy, hl: CEA.gold, tIn: T.slogan, stagger: 0.12, ls: 0 }, t);
-    // «Síguenos»
-    const kf = spring(t - T.follow, 3, 0.5) * (1 + 0.03 * Math.sin(Math.max(0, t - T.follow - 0.6) * 5));
-    if (t > T.follow) {
-      ctx.save();
-      ctx.translate(540, 1132);
-      ctx.scale(kf, kf);
-      ctx.shadowColor = 'rgba(1,37,93,0.35)';
-      ctx.shadowBlur = 22;
-      ctx.shadowOffsetY = 8;
-      rr(ctx, -215, -46, 430, 92, 46);
-      ctx.fillStyle = CEA.navy;
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = goldGrad(ctx, -215, 0, 215, 0);
-      ctx.stroke();
-      ctx.beginPath(); ctx.arc(-163, 0, 30, 0, TAU);
-      ctx.fillStyle = goldGrad(ctx, -193, 0, -133, 0);
-      ctx.fill();
-      ctx.strokeStyle = CEA.navyDeep;
-      ctx.lineWidth = 6;
-      ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(-177, 0); ctx.lineTo(-149, 0); ctx.moveTo(-163, -14); ctx.lineTo(-163, 14); ctx.stroke();
-      ctx.font = '40px M800';
-      ctx.fillStyle = '#FFFFFF';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('Síguenos', 22, 2);
-      ctx.restore();
-    }
-    const kw = E.outCubic(prog(t, T.web, 0.45));
-    if (kw > 0) {
-      ctx.save();
-      ctx.globalAlpha *= kw;
-      ctx.font = '32px M700';
-      ctx.letterSpacing = '1px';
-      ctx.textAlign = 'center';
-      ctx.fillStyle = rgba(CEA.navy, 0.78);
-      ctx.fillText('grupoceaperu.com', 540, 1222 + (1 - kw) * 16);
-      ctx.restore();
-    }
+    sparkBurst(ctx, t, T.marca, 540, ly + lh * 0.32, { n: 14, dist: 380, color: CEA.gold, seed: 71, size: 22, dur: 0.9 });
+    burstRings(ctx, t, T.marca, 540, ly + lh * 0.32, { color: CEA.goldLight, n: 2, maxR: 400, lw: 6 });
+    headline(ctx, { text: 'Tu tesis, *paso a paso.*', x: 540, y: 842, size: 80, font: 'PF800', color: CEA.navy, hl: CEA.gold, tIn: T.slogan, stagger: 0.12, ls: 0 }, t);
+    waBtn(540, 985, t > T.wa ? spring(t - T.wa, 3, 0.5) : 0, t);
+    webPill(540, 1118, t > T.web ? spring(t - T.web, 3, 0.5) : 0);
   }
 
-  // ------------------------------------------------------------ asesora
-  const ARM = [
-    [-1, 'rest'],
-    [M1.estas + 0.05, 'palmUp'],
-    [M1.aqui - 0.08, 'pointUp'],
-    [M1.paso - 0.12, 'thumb'],
-    [M2.primero - 0.18, 'count1'],
-    [M2.busca + 0.3, 'point'],
-    [M2.revisa + 0.05, 'present'],
-    [M2.tema - 0.2, 'point'],
-    [M2.resultados + 0.1, 'present'],
-    [M2.obtuvieron + 0.25, 'rest'],
-    [M3.segundo - 0.18, 'count2'],
-    [M3.identifica + 0.4, 'point'],
-    [M3.variables - 0.05, 'present'],
-    [M3.no_copiar, 'stop'],
-    [M3.sino + 0.05, 'think'],
-    [M3.relacionarla, 'idea'],
-    [M3.investigacion + 0.05, 'point'],
-    [M4.tercero - 0.18, 'count3'],
-    [M4.define + 0.35, 'point'],
-    [M4.fuentes - 0.05, 'present'],
-    [M4.cita, 'point'],
-    [M4.autores - 0.05, 'thumb'],
-    [M5.recuerda - 0.12, 'idea'],
-    [M5.no_es - 0.05, 'stop'],
-    [M5.sino, 'present'],
-    [M5.sustenta, 'thumb'],
-    [M6.sigue - 0.12, 'wave'],
-    [M6.tesis - 0.42, 'thumb'],
+  // ------------------------------------------------------------ búho
+  // Expresión del búho a lo largo del video (cambia de vez en cuando, siguiendo la locución)
+  const BUHO_KEYS = [
+    [-1, 'curioso'],                       // ¿Estás elaborando tu tesis…?
+    [M1.aqui - 0.05, 'feliz'],             // ¡Aquí te explicamos…!
+    [M1.paso - 0.05, 'guino'],             // paso a paso
+    [M2.primero + 0.1, 'feliz'],
+    [M2.tema - 0.15, 'sorprendido'],       // las fichas se ordenan solas
+    [M2.investigo + 0.5, 'feliz'],
+    [M3.no_copiar, 'serio'],               // no se trata de copiar…
+    [M3.sino - 0.02, 'pensativo'],         // …sino de comprenderla
+    [M3.relacionarla - 0.05, 'emocionado'],
+    [M4.tercero, 'feliz'],
+    [M5.recuerda - 0.05, 'sorprendido'],   // ¡Y recuerda!
+    [M5.no_es - 0.05, 'serio'],            // no es una colección de textos copiados
+    [M5.sino, 'feliz'],
+    [T.roofHit, 'emocionado'],             // el templo queda completo
+    [M6.sigue - 0.1, 'feliz'],
+    [M6.tesis - 0.2, 'guino'],
   ];
-  const LOOK = {
-    rest: [0.25, -0.15], count1: [0.05, 0], count2: [0.05, 0], count3: [0.05, 0], idea: [0.15, -0.35],
-    point: [0.6, -0.55], pointUp: [0.55, -0.7], present: [0.55, -0.45], palmUp: [0, 0], think: [-0.3, -0.6],
-    thumb: [0, 0], wave: [0, 0], stop: [0, 0],
-  };
+  const SPARKS = [M1.paso - 0.05, M3.relacionarla - 0.05, T.roofHit, M6.tesis - 0.2];
+  const OWL = { x: 540, y: 1716, w: 470 };
 
-  function drawCharacter(t) {
-    const enter = spring(t + 0.4, 2.2, 0.7);
-    const arm = armAt(t, ARM);
-    let i = 0;
-    while (i + 1 < ARM.length && ARM[i + 1][0] <= t) i++;
-    const la = LOOK[ARM[Math.max(0, i - 1)][1]], lb = LOOK[ARM[i][1]];
-    const lookX = lerp(la[0], lb[0], arm.p);
-    const lookY = lerp(la[1], lb[1], arm.p);
-    const question = clamp((t - M1.estas) / 0.3) * (1 - clamp((t - M1.pregunta_fin - 0.2) / 0.3));
-    const remember = Math.sin(Math.PI * clamp((t - M5.recuerda) / 1.0));
-    const stern = clamp((t - M3.no_copiar) / 0.3) * (1 - clamp((t - M3.sino) / 0.3)) + clamp((t - M5.no_es) / 0.3) * (1 - clamp((t - M5.sino) / 0.3));
-    const thinking = clamp((t - M3.sino - 0.1) / 0.3) * (1 - clamp((t - M3.relacionarla) / 0.3));
-    const brow = 0.15 + 0.65 * question + 0.75 * remember + 0.3 * thinking + 0.25 * Math.max(0, env(t) - 0.75) * 3;
-    const browTilt = -0.45 * stern + 0.35 * thinking + 0.25 * question;
-    const shakeNo = Math.sin(Math.PI * clamp((t - M3.copiar) / 0.7)) * Math.sin(t * 17) * 0.07
-      + Math.sin(Math.PI * clamp((t - M5.copiados) / 0.7)) * Math.sin(t * 17) * 0.07;
-    const tilt = noise(t * 0.55, 3) * 0.035 + 0.05 * question + shakeNo - 0.04 * thinking;
-    const smile = t > T.end ? 0.95 : 0.6 - 0.4 * stern;
-    drawAsesora(ctx, {
-      x: 300, y: 1390 + (1 - enter) * 460, s: 1, t, arm,
-      mouth: mouthAt(t), blink: blinkAt(t, 0.4), lookX, lookY, tilt, brow, browTilt, smile,
-    });
+  function bubble(t) {
+    if (t < T.bubble) return;
+    const k = spring(t - T.bubble, 3, 0.5);
+    ctx.save();
+    ctx.translate(850, 1318);
+    ctx.rotate(0.03 * Math.sin(t * 2));
+    ctx.scale(k, k);
+    const w = 330, h = 108, r = 40;
+    ctx.beginPath();
+    ctx.moveTo(-w / 2 + r, -h / 2);
+    ctx.arcTo(w / 2, -h / 2, w / 2, h / 2, r);
+    ctx.arcTo(w / 2, h / 2, -w / 2, h / 2, r);
+    ctx.lineTo(-w / 2 + 96, h / 2);
+    ctx.lineTo(-w / 2 + 6, h / 2 + 62);       // cola hacia el búho
+    ctx.lineTo(-w / 2 + 52, h / 2);
+    ctx.arcTo(-w / 2, h / 2, -w / 2, -h / 2, r);
+    ctx.arcTo(-w / 2, -h / 2, w / 2, -h / 2, r);
+    ctx.closePath();
+    ctx.shadowColor = 'rgba(0,6,20,0.3)';
+    ctx.shadowBlur = 20;
+    ctx.shadowOffsetY = 8;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = goldGrad(ctx, -w / 2, 0, w / 2, 0);
+    ctx.stroke();
+    ctx.font = '46px M800';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = CEA.navy;
+    ctx.fillText('¡Síguenos!', 0, 3);
+    ctx.restore();
+  }
+
+  function drawOwl(t) {
+    const enter = spring(t + 0.45, 2.4, 0.6);
+    const onEnd = t > T.end + 0.3;
+    drawBuho(ctx, { ...OWL, t, keys: BUHO_KEYS, talk: talkAt(t), enter, glow: onEnd ? 0.4 : 1, shadow: onEnd ? 0.6 : 1 });
+    for (const tk of SPARKS) {
+      sparkBurst(ctx, t, tk, OWL.x, OWL.y - 260, { n: 9, dist: 300, color: tk > T.end ? CEA.gold : CEA.goldBright, seed: Math.round(tk * 10), size: 18, dur: 0.65 });
+    }
+    bubble(t);
   }
 
   // ------------------------------------------------------------ fotograma
@@ -1170,7 +1233,7 @@ export function buildStoryboard(tl) {
     } else {
       endCard(t);
     }
-    drawCharacter(t);
+    drawOwl(t);
   }
 
   // ------------------------------------------------------------ efectos de sonido
@@ -1226,7 +1289,8 @@ export function buildStoryboard(tl) {
   cue(T.end - 0.55, 'riser', { dur: 0.6, gain: 0.4 });
   cue(T.end, 'swoosh_up', { gain: 0.6 });
   cue(T.marca, 'logo', { gain: 0.8 });
-  cue(T.follow, 'pop', { gain: 0.5 });
+  cue(T.bubble, 'pop', { pitch: 1.2, gain: 0.5 });
+  cue(T.wa, 'pop_big', { gain: 0.5 });
   cue(T.web, 'blip', { pitch: 1.2, gain: 0.35 });
 
   return { T, renderFrame, cues, duration: END, output: 'group-cea_marco-teorico_44s_9x16.mp4' };

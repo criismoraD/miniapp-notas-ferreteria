@@ -21,25 +21,32 @@ Todos: 1080×1920, 30 fps, H.264 High + AAC 48 kHz, −14 LUFS / ≤ −1.2 dBTP
 ## GROUP CEA · «¿Cómo elaborar un marco teórico?» (44 s)
 
 [`export/group-cea_marco-teorico_44s_9x16.mp4`](export/group-cea_marco-teorico_44s_9x16.mp4) — video 1 de la serie de
-tesis de GROUP CEA (grupoceaperu.com/tesis), con el mismo motor. Lo narra **la asesora**, un personaje vectorial con
-lip-sync, cejas y mirada expresivas, gestos (cuenta 1-2-3, señala, piensa, pulgar arriba, saluda) y un libro con el
-isotipo. Usa los logos oficiales (`assets/cea/`) y los colores de marca medidos en ellos: azul marino `#01255D` y
-dorado `#9E7024 → #D29D40`.
+tesis de GROUP CEA (grupoceaperu.com/tesis), con el mismo motor. Lo acompaña **el búho de GROUP CEA**
+(`assets/cea/buho/`): un PNG con transparencia que flota abajo al centro, rebota suave mientras habla la locución y
+cambia de expresión de vez en cuando con un pequeño «pop» (curioso, feliz, guiño, sorprendido, serio, pensativo y
+emocionado, según lo que se dice). Usa los logos oficiales (`assets/cea/`) y los colores de marca medidos en ellos:
+azul marino `#01255D` y dorado `#9E7024 → #D29D40`.
 
 Guion adaptado de 60 s a 44 s (voz TTS `voice-02`, acelerada un 16 % sin cambiar el tono):
 
-| Tiempo | Escena | Locución |
-|---|---|---|
-| 0–7.1 s | Gancho: hoja en blanco «Capítulo II · MARCO TEÓRICO»; los «?» se vuelven libros, artículos, birrete, lupa y comillas · «PASO A PASO» | ¿Estás elaborando tu tesis y no sabes cómo hacer el marco teórico? ¡Aquí te explicamos cómo organizarlo, paso a paso! |
-| 7.1–16 s | Paso 1 · Busca antecedentes: buscador; 3 tesis y 3 artículos que se ordenan por año en una matriz (autor/año, tema, método, resultados) | Primero, busca antecedentes. Revisa tesis y artículos científicos sobre tu tema: qué se investigó, con qué métodos, y qué resultados obtuvieron. |
-| 16–25.4 s | Paso 2 · Bases teóricas: Variable 1 y Variable 2 unidas por una teoría y un modelo; «copiar y pegar» prohibido → foco con «Comprender» y «Relacionar» | Segundo, identifica las teorías y modelos que explican tus variables. No se trata de copiar información, sino de comprenderla y relacionarla con tu investigación. |
-| 25.4–31.7 s | Paso 3 · Conceptos clave: definiciones, fuentes confiables (revistas indexadas, repositorios, libros), citas que vuelan a su lugar y sello APA 7.ª | Tercero, define los conceptos clave con fuentes académicas confiables, y cita correctamente a los autores. |
-| 31.7–39.5 s | ¡Y recuerda!: pila de textos copiados tachada → templo con «MARCO TEÓRICO» como base, columnas Antecedentes · Teorías · Conceptos y techo «TU INVESTIGACIÓN» | ¡Y recuerda! Un buen marco teórico no es una colección de textos copiados, sino una base científica que sustenta tu investigación. |
-| 39.5–44.3 s | Logo completo de GROUP CEA, «Tu tesis, paso a paso.», «Síguenos» y grupoceaperu.com | Sigue a GROUP CEA para aprender más sobre tu tesis. |
+| Tiempo | Escena | Búho | Locución |
+|---|---|---|---|
+| 0–7.1 s | Gancho: hoja en blanco «Capítulo 1 · MARCO TEÓRICO»; los «?» se vuelven libros, artículos, birrete, lupa y comillas · «PASO A PASO» | curioso → feliz → guiño | ¿Estás elaborando tu tesis y no sabes cómo hacer el marco teórico? ¡Aquí te explicamos cómo organizarlo, paso a paso! |
+| 7.1–16 s | Paso 1 · Busca antecedentes: buscador; 3 tesis y 3 artículos que se ordenan por año en una matriz (autor/año, tema, método, resultados) | feliz → sorprendido (las fichas se ordenan solas) → feliz | Primero, busca antecedentes. Revisa tesis y artículos científicos sobre tu tema: qué se investigó, con qué métodos, y qué resultados obtuvieron. |
+| 16–25.4 s | Paso 2 · Bases teóricas: Variable 1 y Variable 2 unidas por una teoría y un modelo; «copiar y pegar» prohibido → foco con «Comprender» y «Relacionar» | serio («no se trata de copiar») → pensativo → emocionado | Segundo, identifica las teorías y modelos que explican tus variables. No se trata de copiar información, sino de comprenderla y relacionarla con tu investigación. |
+| 25.4–31.7 s | Paso 3 · Conceptos clave: definiciones, fuentes confiables (revistas indexadas, repositorios, libros), citas que vuelan a su lugar y sello APA 7.ª | feliz | Tercero, define los conceptos clave con fuentes académicas confiables, y cita correctamente a los autores. |
+| 31.7–39.5 s | ¡Y recuerda!: pila de textos copiados tachada → templo con «MARCO TEÓRICO» como base, columnas Antecedentes · Teorías · Conceptos y techo «TU INVESTIGACIÓN» | sorprendido → serio → feliz → emocionado (templo completo) | ¡Y recuerda! Un buen marco teórico no es una colección de textos copiados, sino una base científica que sustenta tu investigación. |
+| 39.5–44.5 s | Logo completo de GROUP CEA, «Tu tesis, paso a paso.», botón «Escríbenos al WhatsApp · 997 489 442» y grupoceaperu.com; el búho dice «¡Síguenos!» | feliz → guiño | Sigue a Grupo CEA para aprender más sobre tu tesis. |
 
 Para no pasar de 45 s se resumieron las escenas 2 y 3 y se omitió la segunda frase de la escena 4 («Recuerda que
-cada apartado debe contribuir a comprender tu problema de investigación»). En el texto del TTS la marca se escribe
-«Grup Cea» para que suene «grup sea».
+cada apartado debe contribuir a comprender tu problema de investigación»). El WhatsApp y la web van solo en pantalla
+(decir el número tomaría unos 5 s más). En el texto del TTS la marca se escribe «Grupo Cea», así la voz dice
+«Grupo CEA».
+
+**Expresiones del búho:** `assets/cea/buho/original.png` es la imagen de la marca (expresión «feliz»); las otras seis
+se generaron con IA a partir de ella, conservando el personaje, y se recortaron con transparencia (760×760, el búho
+apoyado abajo y del mismo ancho en todas, para que el cambio de expresión no salte). La tabla `BUHO_KEYS` del
+storyboard dice qué expresión va en cada momento; para cambiar una expresión basta reemplazar su PNG.
 
 ## Anuncio · ferretería (35 s)
 
@@ -150,8 +157,8 @@ Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negoci
 - `src/lib/ui.mjs`, `src/lib/ui2.mjs` — pantallas de la app redibujadas en vectores (Inicio, Inventario, Revisar producto, overlay de IA, dictado, resultado de la lista, Cobro, Boleta, Compartir, Ventas, launcher de Android) con la paleta de `colors.xml` y los íconos de `res/drawable`; el rubro activo se cambia con `setBiz()`.
 - `src/lib/phone.mjs` — maqueta del teléfono · `donjose.mjs` — personaje con lip-sync · `paper.mjs` — cuaderno y lista a mano · `fx.mjs` — fondos, confeti, transiciones · `kinetic.mjs` — tipografía cinética · `draw.mjs` — primitivas, ícono de la app y mano de tutorial.
 - `tools/audio_prep.py`, `tools/audio_mix.py` — audio (configuración por proyecto). `tools/analyze_audio.py`, `tools/sheet.py` — utilidades de revisión.
-- `src/projects/cea-marco-teorico.mjs` — storyboard del video 1 de GROUP CEA. `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» · `src/lib/cea/asesora.mjs` — la asesora (lip-sync, parpadeo, cejas, brazo con cinemática inversa y poses) · `src/lib/cea/academic.mjs` — íconos académicos, flechas animadas, hojas, píldoras y sellos.
-- `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia); `assets/audio/raw/cea_*.wav` — locución de la asesora por escena.
+- `src/projects/cea-marco-teorico.mjs` — storyboard del video 1 de GROUP CEA. `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión, flotación, rebote al hablar y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos, flechas animadas, hojas, píldoras y sellos.
+- `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia) y `buho/` con el búho de la marca en 7 expresiones (PNG con transparencia); `assets/audio/raw/cea_*.wav` — locución por escena.
 - `preview/server.mjs` — página de vista previa (Node sin dependencias, con Range para el streaming) · `preview/portadas/` — portada 720×1280 de cada video.
 - `assets/audio/raw/` — locuciones TTS (narradora y Don José), incluido `cierre_whatsapp.wav` con el número.
 - `assets/img/brocha_*.jpg` y `assets/img/negocios/` — fotos de producto generadas para las demos (brocha, polo, ropa y útiles escolares). Las de ferretería y cafetería son las de la app (`res/drawable-nodpi/`).

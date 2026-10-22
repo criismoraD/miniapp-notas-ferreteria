@@ -31,7 +31,7 @@ const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.HOST || '0.0.0.0';
 
 const GRUPOS = [
-  { id: 'cea', titulo: 'GROUP CEA · Tesis', icono: '/cea-isotipo.webp', nota: 'Serie para tesistas con la asesora animada. Video 1: «¿Cómo elaborar un marco teórico?».' },
+  { id: 'cea', titulo: 'GROUP CEA · Tesis', icono: '/cea-isotipo.webp', nota: 'Serie para tesistas con el búho de GROUP CEA. Video 1: «¿Cómo elaborar un marco teórico?».' },
   { id: 'ferreteria', titulo: 'Manos a la Obra · Ferretería', icono: '/icono.png', app: true, nota: 'Don José, martillos, alicates y la lista de la Sra. Rosa.' },
   { id: 'negocios', titulo: 'Manos a la Obra · Cualquier negocio', icono: '/icono.png', app: true, nota: 'Bodega, boutique, librería, cafetería, botica…: la misma app en cualquier rubro.' },
 ];
@@ -41,7 +41,7 @@ const VIDEOS = [
   {
     slug: 'cea-marco-teorico', grupo: 'cea', tipo: 'Video 1', titulo: '¿Cómo elaborar un marco teórico?', portada: 5.4,
     archivo: 'group-cea_marco-teorico_44s_9x16.mp4',
-    desc: 'La asesora explica los 3 pasos: antecedentes, bases teóricas y conceptos clave; cierra con el logo y «Síguenos».',
+    desc: 'El búho acompaña los 3 pasos: antecedentes, bases teóricas y conceptos clave; cierra con el logo, el WhatsApp 997 489 442 y grupoceaperu.com.',
   },
   {
     slug: 'anuncio', grupo: 'ferreteria', tipo: 'Anuncio', titulo: 'Anuncio · ferretería', portada: 6.9,

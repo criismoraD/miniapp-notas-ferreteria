@@ -159,8 +159,8 @@ def swap(segments, **new):
     return [new.get(s["id"], s) for s in segments]
 
 
-# GROUP CEA · Video 1 «¿Cómo elaborar un marco teórico?» — la asesora animada narra todo
-# (voz TTS voice-02, un clip por escena). Guion adaptado de 60 s a ≤ 45 s.
+# GROUP CEA · Video 1 «¿Cómo elaborar un marco teórico?» — narradora con voz TTS voice-02
+# (un clip por escena; en pantalla, el búho de la marca). Guion adaptado de 60 s a ≤ 45 s.
 CEA_MT_SEGMENTS = [
     dict(id="s1_gancho", src="cea_s1_gancho.wav", speaker="narradora",
          text="¿Estás elaborando tu tesis y no sabes cómo hacer el marco teórico? "
@@ -196,9 +196,9 @@ CEA_MT_SEGMENTS = [
                 "copiados": 4.85, "sino": 5.68, "base": 6.38, "cientifica": 6.73, "sustenta": 7.58,
                 "investigacion": 8.28}),
     dict(id="s6_cta", src="cea_s6_cta.wav", speaker="narradora",
-         text="Sigue a GROUP CEA para aprender más sobre tu tesis.",   # el TTS lee «Grup Cea»
+         text="Sigue a Grupo CEA para aprender más sobre tu tesis.",   # en el TTS: «Grupo Cea»
          cut=(0.0, 99.0),
-         marks={"sigue": 0.28, "marca": 0.88, "aprender": 1.70, "tesis": 3.30}),
+         marks={"sigue": 0.28, "marca": 0.85, "aprender": 1.97, "tesis": 3.32}),
 ]
 CEA_MT_SCHEDULE = {
     "s1_gancho": dict(at=0.35),
@@ -266,7 +266,7 @@ PROJECTS = {
     ),
     # GROUP CEA · «¿Cómo elaborar un marco teórico?» (voz pausada: se acelera un 16 %)
     "cea-marco-teorico": dict(
-        narr_tempo=1.16, max_inner_pause=0.18, outro_tail=1.45,
+        narr_tempo=1.16, max_inner_pause=0.18, outro_tail=1.6,
         sources={s["src"]: "narr" for s in CEA_MT_SEGMENTS},
         segments=CEA_MT_SEGMENTS,
         schedule=CEA_MT_SCHEDULE,
