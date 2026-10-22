@@ -11,7 +11,7 @@
 //   /video.mp4, /poster.jpg   alias del anuncio de ferretería (enlaces compartidos antes)
 //   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
 //   /cea-isotipo.webp         isotipo de GROUP CEA (assets/cea/isotipo.webp)
-//   <video> = cea-marco-teorico | anuncio | tutorial | anuncio-negocios | tutorial-negocios
+//   <video> = cea-marco-teorico | cea-tema-tesis | cea-metodologia | anuncio | tutorial | anuncio-negocios | tutorial-negocios
 //
 // Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
 // ffmpeg (FFMPEG, imageio-ffmpeg vía PYTHON/python3, o ffmpeg del PATH), se genera al arrancar.
@@ -47,6 +47,11 @@ const VIDEOS = [
     slug: 'cea-tema-tesis', grupo: 'cea', tipo: 'Video 2', titulo: '¿Cómo elegir el tema de tu tesis?', portada: 2.3,
     archivo: 'group-cea_tema-tesis_45s_9x16.mp4',
     desc: 'De la lluvia de ideas al tema delimitado: identifica un problema, verifica la información y pásalo por el embudo (fenómeno, población, lugar, periodo).',
+  },
+  {
+    slug: 'cea-metodologia', grupo: 'cea', tipo: 'Video 3', titulo: '¿Cómo elegir la metodología de tu tesis?', portada: 3.4,
+    archivo: 'group-cea_metodologia_44s_9x16.mp4',
+    desc: 'Tu pregunta se divide en dos rutas: cuantitativa (datos, gráficos y estadística) o cualitativa (entrevistas y categorías); cuatro criterios te ayudan a elegir con criterio.',
   },
   {
     slug: 'anuncio', grupo: 'ferreteria', tipo: 'Anuncio', titulo: 'Anuncio · ferretería', portada: 6.9,
@@ -331,7 +336,7 @@ function pagina(req) {
 <link rel="icon" href="/icono.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Videos · Manos a la Obra y GROUP CEA">
-<meta property="og:description" content="GROUP CEA: marco teórico y tema de tesis · Manos a la Obra: anuncio y tutorial de la app.">
+<meta property="og:description" content="GROUP CEA: marco teórico, tema de tesis y metodología · Manos a la Obra: anuncio y tutorial de la app.">
 <meta property="og:image" content="${esc(origen(req))}/poster.jpg">
 <style>${CSS}</style>
 </head>

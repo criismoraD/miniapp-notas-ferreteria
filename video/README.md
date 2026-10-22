@@ -137,6 +137,30 @@ en la app real: una sola cantidad para todos los productos y nombres cuya primer
 La app trae de fábrica dos rubros (Ferretería y Venta de Café, botón 🔨/☕ de la cabecera); los
 ejemplos de boutique y librería muestran la misma interfaz con otros productos y categorías.
 
+## GROUP CEA · «¿Cómo elegir la metodología de tu tesis?» (44 s)
+
+[`export/group-cea_metodologia_44s_9x16.mp4`](export/group-cea_metodologia_44s_9x16.mp4) — video 3 de la serie, con el
+mismo búho, voz (`voice-02`), colores y cierre (estilo visual del guion: diagrama de decisión, rutas, gráficos y
+entrevistas). El texto de la locución es **literal**, sin recortes: entra en 44,3 s con la voz acelerada un 18 % y pausas
+internas de 0,15 s como máximo.
+
+| Tiempo | Escena | Búho | Locución |
+|---|---|---|---|
+| 0–6.2 s | Gancho: hoja «Capítulo 3 · METODOLOGÍA» con el recuadro «Pregunta de investigación ¿…?», que sube y se divide en dos rutas punteadas desde un rombo de decisión: CUANTITATIVA (números y medición) y CUALITATIVA (experiencias y significados); el «?» del rombo se vuelve lupa, las rutas se balancean con «depende», se resalta la pregunta y unos puntos dorados recorren ambas rutas; zoom hacia la ruta 1 | confundido → idea (con un foco encendido sobre la cabeza) | ¿No sabes si tu tesis debe ser cuantitativa o cualitativa? La respuesta depende de lo que quieras investigar. |
+| 6.2–14.9 s | Ruta 1 · Enfoque cuantitativo: tabla «Base de datos · encuesta» (N.°, edad, horas de estudio, nota); se marcan «VARIABLE X» y «VARIABLE Y»; las notas vuelan y se convierten en un gráfico de barras, aparecen los porcentajes (72 % aprobados) y un diagrama de dispersión con recta de regresión (r = 0,82); chips «Procedimientos estadísticos»: Media, Correlación, Regresión, p < 0,05 | feliz → pensativo → sorprendido | El enfoque cuantitativo es útil cuando necesitas medir variables, analizar datos numéricos o evaluar relaciones mediante procedimientos estadísticos. |
+| 14.9–26.1 s | Ruta 2 · Enfoque cualitativo: grabadora de entrevista (● REC, la onda sigue la voz); las respuestas salen en burbujas de diálogo y se ordenan en categorías: EXPERIENCIAS «Al inicio me sentí perdida.», OPINIONES «El horario no me ayuda.», SIGNIFICADOS «Estudiar es superarme.»; técnicas: entrevistas, observación (el ojo parpadea) y análisis de documentos → «Según los objetivos del estudio» | feliz → curioso → riendo → guiño → pensativo | El enfoque cualitativo permite comprender experiencias, opiniones y significados. Puede utilizar entrevistas, observaciones y análisis de documentos, según los objetivos del estudio. |
+| 26.1–34.9 s | ¿Cuál elegir? · Toma la decisión: nodo «METODOLOGÍA» que duda entre cuantitativa y cualitativa; cuatro tarjetas con ✓ (pregunta de investigación, objetivos, tipo de información «¿números o significados?», orientaciones metodológicas de tu universidad) se conectan con él → «ELEGIDA CON CRITERIO» (sin favorecer ningún enfoque) | serio → curioso → confiado | Antes de elegir, revisa tu pregunta de investigación, tus objetivos, el tipo de información que necesitas y las orientaciones metodológicas de tu universidad. |
+| 34.9–40.3 s | «No elijas por lo fácil» → «Elige con criterio»: letrero de rutas; «Más fácil» tienta, se tacha y se cae; «La que responde a tu investigación» se despliega dorado con ✓ | preocupado → emocionado | No elijas una metodología solo porque parece más fácil. Elige la que responda mejor a tu investigación. |
+| 40.3–44.3 s | Logo completo de GROUP CEA, «Investiga con criterio.», botón «Escríbenos al WhatsApp · 997 489 442» y grupoceaperu.com; el búho, con birrete, dice «¡Síguenos!» | birrete | ¡Síguenos para aprender más sobre tesis! |
+
+**Seis expresiones nuevas del búho** (13 en total): confundido, idea, riendo, preocupado, confiado y birrete (con birrete
+de graduación), generadas a partir de `original.png` y recortadas con `tools/buho_matte.py`. El script quita el fondo
+blanco desde los bordes, abre los huecos blancos encerrados entre plumas, suaviza el borde sin halo blanco y escala y
+ubica cada búho tomando como referencia sus lentes, para que coincida con los demás PNG (`python tools/buho_matte.py
+crudo.png…` → `assets/cea/buho/<nombre>.png`). La música usa la base de la serie con un golpe en el dilema
+«¿…o cualitativa?» (marca `warn`) y el quiebre emotivo en «No elijas…». Los datos de la tabla y de los gráficos y las
+citas de las entrevistas son ejemplos de relleno.
+
 ## Vista previa en el navegador
 
 ```bash
@@ -146,7 +170,7 @@ npm run preview        # http://localhost:8080   (otro puerto: PORT=3000 npm run
 
 Página con todos los videos por grupo (GROUP CEA · ferretería · cualquier negocio): reproductor con portada,
 duración, peso y botón de descarga. Solo necesita Node, sin `npm install`: `preview/server.mjs` no usa
-dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/anuncio.mp4`,
+dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/anuncio.mp4`,
 `/tutorial.mp4`, `/anuncio-negocios.mp4` y `/tutorial-negocios.mp4` (`.jpg` para la portada;
 `?descargar=1` baja el archivo). Si se vuelve a renderizar un video, `npm run portadas` regenera las
 portadas (necesita ffmpeg, p. ej. `PYTHON=python3` con `imageio-ffmpeg`).
@@ -164,9 +188,10 @@ PYTHON=python3 npm run build            # los cuatro
 PYTHON=python3 npm run build:tutorial   # o build:anuncio, build:anuncio-negocios, build:tutorial-negocios
 PYTHON=python3 npm run build:cea-marco-teorico   # GROUP CEA · video 1
 PYTHON=python3 npm run build:cea-tema-tesis      # GROUP CEA · video 2
+PYTHON=python3 npm run build:cea-metodologia     # GROUP CEA · video 3
 ```
 
-Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis`, por defecto `anuncio`):
+Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia`, por defecto `anuncio`):
 
 | Comando | Qué hace |
 |---|---|
@@ -187,8 +212,8 @@ Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negoci
 - `src/lib/ui.mjs`, `src/lib/ui2.mjs` — pantallas de la app redibujadas en vectores (Inicio, Inventario, Revisar producto, overlay de IA, dictado, resultado de la lista, Cobro, Boleta, Compartir, Ventas, launcher de Android) con la paleta de `colors.xml` y los íconos de `res/drawable`; el rubro activo se cambia con `setBiz()`.
 - `src/lib/phone.mjs` — maqueta del teléfono · `donjose.mjs` — personaje con lip-sync · `paper.mjs` — cuaderno y lista a mano · `fx.mjs` — fondos, confeti, transiciones · `kinetic.mjs` — tipografía cinética · `draw.mjs` — primitivas, ícono de la app y mano de tutorial.
 - `tools/audio_prep.py`, `tools/audio_mix.py` — audio (configuración por proyecto). `tools/align_words.py` — marcas por palabra de una locución. `tools/analyze_audio.py`, `tools/sheet.py` — utilidades de revisión.
-- `src/projects/cea-marco-teorico.mjs`, `src/projects/cea-tema-tesis.mjs` — storyboards de los videos 1 y 2 de GROUP CEA. `src/lib/cea/cierre.mjs` — cierre de marca común (logo por bandas, titular, botón de WhatsApp, web y globo del búho). `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión, flotación, rebote al hablar y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos (libros, artículos, base de datos, maletín, edificio, personas, ubicación, calendario, candado, diana…), flechas animadas, hojas, píldoras y sellos.
-- `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia) y `buho/` con el búho de la marca en 7 expresiones (PNG con transparencia); `assets/audio/raw/cea_*.wav` y `cea2_*.wav` — locución por escena de los videos 1 y 2.
+- `src/projects/cea-marco-teorico.mjs`, `src/projects/cea-tema-tesis.mjs`, `src/projects/cea-metodologia.mjs` — storyboards de los videos 1, 2 y 3 de GROUP CEA. `src/lib/cea/cierre.mjs` — cierre de marca común (logo por bandas, titular, botón de WhatsApp, web y globo del búho). `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» (o una etiqueta propia, p. ej. «RUTA 1») · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión, flotación, rebote al hablar y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos (libros, artículos, base de datos, maletín, edificio, personas, ubicación, calendario, candado, diana, micrófono, ojo, burbuja, universidad, tabla…), flechas animadas, hojas, píldoras y sellos. `tools/buho_matte.py` — recorte con transparencia de expresiones nuevas del búho.
+- `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia) y `buho/` con el búho de la marca en 13 expresiones (PNG con transparencia); `assets/audio/raw/cea_*.wav`, `cea2_*.wav` y `cea3_*.wav` — locución por escena de los videos 1, 2 y 3.
 - `preview/server.mjs` — página de vista previa (Node sin dependencias, con Range para el streaming) · `preview/portadas/` — portada 720×1280 de cada video.
 - `assets/audio/raw/` — locuciones TTS (narradora y Don José), incluido `cierre_whatsapp.wav` con el número.
 - `assets/img/brocha_*.jpg` y `assets/img/negocios/` — fotos de producto generadas para las demos (brocha, polo, ropa y útiles escolares). Las de ferretería y cafetería son las de la app (`res/drawable-nodpi/`).

@@ -241,6 +241,63 @@ export const ICONS = {
     ctx.beginPath(); ctx.arc(0, s * 0.24, s * 0.05, 0, TAU); ctx.fill();
     ctx.restore();
   },
+  // ---- video 3 · metodología
+  mic(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    rr(ctx, -s * 0.13, -s * 0.42, s * 0.26, s * 0.46, s * 0.13); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -s * 0.08, s * 0.24, 0.06 * Math.PI, 0.94 * Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, s * 0.16); ctx.lineTo(0, s * 0.34); ctx.moveTo(-s * 0.16, s * 0.36); ctx.lineTo(s * 0.16, s * 0.36); ctx.stroke();
+    ctx.strokeStyle = CEA.goldLight;
+    ctx.lineWidth = Math.max(2, s * 0.045);
+    for (const y of [-0.28, -0.19, -0.1]) { ctx.beginPath(); ctx.moveTo(-s * 0.055, s * y); ctx.lineTo(s * 0.055, s * y); ctx.stroke(); }
+  },
+  eye(ctx, s, color = WHITE, open = 1) {
+    lineStyle(ctx, s, color);
+    const h = s * 0.25 * Math.max(0.06, open);
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.42, 0);
+    ctx.quadraticCurveTo(0, -h * 1.9, s * 0.42, 0);
+    ctx.quadraticCurveTo(0, h * 1.9, -s * 0.42, 0);
+    ctx.closePath();
+    ctx.stroke();
+    if (open > 0.15) {
+      ctx.save();
+      ctx.clip();
+      ctx.fillStyle = goldGrad(ctx, -s * 0.17, 0, s * 0.17, 0);
+      ctx.beginPath(); ctx.arc(0, 0, s * 0.17, 0, TAU); ctx.fill();
+      ctx.fillStyle = CEA.navyDeep;
+      ctx.beginPath(); ctx.arc(0, 0, s * 0.075, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(s * 0.05, -s * 0.05, s * 0.03, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+  },
+  bubble(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    rr(ctx, -s * 0.4, -s * 0.32, s * 0.8, s * 0.5, s * 0.16); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-s * 0.16, s * 0.18); ctx.lineTo(-s * 0.26, s * 0.38); ctx.lineTo(s * 0.02, s * 0.18); ctx.stroke();
+    ctx.fillStyle = CEA.goldLight;
+    for (const x of [-0.17, 0, 0.17]) { ctx.beginPath(); ctx.arc(s * x, -s * 0.07, s * 0.05, 0, TAU); ctx.fill(); }
+  },
+  university(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    ctx.beginPath(); ctx.moveTo(-s * 0.42, -s * 0.15); ctx.lineTo(0, -s * 0.4); ctx.lineTo(s * 0.42, -s * 0.15); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-s * 0.36, s * 0.26); ctx.lineTo(s * 0.36, s * 0.26); ctx.moveTo(-s * 0.44, s * 0.37); ctx.lineTo(s * 0.44, s * 0.37); ctx.stroke();
+    ctx.strokeStyle = CEA.goldLight;
+    for (const x of [-0.26, -0.09, 0.09, 0.26]) { ctx.beginPath(); ctx.moveTo(s * x, -s * 0.05); ctx.lineTo(s * x, s * 0.17); ctx.stroke(); }
+  },
+  table(ctx, s, color = WHITE) {
+    ctx.fillStyle = goldGrad(ctx, -s * 0.4, 0, s * 0.4, 0);
+    rr(ctx, -s * 0.4, -s * 0.32, s * 0.8, s * 0.2, s * 0.06); ctx.fill();
+    lineStyle(ctx, s, color);
+    rr(ctx, -s * 0.4, -s * 0.32, s * 0.8, s * 0.64, s * 0.06); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-s * 0.4, -s * 0.12); ctx.lineTo(s * 0.4, -s * 0.12);
+    ctx.moveTo(-s * 0.4, s * 0.1); ctx.lineTo(s * 0.4, s * 0.1);
+    ctx.moveTo(-s * 0.13, -s * 0.12); ctx.lineTo(-s * 0.13, s * 0.32);
+    ctx.moveTo(s * 0.13, -s * 0.12); ctx.lineTo(s * 0.13, s * 0.32);
+    ctx.stroke();
+  },
   trend(ctx, s, color = WHITE) {
     lineStyle(ctx, s, color);
     ctx.beginPath(); ctx.moveTo(-s * 0.4, s * 0.36); ctx.lineTo(s * 0.4, s * 0.36); ctx.stroke();

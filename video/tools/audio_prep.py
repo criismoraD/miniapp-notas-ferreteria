@@ -253,6 +253,62 @@ CEA_TT_SEGMENTS = [
          cut=(0.0, 99.0),
          marks={"guarda": 0.28, "video": 0.95, "siguenos": 1.68, "aprender": 2.58, "mas": 3.18}),
 ]
+# GROUP CEA · video 3 «¿Cómo elegir la metodología de tu tesis?» (texto literal del guion; marcas en
+# tiempo de archivo, verificadas con energía + sibilantes)
+CEA_MET_SEGMENTS = [
+    dict(id="s1_gancho", src="cea3_s1_gancho.wav", speaker="narradora",
+         text="¿No sabes si tu tesis debe ser cuantitativa o cualitativa? "
+              "La respuesta depende de lo que quieras investigar.",
+         cut=(0.0, 99.0), max_pause=0.30,
+         marks={"no": 0.27, "sabes": 0.38, "tesis": 0.99, "debe": 1.38, "cuantitativa": 1.83, "o": 2.71,
+                "cualitativa": 2.76, "pregunta_fin": 3.94, "respuesta": 4.65, "depende": 5.13, "quieras": 6.21,
+                "investigar": 6.48}),
+    dict(id="s2_cuanti", src="cea3_s2_cuanti.wav", speaker="narradora",
+         text="El enfoque cuantitativo es útil cuando necesitas medir variables, analizar datos numéricos "
+              "o evaluar relaciones mediante procedimientos estadísticos.",
+         cut=(0.0, 99.0),
+         marks={"el": 0.28, "cuantitativo": 0.88, "util": 2.02, "necesitas": 2.77, "medir": 3.45,
+                "variables": 3.63, "analizar": 4.69, "datos": 5.17, "numericos": 5.60, "o": 6.67,
+                "evaluar": 6.73, "relaciones": 6.95, "mediante": 7.66, "procedimientos": 8.19,
+                "estadisticos": 9.05}),
+    dict(id="s3_cuali", src="cea3_s3_cuali.wav", speaker="narradora",
+         text="El enfoque cualitativo permite comprender experiencias, opiniones y significados. "
+              "Puede utilizar entrevistas, observaciones y análisis de documentos, según los objetivos "
+              "del estudio.",
+         cut=(0.0, 99.0),
+         marks={"el": 0.28, "cualitativo": 0.91, "permite": 1.90, "comprender": 2.54, "experiencias": 2.94,
+                "opiniones": 4.15, "y": 5.11, "significados": 5.22, "puede": 6.73, "utilizar": 6.90,
+                "entrevistas": 7.38, "observaciones": 8.54, "analisis": 9.89, "documentos": 10.57,
+                "segun": 11.67, "objetivos": 12.06, "estudio": 12.74}),
+    dict(id="s4_decide", src="cea3_s4_decide.wav", speaker="narradora",
+         text="Antes de elegir, revisa tu pregunta de investigación, tus objetivos, el tipo de información "
+              "que necesitas y las orientaciones metodológicas de tu universidad.",
+         cut=(0.0, 99.0),
+         marks={"antes": 0.26, "elegir": 0.83, "revisa": 1.63, "pregunta": 2.23, "investigacion": 2.79,
+                "tus": 4.07, "objetivos": 4.34, "el": 5.32, "tipo": 5.38, "informacion": 5.68,
+                "necesitas": 6.35, "y": 6.98, "orientaciones": 7.80, "metodologicas": 8.57,
+                "universidad": 9.68}),
+    dict(id="s5_cierre", src="cea3_s5_cierre.wav", speaker="narradora",
+         text="No elijas una metodología solo porque parece más fácil. "
+              "Elige la que responda mejor a tu investigación.",
+         cut=(0.0, 99.0),
+         marks={"no": 0.28, "metodologia": 0.88, "solo": 1.89, "porque": 2.39, "parece": 2.69, "mas": 3.04,
+                "facil": 3.25, "elige": 4.12, "responda": 4.81, "mejor": 5.36, "investigacion": 5.92}),
+    dict(id="s6_cta", src="cea3_s6_cta.wav", speaker="narradora",
+         text="¡Síguenos para aprender más sobre tesis!",
+         cut=(0.0, 99.0),
+         marks={"siguenos": 0.37, "aprender": 1.06, "mas": 1.66, "sobre": 1.96, "tesis": 2.20}),
+]
+
+CEA_MET_SCHEDULE = {
+    "s1_gancho": dict(at=0.35),
+    "s2_cuanti": dict(gap=0.34, grid=GRID / 4),
+    "s3_cuali": dict(gap=0.34, grid=GRID / 4),
+    "s4_decide": dict(gap=0.34, grid=GRID / 4),
+    "s5_cierre": dict(gap=0.38, grid=GRID / 4),
+    "s6_cta": dict(gap=0.30, grid=GRID / 4),
+}
+
 CEA_TT_SCHEDULE = {
     "s1_gancho": dict(at=0.35),
     "s2_problema": dict(gap=0.32, grid=GRID / 4),
@@ -322,6 +378,13 @@ PROJECTS = {
         sources={s["src"]: "narr" for s in CEA_MT_SEGMENTS},
         segments=CEA_MT_SEGMENTS,
         schedule=CEA_MT_SCHEDULE,
+    ),
+    # GROUP CEA · video 3 «¿Cómo elegir la metodología de tu tesis?» (texto literal; ritmo del video 2)
+    "cea-metodologia": dict(
+        narr_tempo=1.18, max_inner_pause=0.15, outro_tail=1.55,
+        sources={s["src"]: "narr" for s in CEA_MET_SEGMENTS},
+        segments=CEA_MET_SEGMENTS,
+        schedule=CEA_MET_SCHEDULE,
     ),
     # GROUP CEA · «¿Cómo elegir el tema de tu tesis?» (misma voz; un poco más ágil para no pasar de 45 s)
     "cea-tema-tesis": dict(

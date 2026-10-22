@@ -1,4 +1,4 @@
-// Búho de GROUP CEA: PNG con transparencia en 7 expresiones (assets/cea/buho/*.png, 760×760,
+// Búho de GROUP CEA: PNG con transparencia en 13 expresiones (assets/cea/buho/*.png, 760 de ancho,
 // mismo encuadre). Flota, rebota levemente cuando hay voz y cambia de expresión de vez en cuando
 // con un "pop" (aplastar y estirar): la imagen se cambia de golpe en el punto de máximo aplastado.
 import { loadImage } from '@napi-rs/canvas';
@@ -6,7 +6,8 @@ import path from 'node:path';
 import { VIDEO } from '../assets.mjs';
 import { clamp, noise, TAU } from '../core.mjs';
 
-export const EXPRESIONES = ['feliz', 'curioso', 'guino', 'sorprendido', 'serio', 'pensativo', 'emocionado'];
+export const EXPRESIONES = ['feliz', 'curioso', 'guino', 'sorprendido', 'serio', 'pensativo', 'emocionado',
+  'confundido', 'idea', 'riendo', 'preocupado', 'confiado', 'birrete'];
 const IMG = {};
 const BASE = 748 / 760;   // el búho se apoya a 12 px del borde inferior del PNG
 
@@ -66,7 +67,10 @@ export function drawBuho(ctx, { x, y, w, t, keys, talk = 0, enter = 1, alpha = 1
     if (a <= 0.001) return;
     ctx.save();
     ctx.globalAlpha *= a;
-    ctx.drawImage(IMG[name], -w / 2, -w * BASE, w, w);
+    // PNG de 760 de ancho; puede ser más alto (p. ej. birrete) y siempre se apoya en la misma base
+    const img = IMG[name];
+    const h = w * img.height / img.width;
+    ctx.drawImage(img, -w / 2, -(h - w * (1 - BASE)), w, h);
     ctx.restore();
   };
   // Cambio seco (sin fundido, que mostraría dos caras a la vez) en el punto de máximo aplastado

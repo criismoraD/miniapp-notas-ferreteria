@@ -238,7 +238,7 @@ export function bgPaper(ctx, t) {
 
 // ------------------------------------------------------------------ encabezado de paso
 /** «PASO n» + título + barra de progreso. tIn/tOut controlan la entrada/salida. */
-export function stepHeader(ctx, t, { n, total = 3, title, tIn, tOut = null, y = 262 }) {
+export function stepHeader(ctx, t, { n, total = 3, title, tIn, tOut = null, y = 262, label: lbl = null }) {
   if (t < tIn - 0.01) return;
   const pOut = tOut == null ? 0 : E.inCubic(prog(t, tOut, 0.32));
   if (pOut >= 1) return;
@@ -246,8 +246,8 @@ export function stepHeader(ctx, t, { n, total = 3, title, tIn, tOut = null, y = 
   const a = clamp((t - tIn) / 0.2) * (1 - pOut);
   ctx.save();
   ctx.globalAlpha *= a;
-  // píldora dorada
-  const label = `PASO ${n}`;
+  // píldora dorada (por defecto «PASO n»; p. ej. «RUTA 1»)
+  const label = lbl || `PASO ${n}`;
   ctx.font = '34px M800';
   ctx.letterSpacing = '6px';
   const tw = ctx.measureText(label).width;
