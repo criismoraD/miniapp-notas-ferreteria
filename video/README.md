@@ -161,6 +161,39 @@ crudo.png…` → `assets/cea/buho/<nombre>.png`). La música usa la base de la 
 «¿…o cualitativa?» (marca `warn`) y el quiebre emotivo en «No elijas…». Los datos de la tabla y de los gráficos y las
 citas de las entrevistas son ejemplos de relleno.
 
+## GROUP CEA · «¿Cómo analizar los resultados de tu tesis?» (44 s)
+
+[`export/group-cea_resultados_44s_9x16.mp4`](export/group-cea_resultados_44s_9x16.mp4) — video 4 de la serie (estilo
+visual del guion: hojas de cálculo, gráficos, datos resaltados y objetivos conectados). Es el primero con el **búho que
+habla** (ver más abajo). Guion de 60 s condensado a 44,2 s (voz `voice-02` acelerada un 21 %):
+
+| Tiempo | Escena | Búho | Locución |
+|---|---|---|---|
+| 0–5.5 s | Gancho: tarjeta «Capítulo 4 · RESULTADOS»; de ella salen los datos desordenados (números, «Mucho», «Poco», un «44»…), se agitan con «no sabes» y vuelan a sus celdas: se arma la hoja de cálculo `respuestas_encuesta.xlsx` · chips 1 Organiza · 2 Selecciona · 3 Interpreta | confundido → sorprendido → serio | ¿Ya recopilaste tus datos, pero no sabes cómo analizar los resultados de tu tesis? Presta atención. |
+| 5.5–14.5 s | Paso 1 · Organiza los datos: una banda revisa la hoja fila por fila; la celda vacía se completa, el «44» (fuera de la escala 1–5) se corrige, las filas se ordenan por ID y la encuesta se codifica (Mucho 5 · Bastante 4 · Regular 3 · Poco 2 · Nada 1); marcas ✓ Completos, Bien registrados, Organizados y Codificados → «Listo para analizar» | curioso → feliz → pensativo | Primero, revisa que tus datos estén completos, bien registrados y organizados. Si usas encuestas, verifica la codificación de las respuestas antes de analizar. |
+| 14.5–24.2 s | Paso 2 · Selecciona el análisis: tarjetas Objetivos, Diseño de investigación y Variables trazan una ruta hasta un rombo de decisión; un punto dorado elige «Estadística descriptiva» (histograma con la media) y luego «Pruebas inferenciales» (campana con p < 0,05) | feliz → pensativo → guiño | Segundo, selecciona el análisis según tus objetivos, el diseño de investigación y las características de tus variables. Puedes necesitar estadísticas descriptivas o pruebas inferenciales. |
+| 24.2–35.3 s | Paso 3 · Interpreta los resultados: el gráfico «Nivel de satisfacción» (68 % alto) se conecta con el «Objetivo específico 1» y luego con la conclusión; «68 %», «p = 0,032» y «Media = 3,9» sueltos llevan «?» hasta que aparece la interpretación ✓; la conclusión exagerada «Todos los estudiantes del país están satisfechos» se tacha: «Tus datos no lo sostienen» | curioso → preocupado → pensativo → serio | Tercero, explica qué significan los resultados y cómo responden a tus objetivos. No basta con mostrar porcentajes o valores: interprétalos correctamente y evita conclusiones que tus datos no permiten sostener. |
+| 35.3–40.2 s | «Analizar no es solo calcular / sino comprender»: calculadora (68 %) → lupa que revela un foco: «lo que los datos revelan» | feliz → idea | Recuerda: analizar no es solo calcular, sino comprender lo que los datos revelan. |
+| 40.2–44.2 s | Logo completo de GROUP CEA, «De los datos a las conclusiones.», botón «Escríbenos al WhatsApp · 997 489 442» y grupoceaperu.com; el búho, con birrete, dice «¡Síguenos!» | birrete | Sigue a Grupo CEA para aprender más. |
+
+Cambios al texto para no pasar de 45 s: «correctamente registrados» → «bien registrados»; «utilizas» → «usas»; «antes de
+comenzar el análisis» → «antes de analizar»; «el procedimiento de análisis de acuerdo con» → «el análisis según»; se
+omitió «Según el estudio,»; «valores estadísticos: debes interpretarlos» → «valores: interprétalos»; «evitar» →
+«evita»; y «Presta atención a estos pasos» → «Presta atención» (los tres pasos se ven en pantalla). Los datos de la hoja,
+los porcentajes y el objetivo son ejemplos de relleno.
+
+**Búho que habla (desde el video 4).** Cada expresión tiene un parche del pico en el otro estado
+(`assets/cea/buho/boca/`): con la boca abierta para las expresiones de pico cerrado (curioso, guiño, serio, pensativo,
+confundido, preocupado, confiado, birrete) y cerrada para las que ya lo tienen abierto (feliz, sorprendido). Las
+variantes se generaron con IA a partir de cada PNG y `tools/buho_boca.py` las alinea con el original y recorta solo la
+zona del pico con borde suave, así que el resto de la cara es idéntico y el pico se interpola sin «doble cara»
+(`python tools/buho_boca.py abierta <nombres…>` o `cerrada <nombres…>`; crudos en `build/tmp/boca_raw/`).
+`voiceCurves()` (en `buho.mjs`) calcula a partir de la locución, sin desfase, la apertura del pico por sílaba (unas 3,5
+por segundo) y una intensidad muy suavizada para el balanceo. El balanceo ya no sigue la voz cruda (ahí estaban los
+tirones de hasta 16 px por fotograma) y el «pop» de cambio de expresión es más leve (sin², 0,42 s): todo el movimiento
+de la cabeza queda por debajo de 2 px por fotograma. Emocionado, idea y riendo aún no tienen su variante (mantienen el
+pico abierto).
+
 ## Vista previa en el navegador
 
 ```bash
@@ -170,7 +203,7 @@ npm run preview        # http://localhost:8080   (otro puerto: PORT=3000 npm run
 
 Página con todos los videos por grupo (GROUP CEA · ferretería · cualquier negocio): reproductor con portada,
 duración, peso y botón de descarga. Solo necesita Node, sin `npm install`: `preview/server.mjs` no usa
-dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/anuncio.mp4`,
+dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/anuncio.mp4`,
 `/tutorial.mp4`, `/anuncio-negocios.mp4` y `/tutorial-negocios.mp4` (`.jpg` para la portada;
 `?descargar=1` baja el archivo). Si se vuelve a renderizar un video, `npm run portadas` regenera las
 portadas (necesita ffmpeg, p. ej. `PYTHON=python3` con `imageio-ffmpeg`).
@@ -189,9 +222,10 @@ PYTHON=python3 npm run build:tutorial   # o build:anuncio, build:anuncio-negocio
 PYTHON=python3 npm run build:cea-marco-teorico   # GROUP CEA · video 1
 PYTHON=python3 npm run build:cea-tema-tesis      # GROUP CEA · video 2
 PYTHON=python3 npm run build:cea-metodologia     # GROUP CEA · video 3
+PYTHON=python3 npm run build:cea-resultados      # GROUP CEA · video 4
 ```
 
-Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia`, por defecto `anuncio`):
+Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados`, por defecto `anuncio`):
 
 | Comando | Qué hace |
 |---|---|
@@ -212,8 +246,8 @@ Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negoci
 - `src/lib/ui.mjs`, `src/lib/ui2.mjs` — pantallas de la app redibujadas en vectores (Inicio, Inventario, Revisar producto, overlay de IA, dictado, resultado de la lista, Cobro, Boleta, Compartir, Ventas, launcher de Android) con la paleta de `colors.xml` y los íconos de `res/drawable`; el rubro activo se cambia con `setBiz()`.
 - `src/lib/phone.mjs` — maqueta del teléfono · `donjose.mjs` — personaje con lip-sync · `paper.mjs` — cuaderno y lista a mano · `fx.mjs` — fondos, confeti, transiciones · `kinetic.mjs` — tipografía cinética · `draw.mjs` — primitivas, ícono de la app y mano de tutorial.
 - `tools/audio_prep.py`, `tools/audio_mix.py` — audio (configuración por proyecto). `tools/align_words.py` — marcas por palabra de una locución. `tools/analyze_audio.py`, `tools/sheet.py` — utilidades de revisión.
-- `src/projects/cea-marco-teorico.mjs`, `src/projects/cea-tema-tesis.mjs`, `src/projects/cea-metodologia.mjs` — storyboards de los videos 1, 2 y 3 de GROUP CEA. `src/lib/cea/cierre.mjs` — cierre de marca común (logo por bandas, titular, botón de WhatsApp, web y globo del búho). `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» (o una etiqueta propia, p. ej. «RUTA 1») · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión, flotación, rebote al hablar y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos (libros, artículos, base de datos, maletín, edificio, personas, ubicación, calendario, candado, diana, micrófono, ojo, burbuja, universidad, tabla…), flechas animadas, hojas, píldoras y sellos. `tools/buho_matte.py` — recorte con transparencia de expresiones nuevas del búho.
-- `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia) y `buho/` con el búho de la marca en 13 expresiones (PNG con transparencia); `assets/audio/raw/cea_*.wav`, `cea2_*.wav` y `cea3_*.wav` — locución por escena de los videos 1, 2 y 3.
+- `src/projects/cea-marco-teorico.mjs`, `src/projects/cea-tema-tesis.mjs`, `src/projects/cea-metodologia.mjs`, `src/projects/cea-resultados.mjs` — storyboards de los videos 1 a 4 de GROUP CEA. `src/lib/cea/cierre.mjs` — cierre de marca común (logo por bandas, titular, botón de WhatsApp, web y globo del búho). `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» (o una etiqueta propia, p. ej. «RUTA 1») · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión y los parches del pico, flotación, balanceo suave, pico que habla con `voiceCurves()` y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos (libros, artículos, base de datos, maletín, edificio, personas, ubicación, calendario, candado, diana, micrófono, ojo, burbuja, universidad, tabla…), flechas animadas, hojas, píldoras y sellos. `tools/buho_matte.py` — recorte con transparencia de expresiones nuevas del búho · `tools/buho_boca.py` — parches del pico (boca abierta/cerrada).
+- `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia) y `buho/` con el búho de la marca en 13 expresiones (PNG con transparencia) y `buho/boca/` con los parches del pico; `assets/audio/raw/cea_*.wav`, `cea2_*.wav`, `cea3_*.wav` y `cea4_*.wav` — locución por escena de los videos 1 a 4.
 - `preview/server.mjs` — página de vista previa (Node sin dependencias, con Range para el streaming) · `preview/portadas/` — portada 720×1280 de cada video.
 - `assets/audio/raw/` — locuciones TTS (narradora y Don José), incluido `cierre_whatsapp.wav` con el número.
 - `assets/img/brocha_*.jpg` y `assets/img/negocios/` — fotos de producto generadas para las demos (brocha, polo, ropa y útiles escolares). Las de ferretería y cafetería son las de la app (`res/drawable-nodpi/`).

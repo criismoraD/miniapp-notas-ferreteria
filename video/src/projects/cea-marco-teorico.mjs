@@ -16,7 +16,7 @@ import { rr, circle, ring, checkStroke, icon } from '../lib/draw.mjs';
 import { sparkBurst, burstRings, circleReveal, shake, twinkles } from '../lib/fx.mjs';
 import { headline } from '../lib/kinetic.mjs';
 import { CEA, LOGO, registerCeaFonts, loadCeaLogos, bgNavy, bgPaper, brandBug, stepHeader, goldGrad, drawLogo } from '../lib/cea/brand.mjs';
-import { loadBuho, drawBuho } from '../lib/cea/buho.mjs';
+import { loadBuho, drawBuho, voiceCurves } from '../lib/cea/buho.mjs';
 import { endCard as drawEndCard, owlBubble } from '../lib/cea/cierre.mjs';
 import { ICONS, iconBadge, curve, pointOn, arrow, paperSheet, textBars, pill, stamp, questionMark } from '../lib/cea/academic.mjs';
 
@@ -41,6 +41,7 @@ export function buildStoryboard(tl) {
     return lerp(arr[i0], arr[i0 + 1], i - i0);
   };
   const talkAt = (t) => clamp((Math.max(env(t), env(t - 0.05), env(t - 0.1) * 0.9) - 0.3) / 0.5);
+  const VOICE = voiceCurves(tl.env.narradora, tl.envRate);   // balanceo suave y pico que habla
 
   // ------------------------------------------------------------ tiempos
   const T = {};
@@ -1041,7 +1042,7 @@ export function buildStoryboard(tl) {
   function drawOwl(t) {
     const enter = spring(t + 0.45, 2.4, 0.6);
     const onEnd = t > T.end + 0.3;
-    drawBuho(ctx, { ...OWL, t, keys: BUHO_KEYS, talk: talkAt(t), enter, glow: onEnd ? 0.4 : 1, shadow: onEnd ? 0.6 : 1 });
+    drawBuho(ctx, { ...OWL, t, keys: BUHO_KEYS, voice: VOICE, enter, glow: onEnd ? 0.4 : 1, shadow: onEnd ? 0.6 : 1 });
     for (const tk of SPARKS) {
       sparkBurst(ctx, t, tk, OWL.x, OWL.y - 260, { n: 9, dist: 300, color: tk > T.end ? CEA.gold : CEA.goldBright, seed: Math.round(tk * 10), size: 18, dur: 0.65 });
     }

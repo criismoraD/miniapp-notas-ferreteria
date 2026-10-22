@@ -92,8 +92,8 @@ export const ICONS = {
     ctx.fillText('\u201C', 0, s * 0.3);
     ctx.restore();
   },
-  bulb(ctx, s) {
-    lineStyle(ctx, s);
+  bulb(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
     ctx.beginPath();
     ctx.arc(0, -s * 0.1, s * 0.26, Math.PI * 0.8, Math.PI * 2.2);
     ctx.lineTo(s * 0.11, s * 0.2); ctx.lineTo(-s * 0.11, s * 0.2); ctx.closePath();
@@ -296,6 +296,66 @@ export const ICONS = {
     ctx.moveTo(-s * 0.4, s * 0.1); ctx.lineTo(s * 0.4, s * 0.1);
     ctx.moveTo(-s * 0.13, -s * 0.12); ctx.lineTo(-s * 0.13, s * 0.32);
     ctx.moveTo(s * 0.13, -s * 0.12); ctx.lineTo(s * 0.13, s * 0.32);
+    ctx.stroke();
+  },
+  // ---- video 4 · analizar resultados
+  clipboard(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    rr(ctx, -s * 0.3, -s * 0.36, s * 0.6, s * 0.78, s * 0.06); ctx.stroke();
+    ctx.fillStyle = goldGrad(ctx, -s * 0.14, 0, s * 0.14, 0);
+    rr(ctx, -s * 0.14, -s * 0.44, s * 0.28, s * 0.14, s * 0.04); ctx.fill();
+    ctx.lineWidth = Math.max(2, s * 0.05);
+    for (const y of [-0.12, 0.06, 0.24]) {
+      ctx.strokeStyle = CEA.goldLight;
+      ctx.beginPath(); ctx.moveTo(-s * 0.2, s * y); ctx.lineTo(-s * 0.14, s * (y + 0.05)); ctx.lineTo(-s * 0.06, s * (y - 0.05)); ctx.stroke();
+      ctx.strokeStyle = color;
+      ctx.beginPath(); ctx.moveTo(s * 0.02, s * y); ctx.lineTo(s * 0.2, s * y); ctx.stroke();
+    }
+  },
+  flow(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    rr(ctx, -s * 0.15, -s * 0.42, s * 0.3, s * 0.2, s * 0.05); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -s * 0.22); ctx.lineTo(0, -s * 0.08); ctx.moveTo(-s * 0.26, s * 0.08); ctx.lineTo(-s * 0.26, -s * 0.08);
+    ctx.lineTo(s * 0.26, -s * 0.08); ctx.lineTo(s * 0.26, s * 0.08); ctx.stroke();
+    ctx.fillStyle = goldGrad(ctx, -s * 0.4, 0, s * 0.4, 0);
+    rr(ctx, -s * 0.42, s * 0.1, s * 0.32, s * 0.22, s * 0.05); ctx.fill();
+    rr(ctx, s * 0.1, s * 0.1, s * 0.32, s * 0.22, s * 0.05); ctx.fill();
+  },
+  xy(ctx, s, color = WHITE) {
+    ctx.save();
+    ctx.font = `${s * 0.52}px PF800i`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = color;
+    ctx.fillText('x', -s * 0.17, -s * 0.02);
+    ctx.fillStyle = goldGrad(ctx, 0, -s * 0.2, s * 0.3, s * 0.2);
+    ctx.fillText('y', s * 0.17, s * 0.02);
+    ctx.restore();
+  },
+  calc(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    rr(ctx, -s * 0.28, -s * 0.4, s * 0.56, s * 0.8, s * 0.08); ctx.stroke();
+    ctx.fillStyle = goldGrad(ctx, -s * 0.2, 0, s * 0.2, 0);
+    rr(ctx, -s * 0.18, -s * 0.3, s * 0.36, s * 0.16, s * 0.03); ctx.fill();
+    ctx.fillStyle = color;
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { ctx.beginPath(); ctx.arc(s * (-0.13 + c * 0.13), s * (0.0 + r * 0.12), s * 0.035, 0, TAU); ctx.fill(); }
+  },
+  play(ctx, s, color = WHITE) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.moveTo(-s * 0.16, -s * 0.24); ctx.lineTo(s * 0.26, 0); ctx.lineTo(-s * 0.16, s * 0.24); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  },
+  bell(ctx, s, color = WHITE) {
+    lineStyle(ctx, s, color);
+    ctx.beginPath(); ctx.moveTo(-s * 0.42, s * 0.3); ctx.lineTo(s * 0.42, s * 0.3); ctx.stroke();
+    const f = (x) => s * 0.28 - Math.exp(-(x * x) / 0.05) * s * 0.56;
+    ctx.fillStyle = 'rgba(241,203,110,0.55)';
+    ctx.beginPath(); ctx.moveTo(s * 0.18, s * 0.28);
+    for (let x = 0.18; x <= 0.42; x += 0.02) ctx.lineTo(s * x, f(x));
+    ctx.lineTo(s * 0.42, s * 0.28); ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    for (let x = -0.42; x <= 0.421; x += 0.02) { if (x === -0.42) ctx.moveTo(s * x, f(x)); else ctx.lineTo(s * x, f(x)); }
     ctx.stroke();
   },
   trend(ctx, s, color = WHITE) {

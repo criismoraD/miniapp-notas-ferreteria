@@ -300,6 +300,61 @@ CEA_MET_SEGMENTS = [
          marks={"siguenos": 0.37, "aprender": 1.06, "mas": 1.66, "sobre": 1.96, "tesis": 2.20}),
 ]
 
+# GROUP CEA · video 4 «¿Cómo analizar los resultados de tu tesis?» (guion de 60 s condensado a ≤ 45 s;
+# marcas en tiempo de archivo: DTW + revisión con energía y sibilantes)
+CEA_RES_SEGMENTS = [
+    dict(id="s1_gancho", src="cea4_s1_gancho.wav", speaker="narradora",
+         text="¿Ya recopilaste tus datos, pero no sabes cómo analizar los resultados de tu tesis? "
+              "Presta atención.",
+         cut=(0.0, 99.0), max_pause=0.30,
+         marks={"ya": 0.30, "recopilaste": 0.40, "datos": 1.20, "pero": 1.59, "no": 1.93, "sabes": 2.08,
+                "como": 2.52, "analizar": 2.79, "resultados": 3.68, "tesis": 4.54, "pregunta_fin": 5.00,
+                "presta": 5.48, "atencion": 5.75}),
+    dict(id="s2_organiza", src="cea4_s2_organiza.wav", speaker="narradora",
+         text="Primero, revisa que tus datos estén completos, bien registrados y organizados. "
+              "Si usas encuestas, verifica la codificación de las respuestas antes de analizar.",
+         cut=(0.0, 99.0),
+         marks={"primero": 0.28, "revisa": 1.08, "datos": 1.83, "esten": 2.14, "completos": 2.56, "bien": 3.60,
+                "registrados": 3.74, "organizados": 4.52, "si": 6.36, "usas": 6.51, "encuestas": 6.78,
+                "verifica": 7.83, "codificacion": 8.47, "respuestas": 9.44, "antes": 10.29, "analizar": 10.55}),
+    dict(id="s3_selecciona", src="cea4_s3_selecciona.wav", speaker="narradora",
+         text="Segundo, selecciona el análisis según tus objetivos, el diseño de investigación y las "
+              "características de tus variables. Puedes necesitar estadísticas descriptivas o pruebas "
+              "inferenciales.",
+         cut=(0.0, 99.0),
+         marks={"segundo": 0.24, "selecciona": 1.18, "analisis": 1.66, "segun": 2.58, "objetivos": 3.02,
+                "diseno": 4.13, "investigacion": 4.42, "caracteristicas": 5.84, "variables": 7.14, "puedes": 8.36,
+                "necesitar": 8.58, "estadisticas": 9.02, "descriptivas": 9.69, "o": 10.39, "pruebas": 10.58,
+                "inferenciales": 10.98}),
+    dict(id="s4_interpreta", src="cea4_s4_interpreta.wav", speaker="narradora",
+         text="Tercero, explica qué significan los resultados y cómo responden a tus objetivos. No basta con "
+              "mostrar porcentajes o valores: interprétalos correctamente y evita conclusiones que tus datos "
+              "no permiten sostener.",
+         cut=(0.0, 99.0),
+         marks={"tercero": 0.44, "explica": 1.38, "significan": 2.02, "resultados": 2.75, "responden": 4.19,
+                "objetivos": 4.92, "no": 6.16, "basta": 6.33, "mostrar": 6.83, "porcentajes": 7.32,
+                "valores": 8.11, "interpretalos": 9.07, "correctamente": 10.00, "evita": 11.31,
+                "conclusiones": 11.79, "datos": 13.03, "permiten": 13.40, "sostener": 13.70}),
+    dict(id="s5_cierre", src="cea4_s5_cierre.wav", speaker="narradora",
+         text="Recuerda: analizar no es solo calcular, sino comprender lo que los datos revelan.",
+         cut=(0.0, 99.0),
+         marks={"recuerda": 0.25, "analizar": 1.35, "solo": 2.41, "calcular": 2.85, "sino": 3.97,
+                "comprender": 4.22, "datos": 5.30, "revelan": 5.72}),
+    dict(id="s6_cta", src="cea4_s6_cta.wav", speaker="narradora",
+         text="Sigue a Grupo Cea para aprender más.",
+         cut=(0.0, 99.0),
+         marks={"sigue": 0.27, "grupo": 0.83, "cea": 1.36, "aprender": 1.99, "mas": 2.32}),
+]
+
+CEA_RES_SCHEDULE = {
+    "s1_gancho": dict(at=0.35),
+    "s2_organiza": dict(gap=0.32, grid=GRID / 4),
+    "s3_selecciona": dict(gap=0.32, grid=GRID / 4),
+    "s4_interpreta": dict(gap=0.32, grid=GRID / 4),
+    "s5_cierre": dict(gap=0.36, grid=GRID / 4),
+    "s6_cta": dict(gap=0.30, grid=GRID / 4),
+}
+
 CEA_MET_SCHEDULE = {
     "s1_gancho": dict(at=0.35),
     "s2_cuanti": dict(gap=0.34, grid=GRID / 4),
@@ -378,6 +433,13 @@ PROJECTS = {
         sources={s["src"]: "narr" for s in CEA_MT_SEGMENTS},
         segments=CEA_MT_SEGMENTS,
         schedule=CEA_MT_SCHEDULE,
+    ),
+    # GROUP CEA · video 4 «¿Cómo analizar los resultados de tu tesis?» (guion condensado; voz un 21 % más ágil)
+    "cea-resultados": dict(
+        narr_tempo=1.21, max_inner_pause=0.15, outro_tail=1.5,
+        sources={s["src"]: "narr" for s in CEA_RES_SEGMENTS},
+        segments=CEA_RES_SEGMENTS,
+        schedule=CEA_RES_SCHEDULE,
     ),
     # GROUP CEA · video 3 «¿Cómo elegir la metodología de tu tesis?» (texto literal; ritmo del video 2)
     "cea-metodologia": dict(
