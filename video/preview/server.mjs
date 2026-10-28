@@ -431,7 +431,7 @@ const server = http.createServer((req, res) => {
   if (nombre === '' || nombre === 'index.html') return enviarPagina(req, res);
   if (nombre === 'icono.png') return enviarArchivo(req, res, ICON, { tipo: 'image/png', cache: 'public, max-age=3600' });
   if (nombre === 'cea-isotipo.webp') return enviarArchivo(req, res, CEA_ISO, { tipo: 'image/webp', cache: 'public, max-age=3600' });
-  const m = /^([a-z-]+)\.(mp4|jpg)$/.exec(nombre);
+  const m = /^([a-z0-9-]+)\.(mp4|jpg)$/.exec(nombre);
   const v = m && POR_SLUG.get(m[1]);
   if (!v) return noEncontrado(res);
   if (m[2] === 'jpg') return enviarArchivo(req, res, portadaDe(v), { tipo: 'image/jpeg' });
