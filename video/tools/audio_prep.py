@@ -389,6 +389,55 @@ CEA_SUS_SEGMENTS = [
                 "diapositivas": 3.23, "practicar": 4.21, "sustentacion": 4.78, "escribenos": 5.93}),
 ]
 
+# GROUP CEA · «¿Cómo formular el problema de tu tesis?» (guion de 25 s mejorado y extendido: un ejemplo que
+# recorre los tres pasos + cierre y CTA de la serie; marcas: DTW + revisión con energía y sibilantes)
+CEA_PRO_SEGMENTS = [
+    dict(id="s1_gancho", src="cea6_s1_gancho.wav", speaker="narradora",
+         text="¿No sabes cómo formular el problema de tu tesis? Sigue estos tres pasos.",
+         cut=(0.0, 99.0), max_pause=0.30,
+         marks={"no": 0.36, "sabes": 0.59, "como": 1.02, "formular": 1.31, "problema": 1.99, "tesis": 2.73,
+                "pregunta_fin": 3.07, "sigue": 3.66, "tres": 4.37, "pasos": 4.68}),
+    dict(id="s2_identifica", src="cea6_s2_identifica.wav", speaker="narradora",
+         text="Primero, identifica una situación real que necesite ser estudiada, a partir de datos, dificultades "
+              "o hechos concretos. Por ejemplo: en una empresa, aumentan las quejas de los clientes.",
+         cut=(0.0, 99.0),
+         marks={"primero": 0.30, "identifica": 1.04, "situacion": 1.87, "real": 2.42, "necesite": 3.29,
+                "estudiada": 4.05, "partir": 5.21, "datos": 5.76, "dificultades": 6.51, "hechos": 7.62,
+                "concretos": 8.04, "ejemplo": 9.42, "empresa": 10.58, "aumentan": 11.38, "quejas": 12.29,
+                "clientes": 12.95}),
+    dict(id="s3_pregunta", src="cea6_s3_pregunta.wav", speaker="narradora",
+         text="Segundo, convierte esa situación en una pregunta clara y específica. Por ejemplo: ¿cómo se "
+              "relaciona la calidad del servicio con la satisfacción del cliente?",
+         cut=(0.0, 99.0),
+         marks={"segundo": 0.30, "convierte": 1.16, "situacion": 2.05, "pregunta": 3.40, "clara": 4.08,
+                "especifica": 4.47, "ejemplo": 5.82, "como": 6.85, "relaciona": 7.26, "calidad": 8.27,
+                "servicio": 8.78, "satisfaccion": 9.65, "cliente": 10.48}),
+    dict(id="s4_coherencia", src="cea6_s4_coherencia.wav", speaker="narradora",
+         text="Tercero, verifica que tu objetivo general responda a esa pregunta y que ambos sean coherentes, "
+              "con las mismas variables.",
+         cut=(0.0, 99.0),
+         marks={"tercero": 0.29, "verifica": 1.28, "objetivo": 1.74, "general": 2.48, "responda": 3.33,
+                "pregunta": 4.46, "ambos": 5.45, "coherentes": 6.06, "mismas": 7.55, "variables": 7.91}),
+    dict(id="s5_cierre", src="cea6_s5_cierre.wav", speaker="narradora",
+         text="Un problema bien formulado orienta toda tu investigación.",
+         cut=(0.0, 99.0),
+         marks={"un": 0.28, "problema": 0.49, "bien": 1.12, "formulado": 1.35, "orienta": 2.18, "toda": 2.90,
+                "investigacion": 3.23}),
+    dict(id="s6_cta", src="cea6_s6_cta.wav", speaker="narradora",
+         text="Sigue a Grupo Cea para aprender más sobre tu tesis.",
+         cut=(0.0, 99.0),
+         marks={"sigue": 0.36, "grupo": 0.59, "cea": 1.03, "aprender": 1.82, "tesis": 2.99}),
+]
+
+CEA_PRO_SCHEDULE = {
+    "s1_gancho": dict(at=0.35),
+    "s2_identifica": dict(gap=0.36, grid=GRID / 4),
+    "s3_pregunta": dict(gap=0.36, grid=GRID / 4),
+    "s4_coherencia": dict(gap=0.36, grid=GRID / 4),
+    "s5_cierre": dict(gap=0.4, grid=GRID / 4),
+    "s6_cta": dict(gap=0.32, grid=GRID / 4),
+}
+
 CEA_SUS_SCHEDULE = {
     "s1_gancho": dict(at=0.35),
     "s2_domina": dict(gap=0.32, grid=GRID / 4),
@@ -485,6 +534,13 @@ PROJECTS = {
         sources={s["src"]: "narr" for s in CEA_MT_SEGMENTS},
         segments=CEA_MT_SEGMENTS,
         schedule=CEA_MT_SCHEDULE,
+    ),
+    # GROUP CEA · «¿Cómo formular el problema de tu tesis?» (ritmo más relajado: hay margen hasta 45 s)
+    "cea-problema": dict(
+        narr_tempo=1.16, max_inner_pause=0.2, outro_tail=1.6,
+        sources={s["src"]: "narr" for s in CEA_PRO_SEGMENTS},
+        segments=CEA_PRO_SEGMENTS,
+        schedule=CEA_PRO_SCHEDULE,
     ),
     # GROUP CEA · video 5 «¿Cómo prepararte para sustentar tu tesis?» (guion condensado; voz un 22 % más ágil)
     "cea-sustentacion": dict(

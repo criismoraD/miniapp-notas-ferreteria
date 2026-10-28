@@ -217,6 +217,27 @@ limitaciones y conclusiones»; «tu propia investigación» → «tu investigaci
 servicios!» → «¡Escríbenos!» (los servicios se nombran en la frase anterior y el WhatsApp está en pantalla). Como el
 cierre del contenido dura menos de 3 s, el quiebre musical usa un acorde Am más corto (marca `brk`).
 
+## GROUP CEA · «¿Cómo formular el problema de tu tesis?» (40 s)
+
+[`export/group-cea_problema_40s_9x16.mp4`](export/group-cea_problema_40s_9x16.mp4) — video 6 (guion de 25 s mejorado y
+llevado a 40 s: un mismo ejemplo recorre los tres pasos —situación, pregunta y objetivo— y se suman el cierre y la
+llamada de la serie). Ritmo más pausado que los videos 4 y 5: voz `voice-02` acelerada un 16 % y pausas de hasta 0,2 s.
+
+| Tiempo | Escena | Búho | Locución |
+|---|---|---|---|
+| 0–4.6 s | Gancho: hoja en blanco «Mi tesis» y el título «Cómo formular el problema de investigación»; un «?» se transforma en lupa · 1 Identifica · 2 Formula · 3 Comprueba | confundido → idea → feliz | ¿No sabes cómo formular el problema de tu tesis? Sigue estos tres pasos. |
+| 4.6–15.7 s | Paso 1 · Identifica el problema: la lupa recorre el panel «Empresa ABC · Atención al cliente» y resalta un DATO (quejas +30 % en 3 meses), una DIFICULTAD (25 min de espera) y un HECHO (clientes que no regresan), que convergen en la «Situación problemática» | curioso → sorprendido → serio | Primero, identifica una situación real que necesite ser estudiada, a partir de datos, dificultades o hechos concretos. Por ejemplo: en una empresa, aumentan las quejas de los clientes. |
+| 15.7–24.8 s | Paso 2 · Formula la pregunta: la situación se convierte en «¿Cómo se relaciona la calidad del servicio con la satisfacción del cliente?»; ✓ Clara · ✓ Específica; «calidad del servicio» = Variable 1 y «satisfacción del cliente» = Variable 2 | pensativo → feliz → guiño | Segundo, convierte esa situación en una pregunta clara y específica. Por ejemplo: ¿cómo se relaciona la calidad del servicio con la satisfacción del cliente? |
+| 24.8–32.1 s | Paso 3 · Comprueba la coherencia: la pregunta se conecta con el «Objetivo general» («Determinar la relación entre la calidad del servicio y la satisfacción del cliente»), que entra torcido y se alinea; «Responde» → «Coherentes ✓»; las mismas variables se resaltan con el mismo color (V1 · V2) en ambas tarjetas | serio → confiado | Tercero, verifica que tu objetivo general responda a esa pregunta y que ambos sean coherentes, con las mismas variables. |
+| 32.1–35.5 s | «Un problema bien formulado orienta toda tu investigación»: brújula que se orienta al norte · Objetivos, Metodología, Resultados, Conclusiones | feliz → emocionado | Un problema bien formulado orienta toda tu investigación. |
+| 35.5–40.4 s | Logo completo de GROUP CEA, «Tu tesis empieza con una buena pregunta.», botón de WhatsApp 997 489 442 y grupoceaperu.com; el búho, con birrete, dice «¡Síguenos!» | birrete | Sigue a Grupo CEA para aprender más sobre tu tesis. |
+
+Mejoras al guion: el paso 1 dice de dónde sale el problema («a partir de datos, dificultades o hechos concretos») y
+trae un ejemplo («en una empresa, aumentan las quejas de los clientes») que luego se convierte en la pregunta del
+paso 2 y en el objetivo del paso 3; el paso 3 aclara qué significa la coherencia («con las mismas variables»); y se
+agregan el cierre y la llamada de la serie. «Empresa ABC», «+30 %» y «25 min» son ejemplos de relleno.
+`tools/plot_align.py` dibuja la energía de una locución con las marcas de `align_words.py` para corregirlas a mano.
+
 ## Vista previa en el navegador
 
 ```bash
@@ -226,7 +247,7 @@ npm run preview        # http://localhost:8080   (otro puerto: PORT=3000 npm run
 
 Página con todos los videos por grupo (GROUP CEA · ferretería · cualquier negocio): reproductor con portada,
 duración, peso y botón de descarga. Solo necesita Node, sin `npm install`: `preview/server.mjs` no usa
-dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/anuncio.mp4`,
+dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/cea-problema.mp4`, `/anuncio.mp4`,
 `/tutorial.mp4`, `/anuncio-negocios.mp4` y `/tutorial-negocios.mp4` (`.jpg` para la portada;
 `?descargar=1` baja el archivo). Si se vuelve a renderizar un video, `npm run portadas` regenera las
 portadas (necesita ffmpeg, p. ej. `PYTHON=python3` con `imageio-ffmpeg`).
@@ -247,9 +268,10 @@ PYTHON=python3 npm run build:cea-tema-tesis      # GROUP CEA · video 2
 PYTHON=python3 npm run build:cea-metodologia     # GROUP CEA · video 3
 PYTHON=python3 npm run build:cea-resultados      # GROUP CEA · video 4
 PYTHON=python3 npm run build:cea-sustentacion    # GROUP CEA · video 5
+PYTHON=python3 npm run build:cea-problema        # GROUP CEA · video 6
 ```
 
-Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion`, por defecto `anuncio`):
+Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion|cea-problema`, por defecto `anuncio`):
 
 | Comando | Qué hace |
 |---|---|
@@ -260,6 +282,7 @@ Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negoci
 | `node src/render.mjs --project tutorial --stills 4.2,12.6` | Fotogramas PNG de control en `build/<proyecto>/stills/` |
 | `node src/render.mjs --project tutorial --from 7 --to 15` | Previsualiza un tramo → `build/<proyecto>/preview.mp4` |
 | `python tools/align_words.py clip.wav "texto"` | Inicio de cada palabra de una locución nueva (para las `marks` de `audio_prep.py`) |
+| `python tools/plot_align.py clip.wav "texto" control.png 2.0 4.5` | Gráfico de energía + marcas de un tramo, para revisar las palabras que el alineador ubica mal |
 
 ## Estructura
 
@@ -270,8 +293,8 @@ Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negoci
 - `src/lib/ui.mjs`, `src/lib/ui2.mjs` — pantallas de la app redibujadas en vectores (Inicio, Inventario, Revisar producto, overlay de IA, dictado, resultado de la lista, Cobro, Boleta, Compartir, Ventas, launcher de Android) con la paleta de `colors.xml` y los íconos de `res/drawable`; el rubro activo se cambia con `setBiz()`.
 - `src/lib/phone.mjs` — maqueta del teléfono · `donjose.mjs` — personaje con lip-sync · `paper.mjs` — cuaderno y lista a mano · `fx.mjs` — fondos, confeti, transiciones · `kinetic.mjs` — tipografía cinética · `draw.mjs` — primitivas, ícono de la app y mano de tutorial.
 - `tools/audio_prep.py`, `tools/audio_mix.py` — audio (configuración por proyecto). `tools/align_words.py` — marcas por palabra de una locución. `tools/analyze_audio.py`, `tools/sheet.py` — utilidades de revisión.
-- `src/projects/cea-marco-teorico.mjs`, `src/projects/cea-tema-tesis.mjs`, `src/projects/cea-metodologia.mjs`, `src/projects/cea-resultados.mjs`, `src/projects/cea-sustentacion.mjs` — storyboards de los videos 1 a 5 de GROUP CEA. `src/lib/cea/cierre.mjs` — cierre de marca común (logo por bandas, titular, botón de WhatsApp, web y globo del búho). `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» (o una etiqueta propia, p. ej. «RUTA 1») · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión y los parches del pico, flotación, balanceo suave, pico que habla con `voiceCurves()` y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos (libros, artículos, base de datos, maletín, edificio, personas, ubicación, calendario, candado, diana, micrófono, ojo, burbuja, universidad, tabla…), flechas animadas, hojas, píldoras y sellos. `tools/buho_matte.py` — recorte con transparencia de expresiones nuevas del búho · `tools/buho_boca.py` — parches del pico (boca abierta/cerrada).
-- `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia) y `buho/` con el búho de la marca en 13 expresiones (PNG con transparencia) y `buho/boca/` con los parches del pico; `assets/audio/raw/cea_*.wav`, `cea2_*.wav`, `cea3_*.wav`, `cea4_*.wav` y `cea5_*.wav` — locución por escena de los videos 1 a 5.
+- `src/projects/cea-marco-teorico.mjs`, `src/projects/cea-tema-tesis.mjs`, `src/projects/cea-metodologia.mjs`, `src/projects/cea-resultados.mjs`, `src/projects/cea-sustentacion.mjs`, `src/projects/cea-problema.mjs` — storyboards de los videos 1 a 6 de GROUP CEA. `src/lib/cea/cierre.mjs` — cierre de marca común (logo por bandas, titular, botón de WhatsApp, web y globo del búho). `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» (o una etiqueta propia, p. ej. «RUTA 1») · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión y los parches del pico, flotación, balanceo suave, pico que habla con `voiceCurves()` y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos (libros, artículos, base de datos, maletín, edificio, personas, ubicación, calendario, candado, diana, micrófono, ojo, burbuja, universidad, tabla…), flechas animadas, hojas, píldoras y sellos. `tools/buho_matte.py` — recorte con transparencia de expresiones nuevas del búho · `tools/buho_boca.py` — parches del pico (boca abierta/cerrada).
+- `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia) y `buho/` con el búho de la marca en 13 expresiones (PNG con transparencia) y `buho/boca/` con los parches del pico; `assets/audio/raw/cea_*.wav`, `cea2_*.wav`, `cea3_*.wav`, `cea4_*.wav`, `cea5_*.wav` y `cea6_*.wav` — locución por escena de los videos 1 a 6.
 - `preview/server.mjs` — página de vista previa (Node sin dependencias, con Range para el streaming) · `preview/portadas/` — portada 720×1280 de cada video.
 - `assets/audio/raw/` — locuciones TTS (narradora y Don José), incluido `cierre_whatsapp.wav` con el número.
 - `assets/img/brocha_*.jpg` y `assets/img/negocios/` — fotos de producto generadas para las demos (brocha, polo, ropa y útiles escolares). Las de ferretería y cafetería son las de la app (`res/drawable-nodpi/`).

@@ -11,7 +11,7 @@
 //   /video.mp4, /poster.jpg   alias del anuncio de ferretería (enlaces compartidos antes)
 //   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
 //   /cea-isotipo.webp         isotipo de GROUP CEA (assets/cea/isotipo.webp)
-//   <video> = cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | anuncio | tutorial | anuncio-negocios | tutorial-negocios
+//   <video> = cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | anuncio | tutorial | anuncio-negocios | tutorial-negocios
 //
 // Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
 // ffmpeg (FFMPEG, imageio-ffmpeg vía PYTHON/python3, o ffmpeg del PATH), se genera al arrancar.
@@ -62,6 +62,11 @@ const VIDEOS = [
     slug: 'cea-sustentacion', grupo: 'cea', tipo: 'Video 5', titulo: '¿Cómo prepararte para sustentar tu tesis?', portada: 3.2,
     archivo: 'group-cea_sustentacion_44s_9x16.mp4',
     desc: 'Domina tu investigación, limpia tus diapositivas y ensaya las preguntas del jurado (argumento, evidencia y conclusión, dentro del tiempo); cierra con los servicios de GROUP CEA y «¡Escríbenos!».',
+  },
+  {
+    slug: 'cea-problema', grupo: 'cea', tipo: 'Video 6', titulo: '¿Cómo formular el problema de tu tesis?', portada: 2.4,
+    archivo: 'group-cea_problema_40s_9x16.mp4',
+    desc: 'Un mismo ejemplo en tres pasos: identifica la situación (datos, dificultades y hechos), conviértela en una pregunta clara y comprueba que el objetivo general sea coherente con ella.',
   },
   {
     slug: 'anuncio', grupo: 'ferreteria', tipo: 'Anuncio', titulo: 'Anuncio · ferretería', portada: 6.9,
@@ -346,7 +351,7 @@ function pagina(req) {
 <link rel="icon" href="/icono.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Videos · Manos a la Obra y GROUP CEA">
-<meta property="og:description" content="GROUP CEA: marco teórico, tema de tesis, metodología, resultados y sustentación · Manos a la Obra: anuncio y tutorial de la app.">
+<meta property="og:description" content="GROUP CEA: problema, marco teórico, tema de tesis, metodología, resultados y sustentación · Manos a la Obra: anuncio y tutorial de la app.">
 <meta property="og:image" content="${esc(origen(req))}/poster.jpg">
 <style>${CSS}</style>
 </head>
