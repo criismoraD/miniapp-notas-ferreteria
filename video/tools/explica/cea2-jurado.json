@@ -1,0 +1,386 @@
+{
+ "src": "ce2_jurado.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¿Quieres prepararte para las preguntas del jurado? Empieza repasando estos tres puntos.",
+   "sub": "¿Quieres prepararte para las preguntas del jurado? Empieza repasando estos tres puntos.",
+   "cut": [
+    0.0,
+    5.53
+   ],
+   "marks": {
+    "quieres": 0.3,
+    "prepararte": 0.64,
+    "para": 1.15,
+    "las": 1.34,
+    "preguntas": 1.58,
+    "del": 1.99,
+    "jurado": 2.2,
+    "empieza": 3.04,
+    "repasando": 3.55,
+    "estos": 4.07,
+    "tres": 4.57,
+    "puntos": 4.86
+   },
+   "words": [
+    [
+     "¿Quieres",
+     0.3
+    ],
+    [
+     "prepararte",
+     0.64
+    ],
+    [
+     "para",
+     1.15
+    ],
+    [
+     "las",
+     1.34
+    ],
+    [
+     "preguntas",
+     1.58
+    ],
+    [
+     "del",
+     1.99
+    ],
+    [
+     "jurado?",
+     2.2
+    ],
+    [
+     "Empieza",
+     3.04
+    ],
+    [
+     "repasando",
+     3.55
+    ],
+    [
+     "estos",
+     4.07
+    ],
+    [
+     "tres",
+     4.57
+    ],
+    [
+     "puntos.",
+     4.86
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_problema",
+   "text": "Primero, practica cómo explicar qué problema investigaste y por qué es importante.",
+   "sub": "Primero, practica cómo explicar qué problema investigaste y por qué es importante.",
+   "cut": [
+    5.53,
+    11.35
+   ],
+   "marks": {
+    "primero": 5.85,
+    "practica": 6.63,
+    "como": 7.26,
+    "explicar": 7.44,
+    "que": 7.86,
+    "problema": 8.22,
+    "investigaste": 8.6,
+    "y": 9.43,
+    "por": 9.72,
+    "que_2": 9.88,
+    "es": 10.13,
+    "importante": 10.37
+   },
+   "words": [
+    [
+     "Primero,",
+     5.85
+    ],
+    [
+     "practica",
+     6.63
+    ],
+    [
+     "cómo",
+     7.26
+    ],
+    [
+     "explicar",
+     7.44
+    ],
+    [
+     "qué",
+     7.86
+    ],
+    [
+     "problema",
+     8.22
+    ],
+    [
+     "investigaste",
+     8.6
+    ],
+    [
+     "y",
+     9.43
+    ],
+    [
+     "por",
+     9.72
+    ],
+    [
+     "qué",
+     9.88
+    ],
+    [
+     "es",
+     10.13
+    ],
+    [
+     "importante.",
+     10.37
+    ]
+   ]
+  },
+  {
+   "id": "s3_metodo",
+   "text": "Segundo, prepárate para justificar tu metodología y explicar tus principales resultados.",
+   "sub": "Segundo, prepárate para justificar tu metodología y explicar tus principales resultados.",
+   "cut": [
+    11.35,
+    17.26
+   ],
+   "marks": {
+    "segundo": 11.66,
+    "preparate": 12.46,
+    "para": 12.92,
+    "justificar": 13.16,
+    "tu": 13.77,
+    "metodologia": 13.88,
+    "y": 14.9,
+    "explicar": 14.93,
+    "tus": 15.46,
+    "principales": 15.71,
+    "resultados": 16.3
+   },
+   "words": [
+    [
+     "Segundo,",
+     11.66
+    ],
+    [
+     "prepárate",
+     12.46
+    ],
+    [
+     "para",
+     12.92
+    ],
+    [
+     "justificar",
+     13.16
+    ],
+    [
+     "tu",
+     13.77
+    ],
+    [
+     "metodología",
+     13.88
+    ],
+    [
+     "y",
+     14.9
+    ],
+    [
+     "explicar",
+     14.93
+    ],
+    [
+     "tus",
+     15.46
+    ],
+    [
+     "principales",
+     15.71
+    ],
+    [
+     "resultados.",
+     16.3
+    ]
+   ]
+  },
+  {
+   "id": "s4_practica",
+   "text": "Tercero, realiza un simulacro, responde en voz alta y revisa qué necesitas mejorar. Practicar te ayudará a explicar tu investigación con mayor claridad.",
+   "sub": "Tercero, realiza un simulacro, responde en voz alta y revisa qué necesitas mejorar. Practicar te ayudará a explicar tu investigación con mayor claridad.",
+   "cut": [
+    17.26,
+    27.48
+   ],
+   "marks": {
+    "tercero": 17.59,
+    "realiza": 18.36,
+    "un": 18.63,
+    "simulacro": 18.71,
+    "responde": 19.86,
+    "en": 20.33,
+    "voz": 20.46,
+    "alta": 20.64,
+    "y": 21.32,
+    "revisa": 21.42,
+    "que": 21.99,
+    "necesitas": 22.07,
+    "mejorar": 22.67,
+    "practicar": 23.7,
+    "te": 24.08,
+    "ayudara": 24.14,
+    "a": 24.6,
+    "explicar": 24.6,
+    "tu": 25.04,
+    "investigacion": 25.15,
+    "con": 25.91,
+    "mayor": 26.14,
+    "claridad": 26.54
+   },
+   "words": [
+    [
+     "Tercero,",
+     17.59
+    ],
+    [
+     "realiza",
+     18.36
+    ],
+    [
+     "un",
+     18.63
+    ],
+    [
+     "simulacro,",
+     18.71
+    ],
+    [
+     "responde",
+     19.86
+    ],
+    [
+     "en",
+     20.33
+    ],
+    [
+     "voz",
+     20.46
+    ],
+    [
+     "alta",
+     20.64
+    ],
+    [
+     "y",
+     21.32
+    ],
+    [
+     "revisa",
+     21.42
+    ],
+    [
+     "qué",
+     21.99
+    ],
+    [
+     "necesitas",
+     22.07
+    ],
+    [
+     "mejorar.",
+     22.67
+    ],
+    [
+     "Practicar",
+     23.7
+    ],
+    [
+     "te",
+     24.08
+    ],
+    [
+     "ayudará",
+     24.14
+    ],
+    [
+     "a",
+     24.6
+    ],
+    [
+     "explicar",
+     24.6
+    ],
+    [
+     "tu",
+     25.04
+    ],
+    [
+     "investigación",
+     25.15
+    ],
+    [
+     "con",
+     25.91
+    ],
+    [
+     "mayor",
+     26.14
+    ],
+    [
+     "claridad.",
+     26.54
+    ]
+   ]
+  },
+  {
+   "id": "s5_cta",
+   "text": "Comenta tesis para más información.",
+   "sub": "Comenta TESIS para más información.",
+   "cut": [
+    27.48,
+    99.0
+   ],
+   "marks": {
+    "comenta": 27.78,
+    "tesis": 28.31,
+    "para": 28.81,
+    "mas": 28.98,
+    "informacion": 29.14
+   },
+   "words": [
+    [
+     "Comenta",
+     27.78
+    ],
+    [
+     "TESIS",
+     28.31
+    ],
+    [
+     "para",
+     28.81
+    ],
+    [
+     "más",
+     28.98
+    ],
+    [
+     "información.",
+     29.14
+    ]
+   ]
+  }
+ ]
+}

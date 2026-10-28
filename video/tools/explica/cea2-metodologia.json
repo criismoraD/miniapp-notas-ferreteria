@@ -1,0 +1,376 @@
+{
+ "src": "ce2_metodologia.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¿Y si el jurado te pregunta por qué elegiste esa metodología? ¡No improvises!",
+   "sub": "¿Y si el jurado te pregunta por qué elegiste esa metodología? ¡No improvises!",
+   "cut": [
+    0.0,
+    5.715
+   ],
+   "marks": {
+    "y": 0.33,
+    "si": 0.4,
+    "el": 0.5,
+    "jurado": 0.56,
+    "te": 0.77,
+    "pregunta": 0.91,
+    "por": 1.36,
+    "que": 1.57,
+    "elegiste": 1.63,
+    "esa": 2.58,
+    "metodologia": 2.94,
+    "no": 4.46,
+    "improvises": 4.52
+   },
+   "words": [
+    [
+     "¿Y",
+     0.33
+    ],
+    [
+     "si",
+     0.4
+    ],
+    [
+     "el",
+     0.5
+    ],
+    [
+     "jurado",
+     0.56
+    ],
+    [
+     "te",
+     0.77
+    ],
+    [
+     "pregunta",
+     0.91
+    ],
+    [
+     "por",
+     1.36
+    ],
+    [
+     "qué",
+     1.57
+    ],
+    [
+     "elegiste",
+     1.63
+    ],
+    [
+     "esa",
+     2.58
+    ],
+    [
+     "metodología?",
+     2.94
+    ],
+    [
+     "¡No",
+     4.46
+    ],
+    [
+     "improvises!",
+     4.52
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_relaciona",
+   "text": "Tu respuesta debe relacionar tus objetivos con los datos que necesitabas obtener.",
+   "sub": "Tu respuesta debe relacionar tus objetivos con los datos que necesitabas obtener.",
+   "cut": [
+    5.715,
+    10.71
+   ],
+   "marks": {
+    "tu": 6.07,
+    "respuesta": 6.13,
+    "debe": 6.48,
+    "relacionar": 6.69,
+    "tus": 7.27,
+    "objetivos": 7.51,
+    "con": 7.98,
+    "los": 8.09,
+    "datos": 8.42,
+    "que": 8.92,
+    "necesitabas": 9.16,
+    "obtener": 9.89
+   },
+   "words": [
+    [
+     "Tu",
+     6.07
+    ],
+    [
+     "respuesta",
+     6.13
+    ],
+    [
+     "debe",
+     6.48
+    ],
+    [
+     "relacionar",
+     6.69
+    ],
+    [
+     "tus",
+     7.27
+    ],
+    [
+     "objetivos",
+     7.51
+    ],
+    [
+     "con",
+     7.98
+    ],
+    [
+     "los",
+     8.09
+    ],
+    [
+     "datos",
+     8.42
+    ],
+    [
+     "que",
+     8.92
+    ],
+    [
+     "necesitabas",
+     9.16
+    ],
+    [
+     "obtener.",
+     9.89
+    ]
+   ]
+  },
+  {
+   "id": "s3_ejemplo",
+   "text": "Por ejemplo: elegí un enfoque cuantitativo porque necesitaba medir la satisfacción de los clientes mediante datos numéricos.",
+   "sub": "Por ejemplo: elegí un enfoque cuantitativo porque necesitaba medir la satisfacción de los clientes mediante datos numéricos.",
+   "cut": [
+    10.71,
+    18.735
+   ],
+   "marks": {
+    "por": 11.01,
+    "ejemplo": 11.12,
+    "elegi": 12.14,
+    "un": 12.27,
+    "enfoque": 12.57,
+    "cuantitativo": 13.09,
+    "porque": 14.03,
+    "necesitaba": 14.23,
+    "medir": 14.92,
+    "la": 15.27,
+    "satisfaccion": 15.42,
+    "de": 16.06,
+    "los": 16.16,
+    "clientes": 16.5,
+    "mediante": 17.02,
+    "datos": 17.48,
+    "numericos": 17.82
+   },
+   "words": [
+    [
+     "Por",
+     11.01
+    ],
+    [
+     "ejemplo:",
+     11.12
+    ],
+    [
+     "elegí",
+     12.14
+    ],
+    [
+     "un",
+     12.27
+    ],
+    [
+     "enfoque",
+     12.57
+    ],
+    [
+     "cuantitativo",
+     13.09
+    ],
+    [
+     "porque",
+     14.03
+    ],
+    [
+     "necesitaba",
+     14.23
+    ],
+    [
+     "medir",
+     14.92
+    ],
+    [
+     "la",
+     15.27
+    ],
+    [
+     "satisfacción",
+     15.42
+    ],
+    [
+     "de",
+     16.06
+    ],
+    [
+     "los",
+     16.16
+    ],
+    [
+     "clientes",
+     16.5
+    ],
+    [
+     "mediante",
+     17.02
+    ],
+    [
+     "datos",
+     17.48
+    ],
+    [
+     "numéricos.",
+     17.82
+    ]
+   ]
+  },
+  {
+   "id": "s4_justifica",
+   "text": "Recuerda: justifica tu elección según los objetivos y las características reales de tu investigación.",
+   "sub": "Recuerda: justifica tu elección según los objetivos y las características reales de tu investigación.",
+   "cut": [
+    18.735,
+    25.735
+   ],
+   "marks": {
+    "recuerda": 19.1,
+    "justifica": 20.16,
+    "tu": 20.9,
+    "eleccion": 20.96,
+    "segun": 21.28,
+    "los": 21.78,
+    "objetivos": 21.95,
+    "y": 22.6,
+    "las": 22.97,
+    "caracteristicas": 23.16,
+    "reales": 24.16,
+    "de": 24.58,
+    "tu_2": 24.74,
+    "investigacion": 24.8
+   },
+   "words": [
+    [
+     "Recuerda:",
+     19.1
+    ],
+    [
+     "justifica",
+     20.16
+    ],
+    [
+     "tu",
+     20.9
+    ],
+    [
+     "elección",
+     20.96
+    ],
+    [
+     "según",
+     21.28
+    ],
+    [
+     "los",
+     21.78
+    ],
+    [
+     "objetivos",
+     21.95
+    ],
+    [
+     "y",
+     22.6
+    ],
+    [
+     "las",
+     22.97
+    ],
+    [
+     "características",
+     23.16
+    ],
+    [
+     "reales",
+     24.16
+    ],
+    [
+     "de",
+     24.58
+    ],
+    [
+     "tu",
+     24.74
+    ],
+    [
+     "investigación.",
+     24.8
+    ]
+   ]
+  },
+  {
+   "id": "s5_cta",
+   "text": "Comenta tesis para más información.",
+   "sub": "Comenta TESIS para más información.",
+   "cut": [
+    25.735,
+    99.0
+   ],
+   "marks": {
+    "comenta": 26.09,
+    "tesis": 26.61,
+    "para": 27.13,
+    "mas": 27.3,
+    "informacion": 27.45
+   },
+   "words": [
+    [
+     "Comenta",
+     26.09
+    ],
+    [
+     "TESIS",
+     26.61
+    ],
+    [
+     "para",
+     27.13
+    ],
+    [
+     "más",
+     27.3
+    ],
+    [
+     "información.",
+     27.45
+    ]
+   ]
+  }
+ ]
+}

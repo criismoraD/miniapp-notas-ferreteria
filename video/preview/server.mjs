@@ -5,13 +5,13 @@
 //   npm run portadas    → regenera preview/portadas/*.jpg con ffmpeg y termina
 //
 // Rutas:
-//   /                         página con los grupos (GROUP CEA · ferretería · cualquier negocio)
+//   /                         página con los grupos (GROUP CEA · Tesis · Tesis 2 · ferretería · cualquier negocio)
 //   /<video>.mp4              video con soporte de Range (206); ?descargar=1 lo baja como archivo
 //   /<video>.jpg              portada (fotograma fijo, 720×1280)
 //   /video.mp4, /poster.jpg   alias del anuncio de ferretería (enlaces compartidos antes)
 //   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
 //   /cea-isotipo.webp         isotipo de GROUP CEA (assets/cea/isotipo.webp)
-//   <video> = cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | anuncio | tutorial | anuncio-negocios | tutorial-negocios
+//   <video> = cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
 //
 // Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
 // ffmpeg (FFMPEG, imageio-ffmpeg vía PYTHON/python3, o ffmpeg del PATH), se genera al arrancar.
@@ -31,7 +31,8 @@ const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.HOST || '0.0.0.0';
 
 const GRUPOS = [
-  { id: 'cea', titulo: 'GROUP CEA · Tesis', icono: '/cea-isotipo.webp', nota: 'Serie para tesistas con el búho de GROUP CEA: marco teórico y tema de tesis.' },
+  { id: 'cea', titulo: 'GROUP CEA · Tesis', icono: '/cea-isotipo.webp', nota: 'Serie para tesistas con el búho de GROUP CEA: problema, marco teórico, tema, metodología, resultados y sustentación.' },
+  { id: 'cea2', titulo: 'GROUP CEA · Tesis 2', icono: '/cea-isotipo.webp', nota: 'Serie «CEA EXPLICA»: 5 tutoriales de 25 a 30 s con diseño nuevo (patrones de fondo, subtítulos sincronizados) que cierran con síguenos, guarda o comenta TESIS.' },
   { id: 'ferreteria', titulo: 'Manos a la Obra · Ferretería', icono: '/icono.png', app: true, nota: 'Don José, martillos, alicates y la lista de la Sra. Rosa.' },
   { id: 'negocios', titulo: 'Manos a la Obra · Cualquier negocio', icono: '/icono.png', app: true, nota: 'Bodega, boutique, librería, cafetería, botica…: la misma app en cualquier rubro.' },
 ];
@@ -67,6 +68,31 @@ const VIDEOS = [
     slug: 'cea-problema', grupo: 'cea', tipo: 'Video 6', titulo: '¿Cómo formular el problema de tu tesis?', portada: 2.4,
     archivo: 'group-cea_problema_40s_9x16.mp4',
     desc: 'Un mismo ejemplo en tres pasos: identifica la situación (datos, dificultades y hechos), conviértela en una pregunta clara y comprueba que el objetivo general sea coherente con ella.',
+  },
+  {
+    slug: 'cea2-problema', grupo: 'cea2', tipo: 'Tutorial 1', titulo: 'Cómo formular el problema de tu tesis', portada: 3.0,
+    archivo: 'group-cea-tesis2_problema_27s_9x16.mp4',
+    desc: 'Tres pasos: identifica una situación real (dato, dificultad y hecho), conviértela en una pregunta clara y específica, y comprueba que tu objetivo general sea coherente con ella.',
+  },
+  {
+    slug: 'cea2-objetivos', grupo: 'cea2', tipo: 'Tutorial 2', titulo: 'Objetivo general y objetivos específicos', portada: 4.6,
+    archivo: 'group-cea-tesis2_objetivos_27s_9x16.mp4',
+    desc: 'El general es el propósito principal; los específicos son los pasos para alcanzarlo (identificar, medir, establecer) y deben ser coherentes con tu problema.',
+  },
+  {
+    slug: 'cea2-metodologia', grupo: 'cea2', tipo: 'Tutorial 3', titulo: '¿Qué responder si el jurado cuestiona tu metodología?', portada: 4.8,
+    archivo: 'group-cea-tesis2_metodologia_27s_9x16.mp4',
+    desc: 'Relaciona tus objetivos con los datos que necesitabas: por ejemplo, un enfoque cuantitativo para medir la satisfacción con datos numéricos. Comprende, justifica y responde.',
+  },
+  {
+    slug: 'cea2-encuesta', grupo: 'cea2', tipo: 'Tutorial 4', titulo: 'Cómo saber si tu tesis necesita una encuesta', portada: 4.4,
+    archivo: 'group-cea-tesis2_encuesta_28s_9x16.mp4',
+    desc: 'Encuesta para respuestas estandarizadas y variables; entrevista para experiencias y opiniones en profundidad. Elige según tus objetivos, tu enfoque y la información que necesitas.',
+  },
+  {
+    slug: 'cea2-jurado', grupo: 'cea2', tipo: 'Tutorial 5', titulo: 'Cómo prepararte para responder al jurado', portada: 4.6,
+    archivo: 'group-cea-tesis2_jurado_28s_9x16.mp4',
+    desc: 'Repasa el problema y su relevancia, justifica tu metodología y explica tus resultados, y haz un simulacro en voz alta antes de sustentar.',
   },
   {
     slug: 'anuncio', grupo: 'ferreteria', tipo: 'Anuncio', titulo: 'Anuncio · ferretería', portada: 6.9,
@@ -351,7 +377,7 @@ function pagina(req) {
 <link rel="icon" href="/icono.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Videos · Manos a la Obra y GROUP CEA">
-<meta property="og:description" content="GROUP CEA: problema, marco teórico, tema de tesis, metodología, resultados y sustentación · Manos a la Obra: anuncio y tutorial de la app.">
+<meta property="og:description" content="GROUP CEA · Tesis y Tesis 2 (CEA EXPLICA): tutoriales para tesistas · Manos a la Obra: anuncio y tutorial de la app.">
 <meta property="og:image" content="${esc(origen(req))}/poster.jpg">
 <style>${CSS}</style>
 </head>

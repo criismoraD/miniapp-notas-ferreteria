@@ -572,10 +572,38 @@ PROJECTS = {
     ),
 }
 
+
+# GROUP CEA · Tesis 2 · serie «CEA EXPLICA»: una toma TTS por video, dividida en escenas por
+# tools/explica_seg.py (tools/explica/<proyecto>.json: cortes, marcas de todas las palabras y subtítulos)
+EXPLICA_TEMPO = {"cea2-problema": 1.10, "cea2-objetivos": 1.10, "cea2-metodologia": 1.10,
+                 "cea2-encuesta": 1.14, "cea2-jurado": 1.12}
+
+
+def explica_project(name):
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explica", f"{name}.json")
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    segs = []
+    for s in d["segments"]:
+        seg = dict(id=s["id"], src=d["src"], speaker="narradora", text=s["text"], sub=s.get("sub", s["text"]),
+                   cut=tuple(s["cut"]), marks=s["marks"], words=s["words"])
+        if "max_pause" in s:
+            seg["max_pause"] = s["max_pause"]
+        segs.append(seg)
+    sched = {segs[0]["id"]: dict(at=0.35)}
+    for s in segs[1:-1]:
+        sched[s["id"]] = dict(gap=0.36, grid=GRID / 4)
+    sched[segs[-1]["id"]] = dict(gap=0.40, grid=GRID / 4)
+    return dict(narr_tempo=EXPLICA_TEMPO[name], max_inner_pause=0.2, outro_tail=1.9,
+                sources={d["src"]: "narr"}, segments=segs, schedule=sched)
+
+
 PROJECT = "anuncio"
 for i, a in enumerate(sys.argv[1:]):
     if a == "--project" and i + 2 <= len(sys.argv[1:]):
         PROJECT = sys.argv[1:][i + 1]
+if PROJECT in EXPLICA_TEMPO:
+    PROJECTS[PROJECT] = explica_project(PROJECT)
 if PROJECT not in PROJECTS:
     raise SystemExit(f"Proyecto desconocido: {PROJECT} (opciones: {', '.join(PROJECTS)})")
 CFG = PROJECTS[PROJECT]
@@ -787,10 +815,14 @@ def main():
         dur = len(audio) / SR
         speech_end = start + tm(s1)
         marks = {name: round(start + tm(v * k), 3) for name, v in seg["marks"].items()}
+        extra = {}
+        if "sub" in seg:                       # texto de subtítulos y palabras con su tiempo final
+            extra["sub"] = seg["sub"]
+            extra["words"] = [[w, round(start + tm(v * k), 3)] for w, v in seg.get("words", [])]
         placed.append(dict(id=seg["id"], speaker=seg["speaker"], text=seg["text"],
                            start=round(start, 3), end=round(start + dur, 3),
                            speechStart=round(speech_start, 3), speechEnd=round(speech_end, 3),
-                           marks=marks, audio=audio))
+                           marks=marks, audio=audio, **extra))
         prev_end = speech_end
 
     total = float(np.ceil((prev_end + OUTRO_TAIL) * 30) / 30)

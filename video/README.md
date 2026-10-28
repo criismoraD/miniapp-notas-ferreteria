@@ -238,6 +238,62 @@ paso 2 y en el objetivo del paso 3; el paso 3 aclara qué significa la coherenci
 agregan el cierre y la llamada de la serie. «Empresa ABC», «+30 %» y «25 min» son ejemplos de relleno.
 `tools/plot_align.py` dibuja la energía de una locución con las marcas de `align_words.py` para corregirlas a mano.
 
+## GROUP CEA · Tesis 2 · serie «CEA EXPLICA» (5 tutoriales de 25 a 30 s)
+
+Segunda serie para tesistas, con un diseño propio (`src/lib/cea/explica.mjs`) que sigue las indicaciones de producción:
+azul marino `#0B2E59`, dorado `#C89B3C` y blanco; solo Montserrat; animación 2D sin personajes humanos (el búho es la
+mascota de la marca); subtítulos sincronizados con la voz; música instrumental suave (sin palmas y con la percusión baja,
+marca `soft` de `audio_mix.py`) por debajo de la narración, y efectos discretos.
+
+- **Fondo con patrón distinto en cada video**: cuadrícula, puntos, diagonales, casillas de formulario y hexágonos, que se
+  deslizan lento, con brillos difusos, arcos dorados en las esquinas y viñeta.
+- **Barra superior** con el progreso del video, la marca GROUP CEA y el sello «CEA EXPLICA».
+- **Títulos editoriales** alineados a la izquierda (antetítulo dorado + título blanco): son los «textos en pantalla» de
+  cada escena.
+- **Subtítulos** en una banda oscura sobre el búho: frases de hasta ~28 caracteres que se cortan en la puntuación; la
+  palabra que se está diciendo se pinta de dorado (tiempos por palabra alineados con `align_words.py`).
+- **Transición**: barrido diagonal azul con filos dorados; el cambio de escena ocurre cuando cubre toda la pantalla.
+- **Cierre**: panel blanco con el logo oficial, la llamada animada y el contacto (WhatsApp 997 489 442 · grupoceaperu.com).
+
+| Video | Archivo | Duración | Patrón | Llamada final |
+|---|---|---|---|---|
+| 1. Cómo formular el problema de tu tesis | [`export/group-cea-tesis2_problema_27s_9x16.mp4`](export/group-cea-tesis2_problema_27s_9x16.mp4) | 27,2 s | cuadrícula | Síguenos y guarda este video |
+| 2. Objetivo general y objetivos específicos | [`export/group-cea-tesis2_objetivos_27s_9x16.mp4`](export/group-cea-tesis2_objetivos_27s_9x16.mp4) | 27,0 s | puntos | Síguenos para más videos |
+| 3. ¿Qué responder si el jurado cuestiona tu metodología? | [`export/group-cea-tesis2_metodologia_27s_9x16.mp4`](export/group-cea-tesis2_metodologia_27s_9x16.mp4) | 26,5 s | diagonales | Comenta TESIS para más información |
+| 4. Cómo saber si tu tesis necesita una encuesta | [`export/group-cea-tesis2_encuesta_28s_9x16.mp4`](export/group-cea-tesis2_encuesta_28s_9x16.mp4) | 27,7 s | casillas | Síguenos y guarda este video |
+| 5. Cómo prepararte para responder al jurado | [`export/group-cea-tesis2_jurado_28s_9x16.mp4`](export/group-cea-tesis2_jurado_28s_9x16.mp4) | 27,9 s | hexágonos | Comenta TESIS para más información |
+
+La narración es la de los guiones, palabra por palabra, más la llamada final pedida (síguenos y guarda / síguenos para
+más videos / comenta TESIS). En el guion 1 la voz también lee la pregunta de ejemplo para llegar a 25 s.
+
+Escenas:
+
+1. **Problema** — documento «Mi tesis» en blanco y un «?» que se vuelve lupa (1 · 2 · 3) → la lupa recorre un informe y
+   el resaltador marca DATO (quejas +30 %), DIFICULTAD (25 min de espera) y HECHO (1 de 4 clientes no regresa) → la
+   situación se convierte en «¿Cómo se relaciona la calidad del servicio con la satisfacción del cliente?» (✓ clara,
+   ✓ específica, variables 1 y 2) → pregunta y objetivo general entran desalineados, se conectan y encajan con guías de
+   alineación: «Coherentes ✓».
+2. **Objetivos** — «Objetivo general» VS «Objetivos específicos» → el objetivo de ejemplo con el verbo en infinitivo y
+   una diana («propósito principal») → escalera OE1 Identificar · OE2 Medir · OE3 Establecer hasta el objetivo general →
+   esquema Problema → Objetivo general ← OE1·OE2·OE3 con checks («Objetivos coherentes»).
+3. **Jurado y metodología** — diapositiva de sustentación y tarjeta del jurado «¿Por qué elegiste esta metodología?» +
+   «¡No improvises!» → triángulo Objetivos · Datos · Método alrededor de «Tu respuesta» → encuesta de satisfacción
+   (★★★★☆, n = 120) → gráfico de resultados · «Enfoque cuantitativo» · «Datos numéricos» → diapositiva ordenada +
+   lista «Comprende. Justifica. Responde.».
+4. **Encuesta** — encuesta en un teléfono + «?» y la balanza Encuesta ⇄ Entrevista → formularios que se completan y
+   alimentan un gráfico (opiniones · características · variables; «Encuesta: adecuada») → preguntas abiertas con
+   respuestas largas y micrófono («Entrevista: apropiada») → objetivos, enfoque e información → instrumento → encuesta o
+   entrevista.
+5. **Responder al jurado** — presentación en pantalla y tarjeta «Preguntas del jurado» (1 Problema · 2 Metodología ·
+   3 Práctica) → la tesis resalta «Formulación del problema» y «Justificación» + «¿Por qué es importante?» → tarjetas
+   Metodología (justifica) y Resultados (explica) → cronómetro junto a la presentación y preguntas que pasan a ✓
+   (simulacro, voz alta, mejorar) → «¡Más claridad!».
+
+Producción del audio: cada video se graba en **una sola toma TTS** (todas las escenas + la llamada) y
+`tools/explica_seg.py` la divide en escenas (cortes en las pausas, marcas de todas las palabras y texto de subtítulos)
+→ `tools/explica/<proyecto>.json`, que `audio_prep.py` lee para los proyectos `cea2-*`. Los datos de los ejemplos
+(+30 %, 25 min, 120 clientes, 68 %) son de relleno.
+
 ## Vista previa en el navegador
 
 ```bash
@@ -247,7 +303,7 @@ npm run preview        # http://localhost:8080   (otro puerto: PORT=3000 npm run
 
 Página con todos los videos por grupo (GROUP CEA · ferretería · cualquier negocio): reproductor con portada,
 duración, peso y botón de descarga. Solo necesita Node, sin `npm install`: `preview/server.mjs` no usa
-dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/cea-problema.mp4`, `/anuncio.mp4`,
+dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/cea-problema.mp4`, `/cea2-problema.mp4` … `/cea2-jurado.mp4`, `/anuncio.mp4`,
 `/tutorial.mp4`, `/anuncio-negocios.mp4` y `/tutorial-negocios.mp4` (`.jpg` para la portada;
 `?descargar=1` baja el archivo). Si se vuelve a renderizar un video, `npm run portadas` regenera las
 portadas (necesita ffmpeg, p. ej. `PYTHON=python3` con `imageio-ffmpeg`).
@@ -269,9 +325,10 @@ PYTHON=python3 npm run build:cea-metodologia     # GROUP CEA · video 3
 PYTHON=python3 npm run build:cea-resultados      # GROUP CEA · video 4
 PYTHON=python3 npm run build:cea-sustentacion    # GROUP CEA · video 5
 PYTHON=python3 npm run build:cea-problema        # GROUP CEA · video 6
+PYTHON=python3 npm run build:cea2-problema       # GROUP CEA · Tesis 2 (también cea2-objetivos, cea2-metodologia, cea2-encuesta, cea2-jurado)
 ```
 
-Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion|cea-problema`, por defecto `anuncio`):
+Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion|cea-problema|cea2-problema|cea2-objetivos|cea2-metodologia|cea2-encuesta|cea2-jurado`, por defecto `anuncio`):
 
 | Comando | Qué hace |
 |---|---|
@@ -293,8 +350,8 @@ Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negoci
 - `src/lib/ui.mjs`, `src/lib/ui2.mjs` — pantallas de la app redibujadas en vectores (Inicio, Inventario, Revisar producto, overlay de IA, dictado, resultado de la lista, Cobro, Boleta, Compartir, Ventas, launcher de Android) con la paleta de `colors.xml` y los íconos de `res/drawable`; el rubro activo se cambia con `setBiz()`.
 - `src/lib/phone.mjs` — maqueta del teléfono · `donjose.mjs` — personaje con lip-sync · `paper.mjs` — cuaderno y lista a mano · `fx.mjs` — fondos, confeti, transiciones · `kinetic.mjs` — tipografía cinética · `draw.mjs` — primitivas, ícono de la app y mano de tutorial.
 - `tools/audio_prep.py`, `tools/audio_mix.py` — audio (configuración por proyecto). `tools/align_words.py` — marcas por palabra de una locución. `tools/analyze_audio.py`, `tools/sheet.py` — utilidades de revisión.
-- `src/projects/cea-marco-teorico.mjs`, `src/projects/cea-tema-tesis.mjs`, `src/projects/cea-metodologia.mjs`, `src/projects/cea-resultados.mjs`, `src/projects/cea-sustentacion.mjs`, `src/projects/cea-problema.mjs` — storyboards de los videos 1 a 6 de GROUP CEA. `src/lib/cea/cierre.mjs` — cierre de marca común (logo por bandas, titular, botón de WhatsApp, web y globo del búho). `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» (o una etiqueta propia, p. ej. «RUTA 1») · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión y los parches del pico, flotación, balanceo suave, pico que habla con `voiceCurves()` y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos (libros, artículos, base de datos, maletín, edificio, personas, ubicación, calendario, candado, diana, micrófono, ojo, burbuja, universidad, tabla…), flechas animadas, hojas, píldoras y sellos. `tools/buho_matte.py` — recorte con transparencia de expresiones nuevas del búho · `tools/buho_boca.py` — parches del pico (boca abierta/cerrada).
-- `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia) y `buho/` con el búho de la marca en 13 expresiones (PNG con transparencia) y `buho/boca/` con los parches del pico; `assets/audio/raw/cea_*.wav`, `cea2_*.wav`, `cea3_*.wav`, `cea4_*.wav`, `cea5_*.wav` y `cea6_*.wav` — locución por escena de los videos 1 a 6.
+- `src/projects/cea-marco-teorico.mjs`, `src/projects/cea-tema-tesis.mjs`, `src/projects/cea-metodologia.mjs`, `src/projects/cea-resultados.mjs`, `src/projects/cea-sustentacion.mjs`, `src/projects/cea-problema.mjs` — storyboards de los videos 1 a 6 de GROUP CEA · `src/projects/cea2-*.mjs` + `src/lib/cea/explica.mjs` — serie «CEA EXPLICA» (Tesis 2): diseño, subtítulos, transición y cierre comunes. `src/lib/cea/cierre.mjs` — cierre de marca común (logo por bandas, titular, botón de WhatsApp, web y globo del búho). `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» (o una etiqueta propia, p. ej. «RUTA 1») · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión y los parches del pico, flotación, balanceo suave, pico que habla con `voiceCurves()` y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos (libros, artículos, base de datos, maletín, edificio, personas, ubicación, calendario, candado, diana, micrófono, ojo, burbuja, universidad, tabla…), flechas animadas, hojas, píldoras y sellos. `tools/buho_matte.py` — recorte con transparencia de expresiones nuevas del búho · `tools/buho_boca.py` — parches del pico (boca abierta/cerrada).
+- `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia) y `buho/` con el búho de la marca en 13 expresiones (PNG con transparencia) y `buho/boca/` con los parches del pico; `assets/audio/raw/cea_*.wav`, `cea2_*.wav`, `cea3_*.wav`, `cea4_*.wav`, `cea5_*.wav` y `cea6_*.wav` — locución por escena de los videos 1 a 6; `ce2_*.wav` — una toma por video de la serie «CEA EXPLICA» (`tools/explica_seg.py` → `tools/explica/*.json`).
 - `preview/server.mjs` — página de vista previa (Node sin dependencias, con Range para el streaming) · `preview/portadas/` — portada 720×1280 de cada video.
 - `assets/audio/raw/` — locuciones TTS (narradora y Don José), incluido `cierre_whatsapp.wav` con el número.
 - `assets/img/brocha_*.jpg` y `assets/img/negocios/` — fotos de producto generadas para las demos (brocha, polo, ropa y útiles escolares). Las de ferretería y cafetería son las de la app (`res/drawable-nodpi/`).

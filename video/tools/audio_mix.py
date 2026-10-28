@@ -864,20 +864,22 @@ def build_music_cea(dur, marks):
         t += 2
         i += 1
 
+    soft = bool(marks.get('soft'))     # serie CEA EXPLICA: instrumental suave (sin palmas, percusión baja)
+
     def groove(a, b, full=False):
         k = 0
         while a + k * S < b - 1e-6:
             tt = a + k * S
             st = k % 16
             if st in (0, 8) or (full and st in (4, 12)):
-                drums.add(kick(0.85), tt, 0.85)
-            if st in (4, 12):
+                drums.add(kick(0.85), tt, 0.5 if soft else 0.85)
+            if st in (4, 12) and not soft:
                 drums.add(clap(), tt, 0.5 if not full else 0.72)
             if st % 2 == 0:
-                drums.add(hat(False), tt, 0.32, pan=-0.2)
+                drums.add(hat(False), tt, 0.18 if soft else 0.32, pan=-0.2)
             if full and st in (2, 6, 10, 14):
                 drums.add(hat(True), tt, 0.42, pan=0.2)
-            drums.add(shaker(), tt + (0.012 if k % 2 else 0), 0.3 if k % 2 else 0.17, pan=0.4)
+            drums.add(shaker(), tt + (0.012 if k % 2 else 0), (0.16 if k % 2 else 0.09) if soft else (0.3 if k % 2 else 0.17), pan=0.4)
             k += 1
     groove(start, rec)
     for tt0 in (marks['h2'], marks['h3']):          # rellenos al cambiar de paso
@@ -1081,6 +1083,8 @@ def main():
     duck_s = 10 ** (-4 * act / 20)
 
     music_gain = {'anuncio': 0.42, 'tutorial': 0.70, 'cea': 0.60}[KIND]
+    if marks.get('soft'):
+        music_gain *= 0.85          # música aún más por debajo de la voz
     mix = voice_st * 1.0 + music * music_gain * duck_m[:, None] + sfx_x * 0.62 * duck_s[:, None]
     mix[: int(0.004 * SR)] *= np.linspace(0, 1, int(0.004 * SR))[:, None]
 

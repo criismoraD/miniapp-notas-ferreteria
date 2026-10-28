@@ -27,6 +27,11 @@
     "build:cea-metodologia": "PROJECT=cea-metodologia npm run _build",
     "build:cea-resultados": "PROJECT=cea-resultados npm run _build",
     "build:cea-sustentacion": "PROJECT=cea-sustentacion npm run _build",
-    "build:cea-problema": "PROJECT=cea-problema npm run _build"
+    "build:cea-problema": "PROJECT=cea-problema npm run _build",
+    "build:cea2-problema": "PROJECT=cea2-problema npm run _build",
+    "build:cea2-objetivos": "PROJECT=cea2-objetivos npm run _build",
+    "build:cea2-metodologia": "PROJECT=cea2-metodologia npm run _build",
+    "build:cea2-encuesta": "PROJECT=cea2-encuesta npm run _build",
+    "build:cea2-jurado": "PROJECT=cea2-jurado npm run _build"
   }
 }
