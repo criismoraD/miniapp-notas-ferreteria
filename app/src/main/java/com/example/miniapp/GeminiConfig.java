@@ -55,6 +55,29 @@ public final class GeminiConfig {
     public static final String VISION_MODEL = "gemini-3.5-flash-lite";
 
     /**
+     * Cadenas de respaldo del nivel GRATIS, en orden de preferencia.
+     *
+     * La llamada con foto (OCR y análisis de producto) solo puede ir a modelos
+     * con visión: Gemma es de texto y no acepta imágenes. Las llamadas de texto
+     * puro pueden caer hasta Gemma, y de ahí a Groq (ver GeminiClient).
+     *
+     * Los IDs se verificaron contra el ListModels de la API con la clave real
+     * (29/10/2026): el nombre comercial no siempre coincide con el ID.
+     */
+    public static final String[] MODELOS_VISION = {
+            "gemini-3.5-flash-lite",
+            "gemini-3.1-flash-lite",
+            "gemini-2.5-flash-lite",
+    };
+
+    public static final String[] MODELOS_TEXTO = {
+            "gemini-3.5-flash-lite",
+            "gemini-3.1-flash-lite",
+            "gemma-4-26b-a4b-it",
+            "gemma-4-31b-it",
+    };
+
+    /**
      * Modelo generador de IMÁGENES (catálogo). Requiere la clave de PAGO.
      */
     public static final String IMAGE_MODEL = "gemini-3.1-flash-lite-image";

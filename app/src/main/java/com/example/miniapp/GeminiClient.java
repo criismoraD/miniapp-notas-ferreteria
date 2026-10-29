@@ -59,7 +59,7 @@ public final class GeminiClient {
             body.put("contents", new JSONArray().put(content));
 
             String url = GeminiConfig.BASE_URL + GeminiConfig.VISION_MODEL + ":generateContent";
-            postJsonAsync(url, GeminiConfig.FREE_API_KEY, body, cb, "OCR");
+            postJsonAsync(body, cb, "OCR");
         } catch (Exception e) {
             Log.e(TAG, "readHandwriting build error", e);
             cb.onError("No pude preparar la imagen: " + e.getMessage());
@@ -87,7 +87,7 @@ public final class GeminiClient {
             body.put("generationConfig", new JSONObject().put("responseMimeType", "application/json"));
 
             String url = GeminiConfig.BASE_URL + GeminiConfig.VISION_MODEL + ":generateContent";
-            postJsonAsync(url, GeminiConfig.FREE_API_KEY, body, cb, "OCR-JSON");
+            postJsonAsync(body, cb, "OCR-JSON");
         } catch (Exception e) {
             Log.e(TAG, "analyzeNoteStructured build error", e);
             cb.onError("No pude preparar la imagen: " + e.getMessage());
@@ -101,7 +101,7 @@ public final class GeminiClient {
             JSONObject body = new JSONObject()
                     .put("contents", new JSONArray().put(content));
             String url = GeminiConfig.BASE_URL + GeminiConfig.VISION_MODEL + ":generateContent";
-            postJsonAsync(url, GeminiConfig.FREE_API_KEY, body, cb, "TEXTO");
+            postJsonAsync(body, cb, "TEXTO");
         } catch (Exception e) {
             Log.e(TAG, "generateText build error", e);
             cb.onError("No pude preparar la petición: " + e.getMessage());
@@ -150,7 +150,9 @@ public final class GeminiClient {
             body.put("generationConfig", new JSONObject().put("responseMimeType", "application/json"));
 
             String url = GeminiConfig.BASE_URL + GeminiConfig.VISION_MODEL + ":generateContent";
-            postJsonAsync(url, GeminiConfig.FREE_API_KEY, body, cb, "JSON");
+            // Con foto es visión (OCR); sin foto, texto. Se marca en la operación
+            // para que el reporte de consumo caiga en la columna correcta.
+            postJsonAsync(body, cb, image != null ? "JSON-IMG" : "JSON");
         } catch (Exception e) {
             Log.e(TAG, "generateStructured build error", e);
             cb.onError("No pude preparar la petición: " + e.getMessage());
@@ -293,6 +295,17 @@ public final class GeminiClient {
     }
 
     /** Códigos HTTP que justifican reintentar o pasar a la clave de pago. */
+    /**
+     * Traduce el nombre de la operación al tipo de consumo que reporta la app.
+     * OCR y cualquier operación con imagen cuentan como visión: el panel del
+     * backoffice separa texto de OCR, y una llamada con foto no es texto.
+     */
+    private static String tipoDeOperacion(String op) {
+        if (op == null) return "texto";
+        String operacion = op.toUpperCase();
+        return (operacion.startsWith("OCR") || operacion.contains("IMG")) ? "vision" : "texto";
+    }
+
     private static boolean recoverable(int code) {
         return code == 429 || code == 500 || code == 502 || code == 503 || code == 504;
     }
@@ -338,7 +351,11 @@ public final class GeminiClient {
                 }
                 String text = extractText(resp);
                 AiLog.response(op, code, System.currentTimeMillis() - start, resp);
-                if (text != null) cb.onSuccess(text);
+                if (text != null) {
+                    String clave = (apiKey != null && apiKey.equals(GeminiConfig.FREE_API_KEY)) ? "gratis" : "pago";
+                    ReporteConsumo.registrar("gemini", GeminiConfig.VISION_MODEL, tipoDeOperacion(op), clave, 1, 0, 0);
+                    cb.onSuccess(text);
+                }
                 else cb.onError("Respuesta vacía. " + resp);
             } catch (final Exception e) {
                 Log.e(TAG, "postJsonSingleKey error", e);
@@ -350,36 +367,38 @@ public final class GeminiClient {
         }).start();
     }
 
-    private static void postJsonAsync(final String url, final String apiKey,
-                                      final JSONObject body, final Callback cb, final String op) {
-        AiLog.request(op, url, body.toString());
+    /**
+     * Llamada de texto o visión con cadena de respaldo.
+     *
+     * Orden: los modelos GRATIS de Gemini (gemini-3.5-flash-lite, luego
+     * gemini-3.1-flash-lite y, en texto, los Gemma) y, si todos fallan, Groq.
+     * Cada modelo se reintenta una vez ante saturación (429/5xx) antes de caer
+     * al siguiente. La clave de PAGO no participa en texto: se agota el nivel
+     * gratuito primero, como pidió CEA GROUP.
+     */
+    private static void postJsonAsync(final JSONObject body, final Callback cb, final String op) {
+        // Las llamadas con foto (OCR y análisis de producto) solo pueden ir a
+        // modelos con visión: Gemma es de texto y no acepta imágenes.
+        final boolean conImagen = tipoDeOperacion(op).equals("vision");
+        final String[] modelos = conImagen ? GeminiConfig.MODELOS_VISION : GeminiConfig.MODELOS_TEXTO;
 
         new Thread(() -> {
-            // Lista de claves a probar: la recibida y, si es la gratis, también la de pago.
-            java.util.List<String> keys = new java.util.ArrayList<>();
-            keys.add(apiKey);
-            if (apiKey != null && apiKey.equals(GeminiConfig.FREE_API_KEY)
-                    && !GeminiConfig.PAID_API_KEY.equals(GeminiConfig.FREE_API_KEY)) {
-                keys.add(GeminiConfig.PAID_API_KEY);
-            }
+            AiLog.request(op, GeminiConfig.BASE_URL + modelos[0] + ":generateContent", body.toString());
 
             String lastError = "Error desconocido";
-            for (int ki = 0; ki < keys.size(); ki++) {
-                String key = keys.get(ki);
-                String tag = (ki == 0) ? "gratis" : "pago";
-                // Hasta 2 intentos por clave ante saturación (503/429).
-                int attempts = 2;
-                for (int attempt = 1; attempt <= attempts; attempt++) {
+            for (final String modelo : modelos) {
+                final String urlModelo = GeminiConfig.BASE_URL + modelo + ":generateContent";
+                for (int attempt = 1; attempt <= 2; attempt++) {
                     HttpURLConnection conn = null;
                     try {
-                        conn = (HttpURLConnection) new URL(url).openConnection();
+                        conn = (HttpURLConnection) new URL(urlModelo).openConnection();
                         long start = System.currentTimeMillis();
                         conn.setRequestMethod("POST");
                         conn.setConnectTimeout(TIMEOUT_MS);
                         conn.setReadTimeout(TIMEOUT_MS);
                         conn.setDoOutput(true);
                         conn.setRequestProperty("Content-Type", "application/json");
-                        applyAuth(conn, key);
+                        applyAuth(conn, GeminiConfig.FREE_API_KEY);
                         byte[] out = body.toString().getBytes(StandardCharsets.UTF_8);
                         OutputStream os = conn.getOutputStream();
                         os.write(out);
@@ -394,7 +413,8 @@ public final class GeminiClient {
                             String text = extractText(resp);
                             AiLog.response(op, code, System.currentTimeMillis() - start, resp);
                             if (text != null) {
-                                if (ki > 0) AiLog.add(op, "OK", "Respondió con la clave de PAGO (la gratis falló).");
+                                ReporteConsumo.registrar("gemini", modelo,
+                                        tipoDeOperacion(op), "gratis", 1, 0, 0);
                                 cb.onSuccess(text);
                             } else {
                                 cb.onError("Respuesta vacía. " + resp);
@@ -403,38 +423,46 @@ public final class GeminiClient {
                         }
 
                         lastError = "Error " + code + ": " + resp;
-                        AiLog.error(op, "HTTP " + code + " (clave " + tag + ", intento " + attempt + "): " + resp);
+                        AiLog.error(op, "HTTP " + code + " (modelo " + modelo
+                                + ", intento " + attempt + "): " + resp);
 
-                        if (recoverable(code) && attempt < attempts) {
-                            try { Thread.sleep(1200L * attempt); } catch (InterruptedException ignored) {}
-                            continue; // reintenta la MISMA clave
-                        }
-                        if (ki == 0 && shouldFallbackToPaid(code) && keys.size() > 1) {
-                            AiLog.add(op, "INFO", "La clave gratis falló (" + code + "). Probando la de PAGO…");
-                            break; // sale del bucle de intentos y pasa a la clave de pago
-                        }
-                        cb.onError(lastError);
-                        return;
-                    } catch (final Exception e) {
-                        lastError = "Error de red: " + e.getMessage();
-                        Log.e(TAG, "postJson error", e);
-                        AiLog.error(op, lastError + " (clave " + tag + ", intento " + attempt + ")");
-                        if (attempt < attempts) {
+                        if (recoverable(code) && attempt < 2) {
                             try { Thread.sleep(1200L * attempt); } catch (InterruptedException ignored) {}
                             continue;
                         }
-                        // Error de red con la clave gratis -> intenta la de pago si existe.
-                        if (ki == 0 && keys.size() > 1) {
-                            AiLog.add(op, "INFO", "Error de red con la clave gratis. Probando la de PAGO…");
-                            break;
+                        break; // este modelo no respondió: pasa al siguiente
+                    } catch (final Exception e) {
+                        lastError = "Error de red: " + e.getMessage();
+                        Log.e(TAG, "postJson error", e);
+                        AiLog.error(op, lastError + " (modelo " + modelo + ", intento " + attempt + ")");
+                        if (attempt < 2) {
+                            try { Thread.sleep(1200L * attempt); } catch (InterruptedException ignored) {}
+                            continue;
                         }
-                        cb.onError(lastError);
-                        return;
+                        break;
                     } finally {
                         if (conn != null) conn.disconnect();
                     }
                 }
             }
+
+            // Respaldo gratuito: Groq. Solo texto, porque no acepta imágenes.
+            if (!conImagen && GroqCliente.estaConfigurado()) {
+                AiLog.add(op, "INFO", "Gemini falló. Probando el respaldo de Groq…");
+                final String detalle = lastError;
+                GroqCliente.responder(body, new GroqCliente.Callback() {
+                    @Override public void onSuccess(String text, String modelo) {
+                        ReporteConsumo.registrar("groq", modelo,
+                                tipoDeOperacion(op), "gratis", 1, 0, 0);
+                        cb.onSuccess(text);
+                    }
+                    @Override public void onError(String mensaje) {
+                        cb.onError(detalle + " | Groq: " + mensaje);
+                    }
+                });
+                return;
+            }
+
             cb.onError(lastError);
         }).start();
     }

@@ -145,9 +145,16 @@ public class MainActivity extends AppCompatActivity {
         restoreCameraState();
         registerNoteReaders();
         seed();
+        // Al entrar por primera vez desde el login, el negocio ya tiene nombre:
+        // se descarta el catálogo de ejemplo antes de pintar la app.
+        if(getIntent()!=null&&getIntent().getBooleanExtra("limpiar_demo",false)){
+            getIntent().removeExtra("limpiar_demo");
+            quitarCatalogoDeEjemplo();
+        }
         buildShell();
         applySafeInsets();
         show("Inicio");
+        if(root!=null) root.post(this::entrarSiFaltaSesion);
         warnIfKeysMissing();
         if(saved!=null && saved.getBoolean("state_catalog_dialog_open", false)){
             final String dName=saved.getString("draft_name","");
@@ -259,14 +266,30 @@ public class MainActivity extends AppCompatActivity {
     }
     private void seed(){
         products.clear();
-        if(isCafe()){
-            seedCafeCatalog();
-        }else{
-            seedFerreteriaCatalog();
+        // El catálogo de ejemplo solo existe mientras la app no tiene dueño.
+        // En cuanto el negocio escribe su nombre, el inventario es suyo: los
+        // productos salen únicamente de lo que él registre. Sin esta condición
+        // los productos de muestra volvían a aparecer en cada arranque, aunque
+        // el usuario los hubiera borrado.
+        final boolean modoDemo=!ConfiguracionNegocio.tieneNombre(this);
+        if(modoDemo){
+            if(isCafe()){
+                seedCafeCatalog();
+            }else{
+                seedFerreteriaCatalog();
+            }
         }
 
         android.content.SharedPreferences pref=prefs();
-        if(pref.getString("sales",null)==null)seedWeekSales();
+        if(modoDemo&&pref.getString("sales",null)==null)seedWeekSales();
+
+        if(modoDemo){
+            // Se recuerda qué ids son de ejemplo para poder retirarlos después
+            // sin tocar los productos que el usuario haya creado por su cuenta.
+            org.json.JSONArray idsDemo=new org.json.JSONArray();
+            for(Product p:products)idsDemo.put(p.id);
+            pref.edit().putString("demo_ids",idsDemo.toString()).apply();
+        }
         String storedStock=pref.getString("stock",null);
         String storedSales=pref.getString("sales",null);
         try{
@@ -434,8 +457,10 @@ public class MainActivity extends AppCompatActivity {
         if(hdrLogo!=null)hdrLogo.setOnClickListener(v->onLogoTapped());
         View hdrTheme=findViewById(R.id.hdr_theme);
         if(hdrTheme!=null)hdrTheme.setOnClickListener(v->{Glass.pressBounce(hdrTheme);openThemePicker();});
+        // El rubro se eliminó: la app es de negocio personalizado y ya no
+        // pregunta si es ferretería o cafetería. El botón queda oculto.
         View hdrRubro=findViewById(R.id.hdr_rubro);
-        if(hdrRubro!=null)hdrRubro.setOnClickListener(v->{Glass.pressBounce(hdrRubro);openRubroPicker();});
+        if(hdrRubro!=null)hdrRubro.setVisibility(View.GONE);
         applyThemeXml();
 
         bottomNav.setOnItemSelectedListener(item->{
@@ -443,7 +468,7 @@ public class MainActivity extends AppCompatActivity {
             if(id==R.id.nav_home)show("Inicio");
             else if(id==R.id.nav_inventory)show("Inventario");
             else if(id==R.id.nav_sales)show("Ventas");
-            else if(id==R.id.nav_more&&debugUnlocked)show("Debug IA");
+            else if(id==R.id.nav_more)show("Debug IA");
             else return false;
             return true;
         });
@@ -461,11 +486,163 @@ public class MainActivity extends AppCompatActivity {
     /* --------------------------- Rubro y Tema --------------------------- */
 
     private boolean isCafe(){return App.isCafe();}
-    private String storeName(){return isCafe()?"Café Don José":"Manos a la Obra";}
-    private String storeSubtitle(){return isCafe()?"Cafetería & Venta de Café · Chiclayo":"Ferretería · Chiclayo";}
-    private String storeLogoChar(){return isCafe()?"☕":"M";}
-    private String storeGreeting(){return "¡Hola, Don José!";}
+    private String storeName(){
+        String configurado=ConfiguracionNegocio.nombre(this);
+        if(!configurado.isEmpty())return configurado;
+        return ConfiguracionNegocio.nombrePorDefecto(isCafe());
+    }
+    private String storeSubtitle(){return "Tu negocio";}
+    /** Inicial del nombre del negocio: la app ya no tiene rubro fijo. */
+    private String storeLogoChar(){
+        String nombre=ConfiguracionNegocio.nombre(this);
+        if(!nombre.isEmpty())return nombre.substring(0,1).toUpperCase();
+        return "M";
+    }
+    private String storeGreeting(){
+        String configurado=ConfiguracionNegocio.nombre(this);
+        return configurado.isEmpty()?"¡Hola!":"¡Hola, "+configurado+"!";
+    }
     private String storeGreetingSub(){return isCafe()?"Así va tu cafetería y venta de café hoy":"Así va tu negocio hoy";}
+
+    /* ---------- Nombre del negocio (primer arranque y configuración) ---------- */
+
+    /** En el primer arranque pide el nombre, en vez de llamar "Don José" a todos. */
+    private void preguntarNombreSiFalta(){
+        if(ConfiguracionNegocio.tieneNombre(this))return;
+        mostrarDialogoNombre(true);
+    }
+
+    /* ---------- Acceso ---------- */
+
+    /**
+     * Sin sesión no se entra: se abre la pantalla de acceso a pantalla completa.
+     * MainActivity se cierra para que el botón atrás no vuelva a una app vacía.
+     *
+     * Con sesión, se vuelve a preguntar al backend si el negocio sigue
+     * habilitado: apagar un cliente desde el backoffice debe cerrar la app
+     * aunque el token siga guardado en el teléfono. Y si no se puede verificar
+     * porque no hay internet, tampoco se entra: la IA no funciona sin red, así
+     * que una app sin conexión no tiene nada que ofrecer.
+     */
+    private void entrarSiFaltaSesion(){
+        if(!SesionMiniapp.tieneSesion(this)){
+            startActivity(new Intent(this,LoginActivity.class));
+            finish();
+            return;
+        }
+        preguntarNombreSiFalta();
+
+        UIUtils.showLoading(this,"Verificando tu acceso…");
+        LoginMiniapp.verificarEstado(SesionMiniapp.token(this), new LoginMiniapp.EstadoCallback(){
+            private void irAlLogin(String motivo){
+                runOnUiThread(()->{
+                    UIUtils.hideLoading(MainActivity.this);
+                    SesionMiniapp.cerrar(MainActivity.this);
+                    toast(motivo);
+                    startActivity(new Intent(MainActivity.this,LoginActivity.class));
+                    finish();
+                });
+            }
+
+            @Override public void onEstado(final boolean permitido,final boolean generador,final String mensaje){
+                runOnUiThread(()->UIUtils.hideLoading(MainActivity.this));
+                if(!permitido){
+                    irAlLogin("Acceso desactivado. "+mensaje);
+                    return;
+                }
+                // El interruptor del backoffice manda sobre el local: si el
+                // cliente tiene el generador apagado, la app no puede encenderlo.
+                runOnUiThread(()->ConfiguracionNegocio.activarGeneradorImagenes(MainActivity.this,generador));
+            }
+            @Override public void onError(String mensaje){
+                irAlLogin("Sin conexión con el servidor. "+mensaje);
+            }
+        });
+    }
+
+    /**
+     * Diálogo para escribir o cambiar el nombre del negocio.
+     * En el primer arranque no se puede cancelar: es el dato que reemplaza al
+     * nombre que la app traía escrito a mano.
+     */
+    private void mostrarDialogoNombre(final boolean primeraVez){
+        LinearLayout panel=new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(22),dp(20),dp(22),dp(20));
+        panel.setBackground(Glass.glassCard(this,PAPER,26,1f));
+
+        panel.addView(label(primeraVez?"¿Cómo se llama tu negocio?":"Nombre del negocio",22,INK,true));
+        panel.addView(label(primeraVez
+                        ?"Aparecerá en el saludo, en las boletas y en los PDF. Podrás cambiarlo cuando quieras."
+                        :"Se usa en el saludo, en las boletas y en los PDF.",
+                16,MUTED,false),params(-1,-2,0,dp(6),0,dp(16)));
+
+        final EditText campo=new EditText(this);
+        campo.setText(ConfiguracionNegocio.nombre(this));
+        campo.setHint(isCafe()?"Ej.: Café de la Esquina":"Ej.: Ferretería San Martín");
+        campo.setTextSize(18);
+        campo.setTextColor(INK);
+        campo.setHintTextColor(MUTED);
+        campo.setSingleLine(true);
+        campo.setBackground(Glass.glassCard(this,WHITE,14,1f));
+        campo.setPadding(dp(14),dp(12),dp(14),dp(12));
+        panel.addView(campo,params(-1,-2,0,0,0,0));
+
+        final android.app.AlertDialog dlg=new android.app.AlertDialog.Builder(this)
+                .setView(panel)
+                .setPositiveButton("Guardar",null)
+                .create();
+        if(!primeraVez){
+            dlg.setButton(android.app.AlertDialog.BUTTON_NEGATIVE,"Cancelar",(d,w)->{});
+        }
+        dlg.setCancelable(!primeraVez);
+        dlg.setOnShowListener(d->dlg.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+            String nombre=campo.getText().toString().trim();
+            if(nombre.isEmpty()){toast("Escribe un nombre para continuar");return;}
+            boolean primerNombre=!ConfiguracionNegocio.tieneNombre(this);
+            ConfiguracionNegocio.guardarNombre(this,nombre);
+            if(primerNombre)quitarCatalogoDeEjemplo();
+            dlg.dismiss();
+            show("Inicio");
+            toast("Listo, "+nombre);
+        }));
+        dlg.show();
+        Glass.dialogEnter(panel);
+        if(dlg.getWindow()!=null){
+            dlg.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+            dlg.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.94),-2);
+        }
+        campo.requestFocus();
+    }
+
+    /**
+     * Deja el inventario vacío al convertir la app en un negocio real.
+     *
+     * Borra SOLO los productos que vinieron del catálogo de ejemplo (sus ids se
+     * guardaron al sembrarlo), no todo: si alguien ya venía usando la app con
+     * productos propios, esos se conservan. Las ventas de ejemplo se descartan
+     * únicamente si siguen siendo exactamente las sembradas, para no borrar una
+     * venta real.
+     */
+    private void quitarCatalogoDeEjemplo(){
+        try{
+            String guardado=prefs().getString("demo_ids",null);
+            if(guardado!=null){
+                org.json.JSONArray ids=new org.json.JSONArray(guardado);
+                java.util.HashSet<Integer> deEjemplo=new java.util.HashSet<>();
+                for(int i=0;i<ids.length();i++)deEjemplo.add(ids.getInt(i));
+                for(int i=products.size()-1;i>=0;i--){
+                    if(deEjemplo.contains(products.get(i).id))products.remove(i);
+                }
+            }
+
+            int ventasDemo=prefs().getInt("demo_ventas",-1);
+            if(ventasDemo>=0&&sales.size()==ventasDemo)sales.clear();
+
+            prefs().edit().remove("demo_ids").remove("demo_ventas").apply();
+            saveData();
+        }catch(Exception ignored){}
+    }
     private String currentRubroPrefKey(){return isCafe()?"negocio_cafe":"ferreteria";}
 
     /** Recolorea las vistas del XML (home, header, nav, hazard) según el skin activo y rubro. */
@@ -576,20 +753,6 @@ public class MainActivity extends AppCompatActivity {
                 .show();
     }
 
-    /** Selector de rubro: Ferretería o Venta de Café. */
-    private void openRubroPicker(){
-        String[] names={"🔨  Ferretería (Manos a la Obra)","☕  Venta de Café (Café Don José)"};
-        final int cur=App.getRubro();
-        new android.app.AlertDialog.Builder(this)
-                .setTitle("Rubro del negocio")
-                .setSingleChoiceItems(names,cur,(d,w)->{
-                    d.dismiss();
-                    if(w!=cur){App.setRubro(w);recreate();}
-                })
-                .setNegativeButton("Cancelar",(d,w)->d.dismiss())
-                .show();
-    }
-
     /**
      * Rellena la tarjeta de KPIs del XML con DATOS REALES y animación de actualización.
      */
@@ -609,7 +772,6 @@ public class MainActivity extends AppCompatActivity {
     }
     private void show(String page){
         if(page.equals("Más")||page.equals("Ajustes"))page="Debug IA";
-        if(page.equals("Debug IA")&&!debugUnlocked)page="Inicio";
         current=page;
         int selectedId=page.equals("Inicio")?R.id.nav_home
                 :page.equals("Inventario")?R.id.nav_inventory
@@ -654,7 +816,9 @@ public class MainActivity extends AppCompatActivity {
 
         if(bottomNav!=null){
             android.view.MenuItem debugItem=bottomNav.getMenu().findItem(R.id.nav_more);
-            if(debugItem!=null)debugItem.setVisible(debugUnlocked);
+            // La pestaña queda siempre visible: dentro viven los ajustes del
+            // negocio. Las herramientas técnicas siguen ocultas tras el desbloqueo.
+            if(debugItem!=null)debugItem.setVisible(true);
         }
 
         // El identificador de marca mantiene el mismo contraste en ambos estados.
@@ -711,14 +875,6 @@ public class MainActivity extends AppCompatActivity {
         names.addView(label(storeSubtitle(),12,MUTED,false));
         row.addView(names,new LinearLayout.LayoutParams(0,-2,1));
 
-        TextView rubroBtn=label(isCafe()?"☕":"🔨",18,INK,false);
-        rubroBtn.setGravity(Gravity.CENTER);
-        rubroBtn.setBackground(Glass.circle(this,SURFACE_WHITE,20));
-        rubroBtn.setContentDescription("Cambiar rubro");
-        LinearLayout.LayoutParams rlp=new LinearLayout.LayoutParams(dp(40),dp(40));
-        rlp.leftMargin=dp(8);
-        row.addView(rubroBtn,rlp);
-        rubroBtn.setOnClickListener(v->{Glass.pressBounce(rubroBtn);openRubroPicker();});
 
         TextView themeBtn=label("🎨",18,INK,false);
         themeBtn.setGravity(Gravity.CENTER);
@@ -1171,7 +1327,21 @@ public class MainActivity extends AppCompatActivity {
     /* ---------- Módulo de DEBUG de IA (reemplaza a "Configuración") ---------- */
     private void morePage(){
         header();
-        title("Debug de IA","Herramientas para probar la IA");
+        title("Configuración","Tu negocio y las herramientas de IA");
+
+        // --- Ajustes del negocio ---
+        debugAction("🏪","Nombre del negocio",storeName()+". Tócalo para cambiarlo.",()->mostrarDialogoNombre(false));
+        debugAction("📤","Exportar inventario (ZIP)","Empaqueta productos, fotos y ventas en un ZIP para mover el inventario a otro equipo.",()->exportInventoryZip());
+        debugSwitch("🎨","Generador de imágenes",
+                "Apagado: se usa tu foto real. Encendido: Gemini mejora la foto del producto (imagen a imagen) y consume créditos.",
+                ConfiguracionNegocio.generadorImagenesActivo(this),
+                (boton,activo)->{
+                    ConfiguracionNegocio.activarGeneradorImagenes(this,activo);
+                    toast(activo?"Generador encendido":"Generador apagado: se usarán tus fotos");
+                });
+
+        // Las herramientas técnicas siguen detrás del desbloqueo (7 toques al logo).
+        if(debugUnlocked){
         // Prueba 1: texto
         debugAction("💬","Probar TEXTO","Envía una frase al modelo de texto y muestra la respuesta.",()->debugText());
         // Prueba 2: OCR
@@ -1179,7 +1349,7 @@ public class MainActivity extends AppCompatActivity {
         // Prueba 3: JSON estructurado
         debugAction("🧾","Probar JSON estructurado","Pide al modelo un JSON de prueba (salida estructurada).",()->debugJson());
         // Prueba 4: generación de imagen
-        debugAction("🎨","Probar IMAGEN (clave de pago)","Genera una imagen de prueba con el modelo de pago.",()->openImageGenerator());
+        debugAction("🎨","Probar IMAGEN (Gemini)","Genera una imagen de prueba con el modelo de imagen y la clave de pago.",()->openImageGenerator());
         // Prueba 5: dictado
         debugAction("🎙","Probar DICTADO","Abre el formulario con dictado por voz y log en vivo.",()->openCatalogDataForm());
         // Ver / compartir log
@@ -1198,6 +1368,7 @@ public class MainActivity extends AppCompatActivity {
         debugAction("ℹ️","Configuración del Live","Modelo, endpoint, voz y formato de audio que usa la sesión.",()->showLiveInfo());
         // Cómo funciona el dictado (¿se manda mi audio?)
         debugAction("🎤","¿Cómo funciona el dictado?","Explica qué motor transcribe tu voz y qué se envía a la IA.",()->showDictationInfo());
+        }
     }
 
     /** Aclara el flujo del dictado: qué es local y qué llega a Gemini. */
@@ -2406,6 +2577,37 @@ public class MainActivity extends AppCompatActivity {
         Glass.animateInStaggered(card,body.getChildCount());
     }
 
+    /** Fila con interruptor, para los ajustes que se prenden y apagan. */
+    private void debugSwitch(String emoji,String title,String desc,boolean activo,
+                             android.widget.CompoundButton.OnCheckedChangeListener alCambiar){
+        LinearLayout card=new LinearLayout(this);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(16),dp(16),dp(16),dp(16));
+        card.setBackground(Glass.glassCard(this,Color.WHITE,22,0.96f));
+        card.setElevation(dp(4));
+
+        TextView ic=label(emoji,24,INK,true);
+        ic.setGravity(Gravity.CENTER);
+        ic.setBackground(Glass.circleWithBorder(this,GOLD_SOFT,GOLD,16));
+        card.addView(ic,new LinearLayout.LayoutParams(dp(52),dp(52)));
+
+        LinearLayout copy=new LinearLayout(this);
+        copy.setOrientation(LinearLayout.VERTICAL);
+        copy.setPadding(dp(14),0,dp(12),0);
+        copy.addView(label(title,18,INK,true));
+        copy.addView(label(desc,15,MUTED,false),params(-1,-2,0,dp(4),0,0));
+        card.addView(copy,new LinearLayout.LayoutParams(0,-2,1));
+
+        androidx.appcompat.widget.SwitchCompat interruptor=new androidx.appcompat.widget.SwitchCompat(this);
+        interruptor.setChecked(activo);
+        interruptor.setOnCheckedChangeListener(alCambiar);
+        card.addView(interruptor,new LinearLayout.LayoutParams(-2,-2));
+
+        body.addView(card,params(-1,-2,0,0,0,dp(12)));
+        Glass.animateInStaggered(card,body.getChildCount());
+    }
+
     /** Prueba de texto: envía una frase fija al modelo y muestra la respuesta. */
     private void debugText(){
         String prompt="Responde en una sola frase corta: ¿estás funcionando?";
@@ -2821,7 +3023,7 @@ public class MainActivity extends AppCompatActivity {
     /** Datos de empresa que aparecen en la boleta (configurables). */
     private String storeRuc(){return prefs().getString("ruc","");}
     private String storePhone(){return prefs().getString("phone","");}
-    private String storeAddress(){return prefs().getString("address",storeSubtitle());}
+    private String storeAddress(){return prefs().getString("address","Chiclayo");}
 
     /** Siguiente número correlativo de boleta. */
     private String nextBoletaCode(){
@@ -3745,12 +3947,16 @@ public class MainActivity extends AppCompatActivity {
     /* ---------- Generador de imágenes con Nano Banana (clave de PAGO) ---------- */
 
     private void openImageGenerator(){
+        if(!ConfiguracionNegocio.generadorImagenesActivo(this)){
+            toast("El generador está apagado. Enciéndelo en Configuración.");
+            return;
+        }
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
         panel.setPadding(dp(22),dp(20),dp(22),dp(20));
         panel.setBackground(Glass.glassCard(this,PAPER,26,1f));
-        panel.addView(label("🎨  Generar imagen (IA)",22,INK,true),params(-1,-2,0,0,0,dp(6)));
-        panel.addView(label("Prueba del modelo de pago. Describe lo que quieres ver.",16,MUTED,false),params(-1,-2,0,0,0,dp(14)));
+        panel.addView(label("🎨  Generar imagen (Gemini)",22,INK,true),params(-1,-2,0,0,0,dp(6)));
+        panel.addView(label("Describe lo que quieres ver. Usa la clave de pago.",16,MUTED,false),params(-1,-2,0,0,0,dp(14)));
         final EditText input=new EditText(this);
         input.setHint("Ej.: un taladro percutor dorado sobre un banco de madera");
         input.setTextSize(17);
@@ -3772,7 +3978,11 @@ public class MainActivity extends AppCompatActivity {
         dlg.setOnShowListener(d->dlg.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
             String prompt=input.getText().toString().trim();
             if(prompt.isEmpty()){toast("Escribe una descripción");return;}
-            toast("Generando imagen… (clave de pago)");
+            if(!GeminiConfig.hasKeys()){
+                toast("Falta configurar las claves de Gemini en local.properties");
+                return;
+            }
+            toast("Generando imagen… (Gemini, clave de pago)");
             GeminiClient.generateImage(prompt,new GeminiClient.ImageCallback(){
                 @Override public void onSuccess(Bitmap bitmap){runOnUiThread(()->preview.setImageBitmap(bitmap));}
                 @Override public void onError(String message){runOnUiThread(()->toast("No se pudo generar. "+message));}
@@ -3801,6 +4011,9 @@ public class MainActivity extends AppCompatActivity {
         sales.add(new Sale("1 cinta métrica 5 m",1,18,"9:20 a. m.",now-4*day));
         sales.add(new Sale("4 clavos 2 pulgadas por S/ 1.00",4,1,"5:15 p. m.",now-5*day));
         sales.add(new Sale("1 llave inglesa",1,22,"12:30 p. m.",now-6*day));
+        // Cuántas ventas se sembraron: sirve para retirarlas después solo si
+        // siguen intactas (si el usuario ya vendió algo, no se toca nada).
+        prefs().edit().putInt("demo_ventas",sales.size()).apply();
         saveData();
     }
  
@@ -4312,10 +4525,7 @@ public class MainActivity extends AppCompatActivity {
 
         AiLog.add("Dictado","INFO","Texto reconocido: \""+raw+"\" | Actual: ["+curName+", P:"+curPrice+", S:"+curStock+"]");
 
-        String catList=isCafe()
-                ?"Café en Grano, Café Molido, Bebidas, Cafeteras, Pastelería, Insumos"
-                :"Herramientas, Eléctricos, Fijaciones, Pinturas, Plomería";
-        String prompt="Eres el asistente de "+(isCafe()?"una cafetería y tienda de café":"una ferretería")+" en Perú llenando o actualizando una ficha de producto.\n"
+        String prompt="Eres el asistente de una tienda en Perú llenando o actualizando una ficha de producto.\n"
                 +"ESTADO ACTUAL DEL FORMULARIO:\n"
                 +"- Nombre actual: "+(curName.isEmpty()?"(vacío)":curName)+"\n"
                 +"- Precio actual: "+(curPrice.isEmpty()?"(vacío)":curPrice)+"\n"
@@ -4329,7 +4539,7 @@ public class MainActivity extends AppCompatActivity {
                 +"CONSERVA EXACTAMENTE los demás campos con sus valores actuales. ¡NUNCA borres el nombre ni el precio si el dictado solo menciona el stock!\n"
                 +"3. Si el nombre actual no está vacío y el dictado no indica un nuevo nombre de producto, conserva el nombre actual tal cual. No uses la palabra 'Stock' o 'Precio' como nombre.\n"
                 +"4. precio y stock deben ser números.\n"
-                +"5. categoria debe ser una de: "+catList+".";
+                +"5. categoria: una categoría corta en español que agrupe el producto (por ejemplo: Herramientas, Pinturas, Accesorios).";
 
         GeminiClient.generateStructured(prompt,null,new GeminiClient.Callback(){
             @Override public void onSuccess(String jsonText){runOnUiThread(()->{
@@ -4476,6 +4686,11 @@ public class MainActivity extends AppCompatActivity {
 
     private void openCatalogDataForm(){
         final BottomSheetDialog dialog=new BottomSheetDialog(this);
+        // El formulario no se cierra por accidente: ni tocando fuera ni con el
+        // botón atrás. Solo sale guardando el producto o con la X / Cancelar.
+        // Antes, un toque al borde descartaba todo lo que la IA había leído.
+        dialog.setCancelable(false);
+        dialog.setCanceledOnTouchOutside(false);
         currentCatalogDialog=dialog;
         LinearLayout panel=new LinearLayout(this);
         panel.setOrientation(LinearLayout.VERTICAL);
@@ -4489,7 +4704,17 @@ public class MainActivity extends AppCompatActivity {
         handleRow.addView(handle,new LinearLayout.LayoutParams(dp(36),dp(5)));
         panel.addView(handleRow,params(-1,dp(18),0,0,0,dp(8)));
 
-        panel.addView(label("Revisar producto",22,INK,true),params(-1,-2,0,0,0,dp(3)));
+        LinearLayout titleRow=new LinearLayout(this);
+        titleRow.setOrientation(LinearLayout.HORIZONTAL);
+        titleRow.setGravity(Gravity.CENTER_VERTICAL);
+        titleRow.addView(label("Revisar producto",22,INK,true),new LinearLayout.LayoutParams(0,-2,1f));
+        TextView closeBtn=label("✕",20,MUTED,true);
+        closeBtn.setGravity(Gravity.CENTER);
+        closeBtn.setBackground(Glass.circleWithBorder(this,WHITE,LINE,18));
+        closeBtn.setContentDescription("Cerrar sin guardar");
+        closeBtn.setOnClickListener(v->dialog.dismiss());
+        titleRow.addView(closeBtn,new LinearLayout.LayoutParams(dp(36),dp(36)));
+        panel.addView(titleRow,params(-1,-2,0,0,0,dp(3)));
         panel.addView(label("La IA sugirió estos datos. Confirma o corrige antes de guardar.",14,MUTED,false),
                 params(-1,-2,0,0,0,dp(12)));
 
@@ -4613,7 +4838,7 @@ public class MainActivity extends AppCompatActivity {
             try{quantity=Integer.parseInt(stock.getText().toString().trim());}
             catch(Exception ignored){}
             String category=cat.getText().toString().trim();
-            if(category.isEmpty())category=isCafe()?"Café en Grano":"Herramientas";
+            if(category.isEmpty())category="General";
             String description=desc.getText().toString().trim();
             dialog.dismiss();
             if(currentCatalogDialog==dialog){
@@ -4678,12 +4903,21 @@ public class MainActivity extends AppCompatActivity {
         pendingCatRef=bmp;
         pendingCatImage=null;
         pendingCatInfo=null;
+
+        // Interruptor de Configuración. Apagado (por defecto) la app se queda
+        // con la foto real: cero costo de generación y el producto no se altera.
+        final boolean generarImagen=ConfiguracionNegocio.generadorImagenesActivo(this);
+
         catOverlay=new LoadingOverlay(this);
         catOverlay.show("Foto recibida. Preparando…");
-        catOverlay.update("La IA está leyendo tu producto…");
- 
-        // Coordinamos las dos tareas: analizar datos (key gratis) + imagen catálogo (key paga).
+        catOverlay.update(generarImagen
+                ?"La IA está leyendo tu producto…"
+                :"La IA está leyendo tu producto. Usaré tu foto tal cual.");
+
+        // Dos tareas: leer el producto (gratis) y, solo si está encendido el
+        // interruptor, crear la imagen de catálogo (de pago).
         final boolean[] done=new boolean[2];
+        done[1]=!generarImagen;   // sin generador, esa tarea ya está resuelta
         final Runnable[] check={null};
         check[0]=()->{
             if(done[0]&&done[1]){
@@ -4698,21 +4932,21 @@ public class MainActivity extends AppCompatActivity {
         };
  
         // 1) Análisis de la foto -> JSON estructurado (clave GRATIS).
-        String catList=isCafe()
-                ?"Café en Grano, Café Molido, Bebidas, Cafeteras, Pastelería, Insumos"
-                :"Herramientas, Eléctricos, Fijaciones, Pinturas, Plomería";
-        String analysisPrompt="Analiza esta FOTO de un producto de "+(isCafe()?"cafetería o venta de café":"ferretería")+". "+
+        String analysisPrompt="Analiza esta FOTO de un producto de una tienda. "+
                 "Devuelve SOLO un JSON con estas claves: "+
                 "{\"nombre\":\"\",\"categoria\":\"\",\"precio\":0,\"descripcion\":\"\"}. "+
                 "Reglas: nombre = nombre corto del producto en español. "+
-                "categoria = una de: "+catList+". "+
+                "categoria = una categoría corta en español que agrupe el producto "+
+                "(por ejemplo: Herramientas, Pinturas, Accesorios). "+
                 "precio = precio de mercado sugerido en soles (número, sin S/). "+
                 "descripcion = una frase corta (máx 90 caracteres) describiendo el producto para el catálogo.";
         GeminiClient.generateStructured(analysisPrompt,bmp,new GeminiClient.Callback(){
             @Override public void onSuccess(String jsonText){
                 pendingCatInfo=jsonText;
                 done[0]=true;
-                runOnUiThread(()->{if(catOverlay!=null)catOverlay.update("Datos detectados. Creando la imagen de catálogo…");});
+                if(generarImagen){
+                    runOnUiThread(()->{if(catOverlay!=null)catOverlay.update("Datos detectados. Creando la imagen de catálogo…");});
+                }
                 check[0].run();
             }
             @Override public void onError(final String message){
@@ -4720,8 +4954,13 @@ public class MainActivity extends AppCompatActivity {
                 check[0].run();
             }
         });
- 
+
         // 2) Imagen de catálogo (clave de PAGO).
+        // Gemini es el único proveedor que acepta la foto como referencia
+        // (imagen a imagen) y devuelve el MISMO producto limpio. Cloudflare
+        // Workers AI no tiene img2img: ignora la foto y genera otra cosa.
+        if(!generarImagen)return;
+
         String imgPrompt="Foto de producto para catálogo de "+(isCafe()?"cafetería y café de especialidad":"ferretería")+" en Perú. "+
                 "Genera una imagen de estudio limpia del MISMO producto de la foto de referencia: "+
                 "fondo claro uniforme, buena luz, encuadre centrado, aspecto profesional de tienda. "+
@@ -4730,12 +4969,13 @@ public class MainActivity extends AppCompatActivity {
             @Override public void onSuccess(Bitmap bitmap){
                 pendingCatImage=bitmap;
                 done[1]=true;
+                ReporteConsumo.registrarImagenGemini(GeminiConfig.IMAGE_MODEL);
                 check[0].run();
             }
             @Override public void onError(final String message){
                 pendingCatImage=null;
                 done[1]=true;
-                runOnUiThread(()->toast("No pude generar la imagen. Puedes usar la foto original."));
+                runOnUiThread(()->toast("No pude generar la imagen. Usaré tu foto."));
                 check[0].run();
             }
         });
@@ -4835,17 +5075,54 @@ public class MainActivity extends AppCompatActivity {
 
     /** Comparte un PDF por el selector del sistema (WhatsApp, Drive, correo…). */
     private void sharePdfChooser(java.io.File file,String subject,String text){
+        compartirArchivo(file,"application/pdf",subject,text);
+    }
+
+    /** Comparte cualquier archivo por el selector del sistema (WhatsApp incluido). */
+    private void compartirArchivo(java.io.File file,String mime,String subject,String text){
         try{
             android.net.Uri uri=FileProvider.getUriForFile(this,getPackageName()+".fileprovider",file);
             Intent i=new Intent(Intent.ACTION_SEND);
-            i.setType("application/pdf");
+            i.setType(mime);
             i.putExtra(Intent.EXTRA_STREAM,uri);
             i.putExtra(Intent.EXTRA_SUBJECT,subject);
             i.putExtra(Intent.EXTRA_TEXT,text);
             i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            try{startActivity(Intent.createChooser(i,"Compartir PDF"));}
+            try{startActivity(Intent.createChooser(i,"Compartir archivo"));}
             catch(Exception e){toast("No pude compartir: "+e.getMessage());}
         }catch(Exception e){toast("No pude compartir: "+e.getMessage());}
+    }
+
+    /**
+     * Empaqueta inventario, fotos y ventas en un ZIP y lo comparte.
+     * Es el camino para mover el catálogo a otro equipo sin volver a cargarlo.
+     */
+    private void exportInventoryZip(){
+        if(products==null||products.isEmpty()){
+            toast("El inventario está vacío.");
+            return;
+        }
+        UIUtils.showLoading(this,"Empaquetando el inventario…");
+        new Thread(()->{
+            try{
+                final java.util.List<Product> productosSnapshot=new java.util.ArrayList<>(products);
+                final java.util.List<Sale> ventasSnapshot=new java.util.ArrayList<>(sales);
+                final java.io.File zip=ExportadorInventario.exportar(
+                        MainActivity.this,productosSnapshot,ventasSnapshot,
+                        storeName(),isCafe()?"cafe":"personalizado",true,true);
+                runOnUiThread(()->{
+                    UIUtils.hideLoading(MainActivity.this);
+                    compartirArchivo(zip,"application/zip",
+                            "Inventario · "+storeName(),
+                            "Te comparto el inventario completo de "+storeName()+" con sus fotos.");
+                });
+            }catch(final Exception e){
+                runOnUiThread(()->{
+                    UIUtils.hideLoading(MainActivity.this);
+                    toast("No pude exportar. "+e.getMessage());
+                });
+            }
+        }).start();
     }
 
     /** 📦 Exporta TODO el inventario a PDF (con fotos miniatura) y ofrece abrirlo o compartirlo. */

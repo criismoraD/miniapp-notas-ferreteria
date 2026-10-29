@@ -34,11 +34,16 @@ public class App extends Application {
                 .edit().putInt("skin", skin).apply();
     }
 
-    /** Rubro activo: 0 = Ferretería (defecto), 1 = Venta de Café. */
+    /**
+     * Rubro activo.
+     *
+     * La app dejó de preguntar si el negocio es ferretería o cafetería: ahora es
+     * siempre "personalizado" y el usuario escribe su propio nombre. Se conserva
+     * la constante para no romper las preferencias ya guardadas en los equipos
+     * que venían usando la versión anterior.
+     */
     public static int getRubro() {
-        if (ctx == null) return RUBRO_FERRETERIA;
-        return ctx.getSharedPreferences("ferreteria", MODE_PRIVATE)
-                .getInt("rubro", RUBRO_FERRETERIA);
+        return RUBRO_FERRETERIA;
     }
 
     public static void setRubro(int rubro) {

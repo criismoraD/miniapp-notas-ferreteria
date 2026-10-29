@@ -13,6 +13,16 @@ val localProps = Properties().apply {
 fun secret(name: String): String =
     (localProps.getProperty(name) ?: System.getenv(name) ?: "").trim()
 
+// Backend al que apunta cada build. El release habla con producción y el debug
+// con el servidor local, para probar sin tocar datos reales. 10.0.2.2 es el
+// "localhost" del emulador; en un teléfono físico hay que poner la IP de la PC.
+val apiUrlProd = (localProps.getProperty("MINIAPP_API_URL_PROD")
+    ?: System.getenv("MINIAPP_API_URL_PROD")
+    ?: "https://cea-crm-backend-914895036295.southamerica-east1.run.app").trim()
+val apiUrlLocal = (localProps.getProperty("MINIAPP_API_URL_LOCAL")
+    ?: System.getenv("MINIAPP_API_URL_LOCAL")
+    ?: "http://10.0.2.2:8000").trim()
+
 android {
     namespace = "com.example.miniapp"
     compileSdk {
@@ -32,6 +42,16 @@ android {
         // Si no existen, quedan en "" y la app lo avisa en vez de fallar.
         buildConfigField("String", "GEMINI_FREE_KEY", "\"${secret("GEMINI_FREE_KEY")}\"")
         buildConfigField("String", "GEMINI_PAID_KEY", "\"${secret("GEMINI_PAID_KEY")}\"")
+
+        // Reporte de consumo al backoffice. Si la clave queda vacía, la app no
+        // reporta nada y sigue funcionando igual.
+        buildConfigField("String", "MINIAPP_API_URL", "\"$apiUrlProd\"")
+        buildConfigField("String", "MINIAPP_IDENTIFICADOR", "\"${secret("MINIAPP_IDENTIFICADOR")}\"")
+        buildConfigField("String", "MINIAPP_CLAVE_REPORTE", "\"${secret("MINIAPP_CLAVE_REPORTE")}\"")
+
+        // Respaldo gratuito de texto cuando se agota el nivel de Gemini.
+        buildConfigField("String", "GROQ_API_KEY", "\"${secret("GROQ_API_KEY")}\"")
+        buildConfigField("String", "GROQ_MODEL", "\"${secret("GROQ_MODEL")}\"")
     }
 
     buildFeatures {
@@ -51,6 +71,7 @@ android {
     val releaseKeyPassword = (localProps.getProperty("RELEASE_KEY_PASSWORD")
         ?: System.getenv("RELEASE_KEY_PASSWORD") ?: "").trim()
 
+
     signingConfigs {
         if (releaseStoreFile.isNotEmpty() && releaseStorePassword.isNotEmpty()) {
             create("release") {
@@ -63,6 +84,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Los tests van contra el backend local.
+            buildConfigField("String", "MINIAPP_API_URL", "\"$apiUrlLocal\"")
+        }
         release {
             optimization {
                 enable = true
