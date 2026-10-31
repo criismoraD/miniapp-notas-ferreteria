@@ -11,7 +11,7 @@
 //   /video.mp4, /poster.jpg   alias del anuncio de ferretería (enlaces compartidos antes)
 //   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
 //   /cea-isotipo.webp         isotipo de GROUP CEA (assets/cea/isotipo.webp)
-//   <video> = cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-buho | portal-motion | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
+//   <video> = cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
 //
 // Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
 // ffmpeg (FFMPEG, imageio-ffmpeg vía PYTHON/python3, o ffmpeg del PATH), se genera al arrancar.
@@ -32,7 +32,7 @@ const HOST = process.env.HOST || '0.0.0.0';
 
 const GRUPOS = [
   { id: 'cea', titulo: 'GROUP CEA · Tesis', icono: '/cea-isotipo.webp', nota: 'Serie para tesistas con el búho de GROUP CEA: problema, marco teórico, tema, metodología, resultados y sustentación.' },
-  { id: 'portal', titulo: 'GROUP CEA · Portal del Cliente', icono: '/cea-isotipo.webp', nota: 'Dos opciones de anuncio con las pantallas reales del portal (chat con el asesor, asistentes de IA y expediente): con el búho y sin personaje.' },
+  { id: 'portal', titulo: 'GROUP CEA · Portal del Cliente', icono: '/cea-isotipo.webp', nota: 'Anuncio con las pantallas reales del portal (chat con el asesor, asistentes de IA y expediente), en dos versiones de la opción 2: con laptop y celular, y todo en el celular (la laptop como opción secundaria).' },
   { id: 'cea2', titulo: 'GROUP CEA · Tesis 2', icono: '/cea-isotipo.webp', nota: 'Serie «CEA EXPLICA»: 5 tutoriales de 25 a 30 s con diseño nuevo (patrones de fondo, subtítulos sincronizados) que cierran con síguenos, guarda o comenta TESIS.' },
   { id: 'ferreteria', titulo: 'Manos a la Obra · Ferretería', icono: '/icono.png', app: true, nota: 'Don José, martillos, alicates y la lista de la Sra. Rosa.' },
   { id: 'negocios', titulo: 'Manos a la Obra · Cualquier negocio', icono: '/icono.png', app: true, nota: 'Bodega, boutique, librería, cafetería, botica…: la misma app en cualquier rubro.' },
@@ -71,14 +71,14 @@ const VIDEOS = [
     desc: 'Un mismo ejemplo en tres pasos: identifica la situación (datos, dificultades y hechos), conviértela en una pregunta clara y comprueba que el objetivo general sea coherente con ella.',
   },
   {
-    slug: 'portal-buho', grupo: 'portal', tipo: 'Opción 1 · con el búho', titulo: 'Portal del Cliente · recorrido con el búho', portada: 6.0,
-    archivo: 'group-cea_portal-cliente_buho_36s_9x16.mp4',
-    desc: 'El búho presenta el portal en un celular: tu expediente (asesor, 68 % de avance, etapas), mensajes con tu asesor y asistentes de IA (mejorar redacción, transcribir, resumen del chat). Cierra con «Contrata tu asesoría» y el WhatsApp.',
-  },
-  {
-    slug: 'portal-motion', grupo: 'portal', tipo: 'Opción 2 · sin personaje', titulo: 'Portal del Cliente · motion graphics', portada: 6.9,
+    slug: 'portal-motion', grupo: 'portal', tipo: 'Opción 2 · laptop', titulo: 'Portal del Cliente · motion graphics', portada: 6.9,
     archivo: 'group-cea_portal-cliente_motion_40s_9x16.mp4',
     desc: 'Anuncio con tipografía cinética, laptop y celular: chatea con tu asesor, comparte archivos, asistentes de IA y tu avance, fecha de entrega y versiones en un solo lugar. Cierra con «¿Aún no tienes acceso?», el WhatsApp y «Tu asesor, siempre cerca».',
+  },
+  {
+    slug: 'portal-celular', grupo: 'portal', tipo: 'Opción 2 · celular', titulo: 'Portal del Cliente · todo en el celular', portada: 9.5,
+    archivo: 'group-cea_portal-cliente_celular_40s_9x16.mp4',
+    desc: 'La misma locución con el portal a pantalla completa en el celular: la página baja hasta tu ruta paso a paso y tu asesor, mensajes con archivos y respuestas en un mismo hilo, asistentes de IA y tu avance, fecha de entrega y versiones. La laptop aparece como opción secundaria («También en tu computadora»).',
   },
   {
     slug: 'cea2-problema', grupo: 'cea2', tipo: 'Tutorial 1', titulo: 'Cómo formular el problema de tu tesis', portada: 3.0,

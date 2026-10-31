@@ -70,6 +70,66 @@ export function txtW(ctx, s, size, font = 'M700', ls = 0) {
   return w;
 }
 
+// ------------------------------------------------------------------ burbuja de chat
+/**
+ * Burbuja de conversación con márgenes internos reales (gancho de los anuncios).
+ * x: borde izquierdo (o borde derecho si `derecha`), y: centro vertical. texto: líneas separadas por «|».
+ * El ancho se ajusta al texto; la altura deja aire arriba (autor) y abajo (descendentes de la última línea).
+ * k 0..1: aparece desde la colita. Devuelve { x0, y0, w, h } (sin la colita).
+ */
+export function burbujaChat(ctx, x, y, autor, texto, k, { derecha = false, size = 32, minW = 280 } = {}) {
+  if (k <= 0.001) return null;
+  const lineas = texto.split('|');
+  const PAD_X = 38, PAD_T = 28, PAD_B = 34, SA = 20;          // márgenes y tamaño del autor
+  const lh = Math.round(size * 1.375);                           // interlineado (44 px a 32 px)
+  const yAutor = PAD_T + Math.round(SA * 0.72);                  // línea base del autor (altura de mayúsculas)
+  const y1 = yAutor + Math.round(size * 1.44);                   // línea base de la primera línea
+  const h = y1 + (lineas.length - 1) * lh + PAD_B;
+  const w = Math.max(minW, txtW(ctx, autor, SA, 'M800'), ...lineas.map((l) => txtW(ctx, l, size, 'M700'))) + PAD_X * 2;
+  const x0 = derecha ? x - w : x, y0 = y - h / 2;
+  // la burbuja crece desde la punta de la colita
+  const ox = derecha ? x0 + w - 8 : x0 + 8, oy = y0 + h + 24;
+  const s = lerp(0.6, 1, k);
+  ctx.save();
+  ctx.translate(ox, oy);
+  ctx.scale(s, s);
+  ctx.translate(-ox, -oy);
+  ctx.globalAlpha *= clamp(k * 2.5);
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.35)';
+  ctx.shadowBlur = 24;
+  ctx.shadowOffsetY = 10;
+  ctx.fillStyle = derecha ? PT.azul : '#FFFFFF';
+  rr(ctx, x0, y0, w, h, 30);                     // cuerpo y colita en un solo trazado (una sola sombra)
+  if (derecha) { ctx.moveTo(x0 + w - 46, y0 + h - 4); ctx.lineTo(x0 + w - 8, y0 + h + 24); ctx.lineTo(x0 + w - 86, y0 + h - 4); }
+  else { ctx.moveTo(x0 + 86, y0 + h - 4); ctx.lineTo(x0 + 8, y0 + h + 24); ctx.lineTo(x0 + 46, y0 + h - 4); }   // mismo sentido que el rectángulo
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+  txt(ctx, autor, x0 + PAD_X, y0 + yAutor, { size: SA, font: 'M800', color: derecha ? PT.doradoSuave : PT.azul, align: 'left' });
+  lineas.forEach((l, i) => txt(ctx, l, x0 + PAD_X, y0 + y1 + i * lh, { size, font: 'M700', color: derecha ? '#FFFFFF' : PT.tinta, align: 'left' }));
+  ctx.restore();
+  return { x0, y0, w, h };
+}
+
+/** Gancho «tesista ↔ asesor»: pregunta de la tesista (tb1), «escribiendo…» y respuesta del asesor (tb2). */
+export function ganchoChat(ctx, t, tb1, tb2, { y1 = 1010, y2 = 1220 } = {}) {
+  burbujaChat(ctx, 120, y1, 'Valeria · tesista', '¿Revisó mi Capítulo III?', spring(t - tb1, 3, 0.5));
+  const b = burbujaChat(ctx, 960, y2, 'Mg. Carlos Medina · asesor', '¡Sí! Vas muy bien.|Ahora, el instrumento.', spring(t - tb2, 3, 0.5), { derecha: true });
+  // escribiendo… (donde aparecerá la respuesta)
+  const tp = clamp((t - tb1 - 0.4) / 0.2) * (1 - clamp((t - tb2) / 0.15));
+  if (tp > 0) {
+    const yb = b ? b.y0 + b.h : y2 + 83;
+    ctx.save();
+    ctx.globalAlpha *= tp;
+    rr(ctx, 810, yb - 70, 150, 70, 35);
+    ctx.fillStyle = PT.azul;
+    ctx.fill();
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(845 + i * 40, yb - 35 + Math.sin(t * 10 - i) * 5, 9, 0, TAU); ctx.fillStyle = '#FFFFFF'; ctx.fill(); }
+    ctx.restore();
+  }
+}
+
 // ------------------------------------------------------------------ fondo
 /**
  * Fondo con la foto oficial del portal. fx: punto horizontal de la foto (0..1) que queda al centro; zoom ≥ 1;
@@ -135,7 +195,8 @@ export function topBarPortal(ctx, t, { end, alpha = 1 } = {}) {
 }
 
 // ------------------------------------------------------------------ dispositivos
-function pantalla(ctx, nombre, x, y, w, h, scroll, alpha = 1) {
+// fijo: alto (px CSS) de la cabecera del portal, que es «sticky» (CascaronPortal.jsx) y queda arriba al desplazarse
+function pantalla(ctx, nombre, x, y, w, h, scroll, alpha = 1, fijo = 0) {
   const c = CAP[nombre];
   if (!c || alpha <= 0.001) return;
   const s = c.img.width / c.anchoCss;              // px de imagen por px CSS
@@ -144,6 +205,15 @@ function pantalla(ctx, nombre, x, y, w, h, scroll, alpha = 1) {
   ctx.save();
   ctx.globalAlpha *= alpha;
   ctx.drawImage(c.img, 0, sy, c.img.width, Math.min(c.img.height - sy, vistaCss * s), x, y, w, Math.min(h, (c.img.height - sy) / s * (w / c.anchoCss)));
+  if (fijo > 0 && sy > 0) {
+    const fh = fijo * (w / c.anchoCss);
+    const g = ctx.createLinearGradient(0, y + fh, 0, y + fh + 16);
+    g.addColorStop(0, `rgba(7,23,57,${0.3 * clamp(sy / (12 * s))})`);
+    g.addColorStop(1, 'rgba(7,23,57,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x, y + fh, w, 16);
+    ctx.drawImage(c.img, 0, 0, c.img.width, fijo * s, x, y, w, fh);
+  }
   ctx.restore();
 }
 
@@ -151,7 +221,7 @@ function pantalla(ctx, nombre, x, y, w, h, scroll, alpha = 1) {
  * Celular con una captura real. cap: nombre; scroll (px CSS); otra: { cap, p, scroll } para fundir hacia otra captura.
  * Devuelve { pant: [x,y,w,h], map(caja, scroll?) } en coordenadas del lienzo (respetan la transformación actual).
  */
-export function phone(ctx, cx, cy, w, { cap, scroll = 0, otra = null, alpha = 1, sombra = 0.5 } = {}) {
+export function phone(ctx, cx, cy, w, { cap, scroll = 0, otra = null, alpha = 1, sombra = 0.5, fijo = 0, estado = 0 } = {}) {
   const bz = Math.round(w * 0.035);
   const sw = w - bz * 2, sh = sw * (844 / 390);
   const h = sh + bz * 2;
@@ -183,23 +253,67 @@ export function phone(ctx, cx, cy, w, { cap, scroll = 0, otra = null, alpha = 1,
   rr(ctx, x - 5, y + h * 0.33, 6, h * 0.08, 3); ctx.fill();
   rr(ctx, x + w - 1, y + h * 0.27, 6, h * 0.12, 3); ctx.fill();
   const px = x + bz, py = y + bz;
+  const k = sw / 390;
+  const eb = estado * k;                       // barra de estado del teléfono (px CSS → lienzo)
   ctx.save();
   rr(ctx, px, py, sw, sh, r - bz);
   ctx.clip();
   ctx.fillStyle = PT.fondo;
   ctx.fillRect(px, py, sw, sh);
-  pantalla(ctx, cap, px, py, sw, sh, scroll, 1);
-  if (otra && otra.p > 0) pantalla(ctx, otra.cap, px, py, sw, sh, otra.scroll ?? 0, otra.p);
+  pantalla(ctx, cap, px, py + eb, sw, sh - eb, scroll, 1, fijo);
+  if (otra && otra.p > 0) {
+    if (otra.modo === 'velo') {
+      // cambio de pantalla «por el fondo»: la actual se desvanece hacia el color de la app y aparece la nueva
+      // (desde: px CSS que no se velan, p. ej. la cabecera fija cuando ambas pantallas la comparten)
+      if (otra.p >= 0.5) pantalla(ctx, otra.cap, px, py + eb, sw, sh - eb, otra.scroll ?? 0, 1, fijo);
+      const d = (otra.desde || 0) * k;
+      ctx.fillStyle = rgba(PT.fondo, 1 - Math.abs(2 * otra.p - 1));
+      ctx.fillRect(px, py + eb + d, sw, sh - eb - d);
+    } else pantalla(ctx, otra.cap, px, py + eb, sw, sh - eb, otra.scroll ?? 0, otra.p, fijo);
+  }
+  if (eb > 0) barraEstado(ctx, px, py, sw, eb, k);
   ctx.restore();
   rr(ctx, cx - sw * 0.15, py + sw * 0.03, sw * 0.3, sw * 0.075, sw * 0.04);
   ctx.fillStyle = '#05080F';
   ctx.fill();
   ctx.restore();
-  const k = sw / 390;
   return {
-    pant: [px, py, sw, sh],
-    map: (b, sc = scroll) => (b ? [px + b[0] * k, py + (b[1] - sc) * k, b[2] * k, b[3] * k] : null),
+    pant: [px, py + eb, sw, sh - eb],
+    map: (b, sc = scroll) => (b ? [px + b[0] * k, py + eb + (b[1] - sc) * k, b[2] * k, b[3] * k] : null),
   };
+}
+
+/** Barra de estado (hora, señal, wifi y batería) con los colores de la cabecera del portal, como app instalada. */
+function barraEstado(ctx, x, y, w, h, k) {
+  const g = ctx.createLinearGradient(x, 0, x + w, 0);
+  g.addColorStop(0, '#071739');
+  g.addColorStop(0.5, '#0F265C');
+  g.addColorStop(1, '#0A1B3F');
+  ctx.fillStyle = g;
+  ctx.fillRect(x, y, w, h + 1);
+  const by = y + h * 0.6;                      // línea media de los íconos
+  txt(ctx, '9:41', x + w * 0.17, by + 5.5 * k, { size: 16 * k, font: 'M700', color: '#FFFFFF' });
+  ctx.save();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.strokeStyle = '#FFFFFF';
+  // señal
+  let sx = x + w * 0.7;
+  for (let i = 0; i < 4; i++) { rr(ctx, sx + i * 4.6 * k, by + 5 * k - (4 + i * 2.2) * k, 3.2 * k, (4 + i * 2.2) * k, 0.9 * k); ctx.fill(); }
+  // wifi
+  sx = x + w * 0.8;
+  ctx.lineCap = 'round';
+  ctx.lineWidth = 1.9 * k;
+  for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(sx, by + 5 * k, (2.2 + i * 3.6) * k, -Math.PI * 0.75, -Math.PI * 0.25); ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(sx, by + 4.4 * k, 1.3 * k, 0, TAU); ctx.fill();
+  // batería
+  sx = x + w * 0.865;
+  ctx.globalAlpha *= 0.5;
+  ctx.lineWidth = 1.2 * k;
+  rr(ctx, sx, by - 5.6 * k, 24 * k, 11.4 * k, 3.4 * k); ctx.stroke();
+  rr(ctx, sx + 25.3 * k, by - 2 * k, 1.8 * k, 4 * k, 0.9 * k); ctx.fill();
+  ctx.globalAlpha /= 0.5;
+  rr(ctx, sx + 2 * k, by - 3.6 * k, 17 * k, 7.4 * k, 1.8 * k); ctx.fill();
+  ctx.restore();
 }
 
 /** Geometría de la laptop sin dibujarla (para encuadres de cámara). */
@@ -286,7 +400,7 @@ export function foco(ctx, pant, r, p, { pad = 8, radio = 16, oscuro = 0.5, color
   ctx.clip();
   ctx.beginPath();
   ctx.rect(pant[0], pant[1], pant[2], pant[3]);
-  rr(ctx, x, y, w, h, radio);
+  ctx.roundRect(x, y, w, h, Math.max(0, Math.min(radio, w / 2, h / 2)));   // mismo trazado: se oscurece solo el resto
   ctx.fillStyle = `rgba(4,14,32,${oscuro * p})`;
   ctx.fill('evenodd');
   const pulso = 1 + 0.03 * Math.sin(p * Math.PI);
@@ -355,6 +469,31 @@ export function ampliar(ctx, nombre, b, cx, cy, ancho, k, { rot = 0 } = {}) {
   ctx.restore();
 }
 
+// íconos propios del portal (mismo trazo que los de academic.mjs)
+const ICONOS_PORTAL = {
+  celular(ctx, s, color = '#FFFFFF') {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(2, s * 0.075);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    rr(ctx, -s * 0.22, -s * 0.38, s * 0.44, s * 0.76, s * 0.08); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-s * 0.06, -s * 0.28); ctx.lineTo(s * 0.06, -s * 0.28); ctx.stroke();
+    ctx.fillStyle = PT.doradoSuave;
+    ctx.beginPath(); ctx.arc(0, s * 0.26, s * 0.045, 0, TAU); ctx.fill();
+  },
+  laptop(ctx, s, color = '#FFFFFF') {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(2, s * 0.075);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    rr(ctx, -s * 0.32, -s * 0.3, s * 0.64, s * 0.42, s * 0.04); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-s * 0.44, s * 0.24); ctx.lineTo(s * 0.44, s * 0.24); ctx.stroke();
+    ctx.fillStyle = PT.doradoSuave;
+    rr(ctx, -s * 0.2, -s * 0.18, s * 0.4, s * 0.06, s * 0.03); ctx.fill();
+    rr(ctx, -s * 0.2, -s * 0.06, s * 0.26, s * 0.06, s * 0.03); ctx.fill();
+  },
+};
+
 /** Etiqueta con ícono (k 0..1). align: 'left' | 'right' | 'center'. Devuelve el ancho. */
 export function etiqueta(ctx, x, y, texto, { k = 1, icono = null, size = 28, h = 66, fondo = '#FFFFFF', color = PT.tinta, align = 'center', iconoFondo = null, sub = null } = {}) {
   if (k <= 0.001) return 0;
@@ -381,7 +520,8 @@ export function etiqueta(ctx, x, y, texto, { k = 1, icono = null, size = 28, h =
     ctx.fill();
     ctx.save();
     ctx.translate(cx, 0);
-    if (ICONS[icono]) ICONS[icono](ctx, (h / 2 - 7) * 1.12, '#FFFFFF');
+    const dib = ICONOS_PORTAL[icono] || ICONS[icono];
+    if (dib) dib(ctx, (h / 2 - 7) * 1.12, '#FFFFFF');
     ctx.restore();
   }
   if (sub) {

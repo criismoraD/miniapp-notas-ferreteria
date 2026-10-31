@@ -578,11 +578,13 @@ PROJECTS = {
 EXPLICA_TEMPO = {"cea2-problema": 1.10, "cea2-objetivos": 1.10, "cea2-metodologia": 1.10,
                  "cea2-encuesta": 1.14, "cea2-jurado": 1.12,
                  # Portal del Cliente (mismo divisor de escenas y subtítulos)
-                 "cea-portal-buho": 1.06, "cea-portal-motion": 1.02}
+                 "cea-portal-motion": 1.02, "cea-portal-celular": 1.02}
+# proyectos que reutilizan la toma y los cortes de otro (misma locución, otro storyboard)
+EXPLICA_ALIAS = {"cea-portal-celular": "cea-portal-motion"}
 
 
 def explica_project(name):
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explica", f"{name}.json")
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explica", f"{EXPLICA_ALIAS.get(name, name)}.json")
     with open(path, encoding="utf-8") as f:
         d = json.load(f)
     segs = []

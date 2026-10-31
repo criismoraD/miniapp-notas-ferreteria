@@ -71,22 +71,8 @@ EXPLICA = {
                         'Practicar te ayudará a explicar tu investigación con mayor claridad.', None),
         ('s5_cta', 'Comenta tesis para más información.', 'Comenta TESIS para más información.'),
     ]),
-    # GROUP CEA · Portal del Cliente (dos opciones de anuncio: con el búho y sin personaje)
-    'cea-portal-buho': ('portal_buho.wav', [
-        ('s1_gancho', '¿Quieres saber cómo va tu tesis y hablar con tu asesor sin esperar? Te presento el Portal del '
-                      'Cliente de Grupo Cea.',
-         '¿Quieres saber cómo va tu tesis y hablar con tu asesor sin esperar? Te presento el Portal del Cliente de '
-         'GROUP CEA.'),
-        ('s2_expediente', 'Al ingresar, verás tu expediente: tu asesor asignado, tu porcentaje de avance y cada etapa '
-                          'de tu tesis.', None),
-        ('s3_mensajes', 'En Mensajes conversas directamente con tu asesor: le envías tus avances, archivos y dudas, y '
-                        'todo queda guardado en tu expediente.', None),
-        ('s4_ia', 'Además, tienes asistentes de inteligencia artificial: mejoran la redacción de tus borradores, '
-                  'transcriben tus audios y resumen tus conversaciones con tu asesor.', None),
-        ('s5_cursos', 'Y en Cursos aprendes a tu ritmo, con lecciones, videos y evaluaciones.', None),
-        ('s6_cta', '¿Quieres tu acceso? Contrata tu asesoría con Grupo Cea. ¡Escríbenos al WhatsApp!',
-         '¿Quieres tu acceso? Contrata tu asesoría con GROUP CEA. ¡Escríbenos al WhatsApp!'),
-    ]),
+    # GROUP CEA · Portal del Cliente: opción 2 (laptop + celular) y su versión en celular (cea-portal-celular
+    # usa esta misma toma y estos cortes: ver EXPLICA_ALIAS en audio_prep.py)
     # (toma recortada: se quitó «y tus cursos» de la escena 5, de silencio a silencio, sin regrabar)
     'cea-portal-motion': ('portal_motion_sin_cursos.wav', [
         ('s1_gancho', 'Tu tesis avanza mejor cuando estás en contacto con tu asesor.', None),
@@ -105,7 +91,7 @@ EXPLICA = {
 }
 
 # escenas que se alinean (para no descuadrar el resto de la toma) pero no van en el video
-OMITIR = {'cea-portal-buho': {'s5_cursos'}}
+OMITIR = {}
 
 # correcciones manuales verificadas con tools/plot_align.py (tiempo del archivo original)
 FIX = {

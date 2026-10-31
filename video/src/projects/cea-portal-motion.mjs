@@ -7,12 +7,12 @@
 //  4) Asistentes de IA: «Mejorar con IA», «Transcribir audio/video» y «Resumen con IA».
 //  5) Todo en un solo lugar: avance, fecha de entrega y versiones (Baúl de Archivos).
 //  6) Cierre: «¿Aún no tienes acceso? Contrata tu asesoría» + WhatsApp · «Tu asesor, siempre cerca».
-import { clamp, E, lerp, prog, spring, rgba, TAU } from '../lib/core.mjs';
+import { clamp, E, lerp, prog, spring, rgba } from '../lib/core.mjs';
 import { rr } from '../lib/draw.mjs';
 import { sparkBurst } from '../lib/fx.mjs';
 import { registerCeaFonts, loadCeaLogos, LOGO, drawLogo } from '../lib/cea/brand.mjs';
 import { buildSubs, drawSubs, sceneTitle, wipe } from '../lib/cea/explica.mjs';
-import { PT, oro, caja, loadPortal, bgPortal, topBarPortal, phone, laptop, laptopMapa, camara, foco, toque, etiqueta, destellos, barrido, endPortal, txt, txtW } from '../lib/cea/portal.mjs';
+import { PT, oro, caja, loadPortal, bgPortal, topBarPortal, phone, laptop, laptopMapa, camara, foco, toque, etiqueta, destellos, barrido, endPortal, ganchoChat, txt } from '../lib/cea/portal.mjs';
 
 registerCeaFonts();
 await loadCeaLogos();
@@ -72,30 +72,6 @@ export function buildStoryboard(tl) {
 
   let ctx = null;
 
-  function burbuja(x, y, texto, k, { derecha = false, w = 560 } = {}) {
-    if (k <= 0.001) return;
-    const lineas = texto.split('|');
-    const h = 40 + lineas.length * 44;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(lerp(0.6, 1, k), lerp(0.6, 1, k));
-    ctx.globalAlpha *= clamp(k * 2.5);
-    ctx.shadowColor = 'rgba(0,0,0,0.35)';
-    ctx.shadowBlur = 24;
-    ctx.shadowOffsetY = 10;
-    rr(ctx, -w / 2, -h / 2, w, h, 30);
-    ctx.fillStyle = derecha ? PT.azul : '#FFFFFF';
-    ctx.fill();
-    ctx.beginPath();
-    if (derecha) { ctx.moveTo(w / 2 - 50, h / 2 - 4); ctx.lineTo(w / 2 - 6, h / 2 + 26); ctx.lineTo(w / 2 - 90, h / 2 - 4); } else { ctx.moveTo(-w / 2 + 50, h / 2 - 4); ctx.lineTo(-w / 2 + 6, h / 2 + 26); ctx.lineTo(-w / 2 + 90, h / 2 - 4); }
-    ctx.closePath();
-    ctx.fill();
-    ctx.shadowColor = 'transparent';
-    txt(ctx, derecha ? 'Mg. Carlos Medina · asesor' : 'Valeria · tesista', -w / 2 + 34, -h / 2 + 40, { size: 20, font: 'M800', color: derecha ? PT.doradoSuave : PT.azul, align: 'left' });
-    lineas.forEach((l, i) => txt(ctx, l, -w / 2 + 34, -h / 2 + 86 + i * 44, { size: 32, font: 'M700', color: derecha ? '#FFFFFF' : PT.tinta, align: 'left' }));
-    ctx.restore();
-  }
-
   // ------------------------------------------------------------ 1 · gancho
   function scene1(t) {
     bgPortal(ctx, t, { fx: 0.62, zoom: 1.25, oscuro: 0.82 });
@@ -113,19 +89,7 @@ export function buildStoryboard(tl) {
     linea('avanza mejor', 640, 108, PT.doradoSuave, T.l2);
     linea('cuando estás en contacto', 740, 54, '#FFFFFF', T.l3);
     linea('con tu asesor.', 810, 54, '#FFFFFF', T.l4);
-    burbuja(400, 1010, '¿Revisó mi Capítulo III?', spring(t - T.b1, 3, 0.5));
-    burbuja(640, 1220, '¡Sí! Vas muy bien.|Ahora, el instrumento.', spring(t - T.b2, 3, 0.5), { derecha: true, w: 620 });
-    // escribiendo…
-    const tp = clamp((t - T.b1 - 0.4) / 0.2) * (1 - clamp((t - T.b2) / 0.15));
-    if (tp > 0) {
-      ctx.save();
-      ctx.globalAlpha *= tp;
-      rr(ctx, 780, 1150, 150, 70, 35);
-      ctx.fillStyle = PT.azul;
-      ctx.fill();
-      for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(815 + i * 40, 1185 + Math.sin(t * 10 - i) * 5, 9, 0, TAU); ctx.fillStyle = '#FFFFFF'; ctx.fill(); }
-      ctx.restore();
-    }
+    ganchoChat(ctx, t, T.b1, T.b2);
   }
   const W_ = 1080;
 
