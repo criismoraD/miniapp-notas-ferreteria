@@ -576,7 +576,9 @@ PROJECTS = {
 # GROUP CEA · Tesis 2 · serie «CEA EXPLICA»: una toma TTS por video, dividida en escenas por
 # tools/explica_seg.py (tools/explica/<proyecto>.json: cortes, marcas de todas las palabras y subtítulos)
 EXPLICA_TEMPO = {"cea2-problema": 1.10, "cea2-objetivos": 1.10, "cea2-metodologia": 1.10,
-                 "cea2-encuesta": 1.14, "cea2-jurado": 1.12}
+                 "cea2-encuesta": 1.14, "cea2-jurado": 1.12,
+                 # Portal del Cliente (mismo divisor de escenas y subtítulos)
+                 "cea-portal-buho": 1.06, "cea-portal-motion": 1.02}
 
 
 def explica_project(name):

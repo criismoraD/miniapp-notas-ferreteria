@@ -71,6 +71,37 @@ EXPLICA = {
                         'Practicar te ayudará a explicar tu investigación con mayor claridad.', None),
         ('s5_cta', 'Comenta tesis para más información.', 'Comenta TESIS para más información.'),
     ]),
+    # GROUP CEA · Portal del Cliente (dos opciones de anuncio: con el búho y sin personaje)
+    'cea-portal-buho': ('portal_buho.wav', [
+        ('s1_gancho', '¿Quieres saber cómo va tu tesis y hablar con tu asesor sin esperar? Te presento el Portal del '
+                      'Cliente de Grupo Cea.',
+         '¿Quieres saber cómo va tu tesis y hablar con tu asesor sin esperar? Te presento el Portal del Cliente de '
+         'GROUP CEA.'),
+        ('s2_expediente', 'Al ingresar, verás tu expediente: tu asesor asignado, tu porcentaje de avance y cada etapa '
+                          'de tu tesis.', None),
+        ('s3_mensajes', 'En Mensajes conversas directamente con tu asesor: le envías tus avances, archivos y dudas, y '
+                        'todo queda guardado en tu expediente.', None),
+        ('s4_ia', 'Además, tienes asistentes de inteligencia artificial: mejoran la redacción de tus borradores, '
+                  'transcriben tus audios y resumen tus conversaciones con tu asesor.', None),
+        ('s5_cursos', 'Y en Cursos aprendes a tu ritmo, con lecciones, videos y evaluaciones.', None),
+        ('s6_cta', '¿Quieres tu acceso? Contrata tu asesoría con Grupo Cea. ¡Escríbenos al WhatsApp!',
+         '¿Quieres tu acceso? Contrata tu asesoría con GROUP CEA. ¡Escríbenos al WhatsApp!'),
+    ]),
+    'cea-portal-motion': ('portal_motion.wav', [
+        ('s1_gancho', 'Tu tesis avanza mejor cuando estás en contacto con tu asesor.', None),
+        ('s2_portal', 'Por eso, Grupo Cea creó el Portal del Cliente: una app para seguir tu tesis paso a paso, junto a '
+                      'tu asesor.',
+         'Por eso, GROUP CEA creó el Portal del Cliente: una app para seguir tu tesis paso a paso, junto a tu asesor.'),
+        ('s3_chat', 'Chatea con tu asesor, comparte tus archivos y recibe sus respuestas en el mismo hilo, desde tu '
+                    'celular o tu computadora.', None),
+        ('s4_ia', 'Sus asistentes de inteligencia artificial te ayudan a mejorar tu redacción, transcribir audios y '
+                  'resumir cada conversación.', None),
+        ('s5_todo', 'Además, revisa tu avance, la fecha de tu entrega, tus versiones y tus cursos, todo en un solo '
+                    'lugar.', None),
+        ('s6_cta', '¿Aún no tienes acceso? Contrata tu asesoría y escríbenos al WhatsApp. Grupo Cea: tu asesor, siempre '
+                   'cerca.',
+         '¿Aún no tienes acceso? Contrata tu asesoría y escríbenos al WhatsApp. GROUP CEA: tu asesor, siempre cerca.'),
+    ]),
 }
 
 # correcciones manuales verificadas con tools/plot_align.py (tiempo del archivo original)

@@ -238,6 +238,52 @@ paso 2 y en el objetivo del paso 3; el paso 3 aclara qué significa la coherenci
 agregan el cierre y la llamada de la serie. «Empresa ABC», «+30 %» y «25 min» son ejemplos de relleno.
 `tools/plot_align.py` dibuja la energía de una locución con las marcas de `align_words.py` para corregirlas a mano.
 
+## GROUP CEA · Portal del Cliente (2 opciones de anuncio, 41 s)
+
+Dos videos didácticos para publicitar el **Portal del Cliente** (`portal.grupoceaperu.com`): una app que mantiene al
+tesista comunicado con su asesor y que tiene asistentes de IA. Usan las **pantallas reales del portal** (el frontend de
+`../VIDEO_portal`, copia V0.14), no recreaciones, con el logo oficial y el fondo oficial del portal.
+
+| Opción | Archivo | Duración | Estilo |
+|---|---|---|---|
+| 1 · con el búho | [`export/group-cea_portal-cliente_buho_41s_9x16.mp4`](export/group-cea_portal-cliente_buho_41s_9x16.mp4) | 41,0 s | El búho presenta el portal en un celular, con foco sobre cada elemento y etiquetas |
+| 2 · sin personaje | [`export/group-cea_portal-cliente_motion_41s_9x16.mp4`](export/group-cea_portal-cliente_motion_41s_9x16.mp4) | 41,2 s | Motion graphics: tipografía cinética, laptop + celular, acercamientos de cámara |
+
+Opción 1 (narración): «¿Quieres saber cómo va tu tesis y hablar con tu asesor sin esperar? Te presento el Portal del
+Cliente de GROUP CEA. Al ingresar, verás tu expediente: tu asesor asignado, tu porcentaje de avance y cada etapa de tu
+tesis. En Mensajes conversas directamente con tu asesor: le envías tus avances, archivos y dudas, y todo queda guardado
+en tu expediente. Además, tienes asistentes de inteligencia artificial: mejoran la redacción de tus borradores,
+transcriben tus audios y resumen tus conversaciones con tu asesor. Y en Cursos aprendes a tu ritmo, con lecciones,
+videos y evaluaciones. ¿Quieres tu acceso? Contrata tu asesoría con GROUP CEA. ¡Escríbenos al WhatsApp!»
+
+Opción 2 (narración): «Tu tesis avanza mejor cuando estás en contacto con tu asesor. Por eso, GROUP CEA creó el Portal
+del Cliente: una app para seguir tu tesis paso a paso, junto a tu asesor. Chatea con tu asesor, comparte tus archivos y
+recibe sus respuestas en el mismo hilo, desde tu celular o tu computadora. Sus asistentes de inteligencia artificial te
+ayudan a mejorar tu redacción, transcribir audios y resumir cada conversación. Además, revisa tu avance, la fecha de tu
+entrega, tus versiones y tus cursos, todo en un solo lugar. ¿Aún no tienes acceso? Contrata tu asesoría y escríbenos al
+WhatsApp. GROUP CEA: tu asesor, siempre cerca.»
+
+Ambos tienen subtítulos sincronizados, la llamada para nuevos clientes (el portal no crea cuentas: el acceso se da al
+contratar la asesoría) y el cierre con el logo oficial, el WhatsApp 997 489 442 y grupoceaperu.com.
+
+**Cómo se capturan las pantallas reales** (`tools/portal/`):
+
+1. `node tools/portal/api_simulada.mjs` — API de ejemplo en `127.0.0.1:8000` (tesista, asesor, mensajes, resumen con
+   IA, cursos; todo ficticio).
+2. `cd ../VIDEO_portal && npm install && VITE_API_BASE_URL=http://127.0.0.1:8000 npx vite --config ../video/tools/portal/vite.capturas.config.mjs`
+   — el portal tal cual, más dos arreglos **solo en memoria** (el repositorio del portal no se toca): en V0.14
+   «Mi Expediente» llama a `useMemo` después de los `return` de carga y React falla al llegar los datos («Rendered more
+   hooks than during the previous render»), y el panel «Borrador de mi avance» (Mejorar con IA + Transcribir) existe en
+   el código pero no está montado en ninguna página, así que se agrega la ruta `/borrador` para filmarlo.
+3. `node tools/portal/capturas.mjs [pantalla…]` — Chromium sin interfaz (`@sparticuz/chromium` + `puppeteer-core`,
+   instalados una vez en `~/.cache/navegador`) captura 16 pantallas en celular (390 × 844 @3x) y escritorio
+   (1440 × 900 @2x) → `assets/portal/*.jpg`, más la caja de cada elemento clave (`*.json`) para los focos del video.
+   Sirve localmente Lato, Montserrat, Noto Color Emoji y el isotipo, que el portal pide a internet.
+
+`src/lib/cea/portal.mjs` dibuja el celular y la laptop con las capturas, el foco (oscurece todo menos el elemento), el
+toque, el barrido de la IA, las etiquetas y el cierre. Los datos de ejemplo (Valeria Rojas, Mg. Carlos Medina,
+Universidad Andina del Pacífico, 68 %) son ficticios.
+
 ## GROUP CEA · Tesis 2 · serie «CEA EXPLICA» (5 tutoriales de 25 a 30 s)
 
 Segunda serie para tesistas, con un diseño propio (`src/lib/cea/explica.mjs`) que sigue las indicaciones de producción:
@@ -325,6 +371,7 @@ PYTHON=python3 npm run build:cea-metodologia     # GROUP CEA · video 3
 PYTHON=python3 npm run build:cea-resultados      # GROUP CEA · video 4
 PYTHON=python3 npm run build:cea-sustentacion    # GROUP CEA · video 5
 PYTHON=python3 npm run build:cea-problema        # GROUP CEA · video 6
+PYTHON=python3 npm run build:cea-portal-buho     # GROUP CEA · Portal del Cliente (también build:cea-portal-motion)
 PYTHON=python3 npm run build:cea2-problema       # GROUP CEA · Tesis 2 (también cea2-objetivos, cea2-metodologia, cea2-encuesta, cea2-jurado)
 ```
 
@@ -350,7 +397,7 @@ Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negoci
 - `src/lib/ui.mjs`, `src/lib/ui2.mjs` — pantallas de la app redibujadas en vectores (Inicio, Inventario, Revisar producto, overlay de IA, dictado, resultado de la lista, Cobro, Boleta, Compartir, Ventas, launcher de Android) con la paleta de `colors.xml` y los íconos de `res/drawable`; el rubro activo se cambia con `setBiz()`.
 - `src/lib/phone.mjs` — maqueta del teléfono · `donjose.mjs` — personaje con lip-sync · `paper.mjs` — cuaderno y lista a mano · `fx.mjs` — fondos, confeti, transiciones · `kinetic.mjs` — tipografía cinética · `draw.mjs` — primitivas, ícono de la app y mano de tutorial.
 - `tools/audio_prep.py`, `tools/audio_mix.py` — audio (configuración por proyecto). `tools/align_words.py` — marcas por palabra de una locución. `tools/analyze_audio.py`, `tools/sheet.py` — utilidades de revisión.
-- `src/projects/cea-marco-teorico.mjs`, `src/projects/cea-tema-tesis.mjs`, `src/projects/cea-metodologia.mjs`, `src/projects/cea-resultados.mjs`, `src/projects/cea-sustentacion.mjs`, `src/projects/cea-problema.mjs` — storyboards de los videos 1 a 6 de GROUP CEA · `src/projects/cea2-*.mjs` + `src/lib/cea/explica.mjs` — serie «CEA EXPLICA» (Tesis 2): diseño, subtítulos, transición y cierre comunes. `src/lib/cea/cierre.mjs` — cierre de marca común (logo por bandas, titular, botón de WhatsApp, web y globo del búho). `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» (o una etiqueta propia, p. ej. «RUTA 1») · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión y los parches del pico, flotación, balanceo suave, pico que habla con `voiceCurves()` y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos (libros, artículos, base de datos, maletín, edificio, personas, ubicación, calendario, candado, diana, micrófono, ojo, burbuja, universidad, tabla…), flechas animadas, hojas, píldoras y sellos. `tools/buho_matte.py` — recorte con transparencia de expresiones nuevas del búho · `tools/buho_boca.py` — parches del pico (boca abierta/cerrada).
+- `src/projects/cea-marco-teorico.mjs`, `src/projects/cea-tema-tesis.mjs`, `src/projects/cea-metodologia.mjs`, `src/projects/cea-resultados.mjs`, `src/projects/cea-sustentacion.mjs`, `src/projects/cea-problema.mjs` — storyboards de los videos 1 a 6 de GROUP CEA · `src/projects/cea2-*.mjs` + `src/lib/cea/explica.mjs` — serie «CEA EXPLICA» (Tesis 2): diseño, subtítulos, transición y cierre comunes · `src/projects/cea-portal-buho.mjs`, `src/projects/cea-portal-motion.mjs` + `src/lib/cea/portal.mjs` + `tools/portal/` — anuncios del Portal del Cliente con capturas reales (`assets/portal/`). `src/lib/cea/cierre.mjs` — cierre de marca común (logo por bandas, titular, botón de WhatsApp, web y globo del búho). `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» (o una etiqueta propia, p. ej. «RUTA 1») · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión y los parches del pico, flotación, balanceo suave, pico que habla con `voiceCurves()` y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos (libros, artículos, base de datos, maletín, edificio, personas, ubicación, calendario, candado, diana, micrófono, ojo, burbuja, universidad, tabla…), flechas animadas, hojas, píldoras y sellos. `tools/buho_matte.py` — recorte con transparencia de expresiones nuevas del búho · `tools/buho_boca.py` — parches del pico (boca abierta/cerrada).
 - `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia) y `buho/` con el búho de la marca en 13 expresiones (PNG con transparencia) y `buho/boca/` con los parches del pico; `assets/audio/raw/cea_*.wav`, `cea2_*.wav`, `cea3_*.wav`, `cea4_*.wav`, `cea5_*.wav` y `cea6_*.wav` — locución por escena de los videos 1 a 6; `ce2_*.wav` — una toma por video de la serie «CEA EXPLICA» (`tools/explica_seg.py` → `tools/explica/*.json`).
 - `preview/server.mjs` — página de vista previa (Node sin dependencias, con Range para el streaming) · `preview/portadas/` — portada 720×1280 de cada video.
 - `assets/audio/raw/` — locuciones TTS (narradora y Don José), incluido `cierre_whatsapp.wav` con el número.
