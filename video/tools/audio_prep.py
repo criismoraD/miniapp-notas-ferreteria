@@ -159,6 +159,321 @@ def swap(segments, **new):
     return [new.get(s["id"], s) for s in segments]
 
 
+# GROUP CEA · Video 1 «¿Cómo elaborar un marco teórico?» — narradora con voz TTS voice-02
+# (un clip por escena; en pantalla, el búho de la marca). Guion adaptado de 60 s a ≤ 45 s.
+CEA_MT_SEGMENTS = [
+    dict(id="s1_gancho", src="cea_s1_gancho.wav", speaker="narradora",
+         text="¿Estás elaborando tu tesis y no sabes cómo hacer el marco teórico? "
+              "¡Aquí te explicamos cómo organizarlo, paso a paso!",
+         cut=(0.0, 99.0), max_pause=0.30,
+         marks={"estas": 0.33, "tesis": 1.58, "sabes": 2.27, "marco": 3.48, "pregunta_fin": 4.30,
+                "aqui": 4.87, "explicamos": 5.38, "organizarlo": 6.31, "paso": 7.38}),
+    dict(id="s2_antecedentes", src="cea_s2_antecedentes.wav", speaker="narradora",
+         text="Primero, busca antecedentes. Revisa tesis y artículos científicos sobre tu tema: "
+              "qué se investigó, con qué métodos, y qué resultados obtuvieron.",
+         cut=(0.0, 99.0),
+         marks={"primero": 0.29, "busca": 1.07, "antecedentes": 1.48, "revisa": 2.79, "tesis": 3.36,
+                "articulos": 3.82, "tema": 5.65, "investigo": 6.49, "metodos": 7.82,
+                "resultados": 9.07, "obtuvieron": 10.10}),
+    dict(id="s3_bases", src="cea_s3_bases.wav", speaker="narradora",
+         text="Segundo, identifica las teorías y modelos que explican tus variables. "
+              "No se trata de copiar información, sino de comprenderla y relacionarla con tu investigación.",
+         cut=(0.0, 99.0),
+         marks={"segundo": 0.28, "identifica": 1.38, "teorias": 2.33, "modelos": 3.13, "variables": 4.46,
+                "no_copiar": 5.47, "copiar": 6.48, "sino": 7.84, "comprenderla": 8.41,
+                "relacionarla": 9.34, "investigacion": 10.55}),
+    dict(id="s4_conceptos", src="cea_s4_conceptos.wav", speaker="narradora",
+         text="Tercero, define los conceptos clave con fuentes académicas confiables, "
+              "y cita correctamente a los autores.",
+         cut=(0.0, 99.0),
+         marks={"tercero": 0.39, "define": 1.33, "conceptos": 2.05, "clave": 2.68, "fuentes": 3.22,
+                "confiables": 4.46, "cita": 5.29, "autores": 6.90}),
+    dict(id="s5_cierre", src="cea_s5_cierre.wav", speaker="narradora",
+         text="¡Y recuerda! Un buen marco teórico no es una colección de textos copiados, "
+              "sino una base científica que sustenta tu investigación.",
+         cut=(0.0, 99.0),
+         marks={"recuerda": 0.27, "buen": 1.46, "marco": 1.89, "no_es": 2.98, "coleccion": 3.74,
+                "copiados": 4.85, "sino": 5.68, "base": 6.38, "cientifica": 6.73, "sustenta": 7.58,
+                "investigacion": 8.28}),
+    dict(id="s6_cta", src="cea_s6_cta.wav", speaker="narradora",
+         text="Sigue a Grupo CEA para aprender más sobre tu tesis.",   # en el TTS: «Grupo Cea»
+         cut=(0.0, 99.0),
+         marks={"sigue": 0.28, "marca": 0.85, "aprender": 1.97, "tesis": 3.32}),
+]
+CEA_MT_SCHEDULE = {
+    "s1_gancho": dict(at=0.35),
+    "s2_antecedentes": dict(gap=0.36, grid=GRID / 4),
+    "s3_bases": dict(gap=0.36, grid=GRID / 4),
+    "s4_conceptos": dict(gap=0.34, grid=GRID / 4),
+    "s5_cierre": dict(gap=0.38, grid=GRID / 4),
+    "s6_cta": dict(gap=0.30, grid=GRID / 4),
+}
+
+
+# GROUP CEA · Video 2 «¿Cómo elegir el tema de tu tesis?» — misma voz (voice-02) y mismo búho.
+# Guion adaptado de 55–60 s a ≤ 45 s. Marcas medidas con tools/align_words.py (tiempo del archivo).
+CEA_TT_SEGMENTS = [
+    dict(id="s1_gancho", src="cea2_s1_gancho.wav", speaker="narradora",
+         text="¿Todavía no sabes qué tema elegir para tu tesis? "
+              "¡Cuidado! Un tema demasiado amplio puede complicar toda tu investigación.",
+         cut=(0.0, 99.0), max_pause=0.30,
+         marks={"todavia": 0.28, "tema": 1.41, "elegir": 1.63, "tesis": 2.73, "pregunta_fin": 3.10,
+                "cuidado": 3.68, "un": 4.56, "demasiado": 5.20, "amplio": 5.85, "complicar": 6.70,
+                "investigacion": 7.75}),
+    dict(id="s2_problema", src="cea2_s2_problema.wav", speaker="narradora",
+         text="Primero, identifica una situación que merezca ser investigada. "
+              "Puede surgir de tu entorno profesional, de una organización o de estudios anteriores.",
+         cut=(0.0, 99.0),
+         marks={"primero": 0.26, "identifica": 0.94, "situacion": 1.89, "merezca": 2.63,
+                "investigada": 3.25, "puede": 4.51, "surgir": 4.74, "entorno": 5.16, "profesional": 5.60,
+                "de_una": 6.31, "organizacion": 6.80, "o": 8.17, "estudios": 8.33, "anteriores": 8.85}),
+    dict(id="s3_verifica", src="cea2_s3_verifica.wav", speaker="narradora",
+         text="Segundo, comprueba que existan fuentes académicas confiables y que puedas acceder a los datos. "
+              "Un tema interesante también debe ser viable.",
+         cut=(0.0, 99.0),
+         marks={"segundo": 0.35, "comprueba": 1.29, "existan": 1.87, "fuentes": 2.48, "academicas": 2.80,
+                "confiables": 3.51, "y": 4.50, "puedas": 4.85, "acceder": 5.10, "datos": 5.75, "un": 6.72,
+                "interesante": 7.11, "tambien": 8.05, "debe": 8.53, "viable": 9.07}),
+    dict(id="s4_delimita", src="cea2_s4_delimita.wav", speaker="narradora",
+         text="Tercero, delimita qué estudiarás, en quiénes, dónde y, cuando corresponda, en qué periodo. "
+              "Por ejemplo, pasa de la satisfacción laboral en general a la de los trabajadores "
+              "de una empresa específica.",
+         cut=(0.0, 99.0),
+         marks={"tercero": 0.26, "delimita": 1.26, "que": 2.05, "en": 3.38, "quienes": 3.52, "donde": 4.67,
+                "cuando": 5.59, "en_que": 7.25, "periodo": 7.70, "por": 8.77, "ejemplo": 8.92, "pasa": 9.78,
+                "satisfaccion": 10.32, "laboral": 10.86, "general": 11.42, "trabajadores": 12.83,
+                "empresa": 13.85, "especifica": 14.52}),
+    dict(id="s5_cierre", src="cea2_s5_cierre.wav", speaker="narradora",
+         text="Un tema bien delimitado te ayuda a formular mejores objetivos y preguntas de investigación.",
+         cut=(0.0, 99.0),
+         marks={"un": 0.26, "delimitado": 0.96, "ayuda": 2.11, "formular": 2.40, "mejores": 3.14,
+                "objetivos": 3.63, "preguntas": 4.63, "investigacion": 5.16}),
+    dict(id="s6_cta", src="cea2_s6_cta.wav", speaker="narradora",
+         text="Guarda este video y síguenos para aprender más.",
+         cut=(0.0, 99.0),
+         marks={"guarda": 0.28, "video": 0.95, "siguenos": 1.68, "aprender": 2.58, "mas": 3.18}),
+]
+# GROUP CEA · video 3 «¿Cómo elegir la metodología de tu tesis?» (texto literal del guion; marcas en
+# tiempo de archivo, verificadas con energía + sibilantes)
+CEA_MET_SEGMENTS = [
+    dict(id="s1_gancho", src="cea3_s1_gancho.wav", speaker="narradora",
+         text="¿No sabes si tu tesis debe ser cuantitativa o cualitativa? "
+              "La respuesta depende de lo que quieras investigar.",
+         cut=(0.0, 99.0), max_pause=0.30,
+         marks={"no": 0.27, "sabes": 0.38, "tesis": 0.99, "debe": 1.38, "cuantitativa": 1.83, "o": 2.71,
+                "cualitativa": 2.76, "pregunta_fin": 3.94, "respuesta": 4.65, "depende": 5.13, "quieras": 6.21,
+                "investigar": 6.48}),
+    dict(id="s2_cuanti", src="cea3_s2_cuanti.wav", speaker="narradora",
+         text="El enfoque cuantitativo es útil cuando necesitas medir variables, analizar datos numéricos "
+              "o evaluar relaciones mediante procedimientos estadísticos.",
+         cut=(0.0, 99.0),
+         marks={"el": 0.28, "cuantitativo": 0.88, "util": 2.02, "necesitas": 2.77, "medir": 3.45,
+                "variables": 3.63, "analizar": 4.69, "datos": 5.17, "numericos": 5.60, "o": 6.67,
+                "evaluar": 6.73, "relaciones": 6.95, "mediante": 7.66, "procedimientos": 8.19,
+                "estadisticos": 9.05}),
+    dict(id="s3_cuali", src="cea3_s3_cuali.wav", speaker="narradora",
+         text="El enfoque cualitativo permite comprender experiencias, opiniones y significados. "
+              "Puede utilizar entrevistas, observaciones y análisis de documentos, según los objetivos "
+              "del estudio.",
+         cut=(0.0, 99.0),
+         marks={"el": 0.28, "cualitativo": 0.91, "permite": 1.90, "comprender": 2.54, "experiencias": 2.94,
+                "opiniones": 4.15, "y": 5.11, "significados": 5.22, "puede": 6.73, "utilizar": 6.90,
+                "entrevistas": 7.38, "observaciones": 8.54, "analisis": 9.89, "documentos": 10.57,
+                "segun": 11.67, "objetivos": 12.06, "estudio": 12.74}),
+    dict(id="s4_decide", src="cea3_s4_decide.wav", speaker="narradora",
+         text="Antes de elegir, revisa tu pregunta de investigación, tus objetivos, el tipo de información "
+              "que necesitas y las orientaciones metodológicas de tu universidad.",
+         cut=(0.0, 99.0),
+         marks={"antes": 0.26, "elegir": 0.83, "revisa": 1.63, "pregunta": 2.23, "investigacion": 2.79,
+                "tus": 4.07, "objetivos": 4.34, "el": 5.32, "tipo": 5.38, "informacion": 5.68,
+                "necesitas": 6.35, "y": 6.98, "orientaciones": 7.80, "metodologicas": 8.57,
+                "universidad": 9.68}),
+    dict(id="s5_cierre", src="cea3_s5_cierre.wav", speaker="narradora",
+         text="No elijas una metodología solo porque parece más fácil. "
+              "Elige la que responda mejor a tu investigación.",
+         cut=(0.0, 99.0),
+         marks={"no": 0.28, "metodologia": 0.88, "solo": 1.89, "porque": 2.39, "parece": 2.69, "mas": 3.04,
+                "facil": 3.25, "elige": 4.12, "responda": 4.81, "mejor": 5.36, "investigacion": 5.92}),
+    dict(id="s6_cta", src="cea3_s6_cta.wav", speaker="narradora",
+         text="¡Síguenos para aprender más sobre tesis!",
+         cut=(0.0, 99.0),
+         marks={"siguenos": 0.37, "aprender": 1.06, "mas": 1.66, "sobre": 1.96, "tesis": 2.20}),
+]
+
+# GROUP CEA · video 4 «¿Cómo analizar los resultados de tu tesis?» (guion de 60 s condensado a ≤ 45 s;
+# marcas en tiempo de archivo: DTW + revisión con energía y sibilantes)
+CEA_RES_SEGMENTS = [
+    dict(id="s1_gancho", src="cea4_s1_gancho.wav", speaker="narradora",
+         text="¿Ya recopilaste tus datos, pero no sabes cómo analizar los resultados de tu tesis? "
+              "Presta atención.",
+         cut=(0.0, 99.0), max_pause=0.30,
+         marks={"ya": 0.30, "recopilaste": 0.40, "datos": 1.20, "pero": 1.59, "no": 1.93, "sabes": 2.08,
+                "como": 2.52, "analizar": 2.79, "resultados": 3.68, "tesis": 4.54, "pregunta_fin": 5.00,
+                "presta": 5.48, "atencion": 5.75}),
+    dict(id="s2_organiza", src="cea4_s2_organiza.wav", speaker="narradora",
+         text="Primero, revisa que tus datos estén completos, bien registrados y organizados. "
+              "Si usas encuestas, verifica la codificación de las respuestas antes de analizar.",
+         cut=(0.0, 99.0),
+         marks={"primero": 0.28, "revisa": 1.08, "datos": 1.83, "esten": 2.14, "completos": 2.56, "bien": 3.60,
+                "registrados": 3.74, "organizados": 4.52, "si": 6.36, "usas": 6.51, "encuestas": 6.78,
+                "verifica": 7.83, "codificacion": 8.47, "respuestas": 9.44, "antes": 10.29, "analizar": 10.55}),
+    dict(id="s3_selecciona", src="cea4_s3_selecciona.wav", speaker="narradora",
+         text="Segundo, selecciona el análisis según tus objetivos, el diseño de investigación y las "
+              "características de tus variables. Puedes necesitar estadísticas descriptivas o pruebas "
+              "inferenciales.",
+         cut=(0.0, 99.0),
+         marks={"segundo": 0.24, "selecciona": 1.18, "analisis": 1.66, "segun": 2.58, "objetivos": 3.02,
+                "diseno": 4.13, "investigacion": 4.42, "caracteristicas": 5.84, "variables": 7.14, "puedes": 8.36,
+                "necesitar": 8.58, "estadisticas": 9.02, "descriptivas": 9.69, "o": 10.39, "pruebas": 10.58,
+                "inferenciales": 10.98}),
+    dict(id="s4_interpreta", src="cea4_s4_interpreta.wav", speaker="narradora",
+         text="Tercero, explica qué significan los resultados y cómo responden a tus objetivos. No basta con "
+              "mostrar porcentajes o valores: interprétalos correctamente y evita conclusiones que tus datos "
+              "no permiten sostener.",
+         cut=(0.0, 99.0),
+         marks={"tercero": 0.44, "explica": 1.38, "significan": 2.02, "resultados": 2.75, "responden": 4.19,
+                "objetivos": 4.92, "no": 6.16, "basta": 6.33, "mostrar": 6.83, "porcentajes": 7.32,
+                "valores": 8.11, "interpretalos": 9.07, "correctamente": 10.00, "evita": 11.31,
+                "conclusiones": 11.79, "datos": 13.03, "permiten": 13.40, "sostener": 13.70}),
+    dict(id="s5_cierre", src="cea4_s5_cierre.wav", speaker="narradora",
+         text="Recuerda: analizar no es solo calcular, sino comprender lo que los datos revelan.",
+         cut=(0.0, 99.0),
+         marks={"recuerda": 0.25, "analizar": 1.35, "solo": 2.41, "calcular": 2.85, "sino": 3.97,
+                "comprender": 4.22, "datos": 5.30, "revelan": 5.72}),
+    dict(id="s6_cta", src="cea4_s6_cta.wav", speaker="narradora",
+         text="Sigue a Grupo Cea para aprender más.",
+         cut=(0.0, 99.0),
+         marks={"sigue": 0.27, "grupo": 0.83, "cea": 1.36, "aprender": 1.99, "mas": 2.32}),
+]
+
+# GROUP CEA · video 5 «¿Cómo prepararte para sustentar tu tesis?» (guion de 60 s condensado a ≤ 45 s;
+# marcas en tiempo de archivo: DTW + revisión con energía y sibilantes)
+CEA_SUS_SEGMENTS = [
+    dict(id="s1_gancho", src="cea5_s1_gancho.wav", speaker="narradora",
+         text="¿Se acerca tu sustentación y te preocupa no saber qué responder? "
+              "Prepararte con anticipación marca la diferencia.",
+         cut=(0.0, 99.0), max_pause=0.30,
+         marks={"se": 0.28, "acerca": 0.42, "sustentacion": 0.78, "te": 2.00, "preocupa": 2.09, "no": 2.83,
+                "saber": 3.04, "responder": 3.47, "pregunta_fin": 4.08, "prepararte": 4.76, "anticipacion": 5.35,
+                "marca": 6.47, "diferencia": 7.03}),
+    dict(id="s2_domina", src="cea5_s2_domina.wav", speaker="narradora",
+         text="Primero, repasa tu problema, objetivos, metodología y resultados. "
+              "Comprende por qué tomaste cada decisión; no te limites a memorizar diapositivas.",
+         cut=(0.0, 99.0),
+         marks={"primero": 0.30, "repasa": 1.04, "problema": 1.70, "objetivos": 2.59, "metodologia": 3.64,
+                "resultados": 4.62, "comprende": 5.96, "por": 6.53, "tomaste": 7.04, "cada": 7.50, "decision": 7.72,
+                "no": 8.87, "limites": 9.08, "memorizar": 9.55, "diapositivas": 10.39}),
+    dict(id="s3_diapositivas", src="cea5_s3_diapositivas.wav", speaker="narradora",
+         text="Segundo, usa diapositivas claras, con poco texto y gráficos legibles. "
+              "Organiza la presentación para explicar el proceso de investigación y destacar tus hallazgos.",
+         cut=(0.0, 99.0),
+         marks={"segundo": 0.29, "usa": 1.17, "diapositivas": 1.47, "claras": 2.40, "con": 3.17, "poco": 3.47,
+                "texto": 3.79, "graficos": 4.46, "legibles": 4.94, "organiza": 6.14, "presentacion": 6.88,
+                "explicar": 7.75, "proceso": 8.37, "investigacion": 8.84, "destacar": 10.04, "hallazgos": 10.82}),
+    dict(id="s4_preguntas", src="cea5_s4_preguntas.wav", speaker="narradora",
+         text="Tercero, practica preguntas sobre tu metodología, resultados, limitaciones y conclusiones. "
+              "Ensaya respuestas claras, sustentadas en tu investigación y dentro del tiempo establecido.",
+         cut=(0.0, 99.0),
+         marks={"tercero": 0.28, "practica": 1.24, "preguntas": 1.58, "metodologia": 2.54, "resultados": 3.81,
+                "limitaciones": 4.99, "conclusiones": 6.14, "ensaya": 7.49, "respuestas": 7.91, "claras": 8.66,
+                "sustentadas": 9.43, "investigacion": 10.28, "dentro": 11.50, "tiempo": 12.13, "establecido": 12.37}),
+    dict(id="s5_cierre", src="cea5_s5_cierre.wav", speaker="narradora",
+         text="La seguridad se construye con preparación y práctica.",
+         cut=(0.0, 99.0),
+         marks={"la": 0.28, "seguridad": 0.50, "construye": 1.63, "preparacion": 2.26, "practica": 3.28}),
+    dict(id="s6_cta", src="cea5_s6_cta.wav", speaker="narradora",
+         text="En Grupo Cea podemos orientarte para preparar tus diapositivas y practicar tu sustentación. "
+              "¡Escríbenos!",
+         cut=(0.0, 99.0),
+         marks={"en": 0.26, "grupo": 0.44, "cea": 0.80, "podemos": 1.30, "orientarte": 1.71, "preparar": 2.62,
+                "diapositivas": 3.23, "practicar": 4.21, "sustentacion": 4.78, "escribenos": 5.93}),
+]
+
+# GROUP CEA · «¿Cómo formular el problema de tu tesis?» (guion de 25 s mejorado y extendido: un ejemplo que
+# recorre los tres pasos + cierre y CTA de la serie; marcas: DTW + revisión con energía y sibilantes)
+CEA_PRO_SEGMENTS = [
+    dict(id="s1_gancho", src="cea6_s1_gancho.wav", speaker="narradora",
+         text="¿No sabes cómo formular el problema de tu tesis? Sigue estos tres pasos.",
+         cut=(0.0, 99.0), max_pause=0.30,
+         marks={"no": 0.36, "sabes": 0.59, "como": 1.02, "formular": 1.31, "problema": 1.99, "tesis": 2.73,
+                "pregunta_fin": 3.07, "sigue": 3.66, "tres": 4.37, "pasos": 4.68}),
+    dict(id="s2_identifica", src="cea6_s2_identifica.wav", speaker="narradora",
+         text="Primero, identifica una situación real que necesite ser estudiada, a partir de datos, dificultades "
+              "o hechos concretos. Por ejemplo: en una empresa, aumentan las quejas de los clientes.",
+         cut=(0.0, 99.0),
+         marks={"primero": 0.30, "identifica": 1.04, "situacion": 1.87, "real": 2.42, "necesite": 3.29,
+                "estudiada": 4.05, "partir": 5.21, "datos": 5.76, "dificultades": 6.51, "hechos": 7.62,
+                "concretos": 8.04, "ejemplo": 9.42, "empresa": 10.58, "aumentan": 11.38, "quejas": 12.29,
+                "clientes": 12.95}),
+    dict(id="s3_pregunta", src="cea6_s3_pregunta.wav", speaker="narradora",
+         text="Segundo, convierte esa situación en una pregunta clara y específica. Por ejemplo: ¿cómo se "
+              "relaciona la calidad del servicio con la satisfacción del cliente?",
+         cut=(0.0, 99.0),
+         marks={"segundo": 0.30, "convierte": 1.16, "situacion": 2.05, "pregunta": 3.40, "clara": 4.08,
+                "especifica": 4.47, "ejemplo": 5.82, "como": 6.85, "relaciona": 7.26, "calidad": 8.27,
+                "servicio": 8.78, "satisfaccion": 9.65, "cliente": 10.48}),
+    dict(id="s4_coherencia", src="cea6_s4_coherencia.wav", speaker="narradora",
+         text="Tercero, verifica que tu objetivo general responda a esa pregunta y que ambos sean coherentes, "
+              "con las mismas variables.",
+         cut=(0.0, 99.0),
+         marks={"tercero": 0.29, "verifica": 1.28, "objetivo": 1.74, "general": 2.48, "responda": 3.33,
+                "pregunta": 4.46, "ambos": 5.45, "coherentes": 6.06, "mismas": 7.55, "variables": 7.91}),
+    dict(id="s5_cierre", src="cea6_s5_cierre.wav", speaker="narradora",
+         text="Un problema bien formulado orienta toda tu investigación.",
+         cut=(0.0, 99.0),
+         marks={"un": 0.28, "problema": 0.49, "bien": 1.12, "formulado": 1.35, "orienta": 2.18, "toda": 2.90,
+                "investigacion": 3.23}),
+    dict(id="s6_cta", src="cea6_s6_cta.wav", speaker="narradora",
+         text="Sigue a Grupo Cea para aprender más sobre tu tesis.",
+         cut=(0.0, 99.0),
+         marks={"sigue": 0.36, "grupo": 0.59, "cea": 1.03, "aprender": 1.82, "tesis": 2.99}),
+]
+
+CEA_PRO_SCHEDULE = {
+    "s1_gancho": dict(at=0.35),
+    "s2_identifica": dict(gap=0.36, grid=GRID / 4),
+    "s3_pregunta": dict(gap=0.36, grid=GRID / 4),
+    "s4_coherencia": dict(gap=0.36, grid=GRID / 4),
+    "s5_cierre": dict(gap=0.4, grid=GRID / 4),
+    "s6_cta": dict(gap=0.32, grid=GRID / 4),
+}
+
+CEA_SUS_SCHEDULE = {
+    "s1_gancho": dict(at=0.35),
+    "s2_domina": dict(gap=0.32, grid=GRID / 4),
+    "s3_diapositivas": dict(gap=0.32, grid=GRID / 4),
+    "s4_preguntas": dict(gap=0.32, grid=GRID / 4),
+    "s5_cierre": dict(gap=0.36, grid=GRID / 4),
+    "s6_cta": dict(gap=0.30, grid=GRID / 4),
+}
+
+CEA_RES_SCHEDULE = {
+    "s1_gancho": dict(at=0.35),
+    "s2_organiza": dict(gap=0.32, grid=GRID / 4),
+    "s3_selecciona": dict(gap=0.32, grid=GRID / 4),
+    "s4_interpreta": dict(gap=0.32, grid=GRID / 4),
+    "s5_cierre": dict(gap=0.36, grid=GRID / 4),
+    "s6_cta": dict(gap=0.30, grid=GRID / 4),
+}
+
+CEA_MET_SCHEDULE = {
+    "s1_gancho": dict(at=0.35),
+    "s2_cuanti": dict(gap=0.34, grid=GRID / 4),
+    "s3_cuali": dict(gap=0.34, grid=GRID / 4),
+    "s4_decide": dict(gap=0.34, grid=GRID / 4),
+    "s5_cierre": dict(gap=0.38, grid=GRID / 4),
+    "s6_cta": dict(gap=0.30, grid=GRID / 4),
+}
+
+CEA_TT_SCHEDULE = {
+    "s1_gancho": dict(at=0.35),
+    "s2_problema": dict(gap=0.32, grid=GRID / 4),
+    "s3_verifica": dict(gap=0.32, grid=GRID / 4),
+    "s4_delimita": dict(gap=0.30, grid=GRID / 4),
+    "s5_cierre": dict(gap=0.34, grid=GRID / 4),
+    "s6_cta": dict(gap=0.28, grid=GRID / 4),
+}
+
 PROJECTS = {
     # Anuncio de ferretería (primer video)
     "anuncio": dict(
@@ -213,12 +528,82 @@ PROJECTS = {
         ),
         schedule=TUT_SCHEDULE,
     ),
+    # GROUP CEA · «¿Cómo elaborar un marco teórico?» (voz pausada: se acelera un 16 %)
+    "cea-marco-teorico": dict(
+        narr_tempo=1.16, max_inner_pause=0.18, outro_tail=1.6,
+        sources={s["src"]: "narr" for s in CEA_MT_SEGMENTS},
+        segments=CEA_MT_SEGMENTS,
+        schedule=CEA_MT_SCHEDULE,
+    ),
+    # GROUP CEA · «¿Cómo formular el problema de tu tesis?» (ritmo más relajado: hay margen hasta 45 s)
+    "cea-problema": dict(
+        narr_tempo=1.16, max_inner_pause=0.2, outro_tail=1.6,
+        sources={s["src"]: "narr" for s in CEA_PRO_SEGMENTS},
+        segments=CEA_PRO_SEGMENTS,
+        schedule=CEA_PRO_SCHEDULE,
+    ),
+    # GROUP CEA · video 5 «¿Cómo prepararte para sustentar tu tesis?» (guion condensado; voz un 22 % más ágil)
+    "cea-sustentacion": dict(
+        narr_tempo=1.22, max_inner_pause=0.15, outro_tail=1.5,
+        sources={s["src"]: "narr" for s in CEA_SUS_SEGMENTS},
+        segments=CEA_SUS_SEGMENTS,
+        schedule=CEA_SUS_SCHEDULE,
+    ),
+    # GROUP CEA · video 4 «¿Cómo analizar los resultados de tu tesis?» (guion condensado; voz un 21 % más ágil)
+    "cea-resultados": dict(
+        narr_tempo=1.21, max_inner_pause=0.15, outro_tail=1.5,
+        sources={s["src"]: "narr" for s in CEA_RES_SEGMENTS},
+        segments=CEA_RES_SEGMENTS,
+        schedule=CEA_RES_SCHEDULE,
+    ),
+    # GROUP CEA · video 3 «¿Cómo elegir la metodología de tu tesis?» (texto literal; ritmo del video 2)
+    "cea-metodologia": dict(
+        narr_tempo=1.18, max_inner_pause=0.15, outro_tail=1.55,
+        sources={s["src"]: "narr" for s in CEA_MET_SEGMENTS},
+        segments=CEA_MET_SEGMENTS,
+        schedule=CEA_MET_SCHEDULE,
+    ),
+    # GROUP CEA · «¿Cómo elegir el tema de tu tesis?» (misma voz; un poco más ágil para no pasar de 45 s)
+    "cea-tema-tesis": dict(
+        narr_tempo=1.18, max_inner_pause=0.15, outro_tail=1.55,
+        sources={s["src"]: "narr" for s in CEA_TT_SEGMENTS},
+        segments=CEA_TT_SEGMENTS,
+        schedule=CEA_TT_SCHEDULE,
+    ),
 }
+
+
+# GROUP CEA · Tesis 2 · serie «CEA EXPLICA»: una toma TTS por video, dividida en escenas por
+# tools/explica_seg.py (tools/explica/<proyecto>.json: cortes, marcas de todas las palabras y subtítulos)
+EXPLICA_TEMPO = {"cea2-problema": 1.10, "cea2-objetivos": 1.10, "cea2-metodologia": 1.10,
+                 "cea2-encuesta": 1.14, "cea2-jurado": 1.12}
+
+
+def explica_project(name):
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explica", f"{name}.json")
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    segs = []
+    for s in d["segments"]:
+        seg = dict(id=s["id"], src=d["src"], speaker="narradora", text=s["text"], sub=s.get("sub", s["text"]),
+                   cut=tuple(s["cut"]), marks=s["marks"], words=s["words"])
+        if "max_pause" in s:
+            seg["max_pause"] = s["max_pause"]
+        segs.append(seg)
+    sched = {segs[0]["id"]: dict(at=0.35)}
+    for s in segs[1:-1]:
+        sched[s["id"]] = dict(gap=0.36, grid=GRID / 4)
+    sched[segs[-1]["id"]] = dict(gap=0.40, grid=GRID / 4)
+    return dict(narr_tempo=EXPLICA_TEMPO[name], max_inner_pause=0.2, outro_tail=1.9,
+                sources={d["src"]: "narr"}, segments=segs, schedule=sched)
+
 
 PROJECT = "anuncio"
 for i, a in enumerate(sys.argv[1:]):
     if a == "--project" and i + 2 <= len(sys.argv[1:]):
         PROJECT = sys.argv[1:][i + 1]
+if PROJECT in EXPLICA_TEMPO:
+    PROJECTS[PROJECT] = explica_project(PROJECT)
 if PROJECT not in PROJECTS:
     raise SystemExit(f"Proyecto desconocido: {PROJECT} (opciones: {', '.join(PROJECTS)})")
 CFG = PROJECTS[PROJECT]
@@ -430,10 +815,14 @@ def main():
         dur = len(audio) / SR
         speech_end = start + tm(s1)
         marks = {name: round(start + tm(v * k), 3) for name, v in seg["marks"].items()}
+        extra = {}
+        if "sub" in seg:                       # texto de subtítulos y palabras con su tiempo final
+            extra["sub"] = seg["sub"]
+            extra["words"] = [[w, round(start + tm(v * k), 3)] for w, v in seg.get("words", [])]
         placed.append(dict(id=seg["id"], speaker=seg["speaker"], text=seg["text"],
                            start=round(start, 3), end=round(start + dur, 3),
                            speechStart=round(speech_start, 3), speechEnd=round(speech_end, 3),
-                           marks=marks, audio=audio))
+                           marks=marks, audio=audio, **extra))
         prev_end = speech_end
 
     total = float(np.ceil((prev_end + OUTRO_TAIL) * 30) / 30)

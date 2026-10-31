@@ -1,4 +1,4 @@
-# Videos promocionales · Manos a la Obra (9:16)
+# Videos promocionales (9:16) · Manos a la Obra y GROUP CEA
 
 Videos verticales con motion graphics para redes sociales (Reels / TikTok / Shorts / Estados).
 Todo es **código**: la interfaz de la app, el personaje, los íconos y las transiciones se dibujan
@@ -17,6 +17,64 @@ y en el mandil de Don José. Todos cierran con el botón **«Escríbenos por Wha
 | **Tutorial «Así funciona» · cualquier negocio** | [`export/manos-a-la-obra_tutorial-negocios_39s_9x16.mp4`](export/manos-a-la-obra_tutorial-negocios_39s_9x16.mp4) | 39.5 s |
 
 Todos: 1080×1920, 30 fps, H.264 High + AAC 48 kHz, −14 LUFS / ≤ −1.2 dBTP.
+
+## GROUP CEA · «¿Cómo elaborar un marco teórico?» (44 s)
+
+[`export/group-cea_marco-teorico_44s_9x16.mp4`](export/group-cea_marco-teorico_44s_9x16.mp4) — video 1 de la serie de
+tesis de GROUP CEA (grupoceaperu.com/tesis), con el mismo motor. Lo acompaña **el búho de GROUP CEA**
+(`assets/cea/buho/`): un PNG con transparencia que flota abajo al centro, rebota suave mientras habla la locución y
+cambia de expresión de vez en cuando con un pequeño «pop» (curioso, feliz, guiño, sorprendido, serio, pensativo y
+emocionado, según lo que se dice). Usa los logos oficiales (`assets/cea/`) y los colores de marca medidos en ellos:
+azul marino `#01255D` y dorado `#9E7024 → #D29D40`.
+
+Guion adaptado de 60 s a 44 s (voz TTS `voice-02`, acelerada un 16 % sin cambiar el tono):
+
+| Tiempo | Escena | Búho | Locución |
+|---|---|---|---|
+| 0–7.1 s | Gancho: hoja en blanco «Capítulo 1 · MARCO TEÓRICO»; los «?» se vuelven libros, artículos, birrete, lupa y comillas · «PASO A PASO» | curioso → feliz → guiño | ¿Estás elaborando tu tesis y no sabes cómo hacer el marco teórico? ¡Aquí te explicamos cómo organizarlo, paso a paso! |
+| 7.1–16 s | Paso 1 · Busca antecedentes: buscador; 3 tesis y 3 artículos que se ordenan por año en una matriz (autor/año, tema, método, resultados) | feliz → sorprendido (las fichas se ordenan solas) → feliz | Primero, busca antecedentes. Revisa tesis y artículos científicos sobre tu tema: qué se investigó, con qué métodos, y qué resultados obtuvieron. |
+| 16–25.4 s | Paso 2 · Bases teóricas: Variable 1 y Variable 2 unidas por una teoría y un modelo; «copiar y pegar» prohibido → foco con «Comprender» y «Relacionar» | serio («no se trata de copiar») → pensativo → emocionado | Segundo, identifica las teorías y modelos que explican tus variables. No se trata de copiar información, sino de comprenderla y relacionarla con tu investigación. |
+| 25.4–31.7 s | Paso 3 · Conceptos clave: definiciones, fuentes confiables (revistas indexadas, repositorios, libros), citas que vuelan a su lugar y sello APA 7.ª | feliz | Tercero, define los conceptos clave con fuentes académicas confiables, y cita correctamente a los autores. |
+| 31.7–39.5 s | ¡Y recuerda!: pila de textos copiados tachada → templo con «MARCO TEÓRICO» como base, columnas Antecedentes · Teorías · Conceptos y techo «TU INVESTIGACIÓN» | sorprendido → serio → feliz → emocionado (templo completo) | ¡Y recuerda! Un buen marco teórico no es una colección de textos copiados, sino una base científica que sustenta tu investigación. |
+| 39.5–44.5 s | Logo completo de GROUP CEA, «Tu tesis, paso a paso.», botón «Escríbenos al WhatsApp · 997 489 442» y grupoceaperu.com; el búho dice «¡Síguenos!» | feliz → guiño | Sigue a Grupo CEA para aprender más sobre tu tesis. |
+
+Para no pasar de 45 s se resumieron las escenas 2 y 3 y se omitió la segunda frase de la escena 4 («Recuerda que
+cada apartado debe contribuir a comprender tu problema de investigación»). El WhatsApp y la web van solo en pantalla
+(decir el número tomaría unos 5 s más). En el texto del TTS la marca se escribe «Grupo Cea», así la voz dice
+«Grupo CEA».
+
+**Expresiones del búho:** `assets/cea/buho/original.png` es la imagen de la marca (expresión «feliz»); las otras seis
+se generaron con IA a partir de ella, conservando el personaje, y se recortaron con transparencia (760×760, el búho
+apoyado abajo y del mismo ancho en todas, para que el cambio de expresión no salte). La tabla `BUHO_KEYS` del
+storyboard dice qué expresión va en cada momento; para cambiar una expresión basta reemplazar su PNG.
+
+## GROUP CEA · «¿Cómo elegir el tema de tu tesis?» (45 s)
+
+[`export/group-cea_tema-tesis_45s_9x16.mp4`](export/group-cea_tema-tesis_45s_9x16.mp4) — video 2 de la serie, con el mismo
+búho, la misma voz (`voice-02`), los mismos colores y el mismo cierre que el video 1 (estilo visual del guion: embudo
+animado, tarjetas y tema de investigación delimitado).
+
+Guion adaptado de 55–60 s a 44,7 s (voz acelerada un 18 % y pausas internas de 0,15 s como máximo):
+
+| Tiempo | Escena | Búho | Locución |
+|---|---|---|---|
+| 0–7.3 s | Gancho: hoja «Capítulo 2 · TEMA DE TESIS» rodeada de 20 ideas (redes sociales, clima laboral, inteligencia artificial…) que caen en una lista desordenada (tachones, «¿?», flechas) · «¡CUIDADO!» · «Educación» sale de la lista, crece hasta no caber en la pantalla («DEMASIADO AMPLIO») y se enreda | curioso → sorprendido → serio | ¿Todavía no sabes qué tema elegir para tu tesis? ¡Cuidado! Un tema demasiado amplio puede complicar toda tu investigación. |
+| 7.3–15.3 s | Paso 1 · Identifica un problema: panel de indicadores de una empresa; se resalta la rotación de personal (38 %) y sale el problema «¿Por qué renuncian los trabajadores?»; tarjetas de origen: entorno profesional, una organización, estudios anteriores | feliz → pensativo → sorprendido → feliz | Primero, identifica una situación que merezca ser investigada. Puede surgir de tu entorno profesional, de una organización o de estudios anteriores. |
+| 15.3–23.1 s | Paso 2 · Verifica la información: una lupa revisa artículos, bases de datos y documentos (✓); «Fuentes académicas confiables» ✓; «Acceso a los datos» con un candado que se abre ✓; medidor de viabilidad → sello «¡VIABLE!» | pensativo → feliz → guiño | Segundo, comprueba que existan fuentes académicas confiables y que puedas acceder a los datos. Un tema interesante también debe ser viable. |
+| 23.1–34.8 s | Paso 3 · Delimita el tema: embudo con cuatro filtros que se encienden con la voz (fenómeno ¿qué estudiarás?, población ¿en quiénes?, lugar ¿dónde?, periodo ¿cuándo? «si corresponde»); ejemplo: «Satisfacción laboral» (en general) cae por el embudo, suma «trabajadores», «Empresa ABC · Chiclayo» y «2025», y sale el «TEMA DELIMITADO» | feliz → curioso → emocionado | Tercero, delimita qué estudiarás, en quiénes, dónde y, cuando corresponda, en qué periodo. Por ejemplo, pasa de la satisfacción laboral en general a la de los trabajadores de una empresa específica. |
+| 34.8–39.9 s | «Un tema bien delimitado»: la tarjeta del tema lleva a «Objetivos» (general, específicos) y «Preguntas» (¿qué…?, ¿cómo…?, ¿por qué…?) | feliz → emocionado | Un tema bien delimitado te ayuda a formular mejores objetivos y preguntas de investigación. |
+| 39.9–44.7 s | Logo completo de GROUP CEA, «Te acompañamos en tu investigación.», botón «Escríbenos al WhatsApp · 997 489 442» y grupoceaperu.com; el búho dice «¡Guárdalo!» y luego «¡Síguenos!» | feliz → guiño | Guarda este video y síguenos para aprender más. |
+
+Cambios al texto para no pasar de 45 s: «escoger un tema demasiado amplio» → «un tema demasiado amplio»; «de un problema
+identificado en estudios anteriores» → «de estudios anteriores»; «los datos necesarios» → «los datos»; «viable de
+investigar» → «viable»; y el ejemplo «puedes pasar de estudiar la satisfacción laboral en general a investigar la
+satisfacción laboral de los trabajadores de una empresa específica» → «pasa de la satisfacción laboral en general a la
+de los trabajadores de una empresa específica» (en pantalla se ve el tema completo). «Empresa ABC · Chiclayo · 2025»
+es un ejemplo de relleno. La música usa la misma base que el video 1, con un golpe grave y un pulso tenso en
+«¡Cuidado!» (marca `warn`) y el quiebre emotivo en la conclusión.
+
+Las marcas de cada palabra se midieron con `tools/align_words.py` (alineación sin reconocimiento de voz: núcleos
+silábicos + DTW contra las sílabas del texto, con la puntuación anclada a las pausas).
 
 ## Anuncio · ferretería (35 s)
 
@@ -79,6 +137,163 @@ en la app real: una sola cantidad para todos los productos y nombres cuya primer
 La app trae de fábrica dos rubros (Ferretería y Venta de Café, botón 🔨/☕ de la cabecera); los
 ejemplos de boutique y librería muestran la misma interfaz con otros productos y categorías.
 
+## GROUP CEA · «¿Cómo elegir la metodología de tu tesis?» (44 s)
+
+[`export/group-cea_metodologia_44s_9x16.mp4`](export/group-cea_metodologia_44s_9x16.mp4) — video 3 de la serie, con el
+mismo búho, voz (`voice-02`), colores y cierre (estilo visual del guion: diagrama de decisión, rutas, gráficos y
+entrevistas). El texto de la locución es **literal**, sin recortes: entra en 44,3 s con la voz acelerada un 18 % y pausas
+internas de 0,15 s como máximo.
+
+| Tiempo | Escena | Búho | Locución |
+|---|---|---|---|
+| 0–6.2 s | Gancho: hoja «Capítulo 3 · METODOLOGÍA» con el recuadro «Pregunta de investigación ¿…?», que sube y se divide en dos rutas punteadas desde un rombo de decisión: CUANTITATIVA (números y medición) y CUALITATIVA (experiencias y significados); el «?» del rombo se vuelve lupa, las rutas se balancean con «depende», se resalta la pregunta y unos puntos dorados recorren ambas rutas; zoom hacia la ruta 1 | confundido → idea (con un foco encendido sobre la cabeza) | ¿No sabes si tu tesis debe ser cuantitativa o cualitativa? La respuesta depende de lo que quieras investigar. |
+| 6.2–14.9 s | Ruta 1 · Enfoque cuantitativo: tabla «Base de datos · encuesta» (N.°, edad, horas de estudio, nota); se marcan «VARIABLE X» y «VARIABLE Y»; las notas vuelan y se convierten en un gráfico de barras, aparecen los porcentajes (72 % aprobados) y un diagrama de dispersión con recta de regresión (r = 0,82); chips «Procedimientos estadísticos»: Media, Correlación, Regresión, p < 0,05 | feliz → pensativo → sorprendido | El enfoque cuantitativo es útil cuando necesitas medir variables, analizar datos numéricos o evaluar relaciones mediante procedimientos estadísticos. |
+| 14.9–26.1 s | Ruta 2 · Enfoque cualitativo: grabadora de entrevista (● REC, la onda sigue la voz); las respuestas salen en burbujas de diálogo y se ordenan en categorías: EXPERIENCIAS «Al inicio me sentí perdida.», OPINIONES «El horario no me ayuda.», SIGNIFICADOS «Estudiar es superarme.»; técnicas: entrevistas, observación (el ojo parpadea) y análisis de documentos → «Según los objetivos del estudio» | feliz → curioso → riendo → guiño → pensativo | El enfoque cualitativo permite comprender experiencias, opiniones y significados. Puede utilizar entrevistas, observaciones y análisis de documentos, según los objetivos del estudio. |
+| 26.1–34.9 s | ¿Cuál elegir? · Toma la decisión: nodo «METODOLOGÍA» que duda entre cuantitativa y cualitativa; cuatro tarjetas con ✓ (pregunta de investigación, objetivos, tipo de información «¿números o significados?», orientaciones metodológicas de tu universidad) se conectan con él → «ELEGIDA CON CRITERIO» (sin favorecer ningún enfoque) | serio → curioso → confiado | Antes de elegir, revisa tu pregunta de investigación, tus objetivos, el tipo de información que necesitas y las orientaciones metodológicas de tu universidad. |
+| 34.9–40.3 s | «No elijas por lo fácil» → «Elige con criterio»: letrero de rutas; «Más fácil» tienta, se tacha y se cae; «La que responde a tu investigación» se despliega dorado con ✓ | preocupado → emocionado | No elijas una metodología solo porque parece más fácil. Elige la que responda mejor a tu investigación. |
+| 40.3–44.3 s | Logo completo de GROUP CEA, «Investiga con criterio.», botón «Escríbenos al WhatsApp · 997 489 442» y grupoceaperu.com; el búho, con birrete, dice «¡Síguenos!» | birrete | ¡Síguenos para aprender más sobre tesis! |
+
+**Seis expresiones nuevas del búho** (13 en total): confundido, idea, riendo, preocupado, confiado y birrete (con birrete
+de graduación), generadas a partir de `original.png` y recortadas con `tools/buho_matte.py`. El script quita el fondo
+blanco desde los bordes, abre los huecos blancos encerrados entre plumas, suaviza el borde sin halo blanco y escala y
+ubica cada búho tomando como referencia sus lentes, para que coincida con los demás PNG (`python tools/buho_matte.py
+crudo.png…` → `assets/cea/buho/<nombre>.png`). La música usa la base de la serie con un golpe en el dilema
+«¿…o cualitativa?» (marca `warn`) y el quiebre emotivo en «No elijas…». Los datos de la tabla y de los gráficos y las
+citas de las entrevistas son ejemplos de relleno.
+
+## GROUP CEA · «¿Cómo analizar los resultados de tu tesis?» (44 s)
+
+[`export/group-cea_resultados_44s_9x16.mp4`](export/group-cea_resultados_44s_9x16.mp4) — video 4 de la serie (estilo
+visual del guion: hojas de cálculo, gráficos, datos resaltados y objetivos conectados). Es el primero con el **búho que
+habla** (ver más abajo). Guion de 60 s condensado a 44,2 s (voz `voice-02` acelerada un 21 %):
+
+| Tiempo | Escena | Búho | Locución |
+|---|---|---|---|
+| 0–5.5 s | Gancho: tarjeta «Capítulo 4 · RESULTADOS»; de ella salen los datos desordenados (números, «Mucho», «Poco», un «44»…), se agitan con «no sabes» y vuelan a sus celdas: se arma la hoja de cálculo `respuestas_encuesta.xlsx` · chips 1 Organiza · 2 Selecciona · 3 Interpreta | confundido → sorprendido → serio | ¿Ya recopilaste tus datos, pero no sabes cómo analizar los resultados de tu tesis? Presta atención. |
+| 5.5–14.5 s | Paso 1 · Organiza los datos: una banda revisa la hoja fila por fila; la celda vacía se completa, el «44» (fuera de la escala 1–5) se corrige, las filas se ordenan por ID y la encuesta se codifica (Mucho 5 · Bastante 4 · Regular 3 · Poco 2 · Nada 1); marcas ✓ Completos, Bien registrados, Organizados y Codificados → «Listo para analizar» | curioso → feliz → pensativo | Primero, revisa que tus datos estén completos, bien registrados y organizados. Si usas encuestas, verifica la codificación de las respuestas antes de analizar. |
+| 14.5–24.2 s | Paso 2 · Selecciona el análisis: tarjetas Objetivos, Diseño de investigación y Variables trazan una ruta hasta un rombo de decisión; un punto dorado elige «Estadística descriptiva» (histograma con la media) y luego «Pruebas inferenciales» (campana con p < 0,05) | feliz → pensativo → guiño | Segundo, selecciona el análisis según tus objetivos, el diseño de investigación y las características de tus variables. Puedes necesitar estadísticas descriptivas o pruebas inferenciales. |
+| 24.2–35.3 s | Paso 3 · Interpreta los resultados: el gráfico «Nivel de satisfacción» (68 % alto) se conecta con el «Objetivo específico 1» y luego con la conclusión; «68 %», «p = 0,032» y «Media = 3,9» sueltos llevan «?» hasta que aparece la interpretación ✓; la conclusión exagerada «Todos los estudiantes del país están satisfechos» se tacha: «Tus datos no lo sostienen» | curioso → preocupado → pensativo → serio | Tercero, explica qué significan los resultados y cómo responden a tus objetivos. No basta con mostrar porcentajes o valores: interprétalos correctamente y evita conclusiones que tus datos no permiten sostener. |
+| 35.3–40.2 s | «Analizar no es solo calcular / sino comprender»: calculadora (68 %) → lupa que revela un foco: «lo que los datos revelan» | feliz → idea | Recuerda: analizar no es solo calcular, sino comprender lo que los datos revelan. |
+| 40.2–44.2 s | Logo completo de GROUP CEA, «De los datos a las conclusiones.», botón «Escríbenos al WhatsApp · 997 489 442» y grupoceaperu.com; el búho, con birrete, dice «¡Síguenos!» | birrete | Sigue a Grupo CEA para aprender más. |
+
+Cambios al texto para no pasar de 45 s: «correctamente registrados» → «bien registrados»; «utilizas» → «usas»; «antes de
+comenzar el análisis» → «antes de analizar»; «el procedimiento de análisis de acuerdo con» → «el análisis según»; se
+omitió «Según el estudio,»; «valores estadísticos: debes interpretarlos» → «valores: interprétalos»; «evitar» →
+«evita»; y «Presta atención a estos pasos» → «Presta atención» (los tres pasos se ven en pantalla). Los datos de la hoja,
+los porcentajes y el objetivo son ejemplos de relleno.
+
+**Búho que habla (desde el video 4).** Cada una de las 13 expresiones tiene un parche del pico en el otro
+estado (`assets/cea/buho/boca/`): con la boca abierta para las de pico cerrado (curioso, guiño, serio, pensativo,
+confundido, preocupado, confiado, birrete) y cerrada para las que ya lo tienen abierto (feliz, sorprendido, emocionado,
+idea, riendo). Las
+variantes se generaron con IA a partir de cada PNG y `tools/buho_boca.py` las alinea con el original y recorta solo la
+zona del pico con borde suave, así que el resto de la cara es idéntico y el pico se interpola sin «doble cara»
+(`python tools/buho_boca.py abierta <nombres…>` o `cerrada <nombres…>`; crudos en `build/tmp/boca_raw/`).
+`voiceCurves()` (en `buho.mjs`) calcula a partir de la locución, sin desfase, la apertura del pico por sílaba (unas 3,5
+por segundo) y una intensidad muy suavizada para el balanceo. El balanceo ya no sigue la voz cruda (ahí estaban los
+tirones de hasta 16 px por fotograma) y el «pop» de cambio de expresión es más leve (sin², 0,42 s): todo el movimiento
+de la cabeza queda por debajo de 2 px por fotograma.
+
+## GROUP CEA · «¿Cómo prepararte para sustentar tu tesis?» (44,5 s)
+
+[`export/group-cea_sustentacion_44s_9x16.mp4`](export/group-cea_sustentacion_44s_9x16.mp4) — video 5, el último de la serie
+(estilo visual del guion: diapositivas, cronómetro, checklist y preguntas del jurado). Guion de 60 s condensado a 44,5 s
+(voz `voice-02` acelerada un 22 %). Cierra con los servicios de GROUP CEA y la llamada «¡Escríbenos!» en lugar de «¡Síguenos!».
+
+| Tiempo | Escena | Búho | Locución |
+|---|---|---|---|
+| 0–6.6 s | Gancho: pantalla de proyección «PASO FINAL · SUSTENTACIÓN de tesis» junto a un cronómetro en cuenta regresiva (15:00) que tiembla con los signos de interrogación; «Con anticipación» (calendario ✓) calma el cronómetro y la pantalla recibe un ✓ dorado | preocupado → idea → confiado | ¿Se acerca tu sustentación y te preocupa no saber qué responder? Prepararte con anticipación marca la diferencia. |
+| 6.6–15.3 s | Paso 1 · Domina tu investigación: Problema, Objetivos, Metodología y Resultados se iluminan en secuencia; cada bloque recibe su «¿Por qué?», que pasa a «Lo sé»; «Memorizar diapositivas» ✗ frente a «Comprender cada decisión» ✓ | feliz → curioso → pensativo → serio | Primero, repasa tu problema, objetivos, metodología y resultados. Comprende por qué tomaste cada decisión; no te limites a memorizar diapositivas. |
+| 15.3–24.4 s | Paso 2 · Prepara tus diapositivas: una diapositiva saturada («Demasiado texto») se barre y queda limpia: «Resultados», 68 % satisfacción alta, palabras clave y un gráfico legible ✓; debajo, la secuencia Problema → Objetivos → Método → Resultados → Conclusiones con los hallazgos destacados ★ | confundido → emocionado → pensativo → guiño | Segundo, usa diapositivas claras, con poco texto y gráficos legibles. Organiza la presentación para explicar el proceso de investigación y destacar tus hallazgos. |
+| 24.4–34.6 s | Paso 3 · Simula las preguntas: un jurado de tres pregunta por la metodología, los resultados, las limitaciones y las conclusiones; «Tu respuesta» se arma con Argumento + Evidencia → Conclusión ✓ y la barra «Tiempo establecido» termina en 14:20 / 15:00 ✓ | curioso → sorprendido → confiado | Tercero, practica preguntas sobre tu metodología, resultados, limitaciones y conclusiones. Ensaya respuestas claras, sustentadas en tu investigación y dentro del tiempo establecido. |
+| 34.6–37.5 s | «La seguridad se construye con preparación y práctica»: checklist de sustentación con los tres pasos marcados y un escudo | feliz | La seguridad se construye con preparación y práctica. |
+| 37.5–44.5 s | Logo completo de GROUP CEA, «Prepárate para tu sustentación con GROUP CEA.», servicios «Diapositivas» y «Simulacro de sustentación» (aparecen al nombrarlos), botón de WhatsApp 997 489 442 que late con «¡Escríbenos!» y grupoceaperu.com; el búho, con birrete, dice «¡Escríbenos!» | birrete | En Grupo CEA podemos orientarte para preparar tus diapositivas y practicar tu sustentación. ¡Escríbenos! |
+
+Cambios al texto para no pasar de 45 s: «la sustentación de tu tesis» → «tu sustentación»; «puede marcar» → «marca»; «tus
+objetivos, la metodología y tus principales resultados» → «objetivos, metodología y resultados»; «Debes comprender… no
+limitarte a memorizar» → «Comprende… no te limites a memorizar»; «utiliza» → «usa»; «los hallazgos más importantes» →
+«tus hallazgos»; «tu metodología, tus resultados, las limitaciones y las conclusiones» → «tu metodología, resultados,
+limitaciones y conclusiones»; «tu propia investigación» → «tu investigación»; y «¡Escríbenos para conocer nuestros
+servicios!» → «¡Escríbenos!» (los servicios se nombran en la frase anterior y el WhatsApp está en pantalla). Como el
+cierre del contenido dura menos de 3 s, el quiebre musical usa un acorde Am más corto (marca `brk`).
+
+## GROUP CEA · «¿Cómo formular el problema de tu tesis?» (40 s)
+
+[`export/group-cea_problema_40s_9x16.mp4`](export/group-cea_problema_40s_9x16.mp4) — video 6 (guion de 25 s mejorado y
+llevado a 40 s: un mismo ejemplo recorre los tres pasos —situación, pregunta y objetivo— y se suman el cierre y la
+llamada de la serie). Ritmo más pausado que los videos 4 y 5: voz `voice-02` acelerada un 16 % y pausas de hasta 0,2 s.
+
+| Tiempo | Escena | Búho | Locución |
+|---|---|---|---|
+| 0–4.6 s | Gancho: hoja en blanco «Mi tesis» y el título «Cómo formular el problema de investigación»; un «?» se transforma en lupa · 1 Identifica · 2 Formula · 3 Comprueba | confundido → idea → feliz | ¿No sabes cómo formular el problema de tu tesis? Sigue estos tres pasos. |
+| 4.6–15.7 s | Paso 1 · Identifica el problema: la lupa recorre el panel «Empresa ABC · Atención al cliente» y resalta un DATO (quejas +30 % en 3 meses), una DIFICULTAD (25 min de espera) y un HECHO (clientes que no regresan), que convergen en la «Situación problemática» | curioso → sorprendido → serio | Primero, identifica una situación real que necesite ser estudiada, a partir de datos, dificultades o hechos concretos. Por ejemplo: en una empresa, aumentan las quejas de los clientes. |
+| 15.7–24.8 s | Paso 2 · Formula la pregunta: la situación se convierte en «¿Cómo se relaciona la calidad del servicio con la satisfacción del cliente?»; ✓ Clara · ✓ Específica; «calidad del servicio» = Variable 1 y «satisfacción del cliente» = Variable 2 | pensativo → feliz → guiño | Segundo, convierte esa situación en una pregunta clara y específica. Por ejemplo: ¿cómo se relaciona la calidad del servicio con la satisfacción del cliente? |
+| 24.8–32.1 s | Paso 3 · Comprueba la coherencia: la pregunta se conecta con el «Objetivo general» («Determinar la relación entre la calidad del servicio y la satisfacción del cliente»), que entra torcido y se alinea; «Responde» → «Coherentes ✓»; las mismas variables se resaltan con el mismo color (V1 · V2) en ambas tarjetas | serio → confiado | Tercero, verifica que tu objetivo general responda a esa pregunta y que ambos sean coherentes, con las mismas variables. |
+| 32.1–35.5 s | «Un problema bien formulado orienta toda tu investigación»: brújula que se orienta al norte · Objetivos, Metodología, Resultados, Conclusiones | feliz → emocionado | Un problema bien formulado orienta toda tu investigación. |
+| 35.5–40.4 s | Logo completo de GROUP CEA, «Tu tesis empieza con una buena pregunta.», botón de WhatsApp 997 489 442 y grupoceaperu.com; el búho, con birrete, dice «¡Síguenos!» | birrete | Sigue a Grupo CEA para aprender más sobre tu tesis. |
+
+Mejoras al guion: el paso 1 dice de dónde sale el problema («a partir de datos, dificultades o hechos concretos») y
+trae un ejemplo («en una empresa, aumentan las quejas de los clientes») que luego se convierte en la pregunta del
+paso 2 y en el objetivo del paso 3; el paso 3 aclara qué significa la coherencia («con las mismas variables»); y se
+agregan el cierre y la llamada de la serie. «Empresa ABC», «+30 %» y «25 min» son ejemplos de relleno.
+`tools/plot_align.py` dibuja la energía de una locución con las marcas de `align_words.py` para corregirlas a mano.
+
+## GROUP CEA · Tesis 2 · serie «CEA EXPLICA» (5 tutoriales de 25 a 30 s)
+
+Segunda serie para tesistas, con un diseño propio (`src/lib/cea/explica.mjs`) que sigue las indicaciones de producción:
+azul marino `#0B2E59`, dorado `#C89B3C` y blanco; solo Montserrat; animación 2D sin personajes humanos (el búho es la
+mascota de la marca); subtítulos sincronizados con la voz; música instrumental suave (sin palmas y con la percusión baja,
+marca `soft` de `audio_mix.py`) por debajo de la narración, y efectos discretos.
+
+- **Fondo con patrón distinto en cada video**: cuadrícula, puntos, diagonales, casillas de formulario y hexágonos, que se
+  deslizan lento, con brillos difusos, arcos dorados en las esquinas y viñeta.
+- **Barra superior** con el progreso del video, la marca GROUP CEA y el sello «CEA EXPLICA».
+- **Títulos editoriales** alineados a la izquierda (antetítulo dorado + título blanco): son los «textos en pantalla» de
+  cada escena.
+- **Subtítulos** en una banda oscura sobre el búho: frases de hasta ~28 caracteres que se cortan en la puntuación; la
+  palabra que se está diciendo se pinta de dorado (tiempos por palabra alineados con `align_words.py`).
+- **Transición**: barrido diagonal azul con filos dorados; el cambio de escena ocurre cuando cubre toda la pantalla.
+- **Cierre**: panel blanco con el logo oficial, la llamada animada y el contacto (WhatsApp 997 489 442 · grupoceaperu.com).
+
+| Video | Archivo | Duración | Patrón | Llamada final |
+|---|---|---|---|---|
+| 1. Cómo formular el problema de tu tesis | [`export/group-cea-tesis2_problema_27s_9x16.mp4`](export/group-cea-tesis2_problema_27s_9x16.mp4) | 27,2 s | cuadrícula | Síguenos y guarda este video |
+| 2. Objetivo general y objetivos específicos | [`export/group-cea-tesis2_objetivos_27s_9x16.mp4`](export/group-cea-tesis2_objetivos_27s_9x16.mp4) | 27,0 s | puntos | Síguenos para más videos |
+| 3. ¿Qué responder si el jurado cuestiona tu metodología? | [`export/group-cea-tesis2_metodologia_27s_9x16.mp4`](export/group-cea-tesis2_metodologia_27s_9x16.mp4) | 26,5 s | diagonales | Comenta TESIS para más información |
+| 4. Cómo saber si tu tesis necesita una encuesta | [`export/group-cea-tesis2_encuesta_28s_9x16.mp4`](export/group-cea-tesis2_encuesta_28s_9x16.mp4) | 27,7 s | casillas | Síguenos y guarda este video |
+| 5. Cómo prepararte para responder al jurado | [`export/group-cea-tesis2_jurado_28s_9x16.mp4`](export/group-cea-tesis2_jurado_28s_9x16.mp4) | 27,9 s | hexágonos | Comenta TESIS para más información |
+
+La narración es la de los guiones, palabra por palabra, más la llamada final pedida (síguenos y guarda / síguenos para
+más videos / comenta TESIS). En el guion 1 la voz también lee la pregunta de ejemplo para llegar a 25 s.
+
+Escenas:
+
+1. **Problema** — documento «Mi tesis» en blanco y un «?» que se vuelve lupa (1 · 2 · 3) → la lupa recorre un informe y
+   el resaltador marca DATO (quejas +30 %), DIFICULTAD (25 min de espera) y HECHO (1 de 4 clientes no regresa) → la
+   situación se convierte en «¿Cómo se relaciona la calidad del servicio con la satisfacción del cliente?» (✓ clara,
+   ✓ específica, variables 1 y 2) → pregunta y objetivo general entran desalineados, se conectan y encajan con guías de
+   alineación: «Coherentes ✓».
+2. **Objetivos** — «Objetivo general» VS «Objetivos específicos» → el objetivo de ejemplo con el verbo en infinitivo y
+   una diana («propósito principal») → escalera OE1 Identificar · OE2 Medir · OE3 Establecer hasta el objetivo general →
+   esquema Problema → Objetivo general ← OE1·OE2·OE3 con checks («Objetivos coherentes»).
+3. **Jurado y metodología** — diapositiva de sustentación y tarjeta del jurado «¿Por qué elegiste esta metodología?» +
+   «¡No improvises!» → triángulo Objetivos · Datos · Método alrededor de «Tu respuesta» → encuesta de satisfacción
+   (★★★★☆, n = 120) → gráfico de resultados · «Enfoque cuantitativo» · «Datos numéricos» → diapositiva ordenada +
+   lista «Comprende. Justifica. Responde.».
+4. **Encuesta** — encuesta en un teléfono + «?» y la balanza Encuesta ⇄ Entrevista → formularios que se completan y
+   alimentan un gráfico (opiniones · características · variables; «Encuesta: adecuada») → preguntas abiertas con
+   respuestas largas y micrófono («Entrevista: apropiada») → objetivos, enfoque e información → instrumento → encuesta o
+   entrevista.
+5. **Responder al jurado** — presentación en pantalla y tarjeta «Preguntas del jurado» (1 Problema · 2 Metodología ·
+   3 Práctica) → la tesis resalta «Formulación del problema» y «Justificación» + «¿Por qué es importante?» → tarjetas
+   Metodología (justifica) y Resultados (explica) → cronómetro junto a la presentación y preguntas que pasan a ✓
+   (simulacro, voz alta, mejorar) → «¡Más claridad!».
+
+Producción del audio: cada video se graba en **una sola toma TTS** (todas las escenas + la llamada) y
+`tools/explica_seg.py` la divide en escenas (cortes en las pausas, marcas de todas las palabras y texto de subtítulos)
+→ `tools/explica/<proyecto>.json`, que `audio_prep.py` lee para los proyectos `cea2-*`. Los datos de los ejemplos
+(+30 %, 25 min, 120 clientes, 68 %) son de relleno.
+
 ## Vista previa en el navegador
 
 ```bash
@@ -86,9 +301,9 @@ cd video
 npm run preview        # http://localhost:8080   (otro puerto: PORT=3000 npm run preview)
 ```
 
-Página con los cuatro videos en dos grupos (ferretería · cualquier negocio): reproductor con portada,
+Página con todos los videos por grupo (GROUP CEA · ferretería · cualquier negocio): reproductor con portada,
 duración, peso y botón de descarga. Solo necesita Node, sin `npm install`: `preview/server.mjs` no usa
-dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/anuncio.mp4`,
+dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/cea-problema.mp4`, `/cea2-problema.mp4` … `/cea2-jurado.mp4`, `/anuncio.mp4`,
 `/tutorial.mp4`, `/anuncio-negocios.mp4` y `/tutorial-negocios.mp4` (`.jpg` para la portada;
 `?descargar=1` baja el archivo). Si se vuelve a renderizar un video, `npm run portadas` regenera las
 portadas (necesita ffmpeg, p. ej. `PYTHON=python3` con `imageio-ffmpeg`).
@@ -104,9 +319,16 @@ npm install
 pip install numpy scipy imageio-ffmpeg
 PYTHON=python3 npm run build            # los cuatro
 PYTHON=python3 npm run build:tutorial   # o build:anuncio, build:anuncio-negocios, build:tutorial-negocios
+PYTHON=python3 npm run build:cea-marco-teorico   # GROUP CEA · video 1
+PYTHON=python3 npm run build:cea-tema-tesis      # GROUP CEA · video 2
+PYTHON=python3 npm run build:cea-metodologia     # GROUP CEA · video 3
+PYTHON=python3 npm run build:cea-resultados      # GROUP CEA · video 4
+PYTHON=python3 npm run build:cea-sustentacion    # GROUP CEA · video 5
+PYTHON=python3 npm run build:cea-problema        # GROUP CEA · video 6
+PYTHON=python3 npm run build:cea2-problema       # GROUP CEA · Tesis 2 (también cea2-objetivos, cea2-metodologia, cea2-encuesta, cea2-jurado)
 ```
 
-Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios`, por defecto `anuncio`):
+Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion|cea-problema|cea2-problema|cea2-objetivos|cea2-metodologia|cea2-encuesta|cea2-jurado`, por defecto `anuncio`):
 
 | Comando | Qué hace |
 |---|---|
@@ -116,6 +338,8 @@ Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negoci
 | `node src/render.mjs --project tutorial` | Dibuja los fotogramas y los codifica con ffmpeg → `export/…mp4` |
 | `node src/render.mjs --project tutorial --stills 4.2,12.6` | Fotogramas PNG de control en `build/<proyecto>/stills/` |
 | `node src/render.mjs --project tutorial --from 7 --to 15` | Previsualiza un tramo → `build/<proyecto>/preview.mp4` |
+| `python tools/align_words.py clip.wav "texto"` | Inicio de cada palabra de una locución nueva (para las `marks` de `audio_prep.py`) |
+| `python tools/plot_align.py clip.wav "texto" control.png 2.0 4.5` | Gráfico de energía + marcas de un tramo, para revisar las palabras que el alineador ubica mal |
 
 ## Estructura
 
@@ -125,10 +349,12 @@ Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negoci
 - `src/lib/cta.mjs` — botón de WhatsApp con el número (dígitos sincronizados con la voz).
 - `src/lib/ui.mjs`, `src/lib/ui2.mjs` — pantallas de la app redibujadas en vectores (Inicio, Inventario, Revisar producto, overlay de IA, dictado, resultado de la lista, Cobro, Boleta, Compartir, Ventas, launcher de Android) con la paleta de `colors.xml` y los íconos de `res/drawable`; el rubro activo se cambia con `setBiz()`.
 - `src/lib/phone.mjs` — maqueta del teléfono · `donjose.mjs` — personaje con lip-sync · `paper.mjs` — cuaderno y lista a mano · `fx.mjs` — fondos, confeti, transiciones · `kinetic.mjs` — tipografía cinética · `draw.mjs` — primitivas, ícono de la app y mano de tutorial.
-- `tools/audio_prep.py`, `tools/audio_mix.py` — audio (configuración por proyecto). `tools/analyze_audio.py`, `tools/sheet.py` — utilidades de revisión.
+- `tools/audio_prep.py`, `tools/audio_mix.py` — audio (configuración por proyecto). `tools/align_words.py` — marcas por palabra de una locución. `tools/analyze_audio.py`, `tools/sheet.py` — utilidades de revisión.
+- `src/projects/cea-marco-teorico.mjs`, `src/projects/cea-tema-tesis.mjs`, `src/projects/cea-metodologia.mjs`, `src/projects/cea-resultados.mjs`, `src/projects/cea-sustentacion.mjs`, `src/projects/cea-problema.mjs` — storyboards de los videos 1 a 6 de GROUP CEA · `src/projects/cea2-*.mjs` + `src/lib/cea/explica.mjs` — serie «CEA EXPLICA» (Tesis 2): diseño, subtítulos, transición y cierre comunes. `src/lib/cea/cierre.mjs` — cierre de marca común (logo por bandas, titular, botón de WhatsApp, web y globo del búho). `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» (o una etiqueta propia, p. ej. «RUTA 1») · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión y los parches del pico, flotación, balanceo suave, pico que habla con `voiceCurves()` y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos (libros, artículos, base de datos, maletín, edificio, personas, ubicación, calendario, candado, diana, micrófono, ojo, burbuja, universidad, tabla…), flechas animadas, hojas, píldoras y sellos. `tools/buho_matte.py` — recorte con transparencia de expresiones nuevas del búho · `tools/buho_boca.py` — parches del pico (boca abierta/cerrada).
+- `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia) y `buho/` con el búho de la marca en 13 expresiones (PNG con transparencia) y `buho/boca/` con los parches del pico; `assets/audio/raw/cea_*.wav`, `cea2_*.wav`, `cea3_*.wav`, `cea4_*.wav`, `cea5_*.wav` y `cea6_*.wav` — locución por escena de los videos 1 a 6; `ce2_*.wav` — una toma por video de la serie «CEA EXPLICA» (`tools/explica_seg.py` → `tools/explica/*.json`).
 - `preview/server.mjs` — página de vista previa (Node sin dependencias, con Range para el streaming) · `preview/portadas/` — portada 720×1280 de cada video.
 - `assets/audio/raw/` — locuciones TTS (narradora y Don José), incluido `cierre_whatsapp.wav` con el número.
 - `assets/img/brocha_*.jpg` y `assets/img/negocios/` — fotos de producto generadas para las demos (brocha, polo, ropa y útiles escolares). Las de ferretería y cafetería son las de la app (`res/drawable-nodpi/`).
 
-Fuentes: Poppins, Roboto y Caveat (SIL OFL, vía `@fontsource`).
+Fuentes: Poppins, Roboto, Caveat, Montserrat y Playfair Display (SIL OFL, vía `@fontsource`).
 Los botones de WhatsApp usan un ícono genérico de chat (sin logotipos de terceros).

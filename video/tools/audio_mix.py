@@ -783,10 +783,182 @@ def sfx_logo(c):
     return out * 0.6
 
 
-# Música por tipo de video: los proyectos *-negocios usan la misma que su par.
-KIND = 'tutorial' if PROJECT.startswith('tutorial') else 'anuncio'
+def build_music_cea(dur, marks):
+    """Música de GROUP CEA: corporativa e inspiradora en Do (C–G–Am–F), con intro en menor
+    (la pregunta), quiebre emotivo en «¡Y recuerda!», subida hacia el templo y final con el logo.
+    Marcas opcionales: 'warn' (golpe grave y pulso tenso Am–F–E7 en la intro, p. ej. «¡Cuidado!»)
+    y 'build' (inicio de la subida; por defecto 4 s después del quiebre)."""
+    n = int(dur * SR) + SR
+    drums, bass, harm, lead = Bus(n), Bus(n), Bus(n), Bus(n)
+    B = 0.5
+    S = B / 4
+    lift = marks['morph']          # «¡Aquí te explicamos…!»: la música se ilumina
+    start = marks['step1']         # entra el groove con el paso 1
+    rec = marks['recuerda']        # quiebre
+    bld = marks.get('build', rec + 4.0)   # subida (pila tachada → templo)
+    end = marks['end']             # cierre de marca
+    final = marks['final']         # acorde final
+    warn = marks.get('warn')       # opcional: advertencia en la intro
+
+    def arp(name, a, b, gain=0.34, step=B / 2, inst=pluck):
+        notes, _ = CHORDS[name]
+        seq = [notes[0] + 12, notes[1] + 12, notes[2] + 12, notes[1] + 24]
+        tt, k = a, 0
+        while tt < b - 1e-6:
+            lead.add(inst(seq[k % 4]) if inst is marimba else inst(seq[k % 4], 0.5, 1.1), tt,
+                     gain if k % 2 else gain * 1.15, pan=0.35 if k % 2 else -0.35)
+            tt += step
+            k += 1
+
+    # 1) pregunta: Am → F, pad y campanitas espaciadas (con advertencia: Am → F → E7)
+    if warn is not None and 0.5 < warn < lift - 0.5:
+        mid2 = warn + (lift - warn) * 0.55
+        intro = [('Am', 0.0, warn), ('F', warn, mid2), ('E7', mid2, lift)]
+    else:
+        mid = min(lift, 2.2)
+        intro = [('Am', 0.0, mid), ('F', mid, lift)]
+    for name, a, b in intro:
+        if b - a < 0.05:
+            continue
+        notes, _ = CHORDS[name]
+        harm.add(pad_chord(notes, b - a + 0.4, 1200), a, 0.45)
+        tt = a
+        while tt < b - 1e-6:
+            lead.add(bell(notes[2] + 12, 1.4, 1.4, 3.5, 3.0), tt, 0.13, pan=-0.25)
+            tt += B * 2
+    if warn is not None and 0.5 < warn < lift - 0.5:
+        drums.add(kick(1.0), warn, 0.9)                       # golpe grave
+        bass.add(bass_note(CHORDS['F'][1], 1.6, 0.6), warn, 0.9)
+        drums.add(crash(1.6), warn, 0.22)
+        tt = warn + B
+        while tt < lift - 1e-6:                               # pulso tenso hasta el paso 1
+            drums.add(hat(False), tt, 0.2, pan=0.25)
+            tt += B / 2
+    # 2) respuesta: C → G con arpegio y shaker (si hay tiempo entre la intro y el paso 1)
+    if start - lift > 0.3:
+        half = lift + (start - lift) / 2
+        for name, a, b in [('C', lift, half), ('G', half, start)]:
+            harm.add(pad_chord(CHORDS[name][0], b - a + 0.3, 1500), a, 0.42)
+            arp(name, a, b, 0.3)
+        i = 0
+        while lift + i * S < start - 1e-6:
+            drums.add(shaker(), lift + i * S, 0.3 if i % 2 else 0.16, pan=0.35)
+            i += 1
+        drums.add(crash(1.6), lift, 0.35)
+
+    # 3) groove principal: C–G–Am–F, 2 s por acorde
+    prog_main = ['C', 'G', 'Am', 'F']
+    t, i = start, 0
+    while t < rec - 1e-6:
+        name, a, b = prog_main[i % 4], t, min(t + 2, rec)
+        notes, root = CHORDS[name]
+        harm.add(pad_chord(notes, b - a + 0.25, 1700), a, 0.36)
+        for st, iv in [(0, 0), (6, 0), (8, 7), (12, 12)]:
+            if a + st * S < b - 1e-6:
+                bass.add(bass_note(root + iv, S * 2.2, 0.7), a + st * S, 0.8)
+        for st in (4, 12):
+            if a + st * S < b - 1e-6:
+                for j, nn in enumerate(notes):
+                    harm.add(pluck(nn + 12, 0.4, 0.9), a + st * S, 0.26, pan=(-0.3, 0.0, 0.3)[j % 3])
+        arp(name, a, b, 0.24, B / 2, marimba)
+        t += 2
+        i += 1
+
+    soft = bool(marks.get('soft'))     # serie CEA EXPLICA: instrumental suave (sin palmas, percusión baja)
+
+    def groove(a, b, full=False):
+        k = 0
+        while a + k * S < b - 1e-6:
+            tt = a + k * S
+            st = k % 16
+            if st in (0, 8) or (full and st in (4, 12)):
+                drums.add(kick(0.85), tt, 0.5 if soft else 0.85)
+            if st in (4, 12) and not soft:
+                drums.add(clap(), tt, 0.5 if not full else 0.72)
+            if st % 2 == 0:
+                drums.add(hat(False), tt, 0.18 if soft else 0.32, pan=-0.2)
+            if full and st in (2, 6, 10, 14):
+                drums.add(hat(True), tt, 0.42, pan=0.2)
+            drums.add(shaker(), tt + (0.012 if k % 2 else 0), (0.16 if k % 2 else 0.09) if soft else (0.3 if k % 2 else 0.17), pan=0.4)
+            k += 1
+    groove(start, rec)
+    for tt0 in (marks['h2'], marks['h3']):          # rellenos al cambiar de paso
+        for k in range(3):
+            drums.add(snare(), tt0 - 0.19 + k * S / 2 * 1.5, 0.2 + 0.08 * k)
+    drums.add(crash(2.4), start, 0.6)
+
+    # 4) quiebre emotivo: Am → F, sin batería, melodía de campanas
+    brk = marks.get('brk', 2.0)    # duración del Am (más corta si el cierre del contenido es breve)
+    for name, a, b in [('Am', rec, rec + brk), ('F', rec + brk, bld)]:
+        notes, root = CHORDS[name]
+        harm.add(pad_chord(notes, b - a + 0.4, 1300), a, 0.5)
+        bass.add(bass_note(root, b - a, 0.5), a, 0.55)
+        arp(name, a, b, 0.2, B / 2)
+    for j, (dt, nn) in enumerate([(0.0, 76), (0.5, 79), (1.0, 81), (2.0, 77), (2.5, 81), (3.0, 84)]):
+        if rec + dt < bld:
+            lead.add(bell(nn, 1.6, 1.5, 3.0, 2.6), rec + dt, 0.2, pan=(-0.2, 0.2)[j % 2])
+    drums.add(crash(2.0), rec, 0.45)
+
+    # 5) subida: C → G (dominante) con bombo en negras y redoble creciente
+    for name, a, b in [('C', bld, bld + (end - bld) / 2), ('G', bld + (end - bld) / 2, end)]:
+        notes, root = CHORDS[name]
+        harm.add(pad_chord(notes, b - a + 0.25, 1900), a, 0.42)
+        for st in range(0, int((b - a) / S)):
+            if st % 2 == 0:
+                bass.add(bass_note(root, S * 1.8, 0.8), a + st * S, 0.7)
+        arp(name, a, b, 0.26, B / 4)
+    tt = bld
+    while tt < end - 1e-6:
+        drums.add(kick(0.8), tt, 0.7)
+        tt += B
+    tt = bld + (end - bld) * 0.5
+    while tt < end - 1e-6:
+        drums.add(snare(), tt, 0.15 + 0.45 * (tt - bld) / (end - bld))
+        tt += S if tt > end - 1.0 else S * 2
+
+    # 6) final con el logo: ciclo de acordes, groove completo y resolución en Do
+    closing = closing_chords(end, final, cycle=('C', 'G', 'Am', 'F'))
+    for name, a, b in closing:
+        notes, root = CHORDS[name]
+        harm.add(pad_chord(notes, b - a + 0.25, 1800), a, 0.4)
+        for st, iv in [(0, 0), (6, 0), (8, 7), (12, 12)]:
+            if a + st * S < b - 1e-6:
+                bass.add(bass_note(root + iv, S * 2.2, 0.7), a + st * S, 0.8)
+        arp(name, a, b, 0.26, B / 2, marimba)
+    groove(end, final, full=True)
+    drums.add(crash(2.4), end, 0.85)
+    notes, root = CHORDS['C']
+    harm.add(pad_chord(notes + [72], dur - final + 0.6, 2000), final, 0.6)
+    bass.add(bass_note(root, 1.4, 0.7), final, 1.0)
+    drums.add(kick(1.0), final, 0.9)
+    drums.add(crash(2.4), final, 0.6)
+    for j, nn in enumerate([72, 76, 79, 84]):
+        lead.add(bell(nn, 2.2, 1.6), final + j * 0.06, 0.34, pan=(-0.3, -0.1, 0.1, 0.3)[j])
+
+    # bombeo suave
+    pump = np.ones(n)
+    for a, b in ((start, rec), (bld, end), (end, final)):
+        for bt in np.arange(a, b - 1e-6, B * 2):
+            i0 = int(bt * SR)
+            k = int(0.35 * SR)
+            seg = 1 - 0.32 * np.exp(-np.arange(min(k, n - i0)) / (0.08 * SR))
+            pump[i0:i0 + len(seg)] = np.minimum(pump[i0:i0 + len(seg)], seg)
+    bass.x *= pump[:, None]
+    harm.x *= pump[:, None] ** 0.8
+    mix = drums.x * 0.78 + bass.x * 0.9 + harm.x * 0.85 + lead.x * 0.85
+    mix = mix + reverb(mix, 1.4, 0.2)
+    fade_n = int(1.2 * SR)
+    end_i = int(dur * SR)
+    mix[end_i - fade_n:end_i] *= np.linspace(1, 0, fade_n)[:, None] ** 1.5
+    mix[end_i:] = 0
+    return mix[: int(dur * SR)]
+
+
+# Música por tipo de video: los proyectos *-negocios usan la misma que su par; cea-* la de GROUP CEA.
+KIND = 'cea' if PROJECT.startswith('cea') else 'tutorial' if PROJECT.startswith('tutorial') else 'anuncio'
 MUSIC = {'anuncio': lambda dur, marks: build_music(dur, marks),
-         'tutorial': lambda dur, marks: build_music_tutorial(dur, marks)}
+         'tutorial': lambda dur, marks: build_music_tutorial(dur, marks),
+         'cea': lambda dur, marks: build_music_cea(dur, marks)}
 
 SFX = {
     'whoosh': sfx_whoosh, 'swoosh_up': sfx_swoosh_up, 'swipe': sfx_swipe, 'pop': sfx_pop,
@@ -910,7 +1082,9 @@ def main():
     duck_m = 10 ** (-9.5 * act / 20)
     duck_s = 10 ** (-4 * act / 20)
 
-    music_gain = {'anuncio': 0.42, 'tutorial': 0.70}[KIND]
+    music_gain = {'anuncio': 0.42, 'tutorial': 0.70, 'cea': 0.60}[KIND]
+    if marks.get('soft'):
+        music_gain *= 0.85          # música aún más por debajo de la voz
     mix = voice_st * 1.0 + music * music_gain * duck_m[:, None] + sfx_x * 0.62 * duck_s[:, None]
     mix[: int(0.004 * SR)] *= np.linspace(0, 1, int(0.004 * SR))[:, None]
 

@@ -1,16 +1,17 @@
 #!/usr/bin/env node
-// Vista previa web de los cuatro videos de export/ — sin dependencias, solo Node 18+.
+// Vista previa web de los videos de export/ — sin dependencias, solo Node 18+.
 //
 //   npm run preview     → página en http://0.0.0.0:8080 (se cambia con PORT y HOST)
 //   npm run portadas    → regenera preview/portadas/*.jpg con ffmpeg y termina
 //
 // Rutas:
-//   /                         página con los dos grupos (ferretería · cualquier negocio)
+//   /                         página con los grupos (GROUP CEA · Tesis · Tesis 2 · ferretería · cualquier negocio)
 //   /<video>.mp4              video con soporte de Range (206); ?descargar=1 lo baja como archivo
 //   /<video>.jpg              portada (fotograma fijo, 720×1280)
 //   /video.mp4, /poster.jpg   alias del anuncio de ferretería (enlaces compartidos antes)
 //   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
-//   <video> = anuncio | tutorial | anuncio-negocios | tutorial-negocios
+//   /cea-isotipo.webp         isotipo de GROUP CEA (assets/cea/isotipo.webp)
+//   <video> = cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
 //
 // Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
 // ffmpeg (FFMPEG, imageio-ffmpeg vía PYTHON/python3, o ffmpeg del PATH), se genera al arrancar.
@@ -30,12 +31,69 @@ const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.HOST || '0.0.0.0';
 
 const GRUPOS = [
-  { id: 'ferreteria', titulo: 'Ferretería', nota: 'Don José, martillos, alicates y la lista de la Sra. Rosa.' },
-  { id: 'negocios', titulo: 'Para cualquier negocio', nota: 'Bodega, boutique, librería, cafetería, botica…: la misma app en cualquier rubro.' },
+  { id: 'cea', titulo: 'GROUP CEA · Tesis', icono: '/cea-isotipo.webp', nota: 'Serie para tesistas con el búho de GROUP CEA: problema, marco teórico, tema, metodología, resultados y sustentación.' },
+  { id: 'cea2', titulo: 'GROUP CEA · Tesis 2', icono: '/cea-isotipo.webp', nota: 'Serie «CEA EXPLICA»: 5 tutoriales de 25 a 30 s con diseño nuevo (patrones de fondo, subtítulos sincronizados) que cierran con síguenos, guarda o comenta TESIS.' },
+  { id: 'ferreteria', titulo: 'Manos a la Obra · Ferretería', icono: '/icono.png', app: true, nota: 'Don José, martillos, alicates y la lista de la Sra. Rosa.' },
+  { id: 'negocios', titulo: 'Manos a la Obra · Cualquier negocio', icono: '/icono.png', app: true, nota: 'Bodega, boutique, librería, cafetería, botica…: la misma app en cualquier rubro.' },
 ];
 
 // portada = segundo del fotograma que se usa como portada
 const VIDEOS = [
+  {
+    slug: 'cea-marco-teorico', grupo: 'cea', tipo: 'Video 1', titulo: '¿Cómo elaborar un marco teórico?', portada: 5.4,
+    archivo: 'group-cea_marco-teorico_44s_9x16.mp4',
+    desc: 'El búho acompaña los 3 pasos: antecedentes, bases teóricas y conceptos clave; cierra con el logo, el WhatsApp 997 489 442 y grupoceaperu.com.',
+  },
+  {
+    slug: 'cea-tema-tesis', grupo: 'cea', tipo: 'Video 2', titulo: '¿Cómo elegir el tema de tu tesis?', portada: 2.3,
+    archivo: 'group-cea_tema-tesis_45s_9x16.mp4',
+    desc: 'De la lluvia de ideas al tema delimitado: identifica un problema, verifica la información y pásalo por el embudo (fenómeno, población, lugar, periodo).',
+  },
+  {
+    slug: 'cea-metodologia', grupo: 'cea', tipo: 'Video 3', titulo: '¿Cómo elegir la metodología de tu tesis?', portada: 3.4,
+    archivo: 'group-cea_metodologia_44s_9x16.mp4',
+    desc: 'Tu pregunta se divide en dos rutas: cuantitativa (datos, gráficos y estadística) o cualitativa (entrevistas y categorías); cuatro criterios te ayudan a elegir con criterio.',
+  },
+  {
+    slug: 'cea-resultados', grupo: 'cea', tipo: 'Video 4', titulo: '¿Cómo analizar los resultados de tu tesis?', portada: 4.6,
+    archivo: 'group-cea_resultados_44s_9x16.mp4',
+    desc: 'De los datos desordenados a la hoja de cálculo: organiza y codifica, elige el análisis (descriptivo o inferencial) y conecta cada resultado con tu objetivo y tu conclusión.',
+  },
+  {
+    slug: 'cea-sustentacion', grupo: 'cea', tipo: 'Video 5', titulo: '¿Cómo prepararte para sustentar tu tesis?', portada: 3.2,
+    archivo: 'group-cea_sustentacion_44s_9x16.mp4',
+    desc: 'Domina tu investigación, limpia tus diapositivas y ensaya las preguntas del jurado (argumento, evidencia y conclusión, dentro del tiempo); cierra con los servicios de GROUP CEA y «¡Escríbenos!».',
+  },
+  {
+    slug: 'cea-problema', grupo: 'cea', tipo: 'Video 6', titulo: '¿Cómo formular el problema de tu tesis?', portada: 2.4,
+    archivo: 'group-cea_problema_40s_9x16.mp4',
+    desc: 'Un mismo ejemplo en tres pasos: identifica la situación (datos, dificultades y hechos), conviértela en una pregunta clara y comprueba que el objetivo general sea coherente con ella.',
+  },
+  {
+    slug: 'cea2-problema', grupo: 'cea2', tipo: 'Tutorial 1', titulo: 'Cómo formular el problema de tu tesis', portada: 3.0,
+    archivo: 'group-cea-tesis2_problema_27s_9x16.mp4',
+    desc: 'Tres pasos: identifica una situación real (dato, dificultad y hecho), conviértela en una pregunta clara y específica, y comprueba que tu objetivo general sea coherente con ella.',
+  },
+  {
+    slug: 'cea2-objetivos', grupo: 'cea2', tipo: 'Tutorial 2', titulo: 'Objetivo general y objetivos específicos', portada: 4.6,
+    archivo: 'group-cea-tesis2_objetivos_27s_9x16.mp4',
+    desc: 'El general es el propósito principal; los específicos son los pasos para alcanzarlo (identificar, medir, establecer) y deben ser coherentes con tu problema.',
+  },
+  {
+    slug: 'cea2-metodologia', grupo: 'cea2', tipo: 'Tutorial 3', titulo: '¿Qué responder si el jurado cuestiona tu metodología?', portada: 4.8,
+    archivo: 'group-cea-tesis2_metodologia_27s_9x16.mp4',
+    desc: 'Relaciona tus objetivos con los datos que necesitabas: por ejemplo, un enfoque cuantitativo para medir la satisfacción con datos numéricos. Comprende, justifica y responde.',
+  },
+  {
+    slug: 'cea2-encuesta', grupo: 'cea2', tipo: 'Tutorial 4', titulo: 'Cómo saber si tu tesis necesita una encuesta', portada: 4.4,
+    archivo: 'group-cea-tesis2_encuesta_28s_9x16.mp4',
+    desc: 'Encuesta para respuestas estandarizadas y variables; entrevista para experiencias y opiniones en profundidad. Elige según tus objetivos, tu enfoque y la información que necesitas.',
+  },
+  {
+    slug: 'cea2-jurado', grupo: 'cea2', tipo: 'Tutorial 5', titulo: 'Cómo prepararte para responder al jurado', portada: 4.6,
+    archivo: 'group-cea-tesis2_jurado_28s_9x16.mp4',
+    desc: 'Repasa el problema y su relevancia, justifica tu metodología y explica tus resultados, y haz un simulacro en voz alta antes de sustentar.',
+  },
   {
     slug: 'anuncio', grupo: 'ferreteria', tipo: 'Anuncio', titulo: 'Anuncio · ferretería', portada: 6.9,
     archivo: 'manos-a-la-obra_anuncio-ferreteria_35s_9x16.mp4',
@@ -59,6 +117,7 @@ const VIDEOS = [
 ];
 const POR_SLUG = new Map(VIDEOS.map((v) => [v.slug, v]));
 const ALIAS = { 'video.mp4': 'anuncio.mp4', 'poster.jpg': 'anuncio.jpg', 'favicon.ico': 'icono.png' };
+const CEA_ISO = path.join(VIDEO_DIR, 'assets', 'cea', 'isotipo.webp');
 
 // ---------------------------------------------------------------- utilidades
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -251,13 +310,18 @@ h1{margin:0;font-size:1.45rem;letter-spacing:.2px}
 .wa{display:inline-block;margin-top:7px;color:var(--crema);border:1px solid rgba(240,169,135,.5);background:rgba(240,169,135,.14);border-radius:999px;padding:2px 11px;font-size:.85rem;font-weight:600}
 main{max-width:1160px;margin:0 auto;padding:6px 20px 30px}
 section{margin-top:26px}
-.sec h2{margin:0;color:var(--terra);font-size:1.25rem}
+.sec h2{margin:0;color:var(--terra);font-size:1.25rem;display:flex;align-items:center;gap:10px}
+.gico{width:34px;height:34px;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.gico img{max-width:100%;max-height:100%;display:block}
+.gico.app{border-radius:23%;overflow:hidden;background:#fff}
+.gico.app img{width:100%;height:100%;transform:scale(1.06)}
 .sec p{margin:2px 0 14px;color:#6b5a52;font-size:.95rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,360px));gap:20px}
 .card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 2px 12px rgba(46,38,34,.09);display:flex;flex-direction:column;gap:10px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .chip{background:var(--terra);color:#fff;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
 .chip.tut{background:var(--cacao)}
+.chip.cea{background:#01255D}
 .info{color:#7a6a62;font-size:.85rem;font-variant-numeric:tabular-nums}
 h3{margin:0;font-size:1.05rem}
 video{display:block;width:100%;aspect-ratio:9/16;background:#1d1714;border-radius:12px}
@@ -289,7 +353,7 @@ function tarjeta(v) {
   const boton = d ? `\n    <a class="btn" href="/${v.slug}.mp4?descargar=1" download="${esc(v.archivo)}">Descargar MP4</a>` : '';
   return `
   <article class="card">
-    <div class="top"><span class="chip${v.tipo === 'Tutorial' ? ' tut' : ''}">${esc(v.tipo)}</span><span class="info">${info}</span></div>
+    <div class="top"><span class="chip${v.tipo === 'Tutorial' ? ' tut' : v.grupo === 'cea' ? ' cea' : ''}">${esc(v.tipo)}</span><span class="info">${info}</span></div>
     <h3>${esc(v.titulo)}</h3>
     ${medio}
     <p>${esc(v.desc)}</p>${boton}
@@ -299,7 +363,7 @@ function tarjeta(v) {
 function pagina(req) {
   const grupos = GRUPOS.map((g) => `
 <section>
-  <div class="sec"><h2>${esc(g.titulo)}</h2><p>${esc(g.nota)}</p></div>
+  <div class="sec"><h2>${g.icono ? `<span class="gico${g.app ? ' app' : ''}"><img src="${g.icono}" alt="" onerror="this.parentNode.remove()"></span>` : ''}${esc(g.titulo)}</h2><p>${esc(g.nota)}</p></div>
   <div class="grid">${VIDEOS.filter((v) => v.grupo === g.id).map(tarjeta).join('')}
   </div>
 </section>`).join('');
@@ -308,12 +372,12 @@ function pagina(req) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Manos a la Obra · Videos</title>
+<title>Videos · Manos a la Obra y GROUP CEA</title>
 <meta name="theme-color" content="#46332B">
 <link rel="icon" href="/icono.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Manos a la Obra · Videos">
-<meta property="og:description" content="Anuncio y tutorial de la app, en versión ferretería y para cualquier negocio.">
+<meta property="og:title" content="Videos · Manos a la Obra y GROUP CEA">
+<meta property="og:description" content="GROUP CEA · Tesis y Tesis 2 (CEA EXPLICA): tutoriales para tesistas · Manos a la Obra: anuncio y tutorial de la app.">
 <meta property="og:image" content="${esc(origen(req))}/poster.jpg">
 <style>${CSS}</style>
 </head>
@@ -322,8 +386,8 @@ function pagina(req) {
   <div class="marca">
     <span class="icono"><img src="/icono.png" alt="" onerror="this.parentNode.remove()"></span>
     <div>
-      <h1>Manos a la Obra</h1>
-      <p class="sub">Videos verticales 9:16 · voz en español</p>
+      <h1>Videos promocionales</h1>
+      <p class="sub">Manos a la Obra · GROUP CEA — verticales 9:16, voz en español</p>
       <span class="wa">WhatsApp 997 489 442</span>
     </div>
   </div>
@@ -366,7 +430,8 @@ const server = http.createServer((req, res) => {
 
   if (nombre === '' || nombre === 'index.html') return enviarPagina(req, res);
   if (nombre === 'icono.png') return enviarArchivo(req, res, ICON, { tipo: 'image/png', cache: 'public, max-age=3600' });
-  const m = /^([a-z-]+)\.(mp4|jpg)$/.exec(nombre);
+  if (nombre === 'cea-isotipo.webp') return enviarArchivo(req, res, CEA_ISO, { tipo: 'image/webp', cache: 'public, max-age=3600' });
+  const m = /^([a-z0-9-]+)\.(mp4|jpg)$/.exec(nombre);
   const v = m && POR_SLUG.get(m[1]);
   if (!v) return noEncontrado(res);
   if (m[2] === 'jpg') return enviarArchivo(req, res, portadaDe(v), { tipo: 'image/jpeg' });
