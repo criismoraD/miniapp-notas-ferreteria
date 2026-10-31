@@ -1,0 +1,106 @@
+/*
+  Portal del Cliente — hoja de estilos base.
+  Identidad visual oficial GROUP CEA (Manual de Marca v1.0):
+  - Azul corporativo: #003B7A  - Dorado: #D4AF37  - Blanco: #FFFFFF
+  - Tipografía: Montserrat (titulos) + Lato (texto de lectura)
+*/
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 25% 96%;
+  --foreground: 215 28% 17%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 20%;
+  --primary: 211 100% 24%;           /* azul corporativo #003B7A */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 22% 92%;
+  --secondary-foreground: 215 28% 17%;
+  --muted: 210 20% 92%;
+  --muted-foreground: 215 12% 45%;
+  --destructive: 0 68% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 20% 86%;
+  --input: 214 20% 88%;
+  --ring: 43 65% 52%;                /* dorado corporativo #D4AF37 */
+  --radius: 0.625rem;
+
+  /* Tokens derivados del azul corporativo para fondos oscuros */
+  --brand-ink: 211 75% 12%;
+  --brand-ink-2: 211 65% 18%;
+  --brand-gold: 43 65% 52%;          /* #D4AF37 exacto */
+  --brand-gold-soft: 43 70% 65%;
+
+  /* Burbujas del chat al estilo WhatsApp: lo que escribe cada quien sale en su
+     propio color, desde el punto de vista de quien mira. Asi el cliente ve sus
+     mensajes en azul y el asesor los suyos en dorado oscuro. */
+  --chat-propio-cliente: 211 100% 24%; /* azul corporativo #003B7A */
+  --chat-propio-asesor: 40 60% 28%;   /* dorado oscuro #72561D */
+  --chat-ajeno: 210 22% 92%;          /* gris claro de la burbuja recibida */
+}
+
+body {
+  @apply bg-background text-foreground font-sans antialiased;
+  background-image:
+    linear-gradient(135deg, rgba(0, 59, 122, 0.025), transparent 42%),
+    linear-gradient(315deg, rgba(212, 175, 55, 0.035), transparent 38%);
+}
+
+.font-display {
+  font-family: "Montserrat", sans-serif;
+  letter-spacing: 0;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+}
+
+@keyframes aparicion-suave {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-aparicion-suave {
+  animation: aparicion-suave 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes destello-oro {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px hsl(var(--brand-gold) / 0.6),
+      0 0 24px 2px hsl(var(--brand-gold) / 0.35),
+      0 0 60px 10px hsl(var(--brand-gold) / 0.18),
+      0 24px 60px -15px rgba(0, 0, 0, 0.6);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px hsl(var(--brand-gold) / 0.8),
+      0 0 32px 4px hsl(var(--brand-gold) / 0.5),
+      0 0 80px 14px hsl(var(--brand-gold) / 0.25),
+      0 24px 60px -15px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.animate-destello-oro {
+  animation: destello-oro 4s ease-in-out infinite;
+}
+
+@keyframes flotacion-suave {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-14px) scale(1.04); }
+}
+
+.animate-flotacion-suave {
+  animation: flotacion-suave 7s ease-in-out infinite;
+}
+
+.custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 10px;
+}
+.custom-scrollbar:hover::-webkit-scrollbar-thumb { background-color: #94a3b8; }
