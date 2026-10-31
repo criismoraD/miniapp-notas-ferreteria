@@ -21,8 +21,20 @@ registerCeaFonts();
 await loadCeaLogos();
 await loadPortal();
 
-// celular protagonista: 600 px de ancho (pantalla 558 × 1208), entre el título de escena y los subtítulos
-const PH = { x: 540, y: 1010, w: 600 };
+// Disposición (la versión con el búho, cea-portal-celular-buho, la ajusta). chips: [lado, y] de cada etiqueta.
+export const LAYOUT_CELULAR = {
+  PH: { x: 540, y: 1010, w: 600 },          // celular protagonista: pantalla 558 × 1208, entre título y subtítulos
+  laptop: { x: 380, y: 1040, w: 660 },      // laptop secundaria («o tu computadora»)
+  celLaptop: 790,                           // x del celular cuando entra la laptop
+  lemaX: null,                              // null: el lema va centrado bajo el panel de cierre
+  chips: {
+    paso: ['izq', 1465], junto: ['der', 1340],
+    archivos: ['der', 845], recibe: ['der', 1450], hilo: ['izq', 1010], celular: ['der', 1480], compu: ['izq', 1370],
+    mejorar: ['der', 1290], transcribir: ['der', 1376], resumir: ['centro', 1566],
+    avance: ['izq', 1385], fecha: ['der', 790], versiones: ['der', 1100], avance2: ['izq', 820], fecha2: ['izq', 1370],
+    todo: ['centro', 1578],
+  },
+};
 const HDR = 64;                    // cabecera fija («sticky») del portal, en px CSS
 const ESTADO = 50;                 // barra de estado del teléfono (hora, señal, batería), en px CSS
 const VISTA = 844 - ESTADO;        // alto visible de la página en el celular (pantalla de 390 × 844)
@@ -39,7 +51,13 @@ function recorrido(t, pasos, d = 0.6) {
   return v;
 }
 
-export function buildStoryboard(tl) {
+/**
+ * Storyboard de la versión celular. layout: disposición (LAYOUT_CELULAR por defecto); capa(ctx, t, T): capa extra
+ * que se dibuja al final de cada fotograma (p. ej. el búho); output: nombre del MP4.
+ */
+export function storyboardCelular(tl, { layout = LAYOUT_CELULAR, capa = null, output = 'group-cea_portal-cliente_celular_40s_9x16.mp4' } = {}) {
+  const { PH } = layout;
+  const C = layout.chips;
   const seg = (id) => tl.segments.find((s) => s.id === id);
   const S1 = seg('s1_gancho'), S2 = seg('s2_portal'), S3 = seg('s3_chat'), S4 = seg('s4_ia'), S5 = seg('s5_todo'), S6 = seg('s6_cta');
   const M1 = S1.marks, M2 = S2.marks, M3 = S3.marks, M4 = S4.marks, M5 = S5.marks, M6 = S6.marks;
@@ -103,7 +121,7 @@ export function buildStoryboard(tl) {
   function chip(texto, lado, y, t0, t, { icono = null, dorado = false, size = 26, h = 68, out = null } = {}) {
     let k = spring(t - t0, 3, 0.5);
     if (out != null) k *= 1 - E.inCubic(prog(t, out, 0.3));
-    const x = lado === 'izq' ? 36 : lado === 'der' ? 1044 : 540;
+    const x = lado === 'izq' ? 36 : lado === 'der' ? 1044 : PH.x;
     return etiqueta(ctx, x, y, texto, {
       k, icono, size, h, align: lado === 'izq' ? 'left' : lado === 'der' ? 'right' : 'center',
       fondo: dorado ? (a, b) => oro(ctx, a, 0, b, 0) : '#FFFFFF', iconoFondo: dorado ? PT.tinta : PT.azul,
@@ -161,8 +179,8 @@ export function buildStoryboard(tl) {
     foco(ctx, m.pant, m.map(be('ruta')), clamp((t - T.paso + 0.05) / 0.3) * (1 - clamp((t - T.junto + 0.4) / 0.2)), { pad: 6 });
     foco(ctx, m.pant, m.map(be('asesor')), clamp((t - T.junto + 0.2) / 0.3), { pad: 6 });
     ctx.restore();
-    chip('Tu tesis, paso a paso', 'izq', 1465, T.paso, t, { icono: 'flow', out: T.junto - 0.35 });
-    chip('Junto a tu asesor', 'der', 1340, T.junto, t, { icono: 'bubble', dorado: true });
+    chip('Tu tesis, paso a paso', ...C.paso, T.paso, t, { icono: 'flow', out: T.junto - 0.35 });
+    chip('Junto a tu asesor', ...C.junto, T.junto, t, { icono: 'bubble', dorado: true });
   }
 
   // hilo de la conversación: línea dorada que une los mensajes (alto de cada burbuja medido en la captura)
@@ -208,14 +226,14 @@ export function buildStoryboard(tl) {
     if (kc > 0.001) {
       ctx.save();
       ctx.globalAlpha *= clamp(kc * 1.6);
-      laptop(ctx, lerp(-260, 380, kc), 1040, 660, { cap: 'mensajes_pc', sombra: 0.45 });
+      laptop(ctx, lerp(-260, layout.laptop.x, kc), layout.laptop.y, layout.laptop.w, { cap: 'mensajes_pc', sombra: 0.45 });
       ctx.restore();
     }
     const ke = spring(t - T.sw[2] - 0.05, 2.6, 0.7);
     const pulso = Math.sin(Math.PI * clamp((t - T.celular) / 0.5));
     const s = lerp(0.94, 1, ke) * lerp(1, 0.8, kc) * (1 + 0.035 * pulso);
     ctx.save();
-    ctx.translate(lerp(PH.x, 790, kc), PH.y);
+    ctx.translate(lerp(PH.x, layout.celLaptop, kc), PH.y);
     ctx.scale(s, s);
     ctx.translate(-PH.x, -PH.y);
     const m = phone(ctx, PH.x, PH.y, PH.w, { cap: 'mensajes_movil', fijo: HDR, estado: ESTADO });
@@ -225,11 +243,11 @@ export function buildStoryboard(tl) {
     hilo(m, clamp((t - T.hilo) / 0.9), 1 - clamp((t - T.celular) / 0.3));
     ctx.restore();
     const fuera = T.compu - 0.35;
-    chip('Comparte archivos', 'der', 845, T.archivos + 0.1, t, { icono: 'folder', out: fuera });
-    chip('Recibe sus respuestas', 'der', 1450, T.recibe + 0.1, t, { icono: 'bubble', out: T.celular - 0.1 });
-    chip('Un mismo hilo', 'izq', 1010, T.hilo + 0.2, t, { icono: 'flow', out: fuera });
-    chip('Desde tu celular', 'der', 1480, T.celular + 0.05, t, { icono: 'celular', dorado: true });
-    chip('También en tu computadora', 'izq', 1370, T.compu + 0.15, t, { icono: 'laptop' });
+    chip('Comparte archivos', ...C.archivos, T.archivos + 0.1, t, { icono: 'folder', out: fuera });
+    chip('Recibe sus respuestas', ...C.recibe, T.recibe + 0.1, t, { icono: 'bubble', out: T.celular - 0.1 });
+    chip('Un mismo hilo', ...C.hilo, T.hilo + 0.2, t, { icono: 'flow', out: fuera });
+    chip('Desde tu celular', ...C.celular, T.celular + 0.05, t, { icono: 'celular', dorado: true });
+    chip('También en tu computadora', ...C.compu, T.compu + 0.15, t, { icono: 'laptop' });
   }
 
   // ------------------------------------------------------------ 4 · asistentes de IA
@@ -261,9 +279,9 @@ export function buildStoryboard(tl) {
     foco(ctx, m.pant, m.map(br('ejecutivo')), clamp((t - T.resumir - 0.9) / 0.3), { pad: 4 });
     ctx.restore();
     destellos(ctx, 960, 300, 46, t, clamp((t - T.ia) / 0.4) * (1 - clamp((t - T.ia - 1.8) / 0.5)));
-    chip('Mejora tu redacción', 'der', 1290, T.mejorar + 0.3, t, { icono: 'bulb', dorado: true, out: T.resumir - 0.1 });
-    chip('Transcribe audios', 'der', 1376, T.transcribir + 0.1, t, { icono: 'mic', out: T.resumir - 0.1 });
-    chip('Resume cada conversación', 'centro', 1566, T.resumir + 0.75, t, { icono: 'article', dorado: true });
+    chip('Mejora tu redacción', ...C.mejorar, T.mejorar + 0.3, t, { icono: 'bulb', dorado: true, out: T.resumir - 0.1 });
+    chip('Transcribe audios', ...C.transcribir, T.transcribir + 0.1, t, { icono: 'mic', out: T.resumir - 0.1 });
+    chip('Resume cada conversación', ...C.resumir, T.resumir + 0.75, t, { icono: 'article', dorado: true });
   }
 
   // ------------------------------------------------------------ 5 · todo en un solo lugar
@@ -283,18 +301,24 @@ export function buildStoryboard(tl) {
     ctx.restore();
     // cada etiqueta junto a su elemento; al bajar la página se retiran y vuelven las tres como resumen
     const fuera = T.versiones - 0.5;
-    chip('Tu avance: 68 %', 'izq', 1385, T.avance + 0.1, t, { icono: 'chart', out: fuera });
-    chip('Fecha de entrega', 'der', 790, T.fecha + 0.1, t, { icono: 'calendar', out: fuera });
-    chip('Tus versiones', 'der', 1100, T.versiones + 0.1, t, { icono: 'article' });
-    chip('Tu avance: 68 %', 'izq', 820, T.todo + 0.05, t, { icono: 'chart' });
-    chip('Fecha de entrega', 'izq', 1370, T.todo + 0.2, t, { icono: 'calendar' });
-    chip('Todo en un solo lugar', 'centro', 1578, T.todo, t, { icono: 'shield', dorado: true, size: 32, h: 76 });
+    chip('Tu avance: 68 %', ...C.avance, T.avance + 0.1, t, { icono: 'chart', out: fuera });
+    chip('Fecha de entrega', ...C.fecha, T.fecha + 0.1, t, { icono: 'calendar', out: fuera });
+    chip('Tus versiones', ...C.versiones, T.versiones + 0.1, t, { icono: 'article' });
+    chip('Tu avance: 68 %', ...C.avance2, T.todo + 0.05, t, { icono: 'chart' });
+    chip('Fecha de entrega', ...C.fecha2, T.todo + 0.2, t, { icono: 'calendar' });
+    chip('Todo en un solo lugar', ...C.todo, T.todo, t, { icono: 'shield', dorado: true, size: 32, h: 76 });
   }
 
   // ------------------------------------------------------------ 6 · cierre
   function scene6(t) {
     bgPortal(ctx, t, { fx: 0.32, zoom: 1.15, oscuro: 0.82 });
-    endPortal(ctx, t, { tIn: T.end + 0.05, tWa: T.wa, pregunta: '¿Aún no tienes acceso?', llamada: 'Contrata tu asesoría', lema: 'Tu asesor, siempre cerca.', tLema: T.lema });
+    const LEMA = 'Tu asesor, siempre cerca.';
+    endPortal(ctx, t, { tIn: T.end + 0.05, tWa: T.wa, pregunta: '¿Aún no tienes acceso?', llamada: 'Contrata tu asesoría', lema: layout.lemaX == null ? LEMA : null, tLema: T.lema });
+    if (layout.lemaX != null) {
+      // lema desplazado (mismo tamaño, altura y entrada que en endPortal) para dejar libre la esquina del búho
+      const lk = E.outCubic(prog(t, T.lema, 0.5));
+      if (lk > 0) txt(ctx, LEMA, layout.lemaX, 1383 + (1 - lk) * 16, { size: 46, font: 'M900', color: rgba(PT.doradoSuave, lk) });
+    }
   }
 
   const ESCENAS = [scene1, scene2, scene3, scene4, scene5, scene6];
@@ -309,8 +333,9 @@ export function buildStoryboard(tl) {
     for (let k = 1; k < T.sw.length; k++) wipe(ctx, t, T.sw[k]);
     topBarPortal(ctx, t, { end: END, alpha: clamp((t - 0.2) / 0.4) });
     drawSubs(ctx, t, SUBS, { y: 1700, size: 40, maxW: 920 });
-    sparkBurst(ctx, t, T.mejorar + 0.4, 540, 1000, { n: 10, dist: 320, color: PT.doradoSuave, seed: 41, size: 16, dur: 0.7 });
+    sparkBurst(ctx, t, T.mejorar + 0.4, PH.x, PH.y - 10, { n: 10, dist: 320, color: PT.doradoSuave, seed: 41, size: 16, dur: 0.7 });
     sparkBurst(ctx, t, T.escribe, 540, 1020, { n: 12, dist: 380, color: PT.doradoSuave, seed: 77, size: 16, dur: 0.8 });
+    if (capa) capa(ctx, t, T);
   }
 
   const cues = [];
@@ -345,5 +370,9 @@ export function buildStoryboard(tl) {
   cue(T.escribe, 'pop', { pitch: 1.25, gain: 0.4 });
   cue(T.lema, 'shimmer', { gain: 0.3 });
 
-  return { T, renderFrame, cues, duration: END, output: 'group-cea_portal-cliente_celular_40s_9x16.mp4' };
+  return { T, renderFrame, cues, duration: END, output };
+}
+
+export function buildStoryboard(tl) {
+  return storyboardCelular(tl);
 }

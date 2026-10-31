@@ -36,6 +36,7 @@
     "build:cea2-encuesta": "PROJECT=cea2-encuesta npm run _build",
     "build:cea2-jurado": "PROJECT=cea2-jurado npm run _build",
     "build:cea-portal-motion": "PROJECT=cea-portal-motion npm run _build",
-    "build:cea-portal-celular": "PROJECT=cea-portal-celular npm run _build"
+    "build:cea-portal-celular": "PROJECT=cea-portal-celular npm run _build",
+    "build:cea-portal-celular-buho": "PROJECT=cea-portal-celular-buho npm run _build"
   }
 }
