@@ -1339,6 +1339,14 @@ public class MainActivity extends AppCompatActivity {
                     ConfiguracionNegocio.activarGeneradorImagenes(this,activo);
                     toast(activo?"Generador encendido":"Generador apagado: se usarán tus fotos");
                 });
+        debugSwitch("⏱","Cortar la voz a los 5 segundos",
+                "Encendido: si nadie habla durante 5 segundos, la conversación en vivo se cierra sola y deja de gastar. Apagado: el asistente sigue escuchando sin límite.",
+                ConfiguracionNegocio.cortePorSilencioActivo(this),
+                (boton,activo)->{
+                    ConfiguracionNegocio.activarCortePorSilencio(this,activo);
+                    if(liveClient!=null){try{liveClient.setCortePorSilencio(activo);}catch(Exception ignored){}}
+                    toast(activo?"La voz se cortará a los 5 s de silencio":"La voz seguirá escuchando sin límite");
+                });
 
         // Las herramientas técnicas siguen detrás del desbloqueo (7 toques al logo).
         if(debugUnlocked){
@@ -1540,7 +1548,7 @@ public class MainActivity extends AppCompatActivity {
         if(liveUserText!=null)liveUserText.setText("—");
         if(liveModelText!=null)liveModelText.setText("Te escucho. Tu respuesta aparecerá aquí…");
         if(liveModelScroll!=null)liveModelScroll.scrollTo(0,0);
-        liveClient=new GeminiLiveClient(GeminiConfig.FREE_API_KEY,voice.id,new GeminiLiveClient.Listener(){
+        liveClient=new GeminiLiveClient(GeminiConfig.CLAVE_PRINCIPAL,voice.id,new GeminiLiveClient.Listener(){
             @Override public void onReady(){runOnUiThread(()->{
                 setLiveStatus(livePaused
                         ? "⏸  Micrófono en pausa · El asistente no te escucha"
@@ -1596,6 +1604,10 @@ public class MainActivity extends AppCompatActivity {
                 return out[0];
             }
         });
+        // Si nadie habla en 5 segundos, la sesión se cierra sola: la Live API
+        // cobra por minuto de audio en los dos sentidos. Se puede apagar en
+        // Configuración para una demostración.
+        liveClient.setCortePorSilencio(ConfiguracionNegocio.cortePorSilencioActivo(this));
         liveClient.connect();
     }
 
@@ -4969,7 +4981,8 @@ public class MainActivity extends AppCompatActivity {
             @Override public void onSuccess(Bitmap bitmap){
                 pendingCatImage=bitmap;
                 done[1]=true;
-                ReporteConsumo.registrarImagenGemini(GeminiConfig.IMAGE_MODEL);
+                // El consumo y su costo los reporta GeminiClient al leer los
+                // tokens de la respuesta: aquí solo se cuenta la tarea.
                 check[0].run();
             }
             @Override public void onError(final String message){

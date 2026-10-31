@@ -261,8 +261,12 @@ public final class GeminiClient {
                     }
                     Bitmap bmp = extractInlineImage(resp);
                     AiLog.response(op, code, System.currentTimeMillis() - start, resp);
-                    if (bmp != null) cb.onSuccess(bmp);
-                    else cb.onError("La respuesta no traía imagen. " + resp);
+                    if (bmp != null) {
+                        registrarImagenGenerada(resp);
+                        cb.onSuccess(bmp);
+                    } else {
+                        cb.onError("La respuesta no traía imagen. " + resp);
+                    }
                     return;
                 } catch (final Exception e) {
                     lastError = "Error de red: " + e.getMessage();
@@ -283,6 +287,59 @@ public final class GeminiClient {
 
 
     /* --------------------------------- Internos --------------------------------- */
+
+    /**
+     * Reporta la imagen recién generada con su costo real.
+     *
+     * Se llama solo cuando la respuesta trajo imagen: una petición que falló no
+     * se le cobra al cliente. Los tokens salen de `usageMetadata`, que es lo
+     * único que dice cuánto costó de verdad esa imagen; si el modelo no los
+     * devuelve, TarifaGemini usa el tamaño de una imagen de 1K.
+     */
+    private static void registrarImagenGenerada(String respuesta) {
+        int[] tokens = tokensDeUso(respuesta);
+        double costo = TarifaGemini.costo(
+                GeminiConfig.IMAGE_MODEL, tokens[0], tokens[1], tokens[2]);
+        ReporteConsumo.registrar("gemini", GeminiConfig.IMAGE_MODEL, "imagen", "pago",
+                1, tokens[0] + tokens[1] + tokens[2], costo);
+    }
+
+    /**
+     * Lee el consumo que reporta Gemini.
+     *
+     * Devuelve {entrada, salida de texto, salida de imagen}. El desglose por
+     * modalidad es lo que permite separar los tokens de imagen de los de texto:
+     * `candidatesTokenCount` los suma todos, y una imagen cuesta ~20 veces más
+     * por token que el texto del mismo modelo.
+     */
+    static int[] tokensDeUso(String respuesta) {
+        int[] tokens = new int[]{0, 0, 0};
+        try {
+            JSONObject uso = new JSONObject(respuesta).optJSONObject("usageMetadata");
+            if (uso == null) return tokens;
+
+            tokens[0] = Math.max(0, uso.optInt("promptTokenCount", 0));
+            int salida = Math.max(0, uso.optInt("candidatesTokenCount", 0));
+
+            int imagenes = 0;
+            JSONArray detalles = uso.optJSONArray("candidatesTokensDetails");
+            if (detalles != null) {
+                for (int i = 0; i < detalles.length(); i++) {
+                    JSONObject detalle = detalles.optJSONObject(i);
+                    if (detalle == null) continue;
+                    if ("IMAGE".equalsIgnoreCase(detalle.optString("modality", ""))) {
+                        imagenes += Math.max(0, detalle.optInt("tokenCount", 0));
+                    }
+                }
+            }
+
+            tokens[2] = imagenes;
+            tokens[1] = Math.max(0, salida - imagenes);
+        } catch (Exception e) {
+            Log.w(TAG, "No pude leer usageMetadata: " + e.getMessage());
+        }
+        return tokens;
+    }
 
     /**
      * Aplica el header de autenticación. Probado con claves reales (Python):
@@ -353,7 +410,16 @@ public final class GeminiClient {
                 AiLog.response(op, code, System.currentTimeMillis() - start, resp);
                 if (text != null) {
                     String clave = (apiKey != null && apiKey.equals(GeminiConfig.FREE_API_KEY)) ? "gratis" : "pago";
-                    ReporteConsumo.registrar("gemini", GeminiConfig.VISION_MODEL, tipoDeOperacion(op), clave, 1, 0, 0);
+                    int[] tokens = tokensDeUso(resp);
+                    // Con la clave de pago esta llamada sí factura: el costo se
+                    // calcula con los tokens que devolvió el modelo.
+                    double costo = "pago".equals(clave)
+                            ? TarifaGemini.costo(GeminiConfig.VISION_MODEL,
+                                    tokens[0], tokens[1], tokens[2])
+                            : 0;
+                    ReporteConsumo.registrar("gemini", GeminiConfig.VISION_MODEL,
+                            tipoDeOperacion(op), clave, 1,
+                            tokens[0] + tokens[1] + tokens[2], costo);
                     cb.onSuccess(text);
                 }
                 else cb.onError("Respuesta vacía. " + resp);
@@ -398,7 +464,7 @@ public final class GeminiClient {
                         conn.setReadTimeout(TIMEOUT_MS);
                         conn.setDoOutput(true);
                         conn.setRequestProperty("Content-Type", "application/json");
-                        applyAuth(conn, GeminiConfig.FREE_API_KEY);
+                        applyAuth(conn, GeminiConfig.CLAVE_PRINCIPAL);
                         byte[] out = body.toString().getBytes(StandardCharsets.UTF_8);
                         OutputStream os = conn.getOutputStream();
                         os.write(out);
@@ -413,8 +479,17 @@ public final class GeminiClient {
                             String text = extractText(resp);
                             AiLog.response(op, code, System.currentTimeMillis() - start, resp);
                             if (text != null) {
+                                // La app trabaja con la clave de pago: cada
+                                // llamada se reporta con su costo real, calculado
+                                // con los tokens que devolvió el modelo.
+                                int[] tokens = tokensDeUso(resp);
+                                int totalTokens = tokens[0] + tokens[1] + tokens[2];
+                                String clave = GeminiConfig.USA_CLAVE_DE_PAGO ? "pago" : "gratis";
+                                double costo = "pago".equals(clave)
+                                        ? TarifaGemini.costo(modelo, tokens[0], tokens[1], tokens[2])
+                                        : 0;
                                 ReporteConsumo.registrar("gemini", modelo,
-                                        tipoDeOperacion(op), "gratis", 1, 0, 0);
+                                        tipoDeOperacion(op), clave, 1, totalTokens, costo);
                                 cb.onSuccess(text);
                             } else {
                                 cb.onError("Respuesta vacía. " + resp);
@@ -452,8 +527,8 @@ public final class GeminiClient {
                 final String detalle = lastError;
                 GroqCliente.responder(body, new GroqCliente.Callback() {
                     @Override public void onSuccess(String text, String modelo) {
-                        ReporteConsumo.registrar("groq", modelo,
-                                tipoDeOperacion(op), "gratis", 1, 0, 0);
+                        ReporteConsumo.registrarLlamadaGratuita("groq", modelo,
+                                tipoDeOperacion(op), 0);
                         cb.onSuccess(text);
                     }
                     @Override public void onError(String mensaje) {

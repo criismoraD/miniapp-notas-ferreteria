@@ -385,6 +385,24 @@ public final class GeminiLiveClient {
     private ByteArrayOutputStream playBuffer = new ByteArrayOutputStream();
     private Thread playThread;
 
+    /* -------- Corte por silencio: la sesión se cierra si nadie habla -------- */
+
+    /** Segundos de silencio que se toleran antes de cerrar la sesión. */
+    public static final int SEGUNDOS_DE_SILENCIO = 5;
+
+    /**
+     * Nivel eficaz (RMS) a partir del cual se considera que hay voz. El aire
+     * acondicionado o el ruido del mostrador quedan por debajo; una voz normal
+     * los supera de sobra.
+     */
+    private static final double UMBRAL_DE_VOZ = 500;
+
+    /** 0 = no cortar nunca. Se puede apagar desde Configuración. */
+    private volatile int segundosDeSilencio = SEGUNDOS_DE_SILENCIO;
+    /** Última vez que hubo voz o audio del modelo, en milisegundos. */
+    private volatile long ultimaActividadMs = 0;
+    private volatile Thread vigilante;
+
     public GeminiLiveClient(String apiKey, String voiceName, Listener listener) {
         this.apiKey = apiKey == null ? "" : apiKey.trim();
         this.voiceName = VoiceOption.isValid(voiceName) ? voiceName : VoiceOption.DEFAULT_ID;
@@ -416,6 +434,17 @@ public final class GeminiLiveClient {
     }
 
     /* ============================== Ciclo de vida ============================== */
+
+    /**
+     * Enciende o apaga el corte por silencio.
+     *
+     * Con la Live API se paga por minuto de audio en los dos sentidos, así que
+     * una sesión abierta mientras el dueño atiende el mostrador se cobra igual.
+     * Apagado, la sesión queda escuchando hasta que el usuario la cierre.
+     */
+    public void setCortePorSilencio(boolean activo) {
+        segundosDeSilencio = activo ? SEGUNDOS_DE_SILENCIO : 0;
+    }
 
     /** Abre la conexión y arranca la sesión conversacional. */
     public void connect() {
@@ -597,6 +626,8 @@ public final class GeminiLiveClient {
 
                 if (sc.optBoolean("turnComplete", false)) {
                     modelSpeaking = false;
+                    // El turno terminó: desde aquí corre el reloj del silencio.
+                    ultimaActividadMs = System.currentTimeMillis();
                     if (!paused) status("Escuchando… habla con naturalidad");
                 }
                 return;
@@ -684,6 +715,61 @@ public final class GeminiLiveClient {
     private void startAudio() {
         startCapture();
         startPlayer();
+        ultimaActividadMs = System.currentTimeMillis();
+        iniciarVigilanteDeSilencio();
+    }
+
+    /**
+     * Vigila que la conversación siga viva.
+     *
+     * Cada medio segundo comprueba cuánto tiempo pasó desde la última voz (del
+     * cliente o del modelo). Si supera el límite, cierra la sesión: la Live API
+     * cobra por minuto de audio y una sesión olvidada abierta sigue sumando.
+     */
+    private void iniciarVigilanteDeSilencio() {
+        if (vigilante != null) return;
+        vigilante = new Thread(() -> {
+            while (connected && setupDone) {
+                try {
+                    Thread.sleep(500);
+                } catch (InterruptedException e) {
+                    break;
+                }
+                int limite = segundosDeSilencio;
+                if (limite <= 0) continue;          // apagado desde Configuración
+                if (paused || modelSpeaking) continue;  // hay actividad o el usuario pausó
+                long silencioMs = System.currentTimeMillis() - ultimaActividadMs;
+                if (silencioMs >= limite * 1000L) {
+                    int segundos = (int) (silencioMs / 1000);
+                    AiLog.add("LIVE", "INFO", "Sesión cerrada por " + segundos + " s sin voz");
+                    status("Sesión cerrada: " + segundos + " s sin hablar");
+                    close();
+                    try { listener.onClosed(); } catch (Exception ignored) {}
+                    break;
+                }
+            }
+            vigilante = null;
+        }, "live-vigilante");
+        vigilante.start();
+    }
+
+    /**
+     * ¿El bloque trae voz o solo ruido de fondo?
+     *
+     * Se compara el nivel eficaz de las muestras de 16 bits contra un umbral
+     * bajo. Sin esto, cualquier ruido de la tienda mantendría la sesión abierta
+     * y el corte no serviría de nada.
+     */
+    private static boolean hayVoz(byte[] pcm, int bytes) {
+        int muestras = bytes / 2;
+        if (muestras <= 0) return false;
+        long suma = 0;
+        for (int i = 0; i + 1 < bytes; i += 2) {
+            int muestra = (short) ((pcm[i] & 0xFF) | ((pcm[i + 1] & 0xFF) << 8));
+            suma += (long) muestra * muestra;
+        }
+        double rms = Math.sqrt((double) suma / muestras);
+        return rms > UMBRAL_DE_VOZ;
     }
 
     private void stopAudio() {
@@ -737,6 +823,8 @@ public final class GeminiLiveClient {
                 if (n <= 0) continue;
                 // Pausado por el usuario: no mandamos nada al modelo.
                 if (paused) continue;
+                // El vigilante solo cuenta como actividad la voz real.
+                if (hayVoz(buf, n)) ultimaActividadMs = System.currentTimeMillis();
                 // Mientras el modelo habla NO enviamos: evita que se escuche a sí mismo.
                 if (modelSpeaking) continue;
                 try {
@@ -761,6 +849,7 @@ public final class GeminiLiveClient {
         // En pausa descartamos el audio entrante: el asistente queda en silencio.
         if (paused) return;
         modelSpeaking = true;
+        ultimaActividadMs = System.currentTimeMillis();
         status("El asistente está hablando…");
         synchronized (playLock) {
             try { playBuffer.write(pcm); } catch (Exception ignored) {}

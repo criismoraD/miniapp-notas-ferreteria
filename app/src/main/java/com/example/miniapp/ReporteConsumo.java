@@ -99,13 +99,15 @@ public final class ReporteConsumo {
     }
 
     /**
-     * Atajo para la generación de imágenes de Gemini.
+     * Atajo para una llamada de texto del nivel gratuito.
      *
-     * Se cuenta la llamada con la clave de pago, pero el costo va en cero: el
-     * precio depende de los tokens de imagen que devuelve la respuesta y hoy no
-     * se están leyendo. El panel muestra el número de imágenes, no su factura.
+     * El costo va en cero a propósito: la clave gratuita consume cuota, no
+     * factura. Las llamadas que sí cuestan dinero (imágenes y la clave de pago)
+     * se reportan desde GeminiClient con el costo que devuelve TarifaGemini,
+     * porque son las únicas que conocen los tokens de la respuesta.
      */
-    public static void registrarImagenGemini(String modelo) {
-        registrar("gemini", modelo, "imagen", "pago", 1, 0, 0);
+    public static void registrarLlamadaGratuita(String proveedor, String modelo,
+                                                String tipo, double unidades) {
+        registrar(proveedor, modelo, tipo, "gratis", 1, unidades, 0);
     }
 }

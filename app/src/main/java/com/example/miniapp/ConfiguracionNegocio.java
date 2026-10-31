@@ -14,6 +14,7 @@ public final class ConfiguracionNegocio {
 
     private static final String CLAVE_NOMBRE = "negocio_nombre";
     private static final String CLAVE_GENERADOR = "generador_imagenes";
+    private static final String CLAVE_CORTE_SILENCIO = "corte_por_silencio";
 
     private ConfiguracionNegocio() {}
 
@@ -56,5 +57,23 @@ public final class ConfiguracionNegocio {
 
     public static void activarGeneradorImagenes(Context contexto, boolean activo) {
         preferencias(contexto).edit().putBoolean(CLAVE_GENERADOR, activo).apply();
+    }
+
+    /**
+     * Cortar la conversación en vivo cuando nadie habla.
+     *
+     * Encendido por defecto: la Live API cobra por minuto de audio en los dos
+     * sentidos, así que una sesión abierta mientras el dueño atiende el mostrador
+     * se paga igual. A los 5 segundos de silencio se cierra sola y deja de contar.
+     *
+     * Se puede apagar para una demostración donde el asistente deba quedarse
+     * escuchando sin interrupción.
+     */
+    public static boolean cortePorSilencioActivo(Context contexto) {
+        return preferencias(contexto).getBoolean(CLAVE_CORTE_SILENCIO, true);
+    }
+
+    public static void activarCortePorSilencio(Context contexto, boolean activo) {
+        preferencias(contexto).edit().putBoolean(CLAVE_CORTE_SILENCIO, activo).apply();
     }
 }

@@ -14,11 +14,14 @@ package com.example.miniapp;
  * Alternativa por variables de entorno (útil en CI):
  *   GEMINI_FREE_KEY y GEMINI_PAID_KEY
  *
- *  - FREE_API_KEY: clave gratuita. Se usa para texto, OCR (visión) y dictado.
- *      Si falla (401/403/429/503), GeminiClient reintenta automáticamente con
- *      PAID_API_KEY antes de dar error.
- *  - PAID_API_KEY: clave de pago (con facturación). Se usa para la generación
- *      de imágenes y como respaldo de la gratuita.
+ *  - FREE_API_KEY: clave gratuita. Solo se usa como respaldo si la de pago
+ *      no está configurada.
+ *  - PAID_API_KEY: clave de pago (con facturación). Es la clave PRINCIPAL de
+ *      la app: texto, visión, voz en vivo y generación de imágenes.
+ *
+ * La app es de pago: se decidió que todo el consumo vaya por la clave de pago
+ * para que el reporte del backoffice refleje el gasto real y para que los datos
+ * del negocio no entren al nivel gratuito (Google los usa para entrenar).
  *
  * Formato de claves (2026): Google migró de "AIza..." (Standard Key) a "AQ...."
  * (Authorization Key). AMBAS funcionan con el header x-goog-api-key (probado).
@@ -26,11 +29,27 @@ package com.example.miniapp;
 public final class GeminiConfig {
     private GeminiConfig() {}
 
-    /** Clave GRATIS: texto, OCR/dictado. Con respaldo automático a la de pago. */
+    /** Clave GRATIS: respaldo si no hay clave de pago configurada. */
     public static final String FREE_API_KEY = BuildConfig.GEMINI_FREE_KEY;
 
-    /** Clave de PAGO: generación de imágenes y respaldo de la gratuita. */
+    /** Clave de PAGO: la que usa la app para todo. */
     public static final String PAID_API_KEY = BuildConfig.GEMINI_PAID_KEY;
+
+    /**
+     * Clave con la que trabaja la app: la de pago si está configurada y, si no,
+     * la gratuita. Un solo punto de decisión para que ningún cliente se quede
+     * llamando a la clave equivocada.
+     */
+    public static final String CLAVE_PRINCIPAL =
+            PAID_API_KEY.isEmpty() ? FREE_API_KEY : PAID_API_KEY;
+
+    /** true si la app está facturando: el consumo se reporta con costo. */
+    public static final boolean USA_CLAVE_DE_PAGO = !PAID_API_KEY.isEmpty();
+
+    /** ¿Esta clave es la de pago? Sirve para etiquetar el consumo reportado. */
+    public static boolean esClaveDePago(String clave) {
+        return clave != null && !PAID_API_KEY.isEmpty() && clave.equals(PAID_API_KEY);
+    }
 
     /** ¿Hay al menos una clave configurada? */
     public static boolean hasKeys() {
