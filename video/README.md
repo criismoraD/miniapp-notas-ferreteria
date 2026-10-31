@@ -238,7 +238,7 @@ paso 2 y en el objetivo del paso 3; el paso 3 aclara qué significa la coherenci
 agregan el cierre y la llamada de la serie. «Empresa ABC», «+30 %» y «25 min» son ejemplos de relleno.
 `tools/plot_align.py` dibuja la energía de una locución con las marcas de `align_words.py` para corregirlas a mano.
 
-## GROUP CEA · Portal del Cliente (2 opciones de anuncio, 41 s)
+## GROUP CEA · Portal del Cliente (2 opciones de anuncio, 36 y 40 s)
 
 Dos videos didácticos para publicitar el **Portal del Cliente** (`portal.grupoceaperu.com`): una app que mantiene al
 tesista comunicado con su asesor y que tiene asistentes de IA. Usan las **pantallas reales del portal** (el frontend de
@@ -246,22 +246,26 @@ tesista comunicado con su asesor y que tiene asistentes de IA. Usan las **pantal
 
 | Opción | Archivo | Duración | Estilo |
 |---|---|---|---|
-| 1 · con el búho | [`export/group-cea_portal-cliente_buho_41s_9x16.mp4`](export/group-cea_portal-cliente_buho_41s_9x16.mp4) | 41,0 s | El búho presenta el portal en un celular, con foco sobre cada elemento y etiquetas |
-| 2 · sin personaje | [`export/group-cea_portal-cliente_motion_41s_9x16.mp4`](export/group-cea_portal-cliente_motion_41s_9x16.mp4) | 41,2 s | Motion graphics: tipografía cinética, laptop + celular, acercamientos de cámara |
+| 1 · con el búho | [`export/group-cea_portal-cliente_buho_36s_9x16.mp4`](export/group-cea_portal-cliente_buho_36s_9x16.mp4) | 36,0 s | El búho presenta el portal en un celular, con foco sobre cada elemento y etiquetas |
+| 2 · sin personaje | [`export/group-cea_portal-cliente_motion_40s_9x16.mp4`](export/group-cea_portal-cliente_motion_40s_9x16.mp4) | 40,3 s | Motion graphics: tipografía cinética, laptop + celular, acercamientos de cámara |
 
 Opción 1 (narración): «¿Quieres saber cómo va tu tesis y hablar con tu asesor sin esperar? Te presento el Portal del
 Cliente de GROUP CEA. Al ingresar, verás tu expediente: tu asesor asignado, tu porcentaje de avance y cada etapa de tu
 tesis. En Mensajes conversas directamente con tu asesor: le envías tus avances, archivos y dudas, y todo queda guardado
 en tu expediente. Además, tienes asistentes de inteligencia artificial: mejoran la redacción de tus borradores,
-transcriben tus audios y resumen tus conversaciones con tu asesor. Y en Cursos aprendes a tu ritmo, con lecciones,
-videos y evaluaciones. ¿Quieres tu acceso? Contrata tu asesoría con GROUP CEA. ¡Escríbenos al WhatsApp!»
+transcriben tus audios y resumen tus conversaciones con tu asesor. ¿Quieres tu acceso? Contrata tu asesoría con GROUP
+CEA. ¡Escríbenos al WhatsApp!»
 
 Opción 2 (narración): «Tu tesis avanza mejor cuando estás en contacto con tu asesor. Por eso, GROUP CEA creó el Portal
 del Cliente: una app para seguir tu tesis paso a paso, junto a tu asesor. Chatea con tu asesor, comparte tus archivos y
 recibe sus respuestas en el mismo hilo, desde tu celular o tu computadora. Sus asistentes de inteligencia artificial te
 ayudan a mejorar tu redacción, transcribir audios y resumir cada conversación. Además, revisa tu avance, la fecha de tu
-entrega, tus versiones y tus cursos, todo en un solo lugar. ¿Aún no tienes acceso? Contrata tu asesoría y escríbenos al
-WhatsApp. GROUP CEA: tu asesor, siempre cerca.»
+entrega, tus versiones, todo en un solo lugar. ¿Aún no tienes acceso? Contrata tu asesoría y escríbenos al WhatsApp.
+GROUP CEA: tu asesor, siempre cerca.»
+
+Sin cursos (pedido del cliente): en la opción 1 la escena de Cursos se alinea con el resto de la toma pero no entra al
+video (`OMITIR` en `tools/explica_seg.py`); en la opción 2 se recortó «y tus cursos» de la toma, de silencio a silencio y
+sin regrabar (`assets/audio/raw/portal_motion_sin_cursos.wav`).
 
 Ambos tienen subtítulos sincronizados, la llamada para nuevos clientes (el portal no crea cuentas: el acceso se da al
 contratar la asesoría) y el cierre con el logo oficial, el WhatsApp 997 489 442 y grupoceaperu.com.

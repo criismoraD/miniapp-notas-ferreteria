@@ -1,11 +1,11 @@
-// GROUP CEA · Portal del Cliente — opción 2: sin personaje (anuncio didáctico en motion graphics, ≈ 41 s).
+// GROUP CEA · Portal del Cliente — opción 2: sin personaje (anuncio didáctico en motion graphics, ≈ 40 s).
 // Pantallas REALES del portal (assets/portal/) en laptop y celular, tipografía cinética y etiquetas.
 //  1) «Tu tesis avanza mejor cuando estás en contacto con tu asesor»: titular + burbujas de conversación.
 //  2) Plano de la oficina de GROUP CEA que se acerca a la laptop → logo y «Portal del Cliente» → el portal real
 //     (inicio de sesión → expediente: ruta paso a paso y «Chat con Asesor»).
 //  3) Chat con el asesor en laptop y celular: respuesta, archivos, mismo hilo; celular o computadora.
 //  4) Asistentes de IA: «Mejorar con IA», «Transcribir audio/video» y «Resumen con IA».
-//  5) Todo en un solo lugar: avance, fecha de entrega, versiones y cursos.
+//  5) Todo en un solo lugar: avance, fecha de entrega y versiones (Baúl de Archivos).
 //  6) Cierre: «¿Aún no tienes acceso? Contrata tu asesoría» + WhatsApp · «Tu asesor, siempre cerca».
 import { clamp, E, lerp, prog, spring, rgba, TAU } from '../lib/core.mjs';
 import { rr } from '../lib/draw.mjs';
@@ -64,7 +64,6 @@ export function buildStoryboard(tl) {
   T.avance = M5.avance - 0.15;
   T.fecha = M5.fecha - 0.1;
   T.versiones = M5.versiones - 0.1;
-  T.cursos = M5.cursos - 0.2;
   T.todo = M5.todo - 0.1;
   // 6
   T.wa = M6.contrata;
@@ -244,20 +243,19 @@ export function buildStoryboard(tl) {
   // ------------------------------------------------------------ 5 · todo en un solo lugar
   function scene5(t) {
     bgPortal(ctx, t, { fx: 0.72, zoom: 1.2, oscuro: 0.82 });
-    const pcur = clamp((t - T.cursos) / 0.35);
     const be = (k) => caja('expediente_pc', k);
     // cámara suave sobre la parte alta del expediente (avance, fecha y baúl de archivos)
-    const z = lerp(1, 1.32, E.inOutCubic(prog(t, T.sw[4] + 0.3, 0.8))) * (1 - 0.32 / 1.32 * E.inOutCubic(prog(t, T.cursos - 0.1, 0.5)));
+    const z = lerp(1, 1.32, E.inOutCubic(prog(t, T.sw[4] + 0.3, 0.8)));
     ctx.save();
     camara(ctx, 540, 610, 540, 700, z);
-    const m = laptop(ctx, 540, 720, 920, { cap: pcur >= 1 ? 'cursos_pc' : 'expediente_pc', otra: pcur >= 1 ? null : { cap: 'cursos_pc', p: pcur } });
+    const m = laptop(ctx, 540, 720, 920, { cap: 'expediente_pc' });
     foco(ctx, m.pant, m.map(be('avance')), clamp((t - T.avance) / 0.3) * (1 - clamp((t - T.fecha) / 0.2)), { pad: 6 });
     foco(ctx, m.pant, m.map(be('faltan')), clamp((t - T.fecha) / 0.3) * (1 - clamp((t - T.versiones) / 0.2)), { pad: 6 });
-    foco(ctx, m.pant, m.map(be('baul')), clamp((t - T.versiones) / 0.3) * (1 - clamp((t - T.cursos) / 0.2)), { pad: 6 });
-    foco(ctx, m.pant, m.map(caja('cursos_pc', 'curso')), clamp((t - T.cursos - 0.4) / 0.3), { pad: 6 });
+    foco(ctx, m.pant, m.map(be('baul')), clamp((t - T.versiones) / 0.3), { pad: 6 });
     ctx.restore();
-    const items = [['Tu avance: 68 %', 'chart', T.avance + 0.1], ['Fecha de entrega', 'calendar', T.fecha + 0.1], ['Tus versiones', 'article', T.versiones + 0.1], ['Tus cursos', 'cap', T.cursos + 0.1]];
-    items.forEach(([s, ic, t0], i) => etiqueta(ctx, i % 2 ? 1020 : 60, 1130 + Math.floor(i / 2) * 100, s, { k: spring(t - t0, 3, 0.5), icono: ic, size: 26, h: 68, align: i % 2 ? 'right' : 'left' }));
+    etiqueta(ctx, 60, 1130, 'Tu avance: 68 %', { k: spring(t - T.avance - 0.1, 3, 0.5), icono: 'chart', size: 26, h: 68, align: 'left' });
+    etiqueta(ctx, 1020, 1130, 'Fecha de entrega', { k: spring(t - T.fecha - 0.1, 3, 0.5), icono: 'calendar', size: 26, h: 68, align: 'right' });
+    etiqueta(ctx, 540, 1236, 'Tus versiones', { k: spring(t - T.versiones - 0.1, 3, 0.5), icono: 'article', size: 26, h: 68 });
     etiqueta(ctx, 540, 1380, 'Todo en un solo lugar', { k: spring(t - T.todo, 3, 0.5), size: 32, h: 76, fondo: (a, b) => oro(ctx, a, 0, b, 0), icono: 'shield', iconoFondo: PT.tinta });
   }
 
@@ -300,12 +298,12 @@ export function buildStoryboard(tl) {
   cue(T.mejorar + 0.35, 'shimmer', { gain: 0.3 });
   cue(T.transcribir + 0.1, 'pop', { gain: 0.3, pan: -0.4 });
   cue(T.resumir, 'swipe', { gain: 0.32, pan: 0.4 });
-  [T.avance, T.fecha, T.versiones, T.cursos].forEach((x, i) => cue(x + 0.1, 'pop', { pitch: 1 + i * 0.08, gain: 0.3, pan: i % 2 ? 0.4 : -0.4 }));
+  [T.avance, T.fecha, T.versiones].forEach((x, i) => cue(x + 0.1, 'pop', { pitch: 1 + i * 0.08, gain: 0.3, pan: [-0.4, 0.4, 0][i] }));
   cue(T.todo, 'success_small', { gain: 0.35 });
   cue(T.end + 0.05, 'logo', { gain: 0.6 });
   cue(T.wa, 'pop_big', { gain: 0.42 });
   cue(T.escribe, 'pop', { pitch: 1.25, gain: 0.4 });
   cue(T.lema, 'shimmer', { gain: 0.3 });
 
-  return { T, renderFrame, cues, duration: END, output: 'group-cea_portal-cliente_motion_41s_9x16.mp4' };
+  return { T, renderFrame, cues, duration: END, output: 'group-cea_portal-cliente_motion_40s_9x16.mp4' };
 }

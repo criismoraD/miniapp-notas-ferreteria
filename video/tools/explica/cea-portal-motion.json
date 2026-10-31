@@ -1,5 +1,5 @@
 {
- "src": "portal_motion.wav",
+ "src": "portal_motion_sin_cursos.wav",
  "segments": [
   {
    "id": "s1_gancho",
@@ -411,11 +411,11 @@
   },
   {
    "id": "s5_todo",
-   "text": "Además, revisa tu avance, la fecha de tu entrega, tus versiones y tus cursos, todo en un solo lugar.",
-   "sub": "Además, revisa tu avance, la fecha de tu entrega, tus versiones y tus cursos, todo en un solo lugar.",
+   "text": "Además, revisa tu avance, la fecha de tu entrega, tus versiones, todo en un solo lugar.",
+   "sub": "Además, revisa tu avance, la fecha de tu entrega, tus versiones, todo en un solo lugar.",
    "cut": [
     27.275,
-    34.765
+    33.785
    ],
    "marks": {
     "ademas": 27.62,
@@ -429,14 +429,11 @@
     "entrega": 30.23,
     "tus": 31.08,
     "versiones": 31.2,
-    "y": 32.04,
-    "tus_2": 32.12,
-    "cursos": 32.36,
-    "todo": 33.14,
-    "en": 33.32,
-    "un": 33.58,
-    "solo": 33.85,
-    "lugar": 34.06
+    "todo": 32.16,
+    "en": 32.34,
+    "un": 32.6,
+    "solo": 32.87,
+    "lugar": 33.08
    },
    "words": [
     [
@@ -480,40 +477,28 @@
      31.08
     ],
     [
-     "versiones",
+     "versiones,",
      31.2
     ],
     [
-     "y",
-     32.04
-    ],
-    [
-     "tus",
-     32.12
-    ],
-    [
-     "cursos,",
-     32.36
-    ],
-    [
      "todo",
-     33.14
+     32.16
     ],
     [
      "en",
-     33.32
+     32.34
     ],
     [
      "un",
-     33.58
+     32.6
     ],
     [
      "solo",
-     33.85
+     32.87
     ],
     [
      "lugar.",
-     34.06
+     33.08
     ]
    ]
   },
@@ -522,96 +507,96 @@
    "text": "¿Aún no tienes acceso? Contrata tu asesoría y escríbenos al WhatsApp. Grupo Cea: tu asesor, siempre cerca.",
    "sub": "¿Aún no tienes acceso? Contrata tu asesoría y escríbenos al WhatsApp. GROUP CEA: tu asesor, siempre cerca.",
    "cut": [
-    34.765,
+    33.785,
     99.0
    ],
    "marks": {
-    "aun": 35.09,
-    "no": 35.45,
-    "tienes": 35.54,
-    "acceso": 35.75,
-    "contrata": 36.67,
-    "tu": 37.17,
-    "asesoria": 37.23,
-    "y": 37.95,
-    "escribenos": 37.99,
-    "al": 38.6,
-    "whatsapp": 38.76,
-    "grupo": 39.74,
-    "cea": 39.97,
-    "tu_2": 40.84,
-    "asesor": 40.87,
-    "siempre": 41.75,
-    "cerca": 42.08
+    "aun": 34.11,
+    "no": 34.47,
+    "tienes": 34.56,
+    "acceso": 34.77,
+    "contrata": 35.69,
+    "tu": 36.19,
+    "asesoria": 36.25,
+    "y": 36.97,
+    "escribenos": 37.01,
+    "al": 37.62,
+    "whatsapp": 37.78,
+    "grupo": 38.76,
+    "cea": 38.99,
+    "tu_2": 39.86,
+    "asesor": 39.89,
+    "siempre": 40.77,
+    "cerca": 41.1
    },
    "words": [
     [
      "¿Aún",
-     35.09
+     34.11
     ],
     [
      "no",
-     35.45
+     34.47
     ],
     [
      "tienes",
-     35.54
+     34.56
     ],
     [
      "acceso?",
-     35.75
+     34.77
     ],
     [
      "Contrata",
-     36.67
+     35.69
     ],
     [
      "tu",
-     37.17
+     36.19
     ],
     [
      "asesoría",
-     37.23
+     36.25
     ],
     [
      "y",
-     37.95
+     36.97
     ],
     [
      "escríbenos",
-     37.99
+     37.01
     ],
     [
      "al",
-     38.6
+     37.62
     ],
     [
      "WhatsApp.",
-     38.76
+     37.78
     ],
     [
      "GROUP",
-     39.74
+     38.76
     ],
     [
      "CEA:",
-     39.97
+     38.99
     ],
     [
      "tu",
-     40.84
+     39.86
     ],
     [
      "asesor,",
-     40.87
+     39.89
     ],
     [
      "siempre",
-     41.75
+     40.77
     ],
     [
      "cerca.",
-     42.08
+     41.1
     ]
    ]
   }
