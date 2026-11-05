@@ -71,7 +71,27 @@ EXPLICA = {
                         'Practicar te ayudará a explicar tu investigación con mayor claridad.', None),
         ('s5_cta', 'Comenta tesis para más información.', 'Comenta TESIS para más información.'),
     ]),
+    # GROUP CEA · Portal del Cliente: opción 2 (laptop + celular) y su versión en celular (cea-portal-celular
+    # usa esta misma toma y estos cortes: ver EXPLICA_ALIAS en audio_prep.py)
+    # (toma recortada: se quitó «y tus cursos» de la escena 5, de silencio a silencio, sin regrabar)
+    'cea-portal-motion': ('portal_motion_sin_cursos.wav', [
+        ('s1_gancho', 'Tu tesis avanza mejor cuando estás en contacto con tu asesor.', None),
+        ('s2_portal', 'Por eso, Grupo Cea creó el Portal del Cliente: una app para seguir tu tesis paso a paso, junto a '
+                      'tu asesor.',
+         'Por eso, GROUP CEA creó el Portal del Cliente: una app para seguir tu tesis paso a paso, junto a tu asesor.'),
+        ('s3_chat', 'Chatea con tu asesor, comparte tus archivos y recibe sus respuestas en el mismo hilo, desde tu '
+                    'celular o tu computadora.', None),
+        ('s4_ia', 'Sus asistentes de inteligencia artificial te ayudan a mejorar tu redacción, transcribir audios y '
+                  'resumir cada conversación.', None),
+        ('s5_todo', 'Además, revisa tu avance, la fecha de tu entrega, tus versiones, todo en un solo lugar.', None),
+        ('s6_cta', '¿Aún no tienes acceso? Contrata tu asesoría y escríbenos al WhatsApp. Grupo Cea: tu asesor, siempre '
+                   'cerca.',
+         '¿Aún no tienes acceso? Contrata tu asesoría y escríbenos al WhatsApp. GROUP CEA: tu asesor, siempre cerca.'),
+    ]),
 }
+
+# escenas que se alinean (para no descuadrar el resto de la toma) pero no van en el video
+OMITIR = {}
 
 # correcciones manuales verificadas con tools/plot_align.py (tiempo del archivo original)
 FIX = {
@@ -114,6 +134,8 @@ def build(project):
     segs[0]['cut_a'], segs[-1]['cut_b'] = 0.0, 99.0
     out = dict(src=src, segments=[])
     for s in segs:
+        if s['id'] in OMITIR.get(project, set()):
+            continue
         d = dict(id=s['id'], text=s['text'], sub=s['sub'], cut=[s['cut_a'], s['cut_b']], marks=s['marks'],
                  words=s['words'])
         if s is segs[0]:
