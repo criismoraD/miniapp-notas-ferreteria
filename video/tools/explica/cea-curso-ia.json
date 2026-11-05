@@ -1,0 +1,736 @@
+{
+ "src": "curso_ia_ventas.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¿Quieres crear publicidad atractiva, atraer más clientes, organizar tus ventas y ahorrar tiempo?",
+   "sub": "¿Quieres crear publicidad atractiva, atraer más clientes, organizar tus ventas y ahorrar tiempo?",
+   "cut": [
+    0.0,
+    6.9
+   ],
+   "marks": {
+    "quieres": 0.33,
+    "crear": 0.68,
+    "publicidad": 1.03,
+    "atractiva": 1.7,
+    "atraer": 2.64,
+    "mas": 3.11,
+    "clientes": 3.41,
+    "organizar": 4.34,
+    "tus": 4.76,
+    "ventas": 4.93,
+    "y": 5.62,
+    "ahorrar": 5.7,
+    "tiempo": 6.22
+   },
+   "words": [
+    [
+     "¿Quieres",
+     0.33
+    ],
+    [
+     "crear",
+     0.68
+    ],
+    [
+     "publicidad",
+     1.03
+    ],
+    [
+     "atractiva,",
+     1.7
+    ],
+    [
+     "atraer",
+     2.64
+    ],
+    [
+     "más",
+     3.11
+    ],
+    [
+     "clientes,",
+     3.41
+    ],
+    [
+     "organizar",
+     4.34
+    ],
+    [
+     "tus",
+     4.76
+    ],
+    [
+     "ventas",
+     4.93
+    ],
+    [
+     "y",
+     5.62
+    ],
+    [
+     "ahorrar",
+     5.7
+    ],
+    [
+     "tiempo?",
+     6.22
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_curso",
+   "text": "Lógralo con el curso: Aumenta tus ventas con inteligencia artificial, de Grupo Cea.",
+   "sub": "Lógralo con el curso: Aumenta tus ventas con inteligencia artificial, de GROUP CEA.",
+   "cut": [
+    6.9,
+    12.9
+   ],
+   "marks": {
+    "logralo": 7.26,
+    "con": 7.71,
+    "el": 7.8,
+    "curso": 8.04,
+    "aumenta": 8.6,
+    "tus": 8.95,
+    "ventas": 9.17,
+    "con_2": 9.49,
+    "inteligencia": 9.64,
+    "artificial": 10.49,
+    "de": 11.75,
+    "grupo": 11.84,
+    "cea": 12.27
+   },
+   "words": [
+    [
+     "Lógralo",
+     7.26
+    ],
+    [
+     "con",
+     7.71
+    ],
+    [
+     "el",
+     7.8
+    ],
+    [
+     "curso:",
+     8.04
+    ],
+    [
+     "Aumenta",
+     8.6
+    ],
+    [
+     "tus",
+     8.95
+    ],
+    [
+     "ventas",
+     9.17
+    ],
+    [
+     "con",
+     9.49
+    ],
+    [
+     "inteligencia",
+     9.64
+    ],
+    [
+     "artificial,",
+     10.49
+    ],
+    [
+     "de",
+     11.75
+    ],
+    [
+     "GROUP",
+     11.84
+    ],
+    [
+     "CEA.",
+     12.27
+    ]
+   ]
+  },
+  {
+   "id": "s3_anuncios",
+   "text": "En diez sesiones aprenderás a crear anuncios y promociones que venden, aunque no seas diseñador;",
+   "sub": "En diez sesiones aprenderás a crear anuncios y promociones que venden, aunque no seas diseñador;",
+   "cut": [
+    12.9,
+    19.055
+   ],
+   "marks": {
+    "en": 13.24,
+    "diez": 13.4,
+    "sesiones": 13.66,
+    "aprenderas": 14.31,
+    "a": 14.86,
+    "crear": 14.92,
+    "anuncios": 15.18,
+    "y": 15.75,
+    "promociones": 15.82,
+    "que": 16.44,
+    "venden": 16.54,
+    "aunque": 17.31,
+    "no": 17.58,
+    "seas": 17.76,
+    "disenador": 18.02
+   },
+   "words": [
+    [
+     "En",
+     13.24
+    ],
+    [
+     "diez",
+     13.4
+    ],
+    [
+     "sesiones",
+     13.66
+    ],
+    [
+     "aprenderás",
+     14.31
+    ],
+    [
+     "a",
+     14.86
+    ],
+    [
+     "crear",
+     14.92
+    ],
+    [
+     "anuncios",
+     15.18
+    ],
+    [
+     "y",
+     15.75
+    ],
+    [
+     "promociones",
+     15.82
+    ],
+    [
+     "que",
+     16.44
+    ],
+    [
+     "venden,",
+     16.54
+    ],
+    [
+     "aunque",
+     17.31
+    ],
+    [
+     "no",
+     17.58
+    ],
+    [
+     "seas",
+     17.76
+    ],
+    [
+     "diseñador;",
+     18.02
+    ]
+   ]
+  },
+  {
+   "id": "s4_whatsapp",
+   "text": "a atender y vender más por WhatsApp;",
+   "sub": "a atender y vender más por WhatsApp;",
+   "cut": [
+    19.055,
+    21.43
+   ],
+   "marks": {
+    "a": 19.18,
+    "atender": 19.18,
+    "y": 19.59,
+    "vender": 19.86,
+    "mas": 20.29,
+    "por": 20.59,
+    "whatsapp": 20.71
+   },
+   "words": [
+    [
+     "a",
+     19.18
+    ],
+    [
+     "atender",
+     19.18
+    ],
+    [
+     "y",
+     19.59
+    ],
+    [
+     "vender",
+     19.86
+    ],
+    [
+     "más",
+     20.29
+    ],
+    [
+     "por",
+     20.59
+    ],
+    [
+     "WhatsApp;",
+     20.71
+    ]
+   ]
+  },
+  {
+   "id": "s5_inventario",
+   "text": "a ordenar tu inventario y descubrir qué productos se venden más;",
+   "sub": "a ordenar tu inventario y descubrir qué productos se venden más;",
+   "cut": [
+    21.43,
+    25.55
+   ],
+   "marks": {
+    "a": 21.76,
+    "ordenar": 21.77,
+    "tu": 22.32,
+    "inventario": 22.38,
+    "y": 23.24,
+    "descubrir": 23.27,
+    "que": 23.91,
+    "productos": 24.09,
+    "se": 24.55,
+    "venden": 24.65,
+    "mas": 25.0
+   },
+   "words": [
+    [
+     "a",
+     21.76
+    ],
+    [
+     "ordenar",
+     21.77
+    ],
+    [
+     "tu",
+     22.32
+    ],
+    [
+     "inventario",
+     22.38
+    ],
+    [
+     "y",
+     23.24
+    ],
+    [
+     "descubrir",
+     23.27
+    ],
+    [
+     "qué",
+     23.91
+    ],
+    [
+     "productos",
+     24.09
+    ],
+    [
+     "se",
+     24.55
+    ],
+    [
+     "venden",
+     24.65
+    ],
+    [
+     "más;",
+     25.0
+    ]
+   ]
+  },
+  {
+   "id": "s6_asistentes",
+   "text": "a ahorrar horas con asistentes inteligentes, siempre con ética y supervisión humana.",
+   "sub": "a ahorrar horas con asistentes inteligentes, siempre con ética y supervisión humana.",
+   "cut": [
+    25.55,
+    31.29
+   ],
+   "marks": {
+    "a": 25.9,
+    "ahorrar": 25.9,
+    "horas": 26.54,
+    "con": 26.95,
+    "asistentes": 27.03,
+    "inteligentes": 27.7,
+    "siempre": 28.71,
+    "con_2": 28.96,
+    "etica": 29.15,
+    "y": 29.47,
+    "supervision": 29.56,
+    "humana": 30.3
+   },
+   "words": [
+    [
+     "a",
+     25.9
+    ],
+    [
+     "ahorrar",
+     25.9
+    ],
+    [
+     "horas",
+     26.54
+    ],
+    [
+     "con",
+     26.95
+    ],
+    [
+     "asistentes",
+     27.03
+    ],
+    [
+     "inteligentes,",
+     27.7
+    ],
+    [
+     "siempre",
+     28.71
+    ],
+    [
+     "con",
+     28.96
+    ],
+    [
+     "ética",
+     29.15
+    ],
+    [
+     "y",
+     29.47
+    ],
+    [
+     "supervisión",
+     29.56
+    ],
+    [
+     "humana.",
+     30.3
+    ]
+   ]
+  },
+  {
+   "id": "s7_plan",
+   "text": "Y terminas con un plan de siete días para transformar tu negocio.",
+   "sub": "Y terminas con un plan de siete días para transformar tu negocio.",
+   "cut": [
+    31.29,
+    35.21
+   ],
+   "marks": {
+    "y": 31.39,
+    "terminas": 31.5,
+    "con": 32.02,
+    "un": 32.17,
+    "plan": 32.32,
+    "de": 32.55,
+    "siete": 32.72,
+    "dias": 33.12,
+    "para": 33.4,
+    "transformar": 33.71,
+    "tu": 34.3,
+    "negocio": 34.4
+   },
+   "words": [
+    [
+     "Y",
+     31.39
+    ],
+    [
+     "terminas",
+     31.5
+    ],
+    [
+     "con",
+     32.02
+    ],
+    [
+     "un",
+     32.17
+    ],
+    [
+     "plan",
+     32.32
+    ],
+    [
+     "de",
+     32.55
+    ],
+    [
+     "siete",
+     32.72
+    ],
+    [
+     "días",
+     33.12
+    ],
+    [
+     "para",
+     33.4
+    ],
+    [
+     "transformar",
+     33.71
+    ],
+    [
+     "tu",
+     34.3
+    ],
+    [
+     "negocio.",
+     34.4
+    ]
+   ]
+  },
+  {
+   "id": "s8_publico",
+   "text": "Si eres emprendedor, comerciante o microempresario, este curso es para ti.",
+   "sub": "Si eres emprendedor, comerciante o microempresario, este curso es para ti.",
+   "cut": [
+    35.21,
+    40.61
+   ],
+   "marks": {
+    "si": 35.5,
+    "eres": 35.62,
+    "emprendedor": 35.81,
+    "comerciante": 36.77,
+    "o": 37.37,
+    "microempresario": 37.59,
+    "este": 38.89,
+    "curso": 39.28,
+    "es": 39.52,
+    "para": 39.77,
+    "ti": 39.93
+   },
+   "words": [
+    [
+     "Si",
+     35.5
+    ],
+    [
+     "eres",
+     35.62
+    ],
+    [
+     "emprendedor,",
+     35.81
+    ],
+    [
+     "comerciante",
+     36.77
+    ],
+    [
+     "o",
+     37.37
+    ],
+    [
+     "microempresario,",
+     37.59
+    ],
+    [
+     "este",
+     38.89
+    ],
+    [
+     "curso",
+     39.28
+    ],
+    [
+     "es",
+     39.52
+    ],
+    [
+     "para",
+     39.77
+    ],
+    [
+     "ti.",
+     39.93
+    ]
+   ]
+  },
+  {
+   "id": "s9_fecha",
+   "text": "Te esperamos este quince de noviembre, en modalidad virtual y con certificado.",
+   "sub": "Te esperamos este 15 de noviembre, en modalidad virtual y con certificado.",
+   "cut": [
+    40.61,
+    45.19
+   ],
+   "marks": {
+    "te": 40.71,
+    "esperamos": 40.71,
+    "este": 41.28,
+    "quince": 41.69,
+    "de": 41.95,
+    "noviembre": 42.06,
+    "en": 42.8,
+    "modalidad": 42.9,
+    "virtual": 43.43,
+    "y": 44.05,
+    "con": 44.14,
+    "certificado": 44.31
+   },
+   "words": [
+    [
+     "Te",
+     40.71
+    ],
+    [
+     "esperamos",
+     40.71
+    ],
+    [
+     "este",
+     41.28
+    ],
+    [
+     "15",
+     41.69
+    ],
+    [
+     "de",
+     41.95
+    ],
+    [
+     "noviembre,",
+     42.06
+    ],
+    [
+     "en",
+     42.8
+    ],
+    [
+     "modalidad",
+     42.9
+    ],
+    [
+     "virtual",
+     43.43
+    ],
+    [
+     "y",
+     44.05
+    ],
+    [
+     "con",
+     44.14
+    ],
+    [
+     "certificado.",
+     44.31
+    ]
+   ]
+  },
+  {
+   "id": "s10_cta",
+   "text": "¡No te quedes atrás! Inscríbete ahora por WhatsApp. Grupo Cea: impulsamos tu crecimiento empresarial.",
+   "sub": "¡No te quedes atrás! Inscríbete ahora por WhatsApp. GROUP CEA: impulsamos tu crecimiento empresarial.",
+   "cut": [
+    45.19,
+    99.0
+   ],
+   "marks": {
+    "no": 45.43,
+    "te": 45.67,
+    "quedes": 45.8,
+    "atras": 46.06,
+    "inscribete": 46.68,
+    "ahora": 47.1,
+    "por": 47.62,
+    "whatsapp": 47.77,
+    "grupo": 48.72,
+    "cea": 48.94,
+    "impulsamos": 49.78,
+    "tu": 50.27,
+    "crecimiento": 50.51,
+    "empresarial": 51.13
+   },
+   "words": [
+    [
+     "¡No",
+     45.43
+    ],
+    [
+     "te",
+     45.67
+    ],
+    [
+     "quedes",
+     45.8
+    ],
+    [
+     "atrás!",
+     46.06
+    ],
+    [
+     "Inscríbete",
+     46.68
+    ],
+    [
+     "ahora",
+     47.1
+    ],
+    [
+     "por",
+     47.62
+    ],
+    [
+     "WhatsApp.",
+     47.77
+    ],
+    [
+     "GROUP",
+     48.72
+    ],
+    [
+     "CEA:",
+     48.94
+    ],
+    [
+     "impulsamos",
+     49.78
+    ],
+    [
+     "tu",
+     50.27
+    ],
+    [
+     "crecimiento",
+     50.51
+    ],
+    [
+     "empresarial.",
+     51.13
+    ]
+   ]
+  }
+ ]
+}
