@@ -580,14 +580,24 @@ EXPLICA_TEMPO = {"cea2-problema": 1.10, "cea2-objetivos": 1.10, "cea2-metodologi
                  # Portal del Cliente (mismo divisor de escenas y subtítulos)
                  "cea-portal-motion": 1.02, "cea-portal-celular": 1.02, "cea-portal-celular-buho": 1.02,
                  # curso «Aumenta tus ventas con IA»: promo dinámica (toma de 52 s → ≤ 45 s)
-                 "cea-curso-ia": 1.16}
+                 "cea-curso-ia": 1.16,
+                 # tutoriales del Portal (≈ 1 min): ritmo ágil pero claro, con un respiro entre secciones
+                 "cea-tutorial-tesista-h": 1.02, "cea-tutorial-tesista-v": 1.02,
+                 "cea-tutorial-asesor-h": 1.02, "cea-tutorial-asesor-v": 1.02}
 # proyectos que reutilizan la toma y los cortes de otro (misma locución, otro storyboard)
 EXPLICA_ALIAS = {"cea-portal-celular": "cea-portal-motion",
-                "cea-portal-celular-buho": "cea-portal-motion"}
+                "cea-portal-celular-buho": "cea-portal-motion",
+                # cada tutorial: una sola locución para la versión horizontal (laptop) y la vertical (celular)
+                "cea-tutorial-tesista-h": "cea-tutorial-tesista", "cea-tutorial-tesista-v": "cea-tutorial-tesista",
+                "cea-tutorial-asesor-h": "cea-tutorial-asesor", "cea-tutorial-asesor-v": "cea-tutorial-asesor"}
 # ajustes opcionales por proyecto: pausa máxima dentro de cada escena (general y por escena), cola final y
 # separación entre escenas (p. ej. el temario «relámpago» del curso de IA va casi sin respiro entre frases)
 EXPLICA_OPTS = {"cea-curso-ia": dict(max_inner_pause=0.14, outro_tail=1.6, max_pause={"s1_gancho": 0.2},
                                      gaps={"s4_whatsapp": 0.22, "s5_inventario": 0.22, "s6_asistentes": 0.24})}
+# tutoriales: cada sección empieza con un respiro (el clic y la pantalla nueva) y el cierre deja leer la web
+_TUT = dict(max_inner_pause=0.28, outro_tail=2.4, gap=0.75)
+for _p in ("cea-tutorial-tesista-h", "cea-tutorial-tesista-v", "cea-tutorial-asesor-h", "cea-tutorial-asesor-v"):
+    EXPLICA_OPTS[_p] = _TUT
 
 
 def explica_project(name):
@@ -606,9 +616,10 @@ def explica_project(name):
             seg["max_pause"] = s["max_pause"]
         segs.append(seg)
     sched = {segs[0]["id"]: dict(at=0.35)}
+    gap = opts.get("gap")              # separación general entre escenas (por defecto 0.36 s; 0.40 s antes del cierre)
     for s in segs[1:-1]:
-        sched[s["id"]] = dict(gap=gaps.get(s["id"], 0.36), grid=GRID / 4)
-    sched[segs[-1]["id"]] = dict(gap=gaps.get(segs[-1]["id"], 0.40), grid=GRID / 4)
+        sched[s["id"]] = dict(gap=gaps.get(s["id"], gap or 0.36), grid=GRID / 4)
+    sched[segs[-1]["id"]] = dict(gap=gaps.get(segs[-1]["id"], gap or 0.40), grid=GRID / 4)
     return dict(narr_tempo=EXPLICA_TEMPO[name], max_inner_pause=opts.get("max_inner_pause", 0.2),
                 outro_tail=opts.get("outro_tail", 1.9),
                 sources={d["src"]: "narr"}, segments=segs, schedule=sched)

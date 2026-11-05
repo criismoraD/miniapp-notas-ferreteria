@@ -5,13 +5,13 @@
 //   npm run portadas    → regenera preview/portadas/*.jpg con ffmpeg y termina
 //
 // Rutas:
-//   /                         página con los grupos (GROUP CEA · Tesis · Portal del Cliente · Cursos · Tesis 2 · ferretería · cualquier negocio)
+//   /                         página con los grupos (GROUP CEA · Tesis · Portal del Cliente · Tutoriales del Portal · Cursos · Tesis 2 · ferretería · cualquier negocio)
 //   /<video>.mp4              video con soporte de Range (206); ?descargar=1 lo baja como archivo
-//   /<video>.jpg              portada (fotograma fijo, 720×1280)
+//   /<video>.jpg              portada (fotograma fijo, 720 px de ancho: 720×1280 o, en los horizontales, 720×405)
 //   /video.mp4, /poster.jpg   alias del anuncio de ferretería (enlaces compartidos antes)
 //   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
 //   /cea-isotipo.webp         isotipo de GROUP CEA (assets/cea/isotipo.webp)
-//   <video> = cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
+//   <video> = cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | tut-tesista-h | tut-tesista-v | tut-asesor-h | tut-asesor-v | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
 //
 // Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
 // ffmpeg (FFMPEG, imageio-ffmpeg vía PYTHON/python3, o ffmpeg del PATH), se genera al arrancar.
@@ -33,6 +33,7 @@ const HOST = process.env.HOST || '0.0.0.0';
 const GRUPOS = [
   { id: 'cea', titulo: 'GROUP CEA · Tesis', icono: '/cea-isotipo.webp', nota: 'Serie para tesistas con el búho de GROUP CEA: problema, marco teórico, tema, metodología, resultados y sustentación.' },
   { id: 'portal', titulo: 'GROUP CEA · Portal del Cliente', icono: '/cea-isotipo.webp', nota: 'Anuncio con las pantallas reales del portal (chat con el asesor, asistentes de IA y expediente): opción 2 con laptop y celular, opción 2 todo en el celular (la laptop como secundaria) y opción 3, en el celular con el búho.' },
+  { id: 'tutoriales', titulo: 'GROUP CEA · Tutoriales del Portal', icono: '/cea-isotipo.webp', nota: 'Cómo se usa el portal, desde el ingreso, con sus pantallas reales y datos de ejemplo: un tutorial para la tesista y otro para el asesor, cada uno en horizontal (laptop) y en vertical (celular).' },
   { id: 'cursos', titulo: 'GROUP CEA · Cursos', icono: '/cea-isotipo.webp', nota: 'Promo del curso virtual «Aumenta tus ventas con inteligencia artificial» (15 de noviembre, con certificado de participación), con el estilo del flyer del curso.' },
   { id: 'cea2', titulo: 'GROUP CEA · Tesis 2', icono: '/cea-isotipo.webp', nota: 'Serie «CEA EXPLICA»: 5 tutoriales de 25 a 30 s con diseño nuevo (patrones de fondo, subtítulos sincronizados) que cierran con síguenos, guarda o comenta TESIS.' },
   { id: 'ferreteria', titulo: 'Manos a la Obra · Ferretería', icono: '/icono.png', app: true, nota: 'Don José, martillos, alicates y la lista de la Sra. Rosa.' },
@@ -85,6 +86,26 @@ const VIDEOS = [
     slug: 'portal-celular-buho', grupo: 'portal', tipo: 'Opción 3 · celular con el búho', titulo: 'Portal del Cliente · el búho en el celular', portada: 13.4,
     archivo: 'group-cea_portal-cliente_celular-buho_40s_9x16.mp4',
     desc: 'El mismo recorrido en el celular, presentado por el búho de GROUP CEA desde la esquina: habla con la locución, cambia de expresión de vez en cuando y en el cierre se pone el birrete y dice «¡Escríbenos!».',
+  },
+  {
+    slug: 'tut-tesista-h', grupo: 'tutoriales', tipo: 'Tesista · horizontal', titulo: 'Tutorial del Portal del Cliente · laptop', portada: 10.6, horizontal: true,
+    archivo: 'group-cea_tutorial-portal-tesista_56s_16x9.mp4',
+    desc: 'Paso a paso en la laptop, con cursor y acercamientos: ingreso, Mi Expediente (avance, días para la entrega, ruta académica y asesor), Avances de mi Tesis (modo sepia, Word o PDF y observaciones), Baúl de Archivos, Mis Pagos y voucher, Mensajes con notas de voz y Resumen Inteligente, Mi Cuenta y el buscador. Cierra con «¿Tienes dudas?» y el WhatsApp.',
+  },
+  {
+    slug: 'tut-tesista-v', grupo: 'tutoriales', tipo: 'Tesista · vertical', titulo: 'Tutorial del Portal del Cliente · celular', portada: 19.2,
+    archivo: 'group-cea_tutorial-portal-tesista_56s_9x16.mp4',
+    desc: 'El mismo recorrido en el celular, con toques y el menú ☰: la hoja de la tesis y la tabla de cuotas (más anchas que la pantalla) se amplían flotando sobre el teléfono.',
+  },
+  {
+    slug: 'tut-asesor-h', grupo: 'tutoriales', tipo: 'Asesor · horizontal', titulo: 'Tutorial del Portal del Asesor · laptop', portada: 25.7, horizontal: true,
+    archivo: 'group-cea_tutorial-portal-asesor_56s_16x9.mp4',
+    desc: 'Ingreso y Mis Proyectos (avance, semáforo, mensajes sin leer, filtros y buscador), ficha del proyecto, Editor de Tesis APA 7 (estilos, índice, referencias y comentarios), publicar un avance visible (así lo ve el tesista) y el cronograma, Mensajes con Resumen Inteligente y Mi Cuenta.',
+  },
+  {
+    slug: 'tut-asesor-v', grupo: 'tutoriales', tipo: 'Asesor · vertical', titulo: 'Tutorial del Portal del Asesor · celular', portada: 33.7,
+    archivo: 'group-cea_tutorial-portal-asesor_56s_9x16.mp4',
+    desc: 'El mismo recorrido en el celular: la cartera, la ficha, el editor en modo móvil con su panel (índice, referencias, comentarios y versiones con el cronograma), publicar, la bandeja de mensajes y Mi Cuenta.',
   },
   {
     slug: 'curso-ia', grupo: 'cursos', tipo: 'Promo', titulo: 'Curso «Aumenta tus ventas con IA»', portada: 10.1,
@@ -351,6 +372,8 @@ video{display:block;width:100%;aspect-ratio:9/16;background:#1d1714;border-radiu
 .btn{margin-top:auto;display:block;text-align:center;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 14px}
 .btn:hover,.btn:focus-visible{background:var(--terra-osc)}
 .falta{aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;text-align:center;background:#f1e9e2;border-radius:12px;color:#7a6a62;padding:16px}
+video.h,.falta.h{aspect-ratio:16/9}
+@media (min-width:621px){.card.h{grid-column:span 2}}
 footer{max-width:1160px;margin:0 auto;padding:0 20px 28px;color:#8a7a72;font-size:.85rem}
 @media (max-width:620px){.grid{grid-template-columns:1fr}.marca{padding:14px 16px}main{padding:4px 16px 24px}footer{padding:0 16px 24px}}
 `;
@@ -369,12 +392,13 @@ function origen(req) {
 function tarjeta(v) {
   const d = datos(v);
   const info = d ? [d.dur != null ? `${coma(d.dur)} s` : null, `${coma(d.mb)} MB`].filter(Boolean).join(' · ') : 'no disponible';
+  const h = v.horizontal ? ' class="h"' : '';
   const medio = d
-    ? `<video controls playsinline preload="metadata"${d.portada ? ` poster="/${v.slug}.jpg"` : ''} src="/${v.slug}.mp4"></video>`
-    : `<div class="falta">Falta el archivo<br><code>export/${esc(v.archivo)}</code></div>`;
+    ? `<video${h} controls playsinline preload="metadata"${d.portada ? ` poster="/${v.slug}.jpg"` : ''} src="/${v.slug}.mp4"></video>`
+    : `<div class="falta${v.horizontal ? ' h' : ''}">Falta el archivo<br><code>export/${esc(v.archivo)}</code></div>`;
   const boton = d ? `\n    <a class="btn" href="/${v.slug}.mp4?descargar=1" download="${esc(v.archivo)}">Descargar MP4</a>` : '';
   return `
-  <article class="card">
+  <article class="card${v.horizontal ? ' h' : ''}">
     <div class="top"><span class="chip${v.tipo === 'Tutorial' ? ' tut' : v.grupo === 'cea' ? ' cea' : ''}">${esc(v.tipo)}</span><span class="info">${info}</span></div>
     <h3>${esc(v.titulo)}</h3>
     ${medio}
@@ -399,7 +423,7 @@ function pagina(req) {
 <link rel="icon" href="/icono.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Videos · Manos a la Obra y GROUP CEA">
-<meta property="og:description" content="GROUP CEA · Tesis, Portal del Cliente y Tesis 2 (CEA EXPLICA) · Manos a la Obra: anuncio y tutorial de la app.">
+<meta property="og:description" content="GROUP CEA · Tesis, Portal del Cliente, tutoriales del portal, cursos y Tesis 2 (CEA EXPLICA) · Manos a la Obra: anuncio y tutorial de la app.">
 <meta property="og:image" content="${esc(origen(req))}/poster.jpg">
 <style>${CSS}</style>
 </head>
@@ -409,14 +433,14 @@ function pagina(req) {
     <span class="icono"><img src="/icono.png" alt="" onerror="this.parentNode.remove()"></span>
     <div>
       <h1>Videos promocionales</h1>
-      <p class="sub">Manos a la Obra · GROUP CEA — verticales 9:16, voz en español</p>
+      <p class="sub">Manos a la Obra · GROUP CEA — verticales 9:16 (y tutoriales también en 16:9), voz en español</p>
       <span class="wa">WhatsApp 997 489 442</span>
     </div>
   </div>
 </header>
 <main>${grupos}
 </main>
-<footer>1080×1920 · 30 fps · H.264 + AAC · −14 LUFS — archivos en <code>video/export/</code></footer>
+<footer>1080×1920 (o 1920×1080) · 30 fps · H.264 + AAC · −14 LUFS — archivos en <code>video/export/</code></footer>
 <script>${JS}</script>
 </body>
 </html>

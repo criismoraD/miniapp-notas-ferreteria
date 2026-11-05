@@ -31,10 +31,12 @@ export const CAP = {};
 let FONDO = null, FONDO_SUAVE = null;
 const PORTAL_PUBLIC = path.join(VIDEO, '..', 'VIDEO_portal', 'public');
 
-export async function loadPortal() {
+/** Carga las capturas (todas, o solo las que acepte `filtro(nombre)`) y el fondo oficial del portal. */
+export async function loadPortal(filtro = null) {
   const dir = path.join(VIDEO, 'assets', 'portal');
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.jpg'))) {
     const n = f.replace('.jpg', '');
+    if (filtro && !filtro(n)) continue;
     const meta = fs.existsSync(path.join(dir, `${n}.json`)) ? JSON.parse(fs.readFileSync(path.join(dir, `${n}.json`), 'utf8')) : { cajas: {} };
     const img = await loadImage(path.join(dir, f));
     CAP[n] = { img, meta, dpr: meta.dpr || (img.width > 2000 ? 2 : 3), anchoCss: meta.ancho || (img.width > 2000 ? 1440 : 390) };
@@ -49,6 +51,8 @@ export async function loadPortal() {
 }
 
 export const caja = (nombre, clave) => CAP[nombre]?.meta?.cajas?.[clave] || null;
+/** Foto oficial del portal (nítida y suavizada) para fondos con otras proporciones (tutoriales 16:9). */
+export const fondosPortal = () => ({ FONDO, FONDO_SUAVE });
 
 // ------------------------------------------------------------------ texto
 export function txt(ctx, s, x, y, { size = 30, font = 'M700', color = PT.blanco, align = 'center', ls = 0, base = 'alphabetic' } = {}) {

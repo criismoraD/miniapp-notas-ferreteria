@@ -1,0 +1,763 @@
+{
+ "src": "tutorial_asesor.wav",
+ "segments": [
+  {
+   "id": "s1_intro",
+   "text": "Así funciona el Portal del Asesor de Grupo Cea.",
+   "sub": "Así funciona el Portal del Asesor de GROUP CEA.",
+   "cut": [
+    0.0,
+    3.87
+   ],
+   "marks": {
+    "asi": 0.29,
+    "funciona": 0.66,
+    "el": 1.13,
+    "portal": 1.21,
+    "del": 1.72,
+    "asesor": 1.89,
+    "de": 2.36,
+    "grupo": 2.61,
+    "cea": 3.11
+   },
+   "words": [
+    [
+     "Así",
+     0.29
+    ],
+    [
+     "funciona",
+     0.66
+    ],
+    [
+     "el",
+     1.13
+    ],
+    [
+     "Portal",
+     1.21
+    ],
+    [
+     "del",
+     1.72
+    ],
+    [
+     "Asesor",
+     1.89
+    ],
+    [
+     "de",
+     2.36
+    ],
+    [
+     "GROUP",
+     2.61
+    ],
+    [
+     "CEA.",
+     3.11
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_ingreso",
+   "text": "Inicia sesión con tu correo y tu contraseña, y entrarás directo a Mis Proyectos.",
+   "sub": "Inicia sesión con tu correo y tu contraseña, y entrarás directo a Mis Proyectos.",
+   "cut": [
+    3.87,
+    9.48
+   ],
+   "marks": {
+    "inicia": 4.21,
+    "sesion": 4.7,
+    "con": 5.09,
+    "tu": 5.24,
+    "correo": 5.39,
+    "y": 6.0,
+    "tu_2": 6.14,
+    "contrasena": 6.81,
+    "y_2": 7.22,
+    "entraras": 7.22,
+    "directo": 7.61,
+    "a": 8.16,
+    "mis": 8.4,
+    "proyectos": 8.53
+   },
+   "words": [
+    [
+     "Inicia",
+     4.21
+    ],
+    [
+     "sesión",
+     4.7
+    ],
+    [
+     "con",
+     5.09
+    ],
+    [
+     "tu",
+     5.24
+    ],
+    [
+     "correo",
+     5.39
+    ],
+    [
+     "y",
+     6.0
+    ],
+    [
+     "tu",
+     6.14
+    ],
+    [
+     "contraseña,",
+     6.81
+    ],
+    [
+     "y",
+     7.22
+    ],
+    [
+     "entrarás",
+     7.22
+    ],
+    [
+     "directo",
+     7.61
+    ],
+    [
+     "a",
+     8.16
+    ],
+    [
+     "Mis",
+     8.4
+    ],
+    [
+     "Proyectos.",
+     8.53
+    ]
+   ]
+  },
+  {
+   "id": "s3_proyectos",
+   "text": "Ahí ves a tus tesistas con su avance, su semáforo y sus mensajes sin leer; fíltralos o búscalos al instante.",
+   "sub": "Ahí ves a tus tesistas con su avance, su semáforo y sus mensajes sin leer; fíltralos o búscalos al instante.",
+   "cut": [
+    9.48,
+    17.09
+   ],
+   "marks": {
+    "ahi": 9.57,
+    "ves": 9.81,
+    "a": 9.97,
+    "tus": 10.09,
+    "tesistas": 10.27,
+    "con": 10.85,
+    "su": 11.01,
+    "avance": 11.07,
+    "su_2": 11.78,
+    "semaforo": 11.8,
+    "y": 12.28,
+    "sus": 12.3,
+    "mensajes": 12.68,
+    "sin": 13.16,
+    "leer": 13.31,
+    "filtralos": 14.61,
+    "o": 14.82,
+    "buscalos": 15.29,
+    "al": 15.67,
+    "instante": 15.8
+   },
+   "words": [
+    [
+     "Ahí",
+     9.57
+    ],
+    [
+     "ves",
+     9.81
+    ],
+    [
+     "a",
+     9.97
+    ],
+    [
+     "tus",
+     10.09
+    ],
+    [
+     "tesistas",
+     10.27
+    ],
+    [
+     "con",
+     10.85
+    ],
+    [
+     "su",
+     11.01
+    ],
+    [
+     "avance,",
+     11.07
+    ],
+    [
+     "su",
+     11.78
+    ],
+    [
+     "semáforo",
+     11.8
+    ],
+    [
+     "y",
+     12.28
+    ],
+    [
+     "sus",
+     12.3
+    ],
+    [
+     "mensajes",
+     12.68
+    ],
+    [
+     "sin",
+     13.16
+    ],
+    [
+     "leer;",
+     13.31
+    ],
+    [
+     "fíltralos",
+     14.61
+    ],
+    [
+     "o",
+     14.82
+    ],
+    [
+     "búscalos",
+     15.29
+    ],
+    [
+     "al",
+     15.67
+    ],
+    [
+     "instante.",
+     15.8
+    ]
+   ]
+  },
+  {
+   "id": "s4_ficha",
+   "text": "Abre un proyecto para ver su ficha técnica, los avances publicados y los entregables.",
+   "sub": "Abre un proyecto para ver su ficha técnica, los avances publicados y los entregables.",
+   "cut": [
+    17.09,
+    22.23
+   ],
+   "marks": {
+    "abre": 17.19,
+    "un": 17.37,
+    "proyecto": 17.6,
+    "para": 18.06,
+    "ver": 18.25,
+    "su": 18.45,
+    "ficha": 18.58,
+    "tecnica": 18.87,
+    "los": 19.62,
+    "avances": 19.65,
+    "publicados": 20.02,
+    "y": 20.61,
+    "los_2": 21.05,
+    "entregables": 21.17
+   },
+   "words": [
+    [
+     "Abre",
+     17.19
+    ],
+    [
+     "un",
+     17.37
+    ],
+    [
+     "proyecto",
+     17.6
+    ],
+    [
+     "para",
+     18.06
+    ],
+    [
+     "ver",
+     18.25
+    ],
+    [
+     "su",
+     18.45
+    ],
+    [
+     "ficha",
+     18.58
+    ],
+    [
+     "técnica,",
+     18.87
+    ],
+    [
+     "los",
+     19.62
+    ],
+    [
+     "avances",
+     19.65
+    ],
+    [
+     "publicados",
+     20.02
+    ],
+    [
+     "y",
+     20.61
+    ],
+    [
+     "los",
+     21.05
+    ],
+    [
+     "entregables.",
+     21.17
+    ]
+   ]
+  },
+  {
+   "id": "s5_editor",
+   "text": "En el Editor de Tesis redactas con normas APA siete: índice automático, referencias y comentarios.",
+   "sub": "En el Editor de Tesis redactas con normas APA 7: índice automático, referencias y comentarios.",
+   "cut": [
+    22.23,
+    29.5
+   ],
+   "marks": {
+    "en": 22.64,
+    "el": 22.8,
+    "editor": 22.9,
+    "de": 23.38,
+    "tesis": 23.57,
+    "redactas": 24.07,
+    "con": 24.53,
+    "normas": 24.72,
+    "apa": 25.07,
+    "siete": 25.47,
+    "indice": 26.29,
+    "automatico": 26.63,
+    "referencias": 27.58,
+    "y": 28.41,
+    "comentarios": 28.49
+   },
+   "words": [
+    [
+     "En",
+     22.64
+    ],
+    [
+     "el",
+     22.8
+    ],
+    [
+     "Editor",
+     22.9
+    ],
+    [
+     "de",
+     23.38
+    ],
+    [
+     "Tesis",
+     23.57
+    ],
+    [
+     "redactas",
+     24.07
+    ],
+    [
+     "con",
+     24.53
+    ],
+    [
+     "normas",
+     24.72
+    ],
+    [
+     "APA",
+     25.07
+    ],
+    [
+     "7:",
+     25.47
+    ],
+    [
+     "índice",
+     26.29
+    ],
+    [
+     "automático,",
+     26.63
+    ],
+    [
+     "referencias",
+     27.58
+    ],
+    [
+     "y",
+     28.41
+    ],
+    [
+     "comentarios.",
+     28.49
+    ]
+   ]
+  },
+  {
+   "id": "s6_publicar",
+   "text": "Cuando el avance esté listo, publícalo y tu tesista lo verá en su portal. Además, organiza los hitos en el cronograma.",
+   "sub": "Cuando el avance esté listo, publícalo y tu tesista lo verá en su portal. Además, organiza los hitos en el cronograma.",
+   "cut": [
+    29.5,
+    37.515
+   ],
+   "marks": {
+    "cuando": 29.87,
+    "el": 30.06,
+    "avance": 30.13,
+    "este": 30.51,
+    "listo": 30.76,
+    "publicalo": 31.43,
+    "y": 31.77,
+    "tu": 32.2,
+    "tesista": 32.27,
+    "lo": 32.74,
+    "vera": 32.85,
+    "en": 33.1,
+    "su": 33.38,
+    "portal": 33.52,
+    "ademas": 34.63,
+    "organiza": 35.37,
+    "los": 35.85,
+    "hitos": 36.01,
+    "en_2": 36.3,
+    "el_2": 36.4,
+    "cronograma": 36.6
+   },
+   "words": [
+    [
+     "Cuando",
+     29.87
+    ],
+    [
+     "el",
+     30.06
+    ],
+    [
+     "avance",
+     30.13
+    ],
+    [
+     "esté",
+     30.51
+    ],
+    [
+     "listo,",
+     30.76
+    ],
+    [
+     "publícalo",
+     31.43
+    ],
+    [
+     "y",
+     31.77
+    ],
+    [
+     "tu",
+     32.2
+    ],
+    [
+     "tesista",
+     32.27
+    ],
+    [
+     "lo",
+     32.74
+    ],
+    [
+     "verá",
+     32.85
+    ],
+    [
+     "en",
+     33.1
+    ],
+    [
+     "su",
+     33.38
+    ],
+    [
+     "portal.",
+     33.52
+    ],
+    [
+     "Además,",
+     34.63
+    ],
+    [
+     "organiza",
+     35.37
+    ],
+    [
+     "los",
+     35.85
+    ],
+    [
+     "hitos",
+     36.01
+    ],
+    [
+     "en",
+     36.3
+    ],
+    [
+     "el",
+     36.4
+    ],
+    [
+     "cronograma.",
+     36.6
+    ]
+   ]
+  },
+  {
+   "id": "s7_mensajes",
+   "text": "En Mensajes atiendes a todos tus tesistas desde una sola bandeja, y con el Resumen Inteligente repasas cada conversación.",
+   "sub": "En Mensajes atiendes a todos tus tesistas desde una sola bandeja, y con el Resumen Inteligente repasas cada conversación.",
+   "cut": [
+    37.515,
+    45.855
+   ],
+   "marks": {
+    "en": 37.87,
+    "mensajes": 37.88,
+    "atiendes": 38.74,
+    "a": 39.15,
+    "todos": 39.41,
+    "tus": 39.71,
+    "tesistas": 39.87,
+    "desde": 40.35,
+    "una": 40.58,
+    "sola": 40.98,
+    "bandeja": 41.18,
+    "y": 42.18,
+    "con": 42.16,
+    "el": 42.16,
+    "resumen": 42.27,
+    "inteligente": 42.71,
+    "repasas": 43.87,
+    "cada": 44.52,
+    "conversacion": 44.74
+   },
+   "words": [
+    [
+     "En",
+     37.87
+    ],
+    [
+     "Mensajes",
+     37.88
+    ],
+    [
+     "atiendes",
+     38.74
+    ],
+    [
+     "a",
+     39.15
+    ],
+    [
+     "todos",
+     39.41
+    ],
+    [
+     "tus",
+     39.71
+    ],
+    [
+     "tesistas",
+     39.87
+    ],
+    [
+     "desde",
+     40.35
+    ],
+    [
+     "una",
+     40.58
+    ],
+    [
+     "sola",
+     40.98
+    ],
+    [
+     "bandeja,",
+     41.18
+    ],
+    [
+     "y",
+     42.18
+    ],
+    [
+     "con",
+     42.16
+    ],
+    [
+     "el",
+     42.16
+    ],
+    [
+     "Resumen",
+     42.27
+    ],
+    [
+     "Inteligente",
+     42.71
+    ],
+    [
+     "repasas",
+     43.87
+    ],
+    [
+     "cada",
+     44.52
+    ],
+    [
+     "conversación.",
+     44.74
+    ]
+   ]
+  },
+  {
+   "id": "s8_cuenta",
+   "text": "Y en Mi Cuenta actualizas tu contraseña cuando quieras.",
+   "sub": "Y en Mi Cuenta actualizas tu contraseña cuando quieras.",
+   "cut": [
+    45.855,
+    50.035
+   ],
+   "marks": {
+    "y": 46.25,
+    "en": 46.31,
+    "mi": 46.31,
+    "cuenta": 46.68,
+    "actualizas": 46.98,
+    "tu": 47.76,
+    "contrasena": 47.99,
+    "cuando": 48.6,
+    "quieras": 48.97
+   },
+   "words": [
+    [
+     "Y",
+     46.25
+    ],
+    [
+     "en",
+     46.31
+    ],
+    [
+     "Mi",
+     46.31
+    ],
+    [
+     "Cuenta",
+     46.68
+    ],
+    [
+     "actualizas",
+     46.98
+    ],
+    [
+     "tu",
+     47.76
+    ],
+    [
+     "contraseña",
+     47.99
+    ],
+    [
+     "cuando",
+     48.6
+    ],
+    [
+     "quieras.",
+     48.97
+    ]
+   ]
+  },
+  {
+   "id": "s9_cierre",
+   "text": "Grupo Cea: expertos en tu crecimiento profesional.",
+   "sub": "GROUP CEA: expertos en tu crecimiento profesional.",
+   "cut": [
+    50.035,
+    99.0
+   ],
+   "marks": {
+    "grupo": 50.64,
+    "cea": 50.82,
+    "expertos": 51.65,
+    "en": 52.2,
+    "tu": 52.35,
+    "crecimiento": 52.51,
+    "profesional": 53.14
+   },
+   "words": [
+    [
+     "GROUP",
+     50.64
+    ],
+    [
+     "CEA:",
+     50.82
+    ],
+    [
+     "expertos",
+     51.65
+    ],
+    [
+     "en",
+     52.2
+    ],
+    [
+     "tu",
+     52.35
+    ],
+    [
+     "crecimiento",
+     52.51
+    ],
+    [
+     "profesional.",
+     53.14
+    ]
+   ]
+  }
+ ]
+}

@@ -34,7 +34,7 @@ const BUILD = projectBuild(project);
 const { buildStoryboard } = await import(`./projects/${project}.mjs`);
 await loadAll();
 const tl = loadTimeline(project);
-const sb = buildStoryboard(tl);
+const sb = await buildStoryboard(tl);   // (los tutoriales cargan sus capturas al armar el storyboard)
 fs.mkdirSync(BUILD, { recursive: true });
 fs.writeFileSync(path.join(BUILD, 'cues.json'), JSON.stringify({ duration: sb.duration, bpm: tl.bpm, marks: sb.T, cues: sb.cues }, null, 1));
 if (arg('cues')) {
@@ -42,7 +42,7 @@ if (arg('cues')) {
   process.exit(0);
 }
 
-const W = 1080, H = 1920;
+const W = sb.width || 1080, H = sb.height || 1920;   // vertical 9:16 salvo que el storyboard diga otra cosa
 const canvas = createCanvas(W, H);
 const ctx = canvas.getContext('2d');
 
@@ -83,7 +83,8 @@ const ffArgs = [
 if (withAudio) ffArgs.push('-i', mix);
 ffArgs.push(
   '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
-  '-c:v', 'libx264', '-preset', partial ? 'veryfast' : 'slow', '-crf', partial ? '22' : '17',
+  // crf: los storyboards pueden pedir otra calidad (los tutoriales de pantallas se ven igual con 21 y pesan la mitad)
+  '-c:v', 'libx264', '-preset', partial ? 'veryfast' : 'slow', '-crf', partial ? '22' : String(sb.crf ?? 17),
   '-profile:v', 'high', '-level:v', '4.2', '-g', String(fps * 2), '-bf', '2',
   '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
 );

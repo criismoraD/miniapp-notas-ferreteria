@@ -108,6 +108,41 @@ EXPLICA = {
                     'empresarial.',
          '¡No te quedes atrás! Inscríbete ahora por WhatsApp. GROUP CEA: impulsamos tu crecimiento empresarial.'),
     ]),
+    # GROUP CEA · tutoriales del Portal (una toma por perfil; la usan sus dos versiones, horizontal con la laptop y
+    # vertical con el celular: ver EXPLICA_ALIAS en audio_prep.py)
+    'cea-tutorial-tesista': ('tutorial_tesista.wav', [
+        ('s1_intro', 'Así funciona el Portal del Cliente de Grupo Cea.', 'Así funciona el Portal del Cliente de GROUP CEA.'),
+        ('s2_ingreso', 'Entra al portal e inicia sesión con tu correo y tu contraseña.', None),
+        ('s3_expediente', 'En Mi Expediente ves el avance de tu tesis, los días que faltan para tu entrega, tu ruta '
+                          'académica y a tu asesor.', None),
+        ('s4_avances', 'En Avances de mi Tesis lees cada versión que publica tu asesor, la descargas en Word o PDF y le '
+                       'dejas observaciones.', None),
+        ('s5_baul', 'El Baúl de Archivos guarda todos tus documentos en un solo lugar.', None),
+        ('s6_pagos', 'En Mis Pagos revisas tus cuotas y adjuntas tu voucher.', None),
+        ('s7_mensajes', 'En Mensajes chateas con tu asesor, envías archivos y notas de voz, y con el Resumen Inteligente '
+                        'repasas lo acordado.', None),
+        ('s8_cuenta', 'En Mi Cuenta cambias tu contraseña o vinculas tu cuenta de Google. Y con el buscador llegas a '
+                      'cualquier sección.', None),
+        ('s9_cierre', '¿Tienes dudas? Escríbenos al WhatsApp. Grupo Cea: tu asesor, siempre cerca.',
+         '¿Tienes dudas? Escríbenos al WhatsApp. GROUP CEA: tu asesor, siempre cerca.'),
+    ]),
+    'cea-tutorial-asesor': ('tutorial_asesor.wav', [
+        ('s1_intro', 'Así funciona el Portal del Asesor de Grupo Cea.', 'Así funciona el Portal del Asesor de GROUP CEA.'),
+        ('s2_ingreso', 'Inicia sesión con tu correo y tu contraseña, y entrarás directo a Mis Proyectos.', None),
+        ('s3_proyectos', 'Ahí ves a tus tesistas con su avance, su semáforo y sus mensajes sin leer; fíltralos o '
+                         'búscalos al instante.', None),
+        ('s4_ficha', 'Abre un proyecto para ver su ficha técnica, los avances publicados y los entregables.', None),
+        ('s5_editor', 'En el Editor de Tesis redactas con normas APA siete: índice automático, referencias y '
+                      'comentarios.',
+         'En el Editor de Tesis redactas con normas APA 7: índice automático, referencias y comentarios.'),
+        ('s6_publicar', 'Cuando el avance esté listo, publícalo y tu tesista lo verá en su portal. Además, organiza los '
+                        'hitos en el cronograma.', None),
+        ('s7_mensajes', 'En Mensajes atiendes a todos tus tesistas desde una sola bandeja, y con el Resumen Inteligente '
+                        'repasas cada conversación.', None),
+        # (la frase de Mi Cuenta se grabó aparte y se insertó en la pausa previa al cierre, de silencio a silencio)
+        ('s8_cuenta', 'Y en Mi Cuenta actualizas tu contraseña cuando quieras.', None),
+        ('s9_cierre', 'Grupo Cea: expertos en tu crecimiento profesional.', 'GROUP CEA: expertos en tu crecimiento profesional.'),
+    ]),
 }
 
 # escenas que se alinean (para no descuadrar el resto de la toma) pero no van en el video
@@ -133,6 +168,12 @@ FIX = {
         's8_publico': {'si': 35.50, 'eres': 35.62, 'curso': 39.28, 'es': 39.52, 'para': 39.77},
         's9_fecha': {'en': 42.80, 'modalidad': 42.90},
         's10_cta': {'te': 45.67, 'quedes': 45.80, 'atras': 46.06, 'grupo': 48.72},
+    },
+    # tutorial de la tesista: «inicia» y «sesión» por sus sibilantes (ini[c]ia, [s]e[s]ión); «archivos» por la «ch»
+    'cea-tutorial-tesista': {
+        's2_ingreso': {'al': 4.36, 'portal': 4.46, 'e': 5.05, 'inicia': 5.27, 'sesion': 5.80, 'con': 6.10, 'tu': 6.22,
+                       'correo': 6.38, 'y': 6.66, 'tu_2': 6.80},
+        's7_mensajes': {'archivos': 38.12, 'y': 38.82, 'resumen': 40.30},
     },
 }
 
