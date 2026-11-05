@@ -881,8 +881,8 @@ def build_music_cea(dur, marks):
                 drums.add(hat(True), tt, 0.42, pan=0.2)
             drums.add(shaker(), tt + (0.012 if k % 2 else 0), (0.16 if k % 2 else 0.09) if soft else (0.3 if k % 2 else 0.17), pan=0.4)
             k += 1
-    groove(start, rec)
-    for tt0 in (marks['h2'], marks['h3']):          # rellenos al cambiar de paso
+    groove(start, rec, full=bool(marks.get('full')))   # 'full': groove completo (promo dinámica)
+    for tt0 in (marks.get('fills') or (marks['h2'], marks['h3'])):   # rellenos al cambiar de paso / de tema
         for k in range(3):
             drums.add(snare(), tt0 - 0.19 + k * S / 2 * 1.5, 0.2 + 0.08 * k)
     drums.add(crash(2.4), start, 0.6)
@@ -1085,6 +1085,7 @@ def main():
     music_gain = {'anuncio': 0.42, 'tutorial': 0.70, 'cea': 0.60}[KIND]
     if marks.get('soft'):
         music_gain *= 0.85          # música aún más por debajo de la voz
+    music_gain *= float(marks.get('musicGain', 1.0))   # ajuste por proyecto (p. ej. promo más enérgica)
     mix = voice_st * 1.0 + music * music_gain * duck_m[:, None] + sfx_x * 0.62 * duck_s[:, None]
     mix[: int(0.004 * SR)] *= np.linspace(0, 1, int(0.004 * SR))[:, None]
 

@@ -5,13 +5,13 @@
 //   npm run portadas    → regenera preview/portadas/*.jpg con ffmpeg y termina
 //
 // Rutas:
-//   /                         página con los grupos (GROUP CEA · Tesis · Portal del Cliente · Tesis 2 · ferretería · cualquier negocio)
+//   /                         página con los grupos (GROUP CEA · Tesis · Portal del Cliente · Cursos · Tesis 2 · ferretería · cualquier negocio)
 //   /<video>.mp4              video con soporte de Range (206); ?descargar=1 lo baja como archivo
 //   /<video>.jpg              portada (fotograma fijo, 720×1280)
 //   /video.mp4, /poster.jpg   alias del anuncio de ferretería (enlaces compartidos antes)
 //   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
 //   /cea-isotipo.webp         isotipo de GROUP CEA (assets/cea/isotipo.webp)
-//   <video> = cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
+//   <video> = cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
 //
 // Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
 // ffmpeg (FFMPEG, imageio-ffmpeg vía PYTHON/python3, o ffmpeg del PATH), se genera al arrancar.
@@ -33,6 +33,7 @@ const HOST = process.env.HOST || '0.0.0.0';
 const GRUPOS = [
   { id: 'cea', titulo: 'GROUP CEA · Tesis', icono: '/cea-isotipo.webp', nota: 'Serie para tesistas con el búho de GROUP CEA: problema, marco teórico, tema, metodología, resultados y sustentación.' },
   { id: 'portal', titulo: 'GROUP CEA · Portal del Cliente', icono: '/cea-isotipo.webp', nota: 'Anuncio con las pantallas reales del portal (chat con el asesor, asistentes de IA y expediente): opción 2 con laptop y celular, opción 2 todo en el celular (la laptop como secundaria) y opción 3, en el celular con el búho.' },
+  { id: 'cursos', titulo: 'GROUP CEA · Cursos', icono: '/cea-isotipo.webp', nota: 'Promo del curso virtual «Aumenta tus ventas con inteligencia artificial» (15 de noviembre, con certificado de participación), con el estilo del flyer del curso.' },
   { id: 'cea2', titulo: 'GROUP CEA · Tesis 2', icono: '/cea-isotipo.webp', nota: 'Serie «CEA EXPLICA»: 5 tutoriales de 25 a 30 s con diseño nuevo (patrones de fondo, subtítulos sincronizados) que cierran con síguenos, guarda o comenta TESIS.' },
   { id: 'ferreteria', titulo: 'Manos a la Obra · Ferretería', icono: '/icono.png', app: true, nota: 'Don José, martillos, alicates y la lista de la Sra. Rosa.' },
   { id: 'negocios', titulo: 'Manos a la Obra · Cualquier negocio', icono: '/icono.png', app: true, nota: 'Bodega, boutique, librería, cafetería, botica…: la misma app en cualquier rubro.' },
@@ -84,6 +85,11 @@ const VIDEOS = [
     slug: 'portal-celular-buho', grupo: 'portal', tipo: 'Opción 3 · celular con el búho', titulo: 'Portal del Cliente · el búho en el celular', portada: 13.4,
     archivo: 'group-cea_portal-cliente_celular-buho_40s_9x16.mp4',
     desc: 'El mismo recorrido en el celular, presentado por el búho de GROUP CEA desde la esquina: habla con la locución, cambia de expresión de vez en cuando y en el cierre se pone el birrete y dice «¡Escríbenos!».',
+  },
+  {
+    slug: 'curso-ia', grupo: 'cursos', tipo: 'Promo', titulo: 'Curso «Aumenta tus ventas con IA»', portada: 10.1,
+    archivo: 'group-cea_curso-ia-ventas_44s_9x16.mp4',
+    desc: 'Promo dinámica en motion graphics: gancho con los cuatro íconos del flyer, título del curso, las 10 sesiones del temario (publicidad, WhatsApp, inventario, asistentes de IA con ética y el plan de 7 días), para quién es, 15 de noviembre · virtual · certificado, y cierre con «¡Inscríbete ahora!» y el WhatsApp 997 489 442.',
   },
   {
     slug: 'cea2-problema', grupo: 'cea2', tipo: 'Tutorial 1', titulo: 'Cómo formular el problema de tu tesis', portada: 3.0,

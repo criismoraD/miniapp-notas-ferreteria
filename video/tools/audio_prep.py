@@ -578,28 +578,39 @@ PROJECTS = {
 EXPLICA_TEMPO = {"cea2-problema": 1.10, "cea2-objetivos": 1.10, "cea2-metodologia": 1.10,
                  "cea2-encuesta": 1.14, "cea2-jurado": 1.12,
                  # Portal del Cliente (mismo divisor de escenas y subtítulos)
-                 "cea-portal-motion": 1.02, "cea-portal-celular": 1.02, "cea-portal-celular-buho": 1.02}
+                 "cea-portal-motion": 1.02, "cea-portal-celular": 1.02, "cea-portal-celular-buho": 1.02,
+                 # curso «Aumenta tus ventas con IA»: promo dinámica (toma de 52 s → ≤ 45 s)
+                 "cea-curso-ia": 1.16}
 # proyectos que reutilizan la toma y los cortes de otro (misma locución, otro storyboard)
 EXPLICA_ALIAS = {"cea-portal-celular": "cea-portal-motion",
                 "cea-portal-celular-buho": "cea-portal-motion"}
+# ajustes opcionales por proyecto: pausa máxima dentro de cada escena (general y por escena), cola final y
+# separación entre escenas (p. ej. el temario «relámpago» del curso de IA va casi sin respiro entre frases)
+EXPLICA_OPTS = {"cea-curso-ia": dict(max_inner_pause=0.14, outro_tail=1.6, max_pause={"s1_gancho": 0.2},
+                                     gaps={"s4_whatsapp": 0.22, "s5_inventario": 0.22, "s6_asistentes": 0.24})}
 
 
 def explica_project(name):
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explica", f"{EXPLICA_ALIAS.get(name, name)}.json")
     with open(path, encoding="utf-8") as f:
         d = json.load(f)
+    opts = EXPLICA_OPTS.get(name, {})
+    gaps, max_pause = opts.get("gaps", {}), opts.get("max_pause", {})
     segs = []
     for s in d["segments"]:
         seg = dict(id=s["id"], src=d["src"], speaker="narradora", text=s["text"], sub=s.get("sub", s["text"]),
                    cut=tuple(s["cut"]), marks=s["marks"], words=s["words"])
-        if "max_pause" in s:
+        if s["id"] in max_pause:
+            seg["max_pause"] = max_pause[s["id"]]
+        elif "max_pause" in s:
             seg["max_pause"] = s["max_pause"]
         segs.append(seg)
     sched = {segs[0]["id"]: dict(at=0.35)}
     for s in segs[1:-1]:
-        sched[s["id"]] = dict(gap=0.36, grid=GRID / 4)
-    sched[segs[-1]["id"]] = dict(gap=0.40, grid=GRID / 4)
-    return dict(narr_tempo=EXPLICA_TEMPO[name], max_inner_pause=0.2, outro_tail=1.9,
+        sched[s["id"]] = dict(gap=gaps.get(s["id"], 0.36), grid=GRID / 4)
+    sched[segs[-1]["id"]] = dict(gap=gaps.get(segs[-1]["id"], 0.40), grid=GRID / 4)
+    return dict(narr_tempo=EXPLICA_TEMPO[name], max_inner_pause=opts.get("max_inner_pause", 0.2),
+                outro_tail=opts.get("outro_tail", 1.9),
                 sources={d["src"]: "narr"}, segments=segs, schedule=sched)
 
 

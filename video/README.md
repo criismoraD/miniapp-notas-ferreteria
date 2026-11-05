@@ -303,6 +303,53 @@ capturas, el foco (oscurece todo menos el elemento), el toque, el barrido de la 
 etiquetas y el cierre. Los datos de ejemplo (Valeria Rojas, Mg. Carlos Medina,
 Universidad Andina del Pacífico, 68 %) son ficticios.
 
+## GROUP CEA · Curso «Aumenta tus ventas con inteligencia artificial» (promo, 44 s)
+
+Promo dinámica en motion graphics del curso virtual de GROUP CEA para emprendedores, comerciantes y microempresarios
+(15 de noviembre, con certificado de participación). Toma el estilo del flyer del curso: azul profundo con brillos
+neón, mosaicos de vidrio, íconos amarillos con brillo (megáfono, WhatsApp, caja, calendario, chip de IA), títulos en
+Montserrat Black cursiva (blanco + amarillo con contorno), botones amarillos y ondas doradas. Sin personas: todo es
+animación. El guion se escribió a partir del temario de 10 sesiones y del texto del flyer.
+
+| Video | Archivo | Duración |
+|---|---|---|
+| Promo del curso | [`export/group-cea_curso-ia-ventas_44s_9x16.mp4`](export/group-cea_curso-ia-ventas_44s_9x16.mp4) | 44,0 s |
+
+Narración (una sola toma TTS, voz es-MX, acelerada a 1,16 y con pausas más cortas para llegar a 44 s): «¿Quieres crear
+publicidad atractiva, atraer más clientes, organizar tus ventas y ahorrar tiempo? Lógralo con el curso: Aumenta tus
+ventas con inteligencia artificial, de GROUP CEA. En diez sesiones aprenderás a crear anuncios y promociones que venden,
+aunque no seas diseñador; a atender y vender más por WhatsApp; a ordenar tu inventario y descubrir qué productos se
+venden más; a ahorrar horas con asistentes inteligentes, siempre con ética y supervisión humana. Y terminas con un plan
+de siete días para transformar tu negocio. Si eres emprendedor, comerciante o microempresario, este curso es para ti.
+Te esperamos este 15 de noviembre, en modalidad virtual y con certificado. ¡No te quedes atrás! Inscríbete ahora por
+WhatsApp. GROUP CEA: impulsamos tu crecimiento empresarial.»
+
+Escenas (`src/projects/cea-curso-ia.mjs`):
+
+1. **Gancho**: los cuatro íconos del flyer entran en mosaicos de vidrio, uno por frase (publicidad atractiva, atraer
+   más clientes, organizar tus ventas, ahorrar tiempo).
+2. **El curso**: el chip de IA brilla con «Lógralo», entra la insignia «Curso» con un golpe de cámara y el título por
+   líneas (INTELIGENCIA ARTIFICIAL en amarillo), con las barras que suben y «de GROUP CEA».
+3. **Temario relámpago** (cinco escenas con barrido horizontal): «10 SESIONES» se convierte en una tira de 10
+   casillas que se marcan según el tema. Anuncios y promociones (sesiones 1, 2 y 9): una publicación se arma sola con
+   la varita de la IA. WhatsApp (5): chat con catálogo y «¡Pedido confirmado!». Inventario y más vendidos (6 y 7):
+   registros caóticos que la IA escanea, ordena y convierte en ranking con corona. Asistentes, ética y datos (3, 8
+   y 4): tareas que se marcan solas y escudo con «Uso responsable», «Protección de datos» y «Supervisión humana».
+   Plan de 7 días (10): siete casillas con check y «¡Transforma tu negocio!».
+4. **Para quién**: emprendedores, comerciantes y microempresarios → «¡Es para ti!».
+5. **Datos del flyer**: 15 de noviembre · modalidad virtual · certificado de participación.
+6. **Llamada y cierre**: «¡No te quedes atrás!», botón «¡INSCRÍBETE AHORA!» que una mano toca, WhatsApp 997 489 442 y
+   tarjeta final con el logo oficial, «Impulsamos tu crecimiento empresarial», el WhatsApp y grupoceaperu.com.
+
+`src/lib/cea/curso.mjs` tiene el sistema visual (fondo con trazas de circuito, partículas y ondas doradas; barra
+superior con el sello «CURSO VIRTUAL»; mosaico de vidrio; titulares; botón y píldora amarillos; tira de sesiones; tarjeta
+final) y los íconos vectoriales. Las marcas por palabra que el DTW ubicaba mal se corrigieron a mano con
+`tools/plot_align.py` (`FIX['cea-curso-ia']` en `tools/explica_seg.py`, usando las sibilantes como referencia). En
+`tools/audio_prep.py`, `EXPLICA_OPTS` acorta las pausas internas, la cola final y la separación entre las frases del
+temario. La música es la de GROUP CEA con tres opciones nuevas que activa el storyboard: groove completo en el
+temario (`full`), rellenos de caja en cada cambio de tema (`fills`) y un poco más de volumen (`musicGain`). Los
+productos y cifras del inventario y del ranking son de ejemplo.
+
 ## GROUP CEA · Tesis 2 · serie «CEA EXPLICA» (5 tutoriales de 25 a 30 s)
 
 Segunda serie para tesistas, con un diseño propio (`src/lib/cea/explica.mjs`) que sigue las indicaciones de producción:
@@ -366,9 +413,9 @@ cd video
 npm run preview        # http://localhost:8080   (otro puerto: PORT=3000 npm run preview)
 ```
 
-Página con todos los videos por grupo (GROUP CEA · ferretería · cualquier negocio): reproductor con portada,
+Página con todos los videos por grupo (GROUP CEA: tesis, Portal del Cliente, cursos y Tesis 2 · ferretería · cualquier negocio): reproductor con portada,
 duración, peso y botón de descarga. Solo necesita Node, sin `npm install`: `preview/server.mjs` no usa
-dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/cea-problema.mp4`, `/cea2-problema.mp4` … `/cea2-jurado.mp4`, `/anuncio.mp4`,
+dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/curso-ia.mp4`, `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/cea-problema.mp4`, `/cea2-problema.mp4` … `/cea2-jurado.mp4`, `/anuncio.mp4`,
 `/tutorial.mp4`, `/anuncio-negocios.mp4` y `/tutorial-negocios.mp4` (`.jpg` para la portada;
 `?descargar=1` baja el archivo). Si se vuelve a renderizar un video, `npm run portadas` regenera las
 portadas (necesita ffmpeg, p. ej. `PYTHON=python3` con `imageio-ffmpeg`).
@@ -391,10 +438,11 @@ PYTHON=python3 npm run build:cea-resultados      # GROUP CEA · video 4
 PYTHON=python3 npm run build:cea-sustentacion    # GROUP CEA · video 5
 PYTHON=python3 npm run build:cea-problema        # GROUP CEA · video 6
 PYTHON=python3 npm run build:cea-portal-motion   # GROUP CEA · Portal del Cliente, laptop (y build:cea-portal-celular, build:cea-portal-celular-buho)
+PYTHON=python3 npm run build:cea-curso-ia        # GROUP CEA · promo del curso «Aumenta tus ventas con IA»
 PYTHON=python3 npm run build:cea2-problema       # GROUP CEA · Tesis 2 (también cea2-objetivos, cea2-metodologia, cea2-encuesta, cea2-jurado)
 ```
 
-Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion|cea-problema|cea2-problema|cea2-objetivos|cea2-metodologia|cea2-encuesta|cea2-jurado`, por defecto `anuncio`):
+Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion|cea-problema|cea2-problema|cea2-objetivos|cea2-metodologia|cea2-encuesta|cea2-jurado|cea-portal-motion|cea-portal-celular|cea-portal-celular-buho|cea-curso-ia`, por defecto `anuncio`):
 
 | Comando | Qué hace |
 |---|---|
@@ -416,8 +464,8 @@ Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negoci
 - `src/lib/ui.mjs`, `src/lib/ui2.mjs` — pantallas de la app redibujadas en vectores (Inicio, Inventario, Revisar producto, overlay de IA, dictado, resultado de la lista, Cobro, Boleta, Compartir, Ventas, launcher de Android) con la paleta de `colors.xml` y los íconos de `res/drawable`; el rubro activo se cambia con `setBiz()`.
 - `src/lib/phone.mjs` — maqueta del teléfono · `donjose.mjs` — personaje con lip-sync · `paper.mjs` — cuaderno y lista a mano · `fx.mjs` — fondos, confeti, transiciones · `kinetic.mjs` — tipografía cinética · `draw.mjs` — primitivas, ícono de la app y mano de tutorial.
 - `tools/audio_prep.py`, `tools/audio_mix.py` — audio (configuración por proyecto). `tools/align_words.py` — marcas por palabra de una locución. `tools/analyze_audio.py`, `tools/sheet.py` — utilidades de revisión.
-- `src/projects/cea-marco-teorico.mjs`, `src/projects/cea-tema-tesis.mjs`, `src/projects/cea-metodologia.mjs`, `src/projects/cea-resultados.mjs`, `src/projects/cea-sustentacion.mjs`, `src/projects/cea-problema.mjs` — storyboards de los videos 1 a 6 de GROUP CEA · `src/projects/cea2-*.mjs` + `src/lib/cea/explica.mjs` — serie «CEA EXPLICA» (Tesis 2): diseño, subtítulos, transición y cierre comunes · `src/projects/cea-portal-motion.mjs`, `src/projects/cea-portal-celular.mjs`, `src/projects/cea-portal-celular-buho.mjs` + `src/lib/cea/portal.mjs` + `tools/portal/` — anuncio del Portal del Cliente (laptop, celular y celular con el búho) con capturas reales (`assets/portal/`). `src/lib/cea/cierre.mjs` — cierre de marca común (logo por bandas, titular, botón de WhatsApp, web y globo del búho). `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» (o una etiqueta propia, p. ej. «RUTA 1») · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión y los parches del pico, flotación, balanceo suave, pico que habla con `voiceCurves()` y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos (libros, artículos, base de datos, maletín, edificio, personas, ubicación, calendario, candado, diana, micrófono, ojo, burbuja, universidad, tabla…), flechas animadas, hojas, píldoras y sellos. `tools/buho_matte.py` — recorte con transparencia de expresiones nuevas del búho · `tools/buho_boca.py` — parches del pico (boca abierta/cerrada).
-- `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia) y `buho/` con el búho de la marca en 13 expresiones (PNG con transparencia) y `buho/boca/` con los parches del pico; `assets/audio/raw/cea_*.wav`, `cea2_*.wav`, `cea3_*.wav`, `cea4_*.wav`, `cea5_*.wav` y `cea6_*.wav` — locución por escena de los videos 1 a 6; `ce2_*.wav` — una toma por video de la serie «CEA EXPLICA» (`tools/explica_seg.py` → `tools/explica/*.json`).
+- `src/projects/cea-marco-teorico.mjs`, `src/projects/cea-tema-tesis.mjs`, `src/projects/cea-metodologia.mjs`, `src/projects/cea-resultados.mjs`, `src/projects/cea-sustentacion.mjs`, `src/projects/cea-problema.mjs` — storyboards de los videos 1 a 6 de GROUP CEA · `src/projects/cea2-*.mjs` + `src/lib/cea/explica.mjs` — serie «CEA EXPLICA» (Tesis 2): diseño, subtítulos, transición y cierre comunes · `src/projects/cea-portal-motion.mjs`, `src/projects/cea-portal-celular.mjs`, `src/projects/cea-portal-celular-buho.mjs` + `src/lib/cea/portal.mjs` + `tools/portal/` — anuncio del Portal del Cliente (laptop, celular y celular con el búho) con capturas reales (`assets/portal/`) · `src/projects/cea-curso-ia.mjs` + `src/lib/cea/curso.mjs` — promo del curso «Aumenta tus ventas con inteligencia artificial» (estilo del flyer: vidrio, íconos con brillo, tira de las 10 sesiones). `src/lib/cea/cierre.mjs` — cierre de marca común (logo por bandas, titular, botón de WhatsApp, web y globo del búho). `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» (o una etiqueta propia, p. ej. «RUTA 1») · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión y los parches del pico, flotación, balanceo suave, pico que habla con `voiceCurves()` y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos (libros, artículos, base de datos, maletín, edificio, personas, ubicación, calendario, candado, diana, micrófono, ojo, burbuja, universidad, tabla…), flechas animadas, hojas, píldoras y sellos. `tools/buho_matte.py` — recorte con transparencia de expresiones nuevas del búho · `tools/buho_boca.py` — parches del pico (boca abierta/cerrada).
+- `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia) y `buho/` con el búho de la marca en 13 expresiones (PNG con transparencia) y `buho/boca/` con los parches del pico; `assets/audio/raw/cea_*.wav`, `cea2_*.wav`, `cea3_*.wav`, `cea4_*.wav`, `cea5_*.wav` y `cea6_*.wav` — locución por escena de los videos 1 a 6; `ce2_*.wav` — una toma por video de la serie «CEA EXPLICA» (`tools/explica_seg.py` → `tools/explica/*.json`); `curso_ia_ventas.wav` — toma única de la promo del curso de IA.
 - `preview/server.mjs` — página de vista previa (Node sin dependencias, con Range para el streaming) · `preview/portadas/` — portada 720×1280 de cada video.
 - `assets/audio/raw/` — locuciones TTS (narradora y Don José), incluido `cierre_whatsapp.wav` con el número.
 - `assets/img/brocha_*.jpg` y `assets/img/negocios/` — fotos de producto generadas para las demos (brocha, polo, ropa y útiles escolares). Las de ferretería y cafetería son las de la app (`res/drawable-nodpi/`).

@@ -88,6 +88,26 @@ EXPLICA = {
                    'cerca.',
          '¿Aún no tienes acceso? Contrata tu asesoría y escríbenos al WhatsApp. GROUP CEA: tu asesor, siempre cerca.'),
     ]),
+    # GROUP CEA · curso «Aumenta tus ventas con inteligencia artificial» (promo en motion graphics). El temario
+    # (10 sesiones) se reparte en cinco escenas cortas para que cada una tenga su propia animación.
+    'cea-curso-ia': ('curso_ia_ventas.wav', [
+        ('s1_gancho', '¿Quieres crear publicidad atractiva, atraer más clientes, organizar tus ventas y ahorrar tiempo?',
+         None),
+        ('s2_curso', 'Lógralo con el curso: Aumenta tus ventas con inteligencia artificial, de Grupo Cea.',
+         'Lógralo con el curso: Aumenta tus ventas con inteligencia artificial, de GROUP CEA.'),
+        ('s3_anuncios', 'En diez sesiones aprenderás a crear anuncios y promociones que venden, aunque no seas '
+                        'diseñador;', None),
+        ('s4_whatsapp', 'a atender y vender más por WhatsApp;', None),
+        ('s5_inventario', 'a ordenar tu inventario y descubrir qué productos se venden más;', None),
+        ('s6_asistentes', 'a ahorrar horas con asistentes inteligentes, siempre con ética y supervisión humana.', None),
+        ('s7_plan', 'Y terminas con un plan de siete días para transformar tu negocio.', None),
+        ('s8_publico', 'Si eres emprendedor, comerciante o microempresario, este curso es para ti.', None),
+        ('s9_fecha', 'Te esperamos este quince de noviembre, en modalidad virtual y con certificado.',
+         'Te esperamos este 15 de noviembre, en modalidad virtual y con certificado.'),
+        ('s10_cta', '¡No te quedes atrás! Inscríbete ahora por WhatsApp. Grupo Cea: impulsamos tu crecimiento '
+                    'empresarial.',
+         '¡No te quedes atrás! Inscríbete ahora por WhatsApp. GROUP CEA: impulsamos tu crecimiento empresarial.'),
+    ]),
 }
 
 # escenas que se alinean (para no descuadrar el resto de la toma) pero no van en el video
@@ -97,6 +117,23 @@ OMITIR = {}
 FIX = {
     'cea2-problema': {'s3_pregunta': {'ejemplo': 15.47}, 's4_coherencia': {'esa': 24.62, 'ambos': 25.70}},
     'cea2-metodologia': {'s1_gancho': {'si': 0.40, 'el': 0.50, 'jurado': 0.56}, 's3_ejemplo': {'ejemplo': 11.12}},
+    # curso de IA: palabras ubicadas por las sibilantes (quiere[s], tu[s], venta[s], [s]esiones, aprenderá[s],
+    # anun[c]ios, termina[s], [s]iete, día[s], tran[s]formar, nego[c]io, cur[s]o, e[s], quede[s], atrá[s]…)
+    'cea-curso-ia': {
+        's1_gancho': {'crear': 0.68, 'atractiva': 1.70, 'tus': 4.76, 'ventas': 4.93, 'y': 5.62, 'ahorrar': 5.70},
+        's2_curso': {'tus': 8.95, 'ventas': 9.17, 'inteligencia': 9.64, 'artificial': 10.49, 'grupo': 11.84,
+                     'cea': 12.27},
+        's3_anuncios': {'diez': 13.40, 'sesiones': 13.66, 'aprenderas': 14.31, 'a': 14.86, 'crear': 14.92,
+                        'anuncios': 15.18, 'y': 15.75, 'promociones': 15.82, 'no': 17.58, 'seas': 17.76,
+                        'disenador': 18.02},
+        's6_asistentes': {'con': 26.95, 'asistentes': 27.03, 'inteligentes': 27.70, 'siempre': 28.71,
+                          'etica': 29.15, 'humana': 30.30},
+        's7_plan': {'terminas': 31.50, 'con': 32.02, 'un': 32.17, 'plan': 32.32, 'de': 32.55, 'siete': 32.72,
+                    'dias': 33.12, 'para': 33.40, 'transformar': 33.71, 'tu': 34.30, 'negocio': 34.40},
+        's8_publico': {'si': 35.50, 'eres': 35.62, 'curso': 39.28, 'es': 39.52, 'para': 39.77},
+        's9_fecha': {'en': 42.80, 'modalidad': 42.90},
+        's10_cta': {'te': 45.67, 'quedes': 45.80, 'atras': 46.06, 'grupo': 48.72},
+    },
 }
 
 
