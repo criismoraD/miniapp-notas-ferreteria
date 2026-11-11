@@ -338,8 +338,9 @@ function prepararPortadas(todas) {
 
 // ---------------------------------------------------------------- ZIP para descargar un grupo completo
 // Se arma aquí mismo, sin dependencias: ZIP «stored» (sin comprimir, los MP4 ya vienen comprimidos) con CRC-32 y nombres
-// UTF-8. Queda en build/descargas/ (fuera del repo) y se rehace solo si falta o si algún video es más nuevo.
-const ZIP_DIR = path.join(VIDEO_DIR, 'build', 'descargas');
+// UTF-8. Queda en export/, junto a los videos (también va en la rama para bajarlo desde GitHub), y se rehace solo si
+// falta o si algún video es más nuevo (en ese caso hay que volver a confirmarlo en git).
+const ZIP_DIR = EXPORT_DIR;
 const CRC_TABLA = (() => {
   const t = new Uint32Array(256);
   for (let n = 0; n < 256; n++) {
