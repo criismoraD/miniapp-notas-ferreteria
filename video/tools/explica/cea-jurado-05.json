@@ -1,0 +1,341 @@
+{
+ "src": "jurado_05.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡Atención! El jurado puede pedirte que expliques de dónde salió tu muestra.",
+   "sub": "¡Atención! El jurado puede pedirte que expliques de dónde salió tu muestra.",
+   "cut": [
+    0.0,
+    5.75
+   ],
+   "marks": {
+    "atencion": 0.3,
+    "el": 1.59,
+    "jurado": 1.76,
+    "puede": 2.22,
+    "pedirte": 2.45,
+    "que": 2.96,
+    "expliques": 3.07,
+    "de": 3.73,
+    "donde": 3.94,
+    "salio": 4.36,
+    "tu": 4.69,
+    "muestra": 4.93
+   },
+   "words": [
+    [
+     "¡Atención!",
+     0.3
+    ],
+    [
+     "El",
+     1.59
+    ],
+    [
+     "jurado",
+     1.76
+    ],
+    [
+     "puede",
+     2.22
+    ],
+    [
+     "pedirte",
+     2.45
+    ],
+    [
+     "que",
+     2.96
+    ],
+    [
+     "expliques",
+     3.07
+    ],
+    [
+     "de",
+     3.73
+    ],
+    [
+     "dónde",
+     3.94
+    ],
+    [
+     "salió",
+     4.36
+    ],
+    [
+     "tu",
+     4.69
+    ],
+    [
+     "muestra.",
+     4.93
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_pregunta",
+   "text": "¿Cómo determinaste tu población y muestra?",
+   "sub": "¿Cómo determinaste tu población y muestra?",
+   "cut": [
+    5.75,
+    8.775
+   ],
+   "marks": {
+    "como": 6.13,
+    "determinaste": 6.15,
+    "tu": 6.95,
+    "poblacion": 7.08,
+    "y": 7.6,
+    "muestra": 7.91
+   },
+   "words": [
+    [
+     "¿Cómo",
+     6.13
+    ],
+    [
+     "determinaste",
+     6.15
+    ],
+    [
+     "tu",
+     6.95
+    ],
+    [
+     "población",
+     7.08
+    ],
+    [
+     "y",
+     7.6
+    ],
+    [
+     "muestra?",
+     7.91
+    ]
+   ]
+  },
+  {
+   "id": "s3_respuesta",
+   "text": "Puedes responder: Mi población estuvo conformada por doscientos clientes y mi muestra por ciento treinta y dos participantes. El tamaño se determinó mediante el procedimiento de muestreo establecido en mi investigación.",
+   "sub": "Puedes responder: Mi población estuvo conformada por 200 clientes y mi muestra por 132 participantes. El tamaño se determinó mediante el procedimiento de muestreo establecido en mi investigación.",
+   "cut": [
+    8.775,
+    22.815
+   ],
+   "marks": {
+    "puedes": 9.16,
+    "responder": 9.45,
+    "mi": 10.68,
+    "poblacion": 10.71,
+    "estuvo": 11.2,
+    "conformada": 11.57,
+    "por": 12.2,
+    "doscientos": 12.37,
+    "clientes": 12.95,
+    "y": 13.51,
+    "mi_2": 14.08,
+    "muestra": 14.37,
+    "por_2": 14.83,
+    "ciento": 15.07,
+    "treinta": 15.35,
+    "y_2": 15.62,
+    "dos": 15.74,
+    "participantes": 16.0,
+    "el": 17.45,
+    "tamano": 17.45,
+    "se": 17.84,
+    "determino": 18.01,
+    "mediante": 18.67,
+    "el_2": 19.06,
+    "procedimiento": 19.23,
+    "de": 20.08,
+    "muestreo": 20.5,
+    "establecido": 20.91,
+    "en": 21.81,
+    "mi_3": 21.81,
+    "investigacion": 21.81
+   },
+   "words": [
+    [
+     "Puedes",
+     9.16
+    ],
+    [
+     "responder:",
+     9.45
+    ],
+    [
+     "Mi",
+     10.68
+    ],
+    [
+     "población",
+     10.71
+    ],
+    [
+     "estuvo",
+     11.2
+    ],
+    [
+     "conformada",
+     11.57
+    ],
+    [
+     "por",
+     12.2
+    ],
+    [
+     "200",
+     12.37
+    ],
+    [
+     "clientes",
+     12.95
+    ],
+    [
+     "y",
+     13.51
+    ],
+    [
+     "mi",
+     14.08
+    ],
+    [
+     "muestra",
+     14.37
+    ],
+    [
+     "por",
+     14.83
+    ],
+    [
+     "132",
+     15.07
+    ],
+    [
+     "participantes.",
+     16.0
+    ],
+    [
+     "El",
+     17.45
+    ],
+    [
+     "tamaño",
+     17.45
+    ],
+    [
+     "se",
+     17.84
+    ],
+    [
+     "determinó",
+     18.01
+    ],
+    [
+     "mediante",
+     18.67
+    ],
+    [
+     "el",
+     19.06
+    ],
+    [
+     "procedimiento",
+     19.23
+    ],
+    [
+     "de",
+     20.08
+    ],
+    [
+     "muestreo",
+     20.5
+    ],
+    [
+     "establecido",
+     20.91
+    ],
+    [
+     "en",
+     21.81
+    ],
+    [
+     "mi",
+     21.81
+    ],
+    [
+     "investigación.",
+     21.81
+    ]
+   ]
+  },
+  {
+   "id": "s4_consejo",
+   "text": "Memoriza tus cifras reales y conoce cómo calculaste tu muestra.",
+   "sub": "Memoriza tus cifras reales y conoce cómo calculaste tu muestra.",
+   "cut": [
+    22.815,
+    99.0
+   ],
+   "marks": {
+    "memoriza": 23.29,
+    "tus": 23.54,
+    "cifras": 23.7,
+    "reales": 24.03,
+    "y": 24.72,
+    "conoce": 25.02,
+    "como": 25.4,
+    "calculaste": 25.77,
+    "tu": 26.5,
+    "muestra": 26.66
+   },
+   "words": [
+    [
+     "Memoriza",
+     23.29
+    ],
+    [
+     "tus",
+     23.54
+    ],
+    [
+     "cifras",
+     23.7
+    ],
+    [
+     "reales",
+     24.03
+    ],
+    [
+     "y",
+     24.72
+    ],
+    [
+     "conoce",
+     25.02
+    ],
+    [
+     "cómo",
+     25.4
+    ],
+    [
+     "calculaste",
+     25.77
+    ],
+    [
+     "tu",
+     26.5
+    ],
+    [
+     "muestra.",
+     26.66
+    ]
+   ]
+  }
+ ]
+}

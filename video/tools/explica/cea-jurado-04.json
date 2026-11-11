@@ -1,0 +1,323 @@
+{
+ "src": "jurado_04.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡Decir que elegiste el enfoque cuantitativo porque sí, no es una justificación!",
+   "sub": "¡Decir que elegiste el enfoque cuantitativo porque sí, no es una justificación!",
+   "cut": [
+    0.0,
+    5.37
+   ],
+   "marks": {
+    "decir": 0.0,
+    "que": 0.56,
+    "elegiste": 0.56,
+    "el": 1.25,
+    "enfoque": 1.35,
+    "cuantitativo": 1.93,
+    "porque": 2.73,
+    "si": 3.14,
+    "no": 3.64,
+    "es": 3.7,
+    "una": 3.7,
+    "justificacion": 4.18
+   },
+   "words": [
+    [
+     "¡Decir",
+     0.0
+    ],
+    [
+     "que",
+     0.56
+    ],
+    [
+     "elegiste",
+     0.56
+    ],
+    [
+     "el",
+     1.25
+    ],
+    [
+     "enfoque",
+     1.35
+    ],
+    [
+     "cuantitativo",
+     1.93
+    ],
+    [
+     "porque",
+     2.73
+    ],
+    [
+     "sí,",
+     3.14
+    ],
+    [
+     "no",
+     3.64
+    ],
+    [
+     "es",
+     3.7
+    ],
+    [
+     "una",
+     3.7
+    ],
+    [
+     "justificación!",
+     4.18
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_pregunta",
+   "text": "¿Por qué elegiste el enfoque cuantitativo?",
+   "sub": "¿Por qué elegiste el enfoque cuantitativo?",
+   "cut": [
+    5.37,
+    8.275
+   ],
+   "marks": {
+    "por": 5.86,
+    "que": 5.86,
+    "elegiste": 5.86,
+    "el": 6.45,
+    "enfoque": 6.54,
+    "cuantitativo": 7.11
+   },
+   "words": [
+    [
+     "¿Por",
+     5.86
+    ],
+    [
+     "qué",
+     5.86
+    ],
+    [
+     "elegiste",
+     5.86
+    ],
+    [
+     "el",
+     6.45
+    ],
+    [
+     "enfoque",
+     6.54
+    ],
+    [
+     "cuantitativo?",
+     7.11
+    ]
+   ]
+  },
+  {
+   "id": "s3_respuesta",
+   "text": "Puedes responder: Elegí el enfoque cuantitativo porque necesitaba medir las variables mediante datos numéricos y analizarlos estadísticamente para responder a los objetivos de mi investigación.",
+   "sub": "Puedes responder: Elegí el enfoque cuantitativo porque necesitaba medir las variables mediante datos numéricos y analizarlos estadísticamente para responder a los objetivos de mi investigación.",
+   "cut": [
+    8.275,
+    19.7
+   ],
+   "marks": {
+    "puedes": 8.74,
+    "responder": 8.96,
+    "elegi": 10.09,
+    "el": 10.1,
+    "enfoque": 10.1,
+    "cuantitativo": 10.39,
+    "porque": 11.19,
+    "necesitaba": 11.49,
+    "medir": 12.4,
+    "las": 12.75,
+    "variables": 12.9,
+    "mediante": 13.41,
+    "datos": 13.9,
+    "numericos": 14.18,
+    "y": 14.83,
+    "analizarlos": 14.89,
+    "estadisticamente": 15.74,
+    "para": 17.03,
+    "responder_2": 17.06,
+    "a": 17.5,
+    "los": 17.62,
+    "objetivos": 17.73,
+    "de": 18.25,
+    "mi": 18.38,
+    "investigacion": 18.44
+   },
+   "words": [
+    [
+     "Puedes",
+     8.74
+    ],
+    [
+     "responder:",
+     8.96
+    ],
+    [
+     "Elegí",
+     10.09
+    ],
+    [
+     "el",
+     10.1
+    ],
+    [
+     "enfoque",
+     10.1
+    ],
+    [
+     "cuantitativo",
+     10.39
+    ],
+    [
+     "porque",
+     11.19
+    ],
+    [
+     "necesitaba",
+     11.49
+    ],
+    [
+     "medir",
+     12.4
+    ],
+    [
+     "las",
+     12.75
+    ],
+    [
+     "variables",
+     12.9
+    ],
+    [
+     "mediante",
+     13.41
+    ],
+    [
+     "datos",
+     13.9
+    ],
+    [
+     "numéricos",
+     14.18
+    ],
+    [
+     "y",
+     14.83
+    ],
+    [
+     "analizarlos",
+     14.89
+    ],
+    [
+     "estadísticamente",
+     15.74
+    ],
+    [
+     "para",
+     17.03
+    ],
+    [
+     "responder",
+     17.06
+    ],
+    [
+     "a",
+     17.5
+    ],
+    [
+     "los",
+     17.62
+    ],
+    [
+     "objetivos",
+     17.73
+    ],
+    [
+     "de",
+     18.25
+    ],
+    [
+     "mi",
+     18.38
+    ],
+    [
+     "investigación.",
+     18.44
+    ]
+   ]
+  },
+  {
+   "id": "s4_consejo",
+   "text": "Relaciona siempre tu enfoque con los datos que necesitabas obtener.",
+   "sub": "Relaciona siempre tu enfoque con los datos que necesitabas obtener.",
+   "cut": [
+    19.7,
+    99.0
+   ],
+   "marks": {
+    "relaciona": 20.18,
+    "siempre": 20.57,
+    "tu": 21.02,
+    "enfoque": 21.08,
+    "con": 21.56,
+    "los": 21.7,
+    "datos": 21.83,
+    "que": 22.15,
+    "necesitabas": 22.32,
+    "obtener": 22.9
+   },
+   "words": [
+    [
+     "Relaciona",
+     20.18
+    ],
+    [
+     "siempre",
+     20.57
+    ],
+    [
+     "tu",
+     21.02
+    ],
+    [
+     "enfoque",
+     21.08
+    ],
+    [
+     "con",
+     21.56
+    ],
+    [
+     "los",
+     21.7
+    ],
+    [
+     "datos",
+     21.83
+    ],
+    [
+     "que",
+     22.15
+    ],
+    [
+     "necesitabas",
+     22.32
+    ],
+    [
+     "obtener.",
+     22.9
+    ]
+   ]
+  }
+ ]
+}

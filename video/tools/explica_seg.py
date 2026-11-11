@@ -145,6 +145,87 @@ EXPLICA = {
     ]),
 }
 
+
+def cifras(texto, reemplazos):
+    """Subtítulos ficha por ficha cuando la voz dice una cifra en palabras: cada frase dicha
+    («ciento treinta y dos») se muestra como una sola ficha («132») y las demás quedan vacías ('')."""
+    toks = TOKEN.findall(texto)
+    vis = list(toks)
+    for dicho, visto in reemplazos.items():
+        frase = dicho.split()
+        for i in range(len(toks) - len(frase) + 1):
+            cola = toks[i + len(frase) - 1]
+            if [clave(x) for x in toks[i:i + len(frase)]] == [clave(x) for x in frase]:
+                vis[i] = visto + cola[len(cola.rstrip('.,;:!?')):]   # conserva la puntuación final
+                for j in range(i + 1, i + len(frase)):
+                    vis[j] = ''
+    return vis
+
+
+# GROUP CEA · serie «EL JURADO PREGUNTA: ¿QUÉ RESPONDERÍAS?» (10 videos de 25–30 s, guiones del cliente al pie
+# de la letra). Las tomas TTS se grabaron de a dos videos (tools/jurado_tomas.py las separa en el silencio entre
+# ambos → jurado_01.wav … jurado_10.wav). Las cifras se dicen en palabras para el alineador y se ven en números.
+_NBSP = '\u00a0'
+JURADO = {
+    1: ('¡Cuidado! Esta pregunta puede dejarte sin palabras durante tu sustentación.',
+        'El jurado te pregunta: ¿Por qué elegiste este tema de investigación?',
+        'Puedes responder: Elegí este tema porque identifiqué una problemática en mi área de estudio que considero '
+        'importante investigar. Además, busco aportar evidencia que ayude a comprender mejor esta situación.',
+        'Recuerda: explica el problema, su importancia y qué te motivó a investigarlo.'),
+    2: ('¡No confundas tu objetivo con el aporte de tu investigación!',
+        'El jurado te pregunta: ¿Cuál es el aporte de tu investigación?',
+        'Puedes responder: Mi investigación aporta evidencia sobre la relación entre las variables estudiadas. Esto '
+        'permite comprender mejor la problemática y puede servir como referencia para futuras investigaciones.',
+        'No repitas tu objetivo. Explica qué conocimiento aporta tu estudio.'),
+    3: ('¡Si no sabes justificar tu tipo de investigación, el jurado lo notará!',
+        '¿Por qué elegiste ese tipo de investigación?',
+        'Puedes responder: Mi investigación es correlacional porque busca determinar si existe una relación entre la '
+        'calidad del servicio y la satisfacción del cliente, sin manipular las variables.',
+        'Adapta esta explicación al tipo y alcance que realmente tiene tu investigación.'),
+    4: ('¡Decir que elegiste el enfoque cuantitativo porque sí, no es una justificación!',
+        '¿Por qué elegiste el enfoque cuantitativo?',
+        'Puedes responder: Elegí el enfoque cuantitativo porque necesitaba medir las variables mediante datos '
+        'numéricos y analizarlos estadísticamente para responder a los objetivos de mi investigación.',
+        'Relaciona siempre tu enfoque con los datos que necesitabas obtener.'),
+    5: ('¡Atención! El jurado puede pedirte que expliques de dónde salió tu muestra.',
+        '¿Cómo determinaste tu población y muestra?',
+        'Puedes responder: Mi población estuvo conformada por doscientos clientes y mi muestra por ciento treinta y '
+        'dos participantes. El tamaño se determinó mediante el procedimiento de muestreo establecido en mi '
+        'investigación.',
+        'Memoriza tus cifras reales y conoce cómo calculaste tu muestra.'),
+    6: ('¡No confundas técnica con instrumento! Son cosas diferentes.',
+        '¿Qué técnica e instrumento utilizaste para recolectar tus datos?',
+        'Puedes responder: Utilicé la encuesta como técnica de recolección de datos y el cuestionario como '
+        'instrumento, porque me permitió obtener información directamente de los participantes.',
+        'Recuerda: la técnica es el procedimiento; el instrumento es la herramienta.'),
+    7: ('¡Esta pregunta puede poner a prueba tu conocimiento metodológico!',
+        '¿Cómo validaste tu instrumento de investigación?',
+        'Puedes responder, si utilizaste juicio de expertos: Mi instrumento fue evaluado por especialistas, quienes '
+        'revisaron la claridad, pertinencia y coherencia de los ítems antes de su aplicación.',
+        'No confundas validez con confiabilidad. Son procedimientos diferentes.'),
+    8: ('¡No basta con mostrar gráficos! Tienes que saber interpretarlos.',
+        '¿Qué significan los resultados de tu investigación?',
+        'Puedes responder: Los resultados muestran que el setenta por ciento de los participantes presenta un nivel '
+        'alto de satisfacción, lo que evidencia una tendencia favorable en la población estudiada.',
+        'Utiliza tus resultados reales y explica qué significan en relación con tus objetivos.'),
+    9: ('¡Decir que tu investigación no tuvo limitaciones puede jugarte en contra!',
+        '¿Cuáles fueron las limitaciones de tu investigación?',
+        'Puedes responder: Una de las limitaciones fue el acceso a los participantes debido a sus horarios '
+        'disponibles. Para afrontarlo, organicé la recopilación de datos mediante horarios previamente coordinados.',
+        'Reconoce una limitación real y explica cómo la afrontaste.'),
+    10: ('¡El jurado también quiere saber si eres capaz de reconocer tus propios errores!',
+         '¿Qué mejorarías si volvieras a realizar tu investigación?',
+         'Puedes responder: Mejoraría la planificación del tiempo destinado a la recopilación de datos, porque me '
+         'permitiría organizar mejor las actividades y disponer de más tiempo para analizar los resultados.',
+         'Responde con sinceridad y demuestra que aprendiste durante el proceso.'),
+}
+JURADO_CIFRAS = {5: {'doscientos': '200', 'ciento treinta y dos': '132'}, 8: {'setenta por ciento': f'70{_NBSP}%'}}
+for _n, _esc in JURADO.items():
+    _ids = ('s1_gancho', 's2_pregunta', 's3_respuesta', 's4_consejo')
+    EXPLICA[f'cea-jurado-{_n:02d}'] = (f'jurado_{_n:02d}.wav', [
+        (sid, txt, cifras(txt, JURADO_CIFRAS[_n]) if sid == 's3_respuesta' and _n in JURADO_CIFRAS else None)
+        for sid, txt in zip(_ids, _esc)])
+
 # escenas que se alinean (para no descuadrar el resto de la toma) pero no van en el video
 OMITIR = {}
 
@@ -189,9 +270,14 @@ def build(project):
         toks = TOKEN.findall(text)
         n = len(toks)
         w, t = words[i:i + n], starts[i:i + n]
-        vis = TOKEN.findall(sub) if sub else toks
-        if len(vis) != n:
-            vis = toks
+        if isinstance(sub, list):              # fichas visibles una a una ('' = se funde con la anterior)
+            if len(sub) != n:
+                raise SystemExit(f'{project}/{sid}: {len(sub)} fichas de subtítulo para {n} palabras')
+            vis, sub = sub, ' '.join(v for v in sub if v)
+        else:
+            vis = TOKEN.findall(sub) if sub else toks
+            if len(vis) != n:
+                vis = toks
         seen, marks = {}, {}
         for p, tt in zip(w, t):
             k = clave(p)
@@ -199,7 +285,7 @@ def build(project):
             marks[k if seen[k] == 1 else f'{k}_{seen[k]}'] = tt
         marks.update(FIX.get(project, {}).get(sid, {}))
         segs.append(dict(id=sid, text=text, sub=sub or text, first=t[0], marks=marks,
-                         words=[[v, marks.get(k, tt)] for v, tt, k in zip(vis, t, list(marks.keys())[:n])]))
+                         words=[[v, marks.get(k, tt)] for v, tt, k in zip(vis, t, list(marks.keys())[:n]) if v]))
         i += n
     if i != len(words):
         raise SystemExit(f'{project}: {len(words)} palabras alineadas, {i} repartidas')

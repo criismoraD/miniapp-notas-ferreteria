@@ -30,7 +30,14 @@ const ICON = path.resolve(VIDEO_DIR, '..', 'app/src/main/res/drawable-xxxhdpi/ic
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.HOST || '0.0.0.0';
 
+// Pestañas de la página: la serie del 11/11/2026 va en su propia pestaña; el resto, en «Videos anteriores».
+const PESTANAS = [
+  { id: 'videos-11-11-2026', titulo: 'Videos 11/11/2026' },
+  { id: 'anteriores', titulo: 'Videos anteriores' },
+];
+
 const GRUPOS = [
+  { id: 'jurado', pestana: 'videos-11-11-2026', titulo: 'GROUP CEA · El jurado pregunta: ¿qué responderías?', icono: '/cea-isotipo.webp', nota: 'Serie de 10 videos de 25 a 30 s con el búho: gancho, la pregunta del jurado, la respuesta modelo que se escribe palabra por palabra con la voz (cifras y ejemplos marcados como ilustrativos) y un consejo. Cierra con el logo y «Prepárate para responder con seguridad. CEA EXPLICA».' },
   { id: 'cea', titulo: 'GROUP CEA · Tesis', icono: '/cea-isotipo.webp', nota: 'Serie para tesistas con el búho de GROUP CEA: problema, marco teórico, tema, metodología, resultados y sustentación.' },
   { id: 'portal', titulo: 'GROUP CEA · Portal del Cliente', icono: '/cea-isotipo.webp', nota: 'Anuncio con las pantallas reales del portal (chat con el asesor, asistentes de IA y expediente): opción 2 con laptop y celular, opción 2 todo en el celular (la laptop como secundaria) y opción 3, en el celular con el búho.' },
   { id: 'tutoriales', titulo: 'GROUP CEA · Tutoriales del Portal', icono: '/cea-isotipo.webp', nota: 'Cómo se usa el portal, desde el ingreso, con sus pantallas reales y datos de ejemplo: un tutorial para la tesista y otro para el asesor, cada uno en horizontal (laptop) y en vertical (celular).' },
@@ -42,6 +49,56 @@ const GRUPOS = [
 
 // portada = segundo del fotograma que se usa como portada
 const VIDEOS = [
+  {
+    slug: 'jurado-01', grupo: 'jurado', tipo: 'Video 1', titulo: '¿Por qué elegiste este tema?', portada: 8.45,
+    archivo: 'group-cea_jurado-01_por-que-elegiste-este-tema_29s_9x16.mp4',
+    desc: 'La tesis recibe un sello rojo de interrogación («¡Cuidado!») y te quedas sin palabras; la pregunta sale de un micrófono en un globo; la respuesta enciende Problemática → Importancia → Aporte, y el consejo ilumina problema, importancia y motivación.',
+  },
+  {
+    slug: 'jurado-02', grupo: 'jurado', tipo: 'Video 2', titulo: '¿Cuál es el aporte de tu investigación?', portada: 7.1,
+    archivo: 'group-cea_jurado-02_aporte-de-tu-investigacion_27s_9x16.mp4',
+    desc: 'Objetivo ≠ aporte junto a un signo de interrogación gigante; la pregunta en un monitor; documentos, un gráfico de dispersión y las palabras clave (evidencia, relación, comprensión, referencia); consejo: no repitas tu objetivo, explica el conocimiento que aportas.',
+  },
+  {
+    slug: 'jurado-03', grupo: 'jurado', tipo: 'Video 3', titulo: '¿Por qué elegiste ese tipo de investigación?', portada: 7.2,
+    archivo: 'group-cea_jurado-03_tipo-de-investigacion_27s_9x16.mp4',
+    desc: 'Descriptiva, correlacional y explicativa: el selector se detiene en correlacional y la lupa del jurado lo nota; la pregunta en una diapositiva; calidad del servicio y satisfacción del cliente unidas por una línea (ejemplo ilustrativo), sin manipular variables.',
+  },
+  {
+    slug: 'jurado-04', grupo: 'jurado', tipo: 'Video 4', titulo: '¿Por qué elegiste el enfoque cuantitativo?', portada: 7.45,
+    archivo: 'group-cea_jurado-04_enfoque-cuantitativo_26s_9x16.mp4',
+    desc: 'La encuesta se vuelve números y gráficos, y «¿porque sí?» queda tachado; la pregunta sobre fondo azul; encuesta → base de datos → gráfico estadístico para responder a los objetivos; consejo: medición, datos y análisis estadístico.',
+  },
+  {
+    slug: 'jurado-05', grupo: 'jurado', tipo: 'Video 5', titulo: '¿Cómo determinaste tu población y muestra?', portada: 7.75,
+    archivo: 'group-cea_jurado-05_poblacion-y-muestra_28s_9x16.mp4',
+    desc: 'Una multitud de íconos se reduce a un grupo pequeño; la pregunta en la pantalla del proyector; población ilustrativa de 200 y muestra de 132 (los puntos se vuelven dorados) y el procedimiento de muestreo; consejo: población, muestra y muestreo.',
+  },
+  {
+    slug: 'jurado-06', grupo: 'jurado', tipo: 'Video 6', titulo: '¿Qué técnica e instrumento utilizaste?', portada: 7.9,
+    archivo: 'group-cea_jurado-06_tecnica-e-instrumento_27s_9x16.mp4',
+    desc: 'Encuesta y cuestionario se intercambian de lugar (¡no los confundas!); la pregunta desde la mesa del jurado (presidente, secretario y vocal, sin personas); la encuesta (técnica) se conecta con el cuestionario (instrumento); técnica = procedimiento, instrumento = herramienta.',
+  },
+  {
+    slug: 'jurado-07', grupo: 'jurado', tipo: 'Video 7', titulo: '¿Cómo validaste tu instrumento?', portada: 6.9,
+    archivo: 'group-cea_jurado-07_validacion-del-instrumento_27s_9x16.mp4',
+    desc: 'El cuestionario recibe un sello de aprobación; la pregunta sobre el instrumento; los expertos revisan claridad, pertinencia y coherencia (si usaste juicio de expertos); consejo con dos sellos: validez ≠ confiabilidad.',
+  },
+  {
+    slug: 'jurado-08', grupo: 'jurado', tipo: 'Video 8', titulo: '¿Qué significan los resultados de tu investigación?', portada: 6.85,
+    archivo: 'group-cea_jurado-08_resultados_27s_9x16.mp4',
+    desc: 'El gráfico se transforma en un signo de interrogación (¡interprétalos!); la pregunta en un monitor; 70 % de satisfacción alta resaltado como dato ilustrativo y tendencia favorable; consejo: el gráfico se conecta con la conclusión y tus objetivos.',
+  },
+  {
+    slug: 'jurado-09', grupo: 'jurado', tipo: 'Video 9', titulo: '¿Cuáles fueron las limitaciones de tu investigación?', portada: 7.55,
+    archivo: 'group-cea_jurado-09_limitaciones_27s_9x16.mp4',
+    desc: 'Tu investigación avanza por un camino y choca con un obstáculo; la pregunta desde la mesa del jurado; el calendario pasa de horarios no disponibles a horarios coordinados; consejo: limitación real → solución.',
+  },
+  {
+    slug: 'jurado-10', grupo: 'jurado', tipo: 'Video 10', titulo: '¿Qué mejorarías si volvieras a realizar tu investigación?', portada: 7.7,
+    archivo: 'group-cea_jurado-10_que-mejorarias_27s_9x16.mp4',
+    desc: 'La tesis terminada se rebobina y aparece una oportunidad de mejora; la pregunta sobre fondo azul marino; el cronograma se reorganiza y el análisis gana tiempo; consejo: reflexión y mejora.',
+  },
   {
     slug: 'cea-marco-teorico', grupo: 'cea', tipo: 'Video 1', titulo: '¿Cómo elaborar un marco teórico?', portada: 5.4,
     archivo: 'group-cea_marco-teorico_44s_9x16.mp4',
@@ -374,13 +431,26 @@ video{display:block;width:100%;aspect-ratio:9/16;background:#1d1714;border-radiu
 .falta{aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;text-align:center;background:#f1e9e2;border-radius:12px;color:#7a6a62;padding:16px}
 video.h,.falta.h{aspect-ratio:16/9}
 @media (min-width:621px){.card.h{grid-column:span 2}}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:10px;margin:0 -20px;padding:14px 20px 12px;background:var(--crema);border-bottom:1px solid #e7ddd4;overflow-x:auto}
+.tab{flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#fff;color:var(--cacao);text-decoration:none;font-weight:700;box-shadow:0 1px 6px rgba(46,38,34,.1)}
+.tab:hover,.tab:focus-visible{box-shadow:0 0 0 2px #C89B3C}
+.tab[aria-selected=true]{background:#01255D;color:#fff}
+.tab .cnt{border-radius:999px;padding:0 8px;font-size:.78rem;background:rgba(70,51,43,.1)}
+.tab[aria-selected=true] .cnt{background:#C89B3C;color:#01255D}
+.js .panel:not(.activa){display:none}
+@media (max-width:620px){.tabs{margin:0 -16px;padding:12px 16px 10px}}
 footer{max-width:1160px;margin:0 auto;padding:0 20px 28px;color:#8a7a72;font-size:.85rem}
 @media (max-width:620px){.grid{grid-template-columns:1fr}.marca{padding:14px 16px}main{padding:4px 16px 24px}footer{padding:0 16px 24px}}
 `;
 
 // Solo un video sonando a la vez.
 const JS = `const vids=[...document.querySelectorAll('video')];
-for(const v of vids)v.addEventListener('play',()=>{for(const o of vids)if(o!==v)o.pause();});`;
+for(const v of vids)v.addEventListener('play',()=>{for(const o of vids)if(o!==v)o.pause();});
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function abrir(id,marcar){for(const t of tabs){const on=t.dataset.tab===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById('p-'+t.dataset.tab).classList.toggle('activa',on);}for(const v of document.querySelectorAll('.panel:not(.activa) video'))v.pause();if(marcar)history.replaceState(null,'','#'+id);}
+for(const t of tabs)t.addEventListener('click',(e)=>{e.preventDefault();abrir(t.dataset.tab,true);});
+const h=decodeURIComponent(location.hash.slice(1));if(tabs.some((t)=>t.dataset.tab===h))abrir(h,false);
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(tabs.some((t)=>t.dataset.tab===id))abrir(id,false);});`;
 
 function origen(req) {
   const host = String(req.headers['x-forwarded-host'] || req.headers.host || `localhost:${PORT}`).split(',')[0].trim();
@@ -399,7 +469,7 @@ function tarjeta(v) {
   const boton = d ? `\n    <a class="btn" href="/${v.slug}.mp4?descargar=1" download="${esc(v.archivo)}">Descargar MP4</a>` : '';
   return `
   <article class="card${v.horizontal ? ' h' : ''}">
-    <div class="top"><span class="chip${v.tipo === 'Tutorial' ? ' tut' : v.grupo === 'cea' ? ' cea' : ''}">${esc(v.tipo)}</span><span class="info">${info}</span></div>
+    <div class="top"><span class="chip${v.tipo === 'Tutorial' ? ' tut' : v.grupo === 'cea' || v.grupo === 'jurado' ? ' cea' : ''}">${esc(v.tipo)}</span><span class="info">${info}</span></div>
     <h3>${esc(v.titulo)}</h3>
     ${medio}
     <p>${esc(v.desc)}</p>${boton}
@@ -407,12 +477,21 @@ function tarjeta(v) {
 }
 
 function pagina(req) {
-  const grupos = GRUPOS.map((g) => `
+  const seccion = (g) => `
 <section>
   <div class="sec"><h2>${g.icono ? `<span class="gico${g.app ? ' app' : ''}"><img src="${g.icono}" alt="" onerror="this.parentNode.remove()"></span>` : ''}${esc(g.titulo)}</h2><p>${esc(g.nota)}</p></div>
   <div class="grid">${VIDEOS.filter((v) => v.grupo === g.id).map(tarjeta).join('')}
   </div>
-</section>`).join('');
+</section>`;
+  const deLa = (p) => GRUPOS.filter((g) => (g.pestana || 'anteriores') === p.id);
+  const cuenta = (p) => VIDEOS.filter((v) => deLa(p).some((g) => g.id === v.grupo)).length;
+  const barra = `
+<nav class="tabs" role="tablist" aria-label="Pestañas de videos">${PESTANAS.map((p, i) => `
+  <a class="tab" role="tab" id="tab-${p.id}" data-tab="${p.id}" href="#${p.id}" aria-controls="p-${p.id}" aria-selected="${i === 0}"${i === 0 ? '' : ' tabindex="-1"'}>${esc(p.titulo)} <span class="cnt">${cuenta(p)}</span></a>`).join('')}
+</nav>`;
+  const grupos = barra + PESTANAS.map((p, i) => `
+<div class="panel${i === 0 ? ' activa' : ''}" id="p-${p.id}" role="tabpanel" aria-labelledby="tab-${p.id}">${deLa(p).map(seccion).join('')}
+</div>`).join('');
   return `<!doctype html>
 <html lang="es">
 <head>
@@ -423,8 +502,9 @@ function pagina(req) {
 <link rel="icon" href="/icono.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Videos · Manos a la Obra y GROUP CEA">
-<meta property="og:description" content="GROUP CEA · Tesis, Portal del Cliente, tutoriales del portal, cursos y Tesis 2 (CEA EXPLICA) · Manos a la Obra: anuncio y tutorial de la app.">
+<meta property="og:description" content="Videos 11/11/2026: GROUP CEA · El jurado pregunta (10 videos con el búho) · Videos anteriores: Tesis, Portal del Cliente, tutoriales del portal, cursos, Tesis 2 (CEA EXPLICA) y Manos a la Obra.">
 <meta property="og:image" content="${esc(origen(req))}/poster.jpg">
+<script>document.documentElement.classList.add('js')</script>
 <style>${CSS}</style>
 </head>
 <body>

@@ -466,6 +466,68 @@ Producción del audio: cada video se graba en **una sola toma TTS** (todas las e
 → `tools/explica/<proyecto>.json`, que `audio_prep.py` lee para los proyectos `cea2-*`. Los datos de los ejemplos
 (+30 %, 25 min, 120 clientes, 68 %) son de relleno.
 
+## GROUP CEA · serie «EL JURADO PREGUNTA: ¿QUÉ RESPONDERÍAS?» (10 videos de 25 a 30 s · pestaña «Videos 11/11/2026»)
+
+Diez videos verticales con **el búho** para preparar las preguntas típicas de la sustentación. Usan el sistema visual de
+«CEA EXPLICA» (azul marino `#0B2E59`, dorado `#C89B3C` y blanco, Montserrat, fondos con patrón, barrido diagonal) con
+piezas propias de la serie (`src/lib/cea/jurado.mjs`); las escenas de cada guion están en
+`src/lib/cea/jurado-guiones.mjs`. La narración es la de los guiones del cliente **palabra por palabra** (voz `voice-02`).
+
+Estructura de cada video (los tiempos salen de las marcas de cada palabra, así cada cambio visual cae con la voz):
+
+1. **Gancho** — antetítulo con el tema, titular corto (¡CUIDADO!, ¿OBJETIVO O APORTE?…) y la animación del guion.
+2. **Pregunta del jurado** — la pregunta en grande, palabra por palabra, dentro del marco que pide el guion (micrófono y
+   globo, monitor, proyector, diapositiva, fondo azul o azul marino, mesa del jurado sin personas —presidente, secretario
+   y vocal— o el cuestionario); mientras la voz dice «El jurado te pregunta:» el marco «escribe» (tres puntos). Termina
+   con el sello de la serie **«¿Qué responderías?»** en una pausa de 1 s.
+3. **Respuesta modelo** — ilustración que cambia cada 2–3 s con las palabras clave y, debajo, la tarjeta «PUEDES
+   RESPONDER»: la respuesta se escribe al ritmo de la locución y las palabras clave se subrayan con marcador dorado.
+   La tarjeta siempre avisa **«Ejemplo ilustrativo · adáptalo a tu tesis»**, y las cifras llevan además su rótulo
+   («DATOS ILUSTRATIVOS» en 200/132, «DATO ILUSTRATIVO» en el 70 %, «EJEMPLO ILUSTRATIVO» en el ejemplo
+   correlacional). En el video 7 la condición «Si utilizaste juicio de expertos» aparece como etiqueta de la tarjeta.
+4. **Consejo** — las palabras clave del guion se iluminan cuando la voz las nombra.
+5. **Cierre** (solo texto, como en el guion) — el logo oficial se arma por bandas, «Prepárate para responder con
+   seguridad.», el sello **CEA EXPLICA**, WhatsApp 997 489 442 y grupoceaperu.com; el búho se pone el birrete.
+
+El búho habla con la voz (pico), se balancea suave y cambia de expresión de vez en cuando con cambio seco (sorprendido o
+preocupado en el gancho, pensativo con la pregunta, «idea» al responder, guiño o confiado en el consejo). Subtítulos
+sincronizados en el gancho y el consejo; en la pregunta y la respuesta el texto grande ya va con la voz. Música
+instrumental suave (`soft`): intro tensa con el gancho y la pregunta, el groove entra con «Puedes responder», quiebre en
+el consejo y acorde final con el logo.
+
+| Video | Archivo | Duración | Marco de la pregunta | Fondo |
+|---|---|---|---|---|
+| 1. ¿Por qué elegiste este tema? | [`export/group-cea_jurado-01_por-que-elegiste-este-tema_29s_9x16.mp4`](export/group-cea_jurado-01_por-que-elegiste-este-tema_29s_9x16.mp4) | 28,7 s | micrófono y globo | signos «?» |
+| 2. ¿Cuál es el aporte de tu investigación? | [`export/group-cea_jurado-02_aporte-de-tu-investigacion_27s_9x16.mp4`](export/group-cea_jurado-02_aporte-de-tu-investigacion_27s_9x16.mp4) | 26,7 s | monitor | ondas |
+| 3. ¿Por qué elegiste ese tipo de investigación? | [`export/group-cea_jurado-03_tipo-de-investigacion_27s_9x16.mp4`](export/group-cea_jurado-03_tipo-de-investigacion_27s_9x16.mp4) | 26,5 s | diapositiva | puntos |
+| 4. ¿Por qué elegiste el enfoque cuantitativo? | [`export/group-cea_jurado-04_enfoque-cuantitativo_26s_9x16.mp4`](export/group-cea_jurado-04_enfoque-cuantitativo_26s_9x16.mp4) | 26,2 s | fondo azul | diagonales |
+| 5. ¿Cómo determinaste tu población y muestra? | [`export/group-cea_jurado-05_poblacion-y-muestra_28s_9x16.mp4`](export/group-cea_jurado-05_poblacion-y-muestra_28s_9x16.mp4) | 27,9 s | proyector | hexágonos |
+| 6. ¿Qué técnica e instrumento utilizaste? | [`export/group-cea_jurado-06_tecnica-e-instrumento_27s_9x16.mp4`](export/group-cea_jurado-06_tecnica-e-instrumento_27s_9x16.mp4) | 26,9 s | mesa del jurado | signos «?» |
+| 7. ¿Cómo validaste tu instrumento? | [`export/group-cea_jurado-07_validacion-del-instrumento_27s_9x16.mp4`](export/group-cea_jurado-07_validacion-del-instrumento_27s_9x16.mp4) | 27,2 s | cuestionario | ondas |
+| 8. ¿Qué significan los resultados de tu investigación? | [`export/group-cea_jurado-08_resultados_27s_9x16.mp4`](export/group-cea_jurado-08_resultados_27s_9x16.mp4) | 27,1 s | monitor | cuadrícula |
+| 9. ¿Cuáles fueron las limitaciones de tu investigación? | [`export/group-cea_jurado-09_limitaciones_27s_9x16.mp4`](export/group-cea_jurado-09_limitaciones_27s_9x16.mp4) | 27,4 s | mesa del jurado | casillas |
+| 10. ¿Qué mejorarías si volvieras a realizar tu investigación? | [`export/group-cea_jurado-10_que-mejorarias_27s_9x16.mp4`](export/group-cea_jurado-10_que-mejorarias_27s_9x16.mp4) | 26,8 s | fondo azul marino | hexágonos |
+
+Animaciones del guion: tesis con sello rojo «?» y globo sin palabras (1); objetivo ≠ aporte junto a un «?» gigante (2);
+descriptiva/correlacional/explicativa con selector y lupa del jurado (3); la encuesta se vuelve números y gráfico y
+«¿Porque sí?» queda tachado (4); la multitud se reduce a la muestra (5); encuesta y cuestionario se intercambian (6);
+el cuestionario recibe el sello «APROBADO» (7); el gráfico se vuelve un «?» (8); la investigación choca con una barrera
+(9); la tesis terminada se rebobina y aparece la mejora (10). Respuestas: Problemática → Importancia → Aporte (1);
+documento, dispersión y palabras clave (2); calidad del servicio — relación — satisfacción del cliente (3); encuesta →
+base de datos → gráfico (4); 200 puntos de los que 132 se vuelven dorados (5); encuesta (técnica) → cuestionario
+(instrumento) (6); expertos → claridad, pertinencia y coherencia (7); barras con el 70 % resaltado (8); calendario de
+horarios no disponibles → coordinados (9); cronograma que se ordena y da más tiempo al análisis (10). Consejos: palabras
+iluminadas, técnica = procedimiento / instrumento = herramienta (6) y los sellos validez ≠ confiabilidad con su
+pregunta guía (7).
+
+Producción del audio: las 10 locuciones se grabaron **de a dos videos por toma** (`build/tts/jurado_par_01-02.wav` …,
+fuera del repo) y `tools/jurado_tomas.py` las separa en el silencio entre ambos → `assets/audio/raw/jurado_01.wav` …
+`jurado_10.wav`. Luego `tools/explica_seg.py cea-jurado-01 …` alinea cada video y lo divide en escenas (los textos están
+en `JURADO`); las cifras se dicen en palabras («doscientos», «ciento treinta y dos», «setenta por ciento») y los
+subtítulos y la tarjeta las muestran en números (`cifras()`: 200, 132, 70 %). `audio_prep.py` acelera cada voz entre 0 y
+10 % (`JURADO_TEMPO`) para que todos queden entre 25 y 30 s, con 1 s antes y 1 s después de la respuesta (la tarjeta
+completa queda a la vista, con un destello dorado y ✓) y 3 s de cierre sin voz.
+
 ## Vista previa en el navegador
 
 ```bash
@@ -473,9 +535,9 @@ cd video
 npm run preview        # http://localhost:8080   (otro puerto: PORT=3000 npm run preview)
 ```
 
-Página con todos los videos por grupo (GROUP CEA: tesis, Portal del Cliente, tutoriales del portal, cursos y Tesis 2 · ferretería · cualquier negocio): reproductor con portada,
+Página con dos pestañas: **«Videos 11/11/2026»** (la serie «El jurado pregunta», abierta por defecto) y **«Videos anteriores»** (GROUP CEA: tesis, Portal del Cliente, tutoriales del portal, cursos y Tesis 2 · ferretería · cualquier negocio), cada una con sus videos por grupo (`/#videos-11-11-2026` y `/#anteriores` abren cada pestaña): reproductor con portada,
 duración, peso y botón de descarga. Solo necesita Node, sin `npm install`: `preview/server.mjs` no usa
-dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/tut-tesista-h.mp4`, `/tut-tesista-v.mp4`, `/tut-asesor-h.mp4`, `/tut-asesor-v.mp4`, `/curso-ia.mp4`, `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/cea-problema.mp4`, `/cea2-problema.mp4` … `/cea2-jurado.mp4`, `/anuncio.mp4`,
+dependencias y las portadas ya están en `preview/portadas/`. Rutas directas: `/jurado-01.mp4` … `/jurado-10.mp4`, `/tut-tesista-h.mp4`, `/tut-tesista-v.mp4`, `/tut-asesor-h.mp4`, `/tut-asesor-v.mp4`, `/curso-ia.mp4`, `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/cea-problema.mp4`, `/cea2-problema.mp4` … `/cea2-jurado.mp4`, `/anuncio.mp4`,
 `/tutorial.mp4`, `/anuncio-negocios.mp4` y `/tutorial-negocios.mp4` (`.jpg` para la portada;
 `?descargar=1` baja el archivo). Si se vuelve a renderizar un video, `npm run portadas` regenera las
 portadas (necesita ffmpeg, p. ej. `PYTHON=python3` con `imageio-ffmpeg`).
@@ -501,9 +563,10 @@ PYTHON=python3 npm run build:cea-portal-motion   # GROUP CEA · Portal del Clien
 PYTHON=python3 npm run build:cea-curso-ia        # GROUP CEA · promo del curso «Aumenta tus ventas con IA»
 PYTHON=python3 npm run build:cea-tutorial-tesista-h   # GROUP CEA · tutorial del portal, tesista 16:9 (y -v, cea-tutorial-asesor-h, -v)
 PYTHON=python3 npm run build:cea2-problema       # GROUP CEA · Tesis 2 (también cea2-objetivos, cea2-metodologia, cea2-encuesta, cea2-jurado)
+PYTHON=python3 npm run build:cea-jurado-01       # GROUP CEA · «El jurado pregunta» 1 (hasta cea-jurado-10)
 ```
 
-Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion|cea-problema|cea2-problema|cea2-objetivos|cea2-metodologia|cea2-encuesta|cea2-jurado|cea-portal-motion|cea-portal-celular|cea-portal-celular-buho|cea-curso-ia|cea-tutorial-tesista-h|cea-tutorial-tesista-v|cea-tutorial-asesor-h|cea-tutorial-asesor-v`, por defecto `anuncio`):
+Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion|cea-problema|cea2-problema|cea2-objetivos|cea2-metodologia|cea2-encuesta|cea2-jurado|cea-portal-motion|cea-portal-celular|cea-portal-celular-buho|cea-curso-ia|cea-tutorial-tesista-h|cea-tutorial-tesista-v|cea-tutorial-asesor-h|cea-tutorial-asesor-v|cea-jurado-01 … cea-jurado-10`, por defecto `anuncio`):
 
 | Comando | Qué hace |
 |---|---|

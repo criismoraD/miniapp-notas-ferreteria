@@ -599,6 +599,21 @@ _TUT = dict(max_inner_pause=0.28, outro_tail=2.4, gap=0.75)
 for _p in ("cea-tutorial-tesista-h", "cea-tutorial-tesista-v", "cea-tutorial-asesor-h", "cea-tutorial-asesor-v"):
     EXPLICA_OPTS[_p] = _TUT
 
+# serie «EL JURADO PREGUNTA: ¿QUÉ RESPONDERÍAS?» (10 videos de 25–30 s): gancho → pregunta → respuesta modelo →
+# consejo; 1 s antes de la respuesta (el sello «¿Qué responderías?»), 1 s después (la tarjeta completa queda a la vista)
+# y una cola sin voz para el cierre
+# (logo + «Prepárate para responder con seguridad. CEA EXPLICA», que en el guion es solo texto).
+# Tempo por video para que todos queden entre 25 y 30 s sin apurar la voz más de la cuenta.
+JURADO_TEMPO = {1: 1.10, 2: 1.06, 3: 1.02, 4: 1.00, 5: 1.08, 6: 1.07, 7: 1.04, 8: 1.06, 9: 1.09, 10: 1.08}
+for _n, _tempo in JURADO_TEMPO.items():
+    EXPLICA_TEMPO[f"cea-jurado-{_n:02d}"] = _tempo
+    EXPLICA_OPTS[f"cea-jurado-{_n:02d}"] = dict(
+        max_inner_pause=0.22, max_pause={"s3_respuesta": 0.3}, outro_tail=3.0,
+        gaps={"s2_pregunta": 0.45, "s3_respuesta": 1.0, "s4_consejo": 1.0})
+# el 4 es el guion más corto: algo más de aire entre escenas y en el cierre para no bajar de 25 s
+EXPLICA_OPTS["cea-jurado-04"].update(max_inner_pause=0.26, outro_tail=3.2,
+                                    gaps={"s2_pregunta": 0.5, "s3_respuesta": 1.1, "s4_consejo": 1.05})
+
 
 def explica_project(name):
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explica", f"{EXPLICA_ALIAS.get(name, name)}.json")

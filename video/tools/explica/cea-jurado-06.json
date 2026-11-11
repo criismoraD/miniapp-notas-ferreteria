@@ -1,0 +1,323 @@
+{
+ "src": "jurado_06.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡No confundas técnica con instrumento! Son cosas diferentes.",
+   "sub": "¡No confundas técnica con instrumento! Son cosas diferentes.",
+   "cut": [
+    0.0,
+    5.075
+   ],
+   "marks": {
+    "no": 0.75,
+    "confundas": 0.84,
+    "tecnica": 1.32,
+    "con": 1.95,
+    "instrumento": 2.11,
+    "son": 3.43,
+    "cosas": 3.58,
+    "diferentes": 3.95
+   },
+   "words": [
+    [
+     "¡No",
+     0.75
+    ],
+    [
+     "confundas",
+     0.84
+    ],
+    [
+     "técnica",
+     1.32
+    ],
+    [
+     "con",
+     1.95
+    ],
+    [
+     "instrumento!",
+     2.11
+    ],
+    [
+     "Son",
+     3.43
+    ],
+    [
+     "cosas",
+     3.58
+    ],
+    [
+     "diferentes.",
+     3.95
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_pregunta",
+   "text": "¿Qué técnica e instrumento utilizaste para recolectar tus datos?",
+   "sub": "¿Qué técnica e instrumento utilizaste para recolectar tus datos?",
+   "cut": [
+    5.075,
+    9.575
+   ],
+   "marks": {
+    "que": 5.61,
+    "tecnica": 5.81,
+    "e": 6.15,
+    "instrumento": 6.15,
+    "utilizaste": 7.08,
+    "para": 7.75,
+    "recolectar": 8.03,
+    "tus": 8.49,
+    "datos": 8.65
+   },
+   "words": [
+    [
+     "¿Qué",
+     5.61
+    ],
+    [
+     "técnica",
+     5.81
+    ],
+    [
+     "e",
+     6.15
+    ],
+    [
+     "instrumento",
+     6.15
+    ],
+    [
+     "utilizaste",
+     7.08
+    ],
+    [
+     "para",
+     7.75
+    ],
+    [
+     "recolectar",
+     8.03
+    ],
+    [
+     "tus",
+     8.49
+    ],
+    [
+     "datos?",
+     8.65
+    ]
+   ]
+  },
+  {
+   "id": "s3_respuesta",
+   "text": "Puedes responder: Utilicé la encuesta como técnica de recolección de datos y el cuestionario como instrumento, porque me permitió obtener información directamente de los participantes.",
+   "sub": "Puedes responder: Utilicé la encuesta como técnica de recolección de datos y el cuestionario como instrumento, porque me permitió obtener información directamente de los participantes.",
+   "cut": [
+    9.575,
+    21.555
+   ],
+   "marks": {
+    "puedes": 10.14,
+    "responder": 10.44,
+    "utilice": 11.79,
+    "la": 12.26,
+    "encuesta": 12.32,
+    "como": 12.89,
+    "tecnica": 13.23,
+    "de": 13.59,
+    "recoleccion": 13.69,
+    "de_2": 14.14,
+    "datos": 14.28,
+    "y": 14.58,
+    "el": 14.64,
+    "cuestionario": 15.15,
+    "como_2": 15.91,
+    "instrumento": 16.16,
+    "porque": 17.33,
+    "me": 17.51,
+    "permitio": 17.64,
+    "obtener": 18.27,
+    "informacion": 18.6,
+    "directamente": 19.28,
+    "de_3": 19.87,
+    "los": 19.96,
+    "participantes": 20.19
+   },
+   "words": [
+    [
+     "Puedes",
+     10.14
+    ],
+    [
+     "responder:",
+     10.44
+    ],
+    [
+     "Utilicé",
+     11.79
+    ],
+    [
+     "la",
+     12.26
+    ],
+    [
+     "encuesta",
+     12.32
+    ],
+    [
+     "como",
+     12.89
+    ],
+    [
+     "técnica",
+     13.23
+    ],
+    [
+     "de",
+     13.59
+    ],
+    [
+     "recolección",
+     13.69
+    ],
+    [
+     "de",
+     14.14
+    ],
+    [
+     "datos",
+     14.28
+    ],
+    [
+     "y",
+     14.58
+    ],
+    [
+     "el",
+     14.64
+    ],
+    [
+     "cuestionario",
+     15.15
+    ],
+    [
+     "como",
+     15.91
+    ],
+    [
+     "instrumento,",
+     16.16
+    ],
+    [
+     "porque",
+     17.33
+    ],
+    [
+     "me",
+     17.51
+    ],
+    [
+     "permitió",
+     17.64
+    ],
+    [
+     "obtener",
+     18.27
+    ],
+    [
+     "información",
+     18.6
+    ],
+    [
+     "directamente",
+     19.28
+    ],
+    [
+     "de",
+     19.87
+    ],
+    [
+     "los",
+     19.96
+    ],
+    [
+     "participantes.",
+     20.19
+    ]
+   ]
+  },
+  {
+   "id": "s4_consejo",
+   "text": "Recuerda: la técnica es el procedimiento; el instrumento es la herramienta.",
+   "sub": "Recuerda: la técnica es el procedimiento; el instrumento es la herramienta.",
+   "cut": [
+    21.555,
+    99.0
+   ],
+   "marks": {
+    "recuerda": 22.2,
+    "la": 23.29,
+    "tecnica": 23.34,
+    "es": 23.7,
+    "el": 23.79,
+    "procedimiento": 24.06,
+    "el_2": 25.5,
+    "instrumento": 25.85,
+    "es_2": 26.42,
+    "la_2": 26.57,
+    "herramienta": 26.63
+   },
+   "words": [
+    [
+     "Recuerda:",
+     22.2
+    ],
+    [
+     "la",
+     23.29
+    ],
+    [
+     "técnica",
+     23.34
+    ],
+    [
+     "es",
+     23.7
+    ],
+    [
+     "el",
+     23.79
+    ],
+    [
+     "procedimiento;",
+     24.06
+    ],
+    [
+     "el",
+     25.5
+    ],
+    [
+     "instrumento",
+     25.85
+    ],
+    [
+     "es",
+     26.42
+    ],
+    [
+     "la",
+     26.57
+    ],
+    [
+     "herramienta.",
+     26.63
+    ]
+   ]
+  }
+ ]
+}

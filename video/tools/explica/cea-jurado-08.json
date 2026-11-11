@@ -1,0 +1,340 @@
+{
+ "src": "jurado_08.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡No basta con mostrar gráficos! Tienes que saber interpretarlos.",
+   "sub": "¡No basta con mostrar gráficos! Tienes que saber interpretarlos.",
+   "cut": [
+    0.0,
+    4.61
+   ],
+   "marks": {
+    "no": 0.51,
+    "basta": 0.69,
+    "con": 1.04,
+    "mostrar": 1.2,
+    "graficos": 1.65,
+    "tienes": 2.66,
+    "que": 2.97,
+    "saber": 3.12,
+    "interpretarlos": 3.36
+   },
+   "words": [
+    [
+     "¡No",
+     0.51
+    ],
+    [
+     "basta",
+     0.69
+    ],
+    [
+     "con",
+     1.04
+    ],
+    [
+     "mostrar",
+     1.2
+    ],
+    [
+     "gráficos!",
+     1.65
+    ],
+    [
+     "Tienes",
+     2.66
+    ],
+    [
+     "que",
+     2.97
+    ],
+    [
+     "saber",
+     3.12
+    ],
+    [
+     "interpretarlos.",
+     3.36
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_pregunta",
+   "text": "¿Qué significan los resultados de tu investigación?",
+   "sub": "¿Qué significan los resultados de tu investigación?",
+   "cut": [
+    4.61,
+    8.025
+   ],
+   "marks": {
+    "que": 5.04,
+    "significan": 5.15,
+    "los": 5.76,
+    "resultados": 5.93,
+    "de": 6.54,
+    "tu": 6.68,
+    "investigacion": 6.74
+   },
+   "words": [
+    [
+     "¿Qué",
+     5.04
+    ],
+    [
+     "significan",
+     5.15
+    ],
+    [
+     "los",
+     5.76
+    ],
+    [
+     "resultados",
+     5.93
+    ],
+    [
+     "de",
+     6.54
+    ],
+    [
+     "tu",
+     6.68
+    ],
+    [
+     "investigación?",
+     6.74
+    ]
+   ]
+  },
+  {
+   "id": "s3_respuesta",
+   "text": "Puedes responder: Los resultados muestran que el setenta por ciento de los participantes presenta un nivel alto de satisfacción, lo que evidencia una tendencia favorable en la población estudiada.",
+   "sub": "Puedes responder: Los resultados muestran que el 70 % de los participantes presenta un nivel alto de satisfacción, lo que evidencia una tendencia favorable en la población estudiada.",
+   "cut": [
+    8.025,
+    20.75
+   ],
+   "marks": {
+    "puedes": 8.51,
+    "responder": 8.8,
+    "los": 10.01,
+    "resultados": 10.2,
+    "muestran": 10.88,
+    "que": 11.39,
+    "el": 11.45,
+    "setenta": 11.6,
+    "por": 12.09,
+    "ciento": 12.34,
+    "de": 12.56,
+    "los_2": 12.65,
+    "participantes": 12.88,
+    "presenta": 13.97,
+    "un": 14.54,
+    "nivel": 14.69,
+    "alto": 15.17,
+    "de_2": 15.41,
+    "satisfaccion": 15.52,
+    "lo": 16.64,
+    "que_2": 16.7,
+    "evidencia": 16.7,
+    "una": 17.17,
+    "tendencia": 17.63,
+    "favorable": 18.2,
+    "en": 18.68,
+    "la": 18.81,
+    "poblacion": 19.04,
+    "estudiada": 19.53
+   },
+   "words": [
+    [
+     "Puedes",
+     8.51
+    ],
+    [
+     "responder:",
+     8.8
+    ],
+    [
+     "Los",
+     10.01
+    ],
+    [
+     "resultados",
+     10.2
+    ],
+    [
+     "muestran",
+     10.88
+    ],
+    [
+     "que",
+     11.39
+    ],
+    [
+     "el",
+     11.45
+    ],
+    [
+     "70 %",
+     11.6
+    ],
+    [
+     "de",
+     12.56
+    ],
+    [
+     "los",
+     12.65
+    ],
+    [
+     "participantes",
+     12.88
+    ],
+    [
+     "presenta",
+     13.97
+    ],
+    [
+     "un",
+     14.54
+    ],
+    [
+     "nivel",
+     14.69
+    ],
+    [
+     "alto",
+     15.17
+    ],
+    [
+     "de",
+     15.41
+    ],
+    [
+     "satisfacción,",
+     15.52
+    ],
+    [
+     "lo",
+     16.64
+    ],
+    [
+     "que",
+     16.7
+    ],
+    [
+     "evidencia",
+     16.7
+    ],
+    [
+     "una",
+     17.17
+    ],
+    [
+     "tendencia",
+     17.63
+    ],
+    [
+     "favorable",
+     18.2
+    ],
+    [
+     "en",
+     18.68
+    ],
+    [
+     "la",
+     18.81
+    ],
+    [
+     "población",
+     19.04
+    ],
+    [
+     "estudiada.",
+     19.53
+    ]
+   ]
+  },
+  {
+   "id": "s4_consejo",
+   "text": "Utiliza tus resultados reales y explica qué significan en relación con tus objetivos.",
+   "sub": "Utiliza tus resultados reales y explica qué significan en relación con tus objetivos.",
+   "cut": [
+    20.75,
+    99.0
+   ],
+   "marks": {
+    "utiliza": 21.23,
+    "tus": 21.46,
+    "resultados": 21.6,
+    "reales": 22.24,
+    "y": 23.24,
+    "explica": 23.33,
+    "que": 23.94,
+    "significan": 24.06,
+    "en": 24.63,
+    "relacion": 24.8,
+    "con": 25.29,
+    "tus_2": 25.43,
+    "objetivos": 25.56
+   },
+   "words": [
+    [
+     "Utiliza",
+     21.23
+    ],
+    [
+     "tus",
+     21.46
+    ],
+    [
+     "resultados",
+     21.6
+    ],
+    [
+     "reales",
+     22.24
+    ],
+    [
+     "y",
+     23.24
+    ],
+    [
+     "explica",
+     23.33
+    ],
+    [
+     "qué",
+     23.94
+    ],
+    [
+     "significan",
+     24.06
+    ],
+    [
+     "en",
+     24.63
+    ],
+    [
+     "relación",
+     24.8
+    ],
+    [
+     "con",
+     25.29
+    ],
+    [
+     "tus",
+     25.43
+    ],
+    [
+     "objetivos.",
+     25.56
+    ]
+   ]
+  }
+ ]
+}

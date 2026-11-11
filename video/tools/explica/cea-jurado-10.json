@@ -1,0 +1,358 @@
+{
+ "src": "jurado_10.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡El jurado también quiere saber si eres capaz de reconocer tus propios errores!",
+   "sub": "¡El jurado también quiere saber si eres capaz de reconocer tus propios errores!",
+   "cut": [
+    0.0,
+    5.335
+   ],
+   "marks": {
+    "el": 0.57,
+    "jurado": 0.57,
+    "tambien": 0.94,
+    "quiere": 1.33,
+    "saber": 1.62,
+    "si": 1.89,
+    "eres": 1.95,
+    "capaz": 2.35,
+    "de": 2.75,
+    "reconocer": 2.9,
+    "tus": 3.44,
+    "propios": 3.68,
+    "errores": 4.09
+   },
+   "words": [
+    [
+     "¡El",
+     0.57
+    ],
+    [
+     "jurado",
+     0.57
+    ],
+    [
+     "también",
+     0.94
+    ],
+    [
+     "quiere",
+     1.33
+    ],
+    [
+     "saber",
+     1.62
+    ],
+    [
+     "si",
+     1.89
+    ],
+    [
+     "eres",
+     1.95
+    ],
+    [
+     "capaz",
+     2.35
+    ],
+    [
+     "de",
+     2.75
+    ],
+    [
+     "reconocer",
+     2.9
+    ],
+    [
+     "tus",
+     3.44
+    ],
+    [
+     "propios",
+     3.68
+    ],
+    [
+     "errores!",
+     4.09
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_pregunta",
+   "text": "¿Qué mejorarías si volvieras a realizar tu investigación?",
+   "sub": "¿Qué mejorarías si volvieras a realizar tu investigación?",
+   "cut": [
+    5.335,
+    9.55
+   ],
+   "marks": {
+    "que": 5.98,
+    "mejorarias": 6.0,
+    "si": 6.21,
+    "volvieras": 6.29,
+    "a": 7.06,
+    "realizar": 7.28,
+    "tu": 8.15,
+    "investigacion": 8.21
+   },
+   "words": [
+    [
+     "¿Qué",
+     5.98
+    ],
+    [
+     "mejorarías",
+     6.0
+    ],
+    [
+     "si",
+     6.21
+    ],
+    [
+     "volvieras",
+     6.29
+    ],
+    [
+     "a",
+     7.06
+    ],
+    [
+     "realizar",
+     7.28
+    ],
+    [
+     "tu",
+     8.15
+    ],
+    [
+     "investigación?",
+     8.21
+    ]
+   ]
+  },
+  {
+   "id": "s3_respuesta",
+   "text": "Puedes responder: Mejoraría la planificación del tiempo destinado a la recopilación de datos, porque me permitiría organizar mejor las actividades y disponer de más tiempo para analizar los resultados.",
+   "sub": "Puedes responder: Mejoraría la planificación del tiempo destinado a la recopilación de datos, porque me permitiría organizar mejor las actividades y disponer de más tiempo para analizar los resultados.",
+   "cut": [
+    9.55,
+    22.785
+   ],
+   "marks": {
+    "puedes": 10.16,
+    "responder": 10.42,
+    "mejoraria": 11.75,
+    "la": 11.81,
+    "planificacion": 11.92,
+    "del": 12.89,
+    "tiempo": 13.09,
+    "destinado": 13.51,
+    "a": 14.18,
+    "la_2": 14.25,
+    "recopilacion": 14.42,
+    "de": 15.2,
+    "datos": 15.32,
+    "porque": 16.21,
+    "me": 16.22,
+    "permitiria": 16.32,
+    "organizar": 16.91,
+    "mejor": 17.74,
+    "las": 18.09,
+    "actividades": 18.23,
+    "y": 19.28,
+    "disponer": 19.31,
+    "de_2": 19.73,
+    "mas": 19.83,
+    "tiempo_2": 20.01,
+    "para": 20.49,
+    "analizar": 20.68,
+    "los": 21.34,
+    "resultados": 21.5
+   },
+   "words": [
+    [
+     "Puedes",
+     10.16
+    ],
+    [
+     "responder:",
+     10.42
+    ],
+    [
+     "Mejoraría",
+     11.75
+    ],
+    [
+     "la",
+     11.81
+    ],
+    [
+     "planificación",
+     11.92
+    ],
+    [
+     "del",
+     12.89
+    ],
+    [
+     "tiempo",
+     13.09
+    ],
+    [
+     "destinado",
+     13.51
+    ],
+    [
+     "a",
+     14.18
+    ],
+    [
+     "la",
+     14.25
+    ],
+    [
+     "recopilación",
+     14.42
+    ],
+    [
+     "de",
+     15.2
+    ],
+    [
+     "datos,",
+     15.32
+    ],
+    [
+     "porque",
+     16.21
+    ],
+    [
+     "me",
+     16.22
+    ],
+    [
+     "permitiría",
+     16.32
+    ],
+    [
+     "organizar",
+     16.91
+    ],
+    [
+     "mejor",
+     17.74
+    ],
+    [
+     "las",
+     18.09
+    ],
+    [
+     "actividades",
+     18.23
+    ],
+    [
+     "y",
+     19.28
+    ],
+    [
+     "disponer",
+     19.31
+    ],
+    [
+     "de",
+     19.73
+    ],
+    [
+     "más",
+     19.83
+    ],
+    [
+     "tiempo",
+     20.01
+    ],
+    [
+     "para",
+     20.49
+    ],
+    [
+     "analizar",
+     20.68
+    ],
+    [
+     "los",
+     21.34
+    ],
+    [
+     "resultados.",
+     21.5
+    ]
+   ]
+  },
+  {
+   "id": "s4_consejo",
+   "text": "Responde con sinceridad y demuestra que aprendiste durante el proceso.",
+   "sub": "Responde con sinceridad y demuestra que aprendiste durante el proceso.",
+   "cut": [
+    22.785,
+    99.0
+   ],
+   "marks": {
+    "responde": 23.48,
+    "con": 23.75,
+    "sinceridad": 23.84,
+    "y": 24.44,
+    "demuestra": 24.58,
+    "que": 25.0,
+    "aprendiste": 25.06,
+    "durante": 25.77,
+    "el": 26.44,
+    "proceso": 26.55
+   },
+   "words": [
+    [
+     "Responde",
+     23.48
+    ],
+    [
+     "con",
+     23.75
+    ],
+    [
+     "sinceridad",
+     23.84
+    ],
+    [
+     "y",
+     24.44
+    ],
+    [
+     "demuestra",
+     24.58
+    ],
+    [
+     "que",
+     25.0
+    ],
+    [
+     "aprendiste",
+     25.06
+    ],
+    [
+     "durante",
+     25.77
+    ],
+    [
+     "el",
+     26.44
+    ],
+    [
+     "proceso.",
+     26.55
+    ]
+   ]
+  }
+ ]
+}
