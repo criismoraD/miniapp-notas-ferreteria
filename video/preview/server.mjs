@@ -338,8 +338,9 @@ function prepararPortadas(todas) {
 
 // ---------------------------------------------------------------- ZIP para descargar un grupo completo
 // Se arma aquí mismo, sin dependencias: ZIP «stored» (sin comprimir, los MP4 ya vienen comprimidos) con CRC-32 y nombres
-// UTF-8. Queda en export/, junto a los videos (también va en la rama para bajarlo desde GitHub), y se rehace solo si
-// falta o si algún video es más nuevo (en ese caso hay que volver a confirmarlo en git).
+// UTF-8. Queda en export/, junto a los videos (también va en la rama para bajarlo desde GitHub). Se rehace solo si falta
+// o si su contenido ya no coincide con los videos (nombre o tamaño de cada MP4; no se miran las fechas, que cambian al
+// clonar), con fecha interna fija para que el mismo contenido dé siempre el mismo ZIP.
 const ZIP_DIR = EXPORT_DIR;
 const CRC_TABLA = (() => {
   const t = new Uint32Array(256);
@@ -362,6 +363,37 @@ function fechaDos(d) {
   };
 }
 
+const FECHA_ZIP = fechaDos(new Date(2026, 10, 11, 12, 0, 0));
+
+/** Lee el directorio central de un ZIP → [{ nombre, size }] (null si no es un ZIP legible). */
+function entradasZip(f) {
+  const st = statArchivo(f);
+  if (!st || st.size < 22) return null;
+  const fd = fs.openSync(f, 'r');
+  try {
+    const cola = Buffer.alloc(Math.min(st.size, 65557));
+    fs.readSync(fd, cola, 0, cola.length, st.size - cola.length);
+    const i = cola.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+    if (i < 0) return null;
+    const n = cola.readUInt16LE(i + 10);
+    const cd = Buffer.alloc(cola.readUInt32LE(i + 12));
+    fs.readSync(fd, cd, 0, cd.length, cola.readUInt32LE(i + 16));
+    const out = [];
+    let p = 0;
+    for (let k = 0; k < n; k++) {
+      if (cd.readUInt32LE(p) !== 0x02014b50) return null;
+      const largo = cd.readUInt16LE(p + 28);
+      out.push({ nombre: cd.toString('utf8', p + 46, p + 46 + largo), size: cd.readUInt32LE(p + 24) });
+      p += 46 + largo + cd.readUInt16LE(p + 30) + cd.readUInt16LE(p + 32);
+    }
+    return out;
+  } catch {
+    return null;
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
 function armarZip(destino, archivos) {
   fs.mkdirSync(path.dirname(destino), { recursive: true });
   const tmp = `${destino}.tmp`;
@@ -374,7 +406,7 @@ function armarZip(destino, archivos) {
     for (const a of archivos) {
       const st = fs.statSync(a.ruta);
       const nombre = Buffer.from(a.nombre, 'utf8');
-      const { time, date } = fechaDos(st.mtime);
+      const { time, date } = FECHA_ZIP;
       const offset = pos;
       const h = Buffer.alloc(30);
       h.writeUInt32LE(0x04034b50, 0);
@@ -443,8 +475,9 @@ function asegurarZip(g) {
   const vids = videosDelZip(g);
   const sts = vids.map((v) => statArchivo(archivoDe(v)));
   if (!vids.length || sts.some((st) => !st)) return null;
-  const z = statArchivo(zipDe(g));
-  if (z && z.mtimeMs >= Math.max(...sts.map((st) => st.mtimeMs))) return zipDe(g);
+  const esperado = vids.map((v, i) => ({ nombre: `${g.zip.carpeta}/${v.archivo}`, size: sts[i].size }));
+  const actual = entradasZip(zipDe(g));
+  if (actual && actual.length === esperado.length && actual.every((e, i) => e.nombre === esperado[i].nombre && e.size === esperado[i].size)) return zipDe(g);
   const t0 = Date.now();
   armarZip(zipDe(g), vids.map((v) => ({ ruta: archivoDe(v), nombre: `${g.zip.carpeta}/${v.archivo}` })));
   console.log(`  zip ${g.zip.archivo} ← ${vids.length} videos · ${coma(statArchivo(zipDe(g)).size / 1048576)} MB (${Date.now() - t0} ms)`);
