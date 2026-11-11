@@ -37,7 +37,9 @@ const PESTANAS = [
 ];
 
 const GRUPOS = [
-  { id: 'jurado', pestana: 'videos-11-11-2026', titulo: 'GROUP CEA · El jurado pregunta: ¿qué responderías?', icono: '/cea-isotipo.webp', nota: 'Serie de 10 videos de 25 a 30 s con el búho: gancho, la pregunta del jurado, la respuesta modelo que se escribe palabra por palabra con la voz (cifras y ejemplos marcados como ilustrativos) y un consejo. Cierra con el logo y «Prepárate para responder con seguridad. CEA EXPLICA».' },
+  { id: 'jurado', pestana: 'videos-11-11-2026', titulo: 'GROUP CEA · El jurado pregunta: ¿qué responderías?', icono: '/cea-isotipo.webp',
+    zip: { slug: 'jurado-11-11-2026', archivo: 'group-cea_el-jurado-pregunta_10-videos_11-11-2026.zip', carpeta: 'GROUP-CEA_El-jurado-pregunta_11-11-2026' },
+    nota: 'Serie de 10 videos de 25 a 30 s con el búho: gancho, la pregunta del jurado, la respuesta modelo que se escribe palabra por palabra con la voz (cifras y ejemplos marcados como ilustrativos) y un consejo. Cierra con el logo y «Prepárate para responder con seguridad. CEA EXPLICA».' },
   { id: 'cea', titulo: 'GROUP CEA · Tesis', icono: '/cea-isotipo.webp', nota: 'Serie para tesistas con el búho de GROUP CEA: problema, marco teórico, tema, metodología, resultados y sustentación.' },
   { id: 'portal', titulo: 'GROUP CEA · Portal del Cliente', icono: '/cea-isotipo.webp', nota: 'Anuncio con las pantallas reales del portal (chat con el asesor, asistentes de IA y expediente): opción 2 con laptop y celular, opción 2 todo en el celular (la laptop como secundaria) y opción 3, en el celular con el búho.' },
   { id: 'tutoriales', titulo: 'GROUP CEA · Tutoriales del Portal', icono: '/cea-isotipo.webp', nota: 'Cómo se usa el portal, desde el ingreso, con sus pantallas reales y datos de ejemplo: un tutorial para la tesista y otro para el asesor, cada uno en horizontal (laptop) y en vertical (celular).' },
@@ -334,6 +336,130 @@ function prepararPortadas(todas) {
   return ok;
 }
 
+// ---------------------------------------------------------------- ZIP para descargar un grupo completo
+// Se arma aquí mismo, sin dependencias: ZIP «stored» (sin comprimir, los MP4 ya vienen comprimidos) con CRC-32 y nombres
+// UTF-8. Queda en build/descargas/ (fuera del repo) y se rehace solo si falta o si algún video es más nuevo.
+const ZIP_DIR = path.join(VIDEO_DIR, 'build', 'descargas');
+const CRC_TABLA = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(buf, crc = 0) {
+  let c = ~crc >>> 0;
+  for (let i = 0; i < buf.length; i++) c = CRC_TABLA[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+  return ~c >>> 0;
+}
+function fechaDos(d) {
+  return {
+    time: (d.getHours() << 11) | (d.getMinutes() << 5) | Math.floor(d.getSeconds() / 2),
+    date: (Math.max(0, d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(),
+  };
+}
+
+function armarZip(destino, archivos) {
+  fs.mkdirSync(path.dirname(destino), { recursive: true });
+  const tmp = `${destino}.tmp`;
+  const fd = fs.openSync(tmp, 'w');
+  const buf = Buffer.allocUnsafe(1 << 20);
+  const central = [];
+  let pos = 0;
+  const escribir = (b) => { fs.writeSync(fd, b, 0, b.length, pos); pos += b.length; };
+  try {
+    for (const a of archivos) {
+      const st = fs.statSync(a.ruta);
+      const nombre = Buffer.from(a.nombre, 'utf8');
+      const { time, date } = fechaDos(st.mtime);
+      const offset = pos;
+      const h = Buffer.alloc(30);
+      h.writeUInt32LE(0x04034b50, 0);
+      h.writeUInt16LE(20, 4);
+      h.writeUInt16LE(0x0800, 6);          // nombres en UTF-8
+      h.writeUInt16LE(0, 8);               // sin compresión
+      h.writeUInt16LE(time, 10);
+      h.writeUInt16LE(date, 12);
+      h.writeUInt32LE(st.size, 18);
+      h.writeUInt32LE(st.size, 22);
+      h.writeUInt16LE(nombre.length, 26);
+      escribir(h);
+      escribir(nombre);
+      const entrada = fs.openSync(a.ruta, 'r');
+      let crc = 0;
+      let n;
+      try {
+        while ((n = fs.readSync(entrada, buf, 0, buf.length, null)) > 0) {
+          crc = crc32(buf.subarray(0, n), crc);
+          fs.writeSync(fd, buf, 0, n, pos);
+          pos += n;
+        }
+      } finally {
+        fs.closeSync(entrada);
+      }
+      const c = Buffer.alloc(4);
+      c.writeUInt32LE(crc, 0);
+      fs.writeSync(fd, c, 0, 4, offset + 14);   // CRC en la cabecera local
+      central.push({ nombre, crc, size: st.size, time, date, offset });
+    }
+    const inicio = pos;
+    for (const e of central) {
+      const h = Buffer.alloc(46);
+      h.writeUInt32LE(0x02014b50, 0);
+      h.writeUInt16LE(20, 4);
+      h.writeUInt16LE(20, 6);
+      h.writeUInt16LE(0x0800, 8);
+      h.writeUInt16LE(e.time, 12);
+      h.writeUInt16LE(e.date, 14);
+      h.writeUInt32LE(e.crc, 16);
+      h.writeUInt32LE(e.size, 20);
+      h.writeUInt32LE(e.size, 24);
+      h.writeUInt16LE(e.nombre.length, 28);
+      h.writeUInt32LE(e.offset, 42);
+      escribir(h);
+      escribir(e.nombre);
+    }
+    const cierre = Buffer.alloc(22);
+    cierre.writeUInt32LE(0x06054b50, 0);
+    cierre.writeUInt16LE(central.length, 8);
+    cierre.writeUInt16LE(central.length, 10);
+    cierre.writeUInt32LE(pos - inicio, 12);
+    cierre.writeUInt32LE(inicio, 16);
+    escribir(cierre);
+  } finally {
+    fs.closeSync(fd);
+  }
+  fs.renameSync(tmp, destino);
+}
+
+const zipDe = (g) => path.join(ZIP_DIR, g.zip.archivo);
+const videosDelZip = (g) => VIDEOS.filter((v) => v.grupo === g.id);
+
+/** Devuelve la ruta del ZIP del grupo (lo arma si falta o quedó viejo), o null si falta algún video. */
+function asegurarZip(g) {
+  const vids = videosDelZip(g);
+  const sts = vids.map((v) => statArchivo(archivoDe(v)));
+  if (!vids.length || sts.some((st) => !st)) return null;
+  const z = statArchivo(zipDe(g));
+  if (z && z.mtimeMs >= Math.max(...sts.map((st) => st.mtimeMs))) return zipDe(g);
+  const t0 = Date.now();
+  armarZip(zipDe(g), vids.map((v) => ({ ruta: archivoDe(v), nombre: `${g.zip.carpeta}/${v.archivo}` })));
+  console.log(`  zip ${g.zip.archivo} ← ${vids.length} videos · ${coma(statArchivo(zipDe(g)).size / 1048576)} MB (${Date.now() - t0} ms)`);
+  return zipDe(g);
+}
+
+function prepararZips() {
+  for (const g of GRUPOS.filter((x) => x.zip)) {
+    try {
+      if (!asegurarZip(g)) console.warn(`  ! zip ${g.zip.archivo}: falta algún video del grupo`);
+    } catch (e) {
+      console.warn(`  ! no se pudo armar ${g.zip.archivo}: ${e.message}`);
+    }
+  }
+}
+
 // ---------------------------------------------------------------- respuestas
 function noEncontrado(res) {
   res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -428,6 +554,8 @@ video{display:block;width:100%;aspect-ratio:9/16;background:#1d1714;border-radiu
 .card p{margin:0;color:#5a4a43;font-size:.92rem}
 .btn{margin-top:auto;display:block;text-align:center;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 14px}
 .btn:hover,.btn:focus-visible{background:var(--terra-osc)}
+.zip{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:11px 20px;border-radius:999px;background:#01255D;color:#F0CF7A;border:2px solid #C89B3C;font-weight:800;text-decoration:none;box-shadow:0 2px 10px rgba(1,37,93,.25)}
+.zip:hover,.zip:focus-visible{background:#0B3A80;color:#fff}
 .falta{aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;text-align:center;background:#f1e9e2;border-radius:12px;color:#7a6a62;padding:16px}
 video.h,.falta.h{aspect-ratio:16/9}
 @media (min-width:621px){.card.h{grid-column:span 2}}
@@ -459,6 +587,17 @@ function origen(req) {
   return `${proto}://${host}`;
 }
 
+/** Botón «Descargar los N videos (ZIP)» si el grupo tiene ZIP y están todos sus videos. */
+function botonZip(g) {
+  if (!g.zip) return '';
+  const vids = videosDelZip(g);
+  const sts = vids.map((v) => statArchivo(archivoDe(v)));
+  if (!vids.length || sts.some((st) => !st)) return '';
+  const z = statArchivo(zipDe(g));
+  const mb = (z ? z.size : sts.reduce((a, st) => a + st.size, 0)) / 1048576;
+  return `<a class="zip" href="/${g.zip.slug}.zip" download="${esc(g.zip.archivo)}">⬇ Descargar los ${vids.length} videos (ZIP · ${coma(mb, 0)} MB)</a>`;
+}
+
 function tarjeta(v) {
   const d = datos(v);
   const info = d ? [d.dur != null ? `${coma(d.dur)} s` : null, `${coma(d.mb)} MB`].filter(Boolean).join(' · ') : 'no disponible';
@@ -479,7 +618,7 @@ function tarjeta(v) {
 function pagina(req) {
   const seccion = (g) => `
 <section>
-  <div class="sec"><h2>${g.icono ? `<span class="gico${g.app ? ' app' : ''}"><img src="${g.icono}" alt="" onerror="this.parentNode.remove()"></span>` : ''}${esc(g.titulo)}</h2><p>${esc(g.nota)}</p></div>
+  <div class="sec"><h2>${g.icono ? `<span class="gico${g.app ? ' app' : ''}"><img src="${g.icono}" alt="" onerror="this.parentNode.remove()"></span>` : ''}${esc(g.titulo)}</h2><p>${esc(g.nota)}</p>${botonZip(g)}</div>
   <div class="grid">${VIDEOS.filter((v) => v.grupo === g.id).map(tarjeta).join('')}
   </div>
 </section>`;
@@ -557,6 +696,17 @@ const server = http.createServer((req, res) => {
   if (nombre === '' || nombre === 'index.html') return enviarPagina(req, res);
   if (nombre === 'icono.png') return enviarArchivo(req, res, ICON, { tipo: 'image/png', cache: 'public, max-age=3600' });
   if (nombre === 'cea-isotipo.webp') return enviarArchivo(req, res, CEA_ISO, { tipo: 'image/webp', cache: 'public, max-age=3600' });
+  const mz = /^([a-z0-9-]+)\.zip$/.exec(nombre);
+  if (mz) {
+    const g = GRUPOS.find((x) => x.zip && x.zip.slug === mz[1]);
+    let f = null;
+    try {
+      f = g && asegurarZip(g);
+    } catch (e) {
+      console.warn(`  ! ${nombre}: ${e.message}`);
+    }
+    return f ? enviarArchivo(req, res, f, { tipo: 'application/zip', descarga: g.zip.archivo }) : noEncontrado(res);
+  }
   const m = /^([a-z0-9-]+)\.(mp4|jpg)$/.exec(nombre);
   const v = m && POR_SLUG.get(m[1]);
   if (!v) return noEncontrado(res);
@@ -570,6 +720,7 @@ if (process.argv.includes('--portadas')) {
 }
 
 prepararPortadas(false);
+prepararZips();
 server.on('error', (e) => {
   console.error(`No se pudo abrir ${HOST}:${PORT}: ${e.message}`);
   process.exit(1);
