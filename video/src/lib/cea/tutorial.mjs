@@ -118,6 +118,8 @@ function contenido(ctx, G, est) {
   const y0 = py + G.eb, hv = sh - G.eb;
   ctx.fillStyle = PT.fondo;
   ctx.fillRect(px, py, sw, sh);
+  // est.soloDibujo: pantalla dibujada por código (p. ej. diálogos de Android) en lugar de la captura
+  if (est.soloDibujo) { est.dibujo?.(ctx, G); return; }
   pagina(ctx, est.cap, px, y0, sw, hv, { scroll: est.scroll, fijo: fijoDe(est.cap) });
   for (const c of est.capas || []) {
     if (c.p <= 0.001) continue;
@@ -157,6 +159,7 @@ function contenido(ctx, G, est) {
       ctx.restore();
     }
   }
+  est.dibujo?.(ctx, G);          // capa dibujada por código encima de la captura (avisos, permisos, notificaciones)
 }
 
 /** Dispositivo con su pantalla. est: estado de la pantalla (ver `contenido`). */
@@ -235,7 +238,7 @@ export function dispositivo(ctx, G, est, { sombra = 0.5, alpha = 1 } = {}) {
     rr(ctx, ...G.pant, r - bz);
     ctx.clip();
     contenido(ctx, G, est);
-    barraEstado(ctx, px, py, sw, G.eb, G.k, est.cap);
+    barraEstado(ctx, px, py, sw, G.eb, G.k, est.cap, est.estado);
     ctx.restore();
     rr(ctx, G.D.x - sw * 0.15, py + sw * 0.03, sw * 0.3, sw * 0.075, sw * 0.04);
     ctx.fillStyle = '#05080F';
@@ -245,9 +248,12 @@ export function dispositivo(ctx, G, est, { sombra = 0.5, alpha = 1 } = {}) {
 }
 
 /** Barra de estado del celular con los colores de la cabecera del portal (o clara en el ingreso). */
-function barraEstado(ctx, x, y, w, h, k, cap) {
+function barraEstado(ctx, x, y, w, h, k, cap, modo = null) {
   const claro = /_login/.test(cap);
-  if (claro) {
+  // modo: 'transparente' (inicio y bloqueo, sobre el fondo), 'negro' (cámara) o 'claro' (ajustes de Android, iconos oscuros)
+  if (modo === 'transparente') { /* solo iconos */ } else if (modo === 'negro') { ctx.fillStyle = '#000000'; ctx.fillRect(x, y, w, h + 1); }
+  else if (modo === 'claro') { ctx.fillStyle = '#F3F5F9'; ctx.fillRect(x, y, w, h + 1); }
+  else if (claro) {
     ctx.fillStyle = 'rgba(8,20,40,0.55)';
     ctx.fillRect(x, y, w, h + 1);
   } else {
@@ -259,10 +265,11 @@ function barraEstado(ctx, x, y, w, h, k, cap) {
     ctx.fillRect(x, y, w, h + 1);
   }
   const by = y + h * 0.6;
-  txt(ctx, '9:41', x + w * 0.17, by + 5.5 * k, { size: 16 * k, font: 'M700', color: '#FFFFFF' });
+  const tinta = modo === 'claro' ? '#1B2333' : '#FFFFFF';
+  txt(ctx, '9:41', x + w * 0.17, by + 5.5 * k, { size: 16 * k, font: 'M700', color: tinta });
   ctx.save();
-  ctx.fillStyle = '#FFFFFF';
-  ctx.strokeStyle = '#FFFFFF';
+  ctx.fillStyle = tinta;
+  ctx.strokeStyle = tinta;
   let sx = x + w * 0.7;
   for (let i = 0; i < 4; i++) { rr(ctx, sx + i * 4.6 * k, by + 5 * k - (4 + i * 2.2) * k, 3.2 * k, (4 + i * 2.2) * k, 0.9 * k); ctx.fill(); }
   sx = x + w * 0.8;
@@ -825,9 +832,10 @@ export function crearMotor(L, rol, acciones) {
   /**
    * Dibuja el dispositivo con todo lo que pasa en su pantalla. entrada 0..1: el dispositivo sube desde abajo.
    */
-  function dibujar(ctx, t, { entrada = 1, sombra = 0.5 } = {}) {
+  function dibujar(ctx, t, { entrada = 1, sombra = 0.5, pantalla = null } = {}) {
     if (entrada <= 0.001) return { G, cam: camara(t), est: null };
     const est = estado(t);
+    pantalla?.(est, t);            // el storyboard puede dibujar por código parte o toda la pantalla (est.dibujo…)
     const cam = camara(t);
     ctx.save();
     ctx.translate(0, (1 - entrada) * L.H * 0.85);

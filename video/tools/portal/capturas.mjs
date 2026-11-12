@@ -10,6 +10,7 @@
 //
 // Las pantallas «tut_*» (tutoriales) entran con el token «tut-tesista» o «tut-asesor» de la API simulada, se ven con
 // la hora de Lima y escriben, pulsan y abren menús como lo haría la persona (pasos de cada pantalla).
+// Las «tut_n_*» (app Android y notificaciones, portal V0.28) están en pantallas_app.mjs.
 //
 // Las fuentes del portal (Lato y Montserrat, de Google Fonts) y el isotipo remoto se sirven desde archivos locales
 // (@fontsource y assets/cea), porque el entorno no tiene salida a esas webs. El portal no se modifica.
@@ -120,6 +121,7 @@ const PANTALLAS = [
 ];
 
 PANTALLAS.push(...(await import('./pantallas_tutorial.mjs')).pantallasTutorial({ MOVIL, PC, esperar, texto, centrar, clic }));
+PANTALLAS.push(...(await import('./pantallas_app.mjs')).pantallasApp({ esperar, texto, centrar }));
 
 async function main() {
   const solo = process.argv.slice(2);
@@ -167,6 +169,8 @@ async function main() {
         localStorage.setItem('cea-portal-borrador-avance', borrador);   // cada carga empieza con el borrador sin pulir
       } catch { /* sin almacenamiento */ }
     }, token, BORRADOR);
+    // inyectar: guion que corre antes que el portal (p. ej. el puente nativo de la APK o el permiso de notificaciones)
+    if (s.inyectar) await page.evaluateOnNewDocument(s.inyectar, ...(s.inyectarArgs || []));
     await page.goto(BASE + s.ruta, { waitUntil: 'networkidle0', timeout: 45000 });
     try {
       await s.pasos(page);

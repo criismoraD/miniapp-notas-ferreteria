@@ -155,6 +155,8 @@ async function tutorial(req, res, p, rol) {
     return enviarBinario(res, 'application/octet-stream', Buffer.from('archivo de ejemplo')), true;
   }
   if (p === '/api/portal/cursos/acceso') return enviar(res, 200, { tiene_acceso: false }), true;   // los tutoriales no muestran Cursos
+  // notificaciones (V0.25+): clave pública VAPID de ejemplo para que «Activar» complete la suscripción simulada
+  if (p === '/api/portal/notificaciones/clave-publica') return enviar(res, 200, { habilitado: true, clave_publica: 'BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U' }), true;
   if (p === '/api/portal/pagos') return enviar(res, 200, TUT.PAGOS), true;
   r = p.match(/^\/api\/portal\/tesis\/\d+\/versiones(?:\/(\d+))?(\/comentarios)?$/);
   if (r) {

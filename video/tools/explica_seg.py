@@ -226,6 +226,31 @@ for _n, _esc in JURADO.items():
         (sid, txt, cifras(txt, JURADO_CIFRAS[_n]) if sid == 's3_respuesta' and _n in JURADO_CIFRAS else None)
         for sid, txt in zip(_ids, _esc)])
 
+# GROUP CEA · App del Portal (V0.28): «Instala la app» (APK, con QR de descarga) y «Notificaciones» (clientes y asesores).
+# Verticales de ~45 s con las pantallas reales del portal; la voz dice «Grupo Cea» y los subtítulos muestran GROUP CEA.
+# Indicaciones del cliente: la APK se baja con el QR o con el enlace que GROUP CEA le envía a cada cliente, y el asesor
+# NO recibe aviso cuando el cliente paga: solo cuando su cuota está por vencer (además de los mensajes del chat).
+EXPLICA['cea-app-instalar'] = ('app_instalar_apk.wav', [
+    ('s1_intro', 'Lleva tu Portal del Cliente en el celular: así instalas la app de Grupo Cea.',
+     'Lleva tu Portal del Cliente en el celular: así instalas la app de GROUP CEA.'),
+    ('s2_qr', 'Escanea este código con tu celular Android, o abre el enlace que te enviaremos, y descarga la aplicación.', None),
+    ('s3_instalar', 'Ábrelo. Si Android te lo pide, permite instalar desde esta fuente y toca Instalar.', None),
+    ('s4_ingresar', 'Abre la app e inicia sesión con tu correo y tu contraseña de siempre.', None),
+    ('s5_avisos', 'Permite las notificaciones: tu celular queda vinculado y te avisaremos aunque la app esté cerrada.', None),
+    ('s6_actualizar', 'Cuando haya una versión nueva, la app te avisará: solo toca Actualizar.', None),
+    ('s7_cierre', 'Grupo Cea: tu asesor, siempre cerca.', 'GROUP CEA: tu asesor, siempre cerca.'),
+])
+EXPLICA['cea-app-notificaciones'] = ('app_notificaciones.wav', [
+    ('s1_gancho', '¿Mensajes, avances o pagos nuevos? Entérate al instante con las notificaciones del Portal de Grupo Cea.',
+     '¿Mensajes, avances o pagos nuevos? Entérate al instante con las notificaciones del Portal de GROUP CEA.'),
+    ('s2_activar', 'En la app se activan solas. En el navegador, toca Activar en el aviso o en Mi Cuenta.', None),
+    ('s3_cliente', 'Si eres cliente, te avisamos cuando tu asesor te escribe, publica un avance o se registra tu pago.', None),
+    ('s4_asesor', 'Si eres asesor, te avisamos cuando tu tesista te escribe o cuando su cuota está por vencer.', None),
+    ('s5_abrir', 'Toca la notificación y el portal se abre justo en esa novedad.', None),
+    ('s6_prueba', 'Usa Enviar prueba para comprobarlo; y si las bloqueaste, vuelve a permitirlas en los ajustes.', None),
+    ('s7_cierre', 'Grupo Cea: expertos en tu crecimiento profesional.', 'GROUP CEA: expertos en tu crecimiento profesional.'),
+])
+
 # escenas que se alinean (para no descuadrar el resto de la toma) pero no van en el video
 OMITIR = {}
 

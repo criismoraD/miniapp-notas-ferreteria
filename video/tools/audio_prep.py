@@ -614,6 +614,13 @@ for _n, _tempo in JURADO_TEMPO.items():
 EXPLICA_OPTS["cea-jurado-04"].update(max_inner_pause=0.26, outro_tail=3.2,
                                     gaps={"s2_pregunta": 0.5, "s3_respuesta": 1.1, "s4_consejo": 1.05})
 
+# App del Portal (V0.28): «Instala la app» y «Notificaciones», verticales de ~45 s. 1 s de apertura antes de la voz,
+# ~0,8–1 s entre escenas (cambios de pantalla) y un cierre sin voz para leer; el de la APK es más largo porque vuelve
+# a mostrar el QR de descarga.
+_APP = dict(max_inner_pause=0.26, outro_tail=3.8, gap=0.8, at=1.0)
+EXPLICA_TEMPO.update({"cea-app-instalar": 1.0, "cea-app-notificaciones": 1.0})
+EXPLICA_OPTS["cea-app-instalar"] = {**_APP, "outro_tail": 4.6, "gaps": {"s2_qr": 1.0, "s3_instalar": 1.0, "s5_avisos": 1.0}}
+EXPLICA_OPTS["cea-app-notificaciones"] = {**_APP, "gaps": {"s3_cliente": 1.0, "s4_asesor": 0.9, "s5_abrir": 0.9}}
 
 def explica_project(name):
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explica", f"{EXPLICA_ALIAS.get(name, name)}.json")
@@ -630,7 +637,7 @@ def explica_project(name):
         elif "max_pause" in s:
             seg["max_pause"] = s["max_pause"]
         segs.append(seg)
-    sched = {segs[0]["id"]: dict(at=0.35)}
+    sched = {segs[0]["id"]: dict(at=opts.get("at", 0.35))}   # «at»: cuándo empieza la voz (apertura más larga)
     gap = opts.get("gap")              # separación general entre escenas (por defecto 0.36 s; 0.40 s antes del cierre)
     for s in segs[1:-1]:
         sched[s["id"]] = dict(gap=gaps.get(s["id"], gap or 0.36), grid=GRID / 4)
