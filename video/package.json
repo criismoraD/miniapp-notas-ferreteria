@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Videos promocionales con motion graphics: Manos a la Obra (anuncio y tutorial, versión ferretería y para cualquier negocio) y GROUP CEA (serie de tesis, Portal del Cliente y curso de IA para ventas)",
+  "description": "Videos promocionales con motion graphics: Manos a la Obra (anuncio y tutorial, versión ferretería y para cualquier negocio) y GROUP CEA (serie de tesis, Portal del Cliente, tutoriales del portal para tesista y asesor y curso de IA para ventas)",
   "dependencies": {
     "@fontsource/caveat": "^5.3.0",
     "@fontsource/lato": "^5.3.0",
@@ -38,6 +38,20 @@
     "build:cea-portal-motion": "PROJECT=cea-portal-motion npm run _build",
     "build:cea-portal-celular": "PROJECT=cea-portal-celular npm run _build",
     "build:cea-portal-celular-buho": "PROJECT=cea-portal-celular-buho npm run _build",
-    "build:cea-curso-ia": "PROJECT=cea-curso-ia npm run _build"
+    "build:cea-curso-ia": "PROJECT=cea-curso-ia npm run _build",
+    "build:cea-tutorial-tesista-h": "PROJECT=cea-tutorial-tesista-h npm run _build",
+    "build:cea-tutorial-tesista-v": "PROJECT=cea-tutorial-tesista-v npm run _build",
+    "build:cea-tutorial-asesor-h": "PROJECT=cea-tutorial-asesor-h npm run _build",
+    "build:cea-tutorial-asesor-v": "PROJECT=cea-tutorial-asesor-v npm run _build",
+    "build:cea-jurado-01": "PROJECT=cea-jurado-01 npm run _build",
+    "build:cea-jurado-02": "PROJECT=cea-jurado-02 npm run _build",
+    "build:cea-jurado-03": "PROJECT=cea-jurado-03 npm run _build",
+    "build:cea-jurado-04": "PROJECT=cea-jurado-04 npm run _build",
+    "build:cea-jurado-05": "PROJECT=cea-jurado-05 npm run _build",
+    "build:cea-jurado-06": "PROJECT=cea-jurado-06 npm run _build",
+    "build:cea-jurado-07": "PROJECT=cea-jurado-07 npm run _build",
+    "build:cea-jurado-08": "PROJECT=cea-jurado-08 npm run _build",
+    "build:cea-jurado-09": "PROJECT=cea-jurado-09 npm run _build",
+    "build:cea-jurado-10": "PROJECT=cea-jurado-10 npm run _build"
   }
 }

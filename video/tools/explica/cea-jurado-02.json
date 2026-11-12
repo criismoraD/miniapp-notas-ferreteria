@@ -1,0 +1,348 @@
+{
+ "src": "jurado_02.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡No confundas tu objetivo con el aporte de tu investigación!",
+   "sub": "¡No confundas tu objetivo con el aporte de tu investigación!",
+   "cut": [
+    0.0,
+    3.995
+   ],
+   "marks": {
+    "no": 0.23,
+    "confundas": 0.69,
+    "tu": 1.16,
+    "objetivo": 1.22,
+    "con": 1.83,
+    "el": 2.0,
+    "aporte": 2.2,
+    "de": 2.72,
+    "tu_2": 2.86,
+    "investigacion": 2.92
+   },
+   "words": [
+    [
+     "¡No",
+     0.23
+    ],
+    [
+     "confundas",
+     0.69
+    ],
+    [
+     "tu",
+     1.16
+    ],
+    [
+     "objetivo",
+     1.22
+    ],
+    [
+     "con",
+     1.83
+    ],
+    [
+     "el",
+     2.0
+    ],
+    [
+     "aporte",
+     2.2
+    ],
+    [
+     "de",
+     2.72
+    ],
+    [
+     "tu",
+     2.86
+    ],
+    [
+     "investigación!",
+     2.92
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_pregunta",
+   "text": "El jurado te pregunta: ¿Cuál es el aporte de tu investigación?",
+   "sub": "El jurado te pregunta: ¿Cuál es el aporte de tu investigación?",
+   "cut": [
+    3.995,
+    8.32
+   ],
+   "marks": {
+    "el": 4.39,
+    "jurado": 4.39,
+    "te": 4.83,
+    "pregunta": 4.98,
+    "cual": 6.14,
+    "es": 6.18,
+    "el_2": 6.38,
+    "aporte": 6.47,
+    "de": 6.95,
+    "tu": 7.1,
+    "investigacion": 7.16
+   },
+   "words": [
+    [
+     "El",
+     4.39
+    ],
+    [
+     "jurado",
+     4.39
+    ],
+    [
+     "te",
+     4.83
+    ],
+    [
+     "pregunta:",
+     4.98
+    ],
+    [
+     "¿Cuál",
+     6.14
+    ],
+    [
+     "es",
+     6.18
+    ],
+    [
+     "el",
+     6.38
+    ],
+    [
+     "aporte",
+     6.47
+    ],
+    [
+     "de",
+     6.95
+    ],
+    [
+     "tu",
+     7.1
+    ],
+    [
+     "investigación?",
+     7.16
+    ]
+   ]
+  },
+  {
+   "id": "s3_respuesta",
+   "text": "Puedes responder: Mi investigación aporta evidencia sobre la relación entre las variables estudiadas. Esto permite comprender mejor la problemática y puede servir como referencia para futuras investigaciones.",
+   "sub": "Puedes responder: Mi investigación aporta evidencia sobre la relación entre las variables estudiadas. Esto permite comprender mejor la problemática y puede servir como referencia para futuras investigaciones.",
+   "cut": [
+    8.32,
+    21.215
+   ],
+   "marks": {
+    "puedes": 8.75,
+    "responder": 8.98,
+    "mi": 10.24,
+    "investigacion": 10.29,
+    "aporta": 10.58,
+    "evidencia": 11.06,
+    "sobre": 11.63,
+    "la": 12.04,
+    "relacion": 12.15,
+    "entre": 12.73,
+    "las": 13.08,
+    "variables": 13.25,
+    "estudiadas": 13.74,
+    "esto": 15.05,
+    "permite": 15.05,
+    "comprender": 15.28,
+    "mejor": 15.87,
+    "la_2": 16.21,
+    "problematica": 16.43,
+    "y": 17.06,
+    "puede": 17.15,
+    "servir": 17.77,
+    "como": 17.98,
+    "referencia": 18.3,
+    "para": 18.84,
+    "futuras": 19.16,
+    "investigaciones": 19.78
+   },
+   "words": [
+    [
+     "Puedes",
+     8.75
+    ],
+    [
+     "responder:",
+     8.98
+    ],
+    [
+     "Mi",
+     10.24
+    ],
+    [
+     "investigación",
+     10.29
+    ],
+    [
+     "aporta",
+     10.58
+    ],
+    [
+     "evidencia",
+     11.06
+    ],
+    [
+     "sobre",
+     11.63
+    ],
+    [
+     "la",
+     12.04
+    ],
+    [
+     "relación",
+     12.15
+    ],
+    [
+     "entre",
+     12.73
+    ],
+    [
+     "las",
+     13.08
+    ],
+    [
+     "variables",
+     13.25
+    ],
+    [
+     "estudiadas.",
+     13.74
+    ],
+    [
+     "Esto",
+     15.05
+    ],
+    [
+     "permite",
+     15.05
+    ],
+    [
+     "comprender",
+     15.28
+    ],
+    [
+     "mejor",
+     15.87
+    ],
+    [
+     "la",
+     16.21
+    ],
+    [
+     "problemática",
+     16.43
+    ],
+    [
+     "y",
+     17.06
+    ],
+    [
+     "puede",
+     17.15
+    ],
+    [
+     "servir",
+     17.77
+    ],
+    [
+     "como",
+     17.98
+    ],
+    [
+     "referencia",
+     18.3
+    ],
+    [
+     "para",
+     18.84
+    ],
+    [
+     "futuras",
+     19.16
+    ],
+    [
+     "investigaciones.",
+     19.78
+    ]
+   ]
+  },
+  {
+   "id": "s4_consejo",
+   "text": "No repitas tu objetivo. Explica qué conocimiento aporta tu estudio.",
+   "sub": "No repitas tu objetivo. Explica qué conocimiento aporta tu estudio.",
+   "cut": [
+    21.215,
+    99.0
+   ],
+   "marks": {
+    "no": 21.77,
+    "repitas": 21.83,
+    "tu": 22.2,
+    "objetivo": 22.26,
+    "explica": 23.43,
+    "que": 23.81,
+    "conocimiento": 24.1,
+    "aporta": 24.7,
+    "tu_2": 25.2,
+    "estudio": 25.26
+   },
+   "words": [
+    [
+     "No",
+     21.77
+    ],
+    [
+     "repitas",
+     21.83
+    ],
+    [
+     "tu",
+     22.2
+    ],
+    [
+     "objetivo.",
+     22.26
+    ],
+    [
+     "Explica",
+     23.43
+    ],
+    [
+     "qué",
+     23.81
+    ],
+    [
+     "conocimiento",
+     24.1
+    ],
+    [
+     "aporta",
+     24.7
+    ],
+    [
+     "tu",
+     25.2
+    ],
+    [
+     "estudio.",
+     25.26
+    ]
+   ]
+  }
+ ]
+}

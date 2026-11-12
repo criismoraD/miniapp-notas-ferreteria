@@ -5,7 +5,13 @@
 // El frontend (VIDEO_portal, `npm run dev` con VITE_API_BASE_URL=http://127.0.0.1:8000) habla con este servidor
 // como si fuera el backend del sistema integral. Datos de ejemplo ficticios (tesista, asesor, universidad,
 // mensajes, cursos); el portal no se modifica.
+//
+// Escenarios (según el token del portal, que capturas.mjs deja en localStorage):
+//   «demo»         → datos de los anuncios del portal (sin cambios)
+//   «tut-tesista»  → tutorial, vista de la tesista (tools/portal/datos_tutorial.mjs)
+//   «tut-asesor»   → tutorial, vista del asesor: cartera, ficha, editor de tesis APA 7 y bandeja de mensajes
 import http from 'node:http';
+import * as TUT from './datos_tutorial.mjs';
 
 const PORT = Number(process.env.PORT) || 8000;
 const AHORA = new Date('2026-10-30T19:20:00-05:00');
@@ -127,11 +133,77 @@ function leerCuerpo(req) {
   });
 }
 
+function enviarBinario(res, tipo, cuerpo) {
+  res.writeHead(200, { 'Content-Type': tipo, 'Access-Control-Allow-Origin': '*', 'Content-Length': cuerpo.length });
+  res.end(cuerpo);
+}
+
+/** Tutoriales: devuelve true si atendió la petición. */
+async function tutorial(req, res, p, rol) {
+  const m = req.method;
+  const yo = rol === 'asesor' ? TUT.ASESOR : TUT.TESISTA;
+  if (p === '/portal/auth/me') return enviar(res, 200, yo), true;
+  if (p === '/portal/auth/google/mi-vinculacion') return enviar(res, 200, rol === 'asesor' ? TUT.VINCULACION_GOOGLE_ASESOR : TUT.VINCULACION_GOOGLE), true;
+  // ---- tesista
+  if (p === '/api/portal/expediente') return enviar(res, 200, TUT.EXPEDIENTE), true;
+  if (p === '/api/portal/mensajes/no-leidos') return enviar(res, 200, { no_leidos: 2 }), true;
+  if (p === '/api/portal/mensajes/resumen-ia') return enviar(res, 200, TUT.RESUMEN_IA), true;
+  if (p === '/api/portal/mensajes' && m === 'GET') return enviar(res, 200, TUT.MENSAJES), true;
+  let r = p.match(/^\/api\/portal\/(?:asesor\/proyectos\/\d+\/)?mensajes\/(\d+)\/archivo$/);
+  if (r) {
+    if (Number(r[1]) === TUT.ID_NOTA_DE_VOZ) return enviarBinario(res, 'audio/wav', TUT.notaDeVozWav()), true;
+    return enviarBinario(res, 'application/octet-stream', Buffer.from('archivo de ejemplo')), true;
+  }
+  if (p === '/api/portal/cursos/acceso') return enviar(res, 200, { tiene_acceso: false }), true;   // los tutoriales no muestran Cursos
+  if (p === '/api/portal/pagos') return enviar(res, 200, TUT.PAGOS), true;
+  r = p.match(/^\/api\/portal\/tesis\/\d+\/versiones(?:\/(\d+))?(\/comentarios)?$/);
+  if (r) {
+    if (!r[1]) return enviar(res, 200, { permisos: TUT.PERMISOS, versiones: TUT.VERSIONES_DOC }), true;
+    if (r[2]) return enviar(res, 200, TUT.COMENTARIOS_VISOR), true;
+    const version = TUT.VERSIONES_DOC.find((v) => v.id === Number(r[1])) || TUT.VERSIONES_DOC[0];
+    return enviar(res, 200, {
+      titulo_proyecto: TUT.EXPEDIENTE.titulo_tesis, version, contenido: TUT.DOCUMENTO_TESIS,
+      configuracion_pagina: TUT.CONFIG_APA, permisos: TUT.PERMISOS, comentarios: TUT.COMENTARIOS_VISOR,
+    }), true;
+  }
+  // ---- asesor
+  if (p === '/api/portal/asesor/proyectos') return enviar(res, 200, TUT.CARTERA), true;
+  if (p === '/api/portal/asesor/no-leidos') return enviar(res, 200, { no_leidos: 6 }), true;
+  if (p === '/api/portal/asesor/conversaciones') return enviar(res, 200, TUT.CONVERSACIONES), true;
+  r = p.match(/^\/api\/portal\/asesor\/proyectos\/(\d+)(\/mensajes(\/resumen-ia)?)?$/);
+  if (r) {
+    if (r[3]) return enviar(res, 200, TUT.RESUMEN_IA), true;
+    if (r[2]) return enviar(res, 200, TUT.hiloDe(r[1])), true;
+    const c = TUT.CARTERA.find((x) => x.proyecto_id === Number(r[1])) || TUT.CARTERA[0];
+    return enviar(res, 200, { ...c, entregables: c.proyecto_id === 77 ? TUT.ENTREGABLES : [] }), true;
+  }
+  if (p === '/api/editor-tesis/plantillas') return enviar(res, 200, [TUT.PLANTILLA]), true;
+  if (/^\/api\/editor-tesis\/proyectos\/\d+\/documento$/.test(p)) return enviar(res, 200, { documento: TUT.DOCUMENTO, creado: false }), true;
+  if (/^\/api\/editor-tesis\/proyectos\/\d+\/cronograma$/.test(p) && m === 'GET') return enviar(res, 200, TUT.CRONOGRAMA), true;
+  r = p.match(/^\/api\/editor-tesis\/documentos\/\d+\/(versiones|referencias|comentarios|borrador)$/);
+  if (r) {
+    if (r[1] === 'borrador') return enviar(res, 200, TUT.DOCUMENTO), true;
+    if (m === 'GET') return enviar(res, 200, { versiones: TUT.VERSIONES_DOC, referencias: TUT.REFERENCIAS, comentarios: TUT.COMENTARIOS_DOC }[r[1]]), true;
+  }
+  return false;
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   const p = url.pathname;
   if (req.method === 'OPTIONS') return enviar(res, 204);
   console.log(`${req.method} ${p}`);
+  const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+  if (p === '/portal/auth/login') {
+    // login de los tutoriales: el correo del asesor entra como asesor; el de la tesista, como tesista
+    const b = await leerCuerpo(req);
+    if (String(b.email || '').startsWith('carlos.medina')) return enviar(res, 200, { access_token: 'tut-asesor', token_type: 'bearer', usuario: TUT.ASESOR });
+    if (String(b.email || '').startsWith('valeria.rojas') && b.password === 'tutorial') return enviar(res, 200, { access_token: 'tut-tesista', token_type: 'bearer', usuario: TUT.TESISTA });
+  }
+  if (token === 'tut-tesista' || token === 'tut-asesor') {
+    if (await tutorial(req, res, p, token === 'tut-asesor' ? 'asesor' : 'tesista')) return;
+    return enviar(res, 200, req.method === 'GET' ? {} : { ok: true });
+  }
   if (p === '/portal/auth/me') return enviar(res, 200, TESISTA);
   if (p === '/portal/auth/login') return enviar(res, 200, { access_token: 'demo', usuario: TESISTA });
   if (p === '/portal/auth/google/mi-vinculacion') return enviar(res, 200, { vinculaciones: [] });

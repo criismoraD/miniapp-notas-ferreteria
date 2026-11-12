@@ -1,12 +1,15 @@
 // Captura las pantallas REALES del Portal del Cliente (frontend de VIDEO_portal) con Chromium sin interfaz.
 //
 // Requisitos (una vez, fuera del repo):
-//   mkdir -p ~/.cache/navegador && cd ~/.cache/navegador && npm init -y && npm i @sparticuz/chromium puppeteer-core
+//   mkdir -p ~/.cache/navegador && cd ~/.cache/navegador && npm init -y && npm i @sparticuz/chromium puppeteer-core @fontsource/tinos
 // Antes de capturar (dos terminales):
 //   node tools/portal/api_simulada.mjs                                     (API de ejemplo en :8000)
 //   cd ../VIDEO_portal && npm install && VITE_API_BASE_URL=http://127.0.0.1:8000 npx vite --host 127.0.0.1
 // Uso:
-//   node tools/portal/capturas.mjs [nombre…]          → assets/portal/<nombre>.jpg
+//   node tools/portal/capturas.mjs [nombre…|prefijo*]  → assets/portal/<nombre>.jpg (OUT_DIR=… para otra carpeta)
+//
+// Las pantallas «tut_*» (tutoriales) entran con el token «tut-tesista» o «tut-asesor» de la API simulada, se ven con
+// la hora de Lima y escriben, pulsan y abren menús como lo haría la persona (pasos de cada pantalla).
 //
 // Las fuentes del portal (Lato y Montserrat, de Google Fonts) y el isotipo remoto se sirven desde archivos locales
 // (@fontsource y assets/cea), porque el entorno no tiene salida a esas webs. El portal no se modifica.
@@ -19,7 +22,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const VIDEO = path.resolve(HERE, '../..');
-const OUT = path.join(VIDEO, 'assets', 'portal');
+const OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(VIDEO, 'assets', 'portal');
 const NAV = process.env.NAVEGADOR_DIR || path.join(process.env.HOME, '.cache', 'navegador');
 const BASE = process.env.PORTAL_URL || 'http://127.0.0.1:5174';
 const req = createRequire(path.join(NAV, 'package.json'));
@@ -53,6 +56,10 @@ const FUENTES = {
   'montserrat-800': FS('montserrat', 'montserrat-latin-800-normal.woff2'),
   'montserrat-900': FS('montserrat', 'montserrat-latin-900-normal.woff2'),
 };
+// Hojas de la tesis (visor del tesista y editor del asesor): «Times New Roman» con Tinos, de métrica compatible.
+const TINOS = path.join(NAV, 'node_modules', '@fontsource', 'tinos', 'files');
+const CSS_TINOS = ['Times New Roman', 'Georgia'].flatMap((fam) => [[400, 'normal'], [700, 'normal'], [400, 'italic'], [700, 'italic']]
+  .map(([w, st]) => `@font-face{font-family:'${fam}';font-style:${st};font-weight:${w};font-display:block;src:url(https://fuentes.local/tinos/tinos-latin-${w}-${st}.woff2) format('woff2');}`)).join('\n');
 const CSS_FUENTES = Object.keys(FUENTES).map((k) => {
   const [fam, w] = k.split('-');
   const nombre = fam === 'lato' ? 'Lato' : 'Montserrat';
@@ -112,6 +119,8 @@ const PANTALLAS = [
   { nombre: 'curso_detalle_movil', ruta: '/cursos', vista: MOVIL, cajas: { progreso: { texto: '40%', subir: 1 }, modulos: { texto: 'módulo 1 -', subir: 2 } }, pasos: async (p) => { await clic(p, 'Metodología de la investigación'); await texto(p, 'Módulo 1'); await esperar(1000); } },
 ];
 
+PANTALLAS.push(...(await import('./pantallas_tutorial.mjs')).pantallasTutorial({ MOVIL, PC, esperar, texto, centrar, clic }));
+
 async function main() {
   const solo = process.argv.slice(2);
   if (process.env.DIAG) console.log(`CSS_EMOJI: ${CSS_EMOJI.length} car. · ${CSS_EMOJI.split('@font-face').length - 1} reglas · ${CSS_EMOJI.slice(0, 260)}`);
@@ -124,13 +133,20 @@ async function main() {
     env: { ...process.env, LD_LIBRARY_PATH: ld, FONTCONFIG_PATH: `${SPZ}/fonts` },
   });
   for (const s of PANTALLAS) {
-    if (solo.length && !solo.includes(s.nombre)) continue;
+    if (solo.length && !solo.some((x) => (x.endsWith('*') ? s.nombre.startsWith(x.slice(0, -1)) : s.nombre === x))) continue;
     const page = await browser.newPage();
+    if (s.nombre.startsWith('tut_')) {
+      // los tutoriales empiezan cada pantalla sin datos guardados por la anterior (p. ej. el borrador local del editor)
+      const cdp = await page.createCDPSession();
+      await cdp.send('Storage.clearDataForOrigin', { origin: new URL(BASE).origin, storageTypes: 'all' });
+      await cdp.detach();
+    }
     await page.setViewport(s.vista);
     await page.setRequestInterception(true);
     page.on('request', (r) => {
       const u = r.url();
-      if (u.startsWith('https://fonts.googleapis.com/')) return r.respond({ status: 200, contentType: 'text/css', body: `${CSS_FUENTES}\n${CSS_EMOJI}` });
+      if (u.startsWith('https://fonts.googleapis.com/')) return r.respond({ status: 200, contentType: 'text/css', body: `${CSS_FUENTES}\n${CSS_EMOJI}${s.tinos ? `\n${CSS_TINOS}` : ''}` });
+      if (u.startsWith('https://fuentes.local/tinos/')) return r.respond({ status: 200, contentType: 'font/woff2', body: fs.readFileSync(path.join(TINOS, u.split('/').pop())), headers: { 'Access-Control-Allow-Origin': '*' } });
       if (u.startsWith('https://fuentes.local/emoji/')) {
         if (process.env.DIAG) console.log('   emoji ←', u.split('/').pop());
         return r.respond({ status: 200, contentType: 'font/woff', body: fs.readFileSync(path.join(EMOJI_DIR, 'files', u.split('/').pop())), headers: { 'Access-Control-Allow-Origin': '*' } });
@@ -143,18 +159,22 @@ async function main() {
       if (u.startsWith(BASE) || u.startsWith('http://127.0.0.1:8000') || u.startsWith('data:') || u.startsWith('blob:')) return r.continue();
       return r.abort();
     });
-    await page.evaluateOnNewDocument((auth, borrador) => {
+    if (s.zona) await page.emulateTimezone(s.zona);
+    const token = s.auth === false ? null : typeof s.auth === 'string' ? s.auth : 'demo';
+    await page.evaluateOnNewDocument((token, borrador) => {
       try {
-        if (auth) localStorage.setItem('cea_portal_token', 'demo'); else localStorage.removeItem('cea_portal_token');
+        if (token) localStorage.setItem('cea_portal_token', token); else localStorage.removeItem('cea_portal_token');
         localStorage.setItem('cea-portal-borrador-avance', borrador);   // cada carga empieza con el borrador sin pulir
       } catch { /* sin almacenamiento */ }
-    }, s.auth !== false, BORRADOR);
+    }, token, BORRADOR);
     await page.goto(BASE + s.ruta, { waitUntil: 'networkidle0', timeout: 45000 });
     try {
       await s.pasos(page);
     } catch (e) {
       console.warn(`  ! ${s.nombre}: ${e.message.split('\n')[0]}`);
     }
+    // página completa: desde arriba (si el chat se desplazó solo al último mensaje, la cabecera fija quedaría al medio)
+    if (s.completa && s.nombre.startsWith('tut_')) { await page.evaluate(() => window.scrollTo(0, 0)); await esperar(400); }
     if (process.env.DIAG) {
       console.log(await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].filter((f) => f.status !== 'unloaded').map((f) => `${f.family}:${f.status}`).join(' | '); }));
     }
@@ -163,13 +183,14 @@ async function main() {
         const out = {};
         for (const [k, sp] of Object.entries(specs)) {
           let el = null;
-          if (sp.selector) el = document.querySelector(sp.selector);
+          if (sp.selector) el = document.querySelectorAll(sp.selector)[sp.n || 0] || null;
           else {
             // sin distinguir mayúsculas (el portal pone etiquetas en mayúsculas con CSS): el elemento más interno que lo contiene
             const norma = (t) => (t || '').replace(/\s+/g, ' ').trim().toLowerCase();
             const buscado = norma(sp.texto);
             const todos = [...document.body.querySelectorAll('*')].filter((n) => norma(n.textContent).includes(buscado));
-            el = todos.find((n) => ![...n.children].some((c) => norma(c.textContent).includes(buscado))) || null;
+            // n: cuál de las apariciones (el portal repite textos, p. ej. «Referencias» en la cinta y en el panel)
+            el = todos.filter((n) => ![...n.children].some((c) => norma(c.textContent).includes(buscado)))[sp.n || 0] || null;
           }
           if (!el) continue;
           for (let i = 0; i < (sp.subir || 0) && el.parentElement; i++) el = el.parentElement;
@@ -179,10 +200,13 @@ async function main() {
         }
         return out;
       }, s.cajas, Boolean(s.completa));
-      fs.writeFileSync(path.join(OUT, `${s.nombre}.json`), JSON.stringify({ dpr: s.vista.deviceScaleFactor, ancho: s.vista.width, cajas }, null, 1));
+      // anchoPagina: en el celular algunas páginas del portal (hoja A4, tabla de cuotas) son más anchas que la pantalla
+      // scrollY: desplazamiento de la ventana al capturar (para empalmar una captura de ventana con la de página completa)
+      const [anchoPagina, scrollY] = await page.evaluate(() => [document.documentElement.scrollWidth, Math.round(window.scrollY)]);
+      fs.writeFileSync(path.join(OUT, `${s.nombre}.json`), JSON.stringify({ dpr: s.vista.deviceScaleFactor, ancho: s.vista.width, ...(s.completa && anchoPagina > s.vista.width + 2 ? { anchoPagina } : {}), ...(scrollY && !s.completa ? { scrollY } : {}), cajas }, null, 1));
     }
     const file = path.join(OUT, `${s.nombre}.jpg`);
-    await page.screenshot({ path: file, type: 'jpeg', quality: 92, fullPage: Boolean(s.completa) });
+    await page.screenshot({ path: file, type: 'jpeg', quality: s.calidad || 92, fullPage: Boolean(s.completa) });
     console.log(`✔ ${path.relative(VIDEO, file)}`);
     await page.close();
   }

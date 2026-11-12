@@ -1,0 +1,368 @@
+{
+ "src": "jurado_01.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡Cuidado! Esta pregunta puede dejarte sin palabras durante tu sustentación.",
+   "sub": "¡Cuidado! Esta pregunta puede dejarte sin palabras durante tu sustentación.",
+   "cut": [
+    0.0,
+    5.29
+   ],
+   "marks": {
+    "cuidado": 0.26,
+    "esta": 1.22,
+    "pregunta": 1.37,
+    "puede": 1.83,
+    "dejarte": 2.11,
+    "sin": 2.61,
+    "palabras": 2.86,
+    "durante": 3.49,
+    "tu": 4.05,
+    "sustentacion": 4.19
+   },
+   "words": [
+    [
+     "¡Cuidado!",
+     0.26
+    ],
+    [
+     "Esta",
+     1.22
+    ],
+    [
+     "pregunta",
+     1.37
+    ],
+    [
+     "puede",
+     1.83
+    ],
+    [
+     "dejarte",
+     2.11
+    ],
+    [
+     "sin",
+     2.61
+    ],
+    [
+     "palabras",
+     2.86
+    ],
+    [
+     "durante",
+     3.49
+    ],
+    [
+     "tu",
+     4.05
+    ],
+    [
+     "sustentación.",
+     4.19
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_pregunta",
+   "text": "El jurado te pregunta: ¿Por qué elegiste este tema de investigación?",
+   "sub": "El jurado te pregunta: ¿Por qué elegiste este tema de investigación?",
+   "cut": [
+    5.29,
+    9.915
+   ],
+   "marks": {
+    "el": 5.64,
+    "jurado": 5.78,
+    "te": 6.09,
+    "pregunta": 6.2,
+    "por": 7.35,
+    "que": 7.63,
+    "elegiste": 7.69,
+    "este": 8.37,
+    "tema": 8.57,
+    "de": 8.82,
+    "investigacion": 8.88
+   },
+   "words": [
+    [
+     "El",
+     5.64
+    ],
+    [
+     "jurado",
+     5.78
+    ],
+    [
+     "te",
+     6.09
+    ],
+    [
+     "pregunta:",
+     6.2
+    ],
+    [
+     "¿Por",
+     7.35
+    ],
+    [
+     "qué",
+     7.63
+    ],
+    [
+     "elegiste",
+     7.69
+    ],
+    [
+     "este",
+     8.37
+    ],
+    [
+     "tema",
+     8.57
+    ],
+    [
+     "de",
+     8.82
+    ],
+    [
+     "investigación?",
+     8.88
+    ]
+   ]
+  },
+  {
+   "id": "s3_respuesta",
+   "text": "Puedes responder: Elegí este tema porque identifiqué una problemática en mi área de estudio que considero importante investigar. Además, busco aportar evidencia que ayude a comprender mejor esta situación.",
+   "sub": "Puedes responder: Elegí este tema porque identifiqué una problemática en mi área de estudio que considero importante investigar. Además, busco aportar evidencia que ayude a comprender mejor esta situación.",
+   "cut": [
+    9.915,
+    23.2
+   ],
+   "marks": {
+    "puedes": 10.31,
+    "responder": 10.55,
+    "elegi": 11.82,
+    "este": 11.93,
+    "tema": 12.29,
+    "porque": 12.63,
+    "identifique": 12.85,
+    "una": 13.45,
+    "problematica": 13.79,
+    "en": 14.44,
+    "mi": 14.53,
+    "area": 14.59,
+    "de": 15.19,
+    "estudio": 15.25,
+    "que": 15.91,
+    "considero": 16.0,
+    "importante": 16.46,
+    "investigar": 17.18,
+    "ademas": 18.48,
+    "busco": 19.27,
+    "aportar": 19.53,
+    "evidencia": 19.88,
+    "que_2": 20.61,
+    "ayude": 20.66,
+    "a": 21.01,
+    "comprender": 21.12,
+    "mejor": 21.63,
+    "esta": 21.99,
+    "situacion": 22.29
+   },
+   "words": [
+    [
+     "Puedes",
+     10.31
+    ],
+    [
+     "responder:",
+     10.55
+    ],
+    [
+     "Elegí",
+     11.82
+    ],
+    [
+     "este",
+     11.93
+    ],
+    [
+     "tema",
+     12.29
+    ],
+    [
+     "porque",
+     12.63
+    ],
+    [
+     "identifiqué",
+     12.85
+    ],
+    [
+     "una",
+     13.45
+    ],
+    [
+     "problemática",
+     13.79
+    ],
+    [
+     "en",
+     14.44
+    ],
+    [
+     "mi",
+     14.53
+    ],
+    [
+     "área",
+     14.59
+    ],
+    [
+     "de",
+     15.19
+    ],
+    [
+     "estudio",
+     15.25
+    ],
+    [
+     "que",
+     15.91
+    ],
+    [
+     "considero",
+     16.0
+    ],
+    [
+     "importante",
+     16.46
+    ],
+    [
+     "investigar.",
+     17.18
+    ],
+    [
+     "Además,",
+     18.48
+    ],
+    [
+     "busco",
+     19.27
+    ],
+    [
+     "aportar",
+     19.53
+    ],
+    [
+     "evidencia",
+     19.88
+    ],
+    [
+     "que",
+     20.61
+    ],
+    [
+     "ayude",
+     20.66
+    ],
+    [
+     "a",
+     21.01
+    ],
+    [
+     "comprender",
+     21.12
+    ],
+    [
+     "mejor",
+     21.63
+    ],
+    [
+     "esta",
+     21.99
+    ],
+    [
+     "situación.",
+     22.29
+    ]
+   ]
+  },
+  {
+   "id": "s4_consejo",
+   "text": "Recuerda: explica el problema, su importancia y qué te motivó a investigarlo.",
+   "sub": "Recuerda: explica el problema, su importancia y qué te motivó a investigarlo.",
+   "cut": [
+    23.2,
+    99.0
+   ],
+   "marks": {
+    "recuerda": 23.61,
+    "explica": 24.5,
+    "el": 24.82,
+    "problema": 24.92,
+    "su": 25.94,
+    "importancia": 25.97,
+    "y": 26.59,
+    "que": 26.99,
+    "te": 27.2,
+    "motivo": 27.37,
+    "a": 27.88,
+    "investigarlo": 27.88
+   },
+   "words": [
+    [
+     "Recuerda:",
+     23.61
+    ],
+    [
+     "explica",
+     24.5
+    ],
+    [
+     "el",
+     24.82
+    ],
+    [
+     "problema,",
+     24.92
+    ],
+    [
+     "su",
+     25.94
+    ],
+    [
+     "importancia",
+     25.97
+    ],
+    [
+     "y",
+     26.59
+    ],
+    [
+     "qué",
+     26.99
+    ],
+    [
+     "te",
+     27.2
+    ],
+    [
+     "motivó",
+     27.37
+    ],
+    [
+     "a",
+     27.88
+    ],
+    [
+     "investigarlo.",
+     27.88
+    ]
+   ]
+  }
+ ]
+}

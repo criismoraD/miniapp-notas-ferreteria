@@ -5,13 +5,13 @@
 //   npm run portadas    → regenera preview/portadas/*.jpg con ffmpeg y termina
 //
 // Rutas:
-//   /                         página con los grupos (GROUP CEA · Tesis · Portal del Cliente · Cursos · Tesis 2 · ferretería · cualquier negocio)
+//   /                         página con los grupos (GROUP CEA · Tesis · Portal del Cliente · Tutoriales del Portal · Cursos · Tesis 2 · ferretería · cualquier negocio)
 //   /<video>.mp4              video con soporte de Range (206); ?descargar=1 lo baja como archivo
-//   /<video>.jpg              portada (fotograma fijo, 720×1280)
+//   /<video>.jpg              portada (fotograma fijo, 720 px de ancho: 720×1280 o, en los horizontales, 720×405)
 //   /video.mp4, /poster.jpg   alias del anuncio de ferretería (enlaces compartidos antes)
 //   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
 //   /cea-isotipo.webp         isotipo de GROUP CEA (assets/cea/isotipo.webp)
-//   <video> = cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
+//   <video> = cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | tut-tesista-h | tut-tesista-v | tut-asesor-h | tut-asesor-v | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
 //
 // Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
 // ffmpeg (FFMPEG, imageio-ffmpeg vía PYTHON/python3, o ffmpeg del PATH), se genera al arrancar.
@@ -30,9 +30,19 @@ const ICON = path.resolve(VIDEO_DIR, '..', 'app/src/main/res/drawable-xxxhdpi/ic
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.HOST || '0.0.0.0';
 
+// Pestañas de la página: la serie del 11/11/2026 va en su propia pestaña; el resto, en «Videos anteriores».
+const PESTANAS = [
+  { id: 'videos-11-11-2026', titulo: 'Videos 11/11/2026' },
+  { id: 'anteriores', titulo: 'Videos anteriores' },
+];
+
 const GRUPOS = [
+  { id: 'jurado', pestana: 'videos-11-11-2026', titulo: 'GROUP CEA · El jurado pregunta: ¿qué responderías?', icono: '/cea-isotipo.webp',
+    zip: { slug: 'jurado-11-11-2026', archivo: 'group-cea_el-jurado-pregunta_10-videos_11-11-2026.zip', carpeta: 'GROUP-CEA_El-jurado-pregunta_11-11-2026' },
+    nota: 'Serie de 10 videos de 25 a 30 s con el búho: gancho, la pregunta del jurado, la respuesta modelo que se escribe palabra por palabra con la voz (cifras y ejemplos marcados como ilustrativos) y un consejo. Cierra con el logo y «Prepárate para responder con seguridad. CEA EXPLICA».' },
   { id: 'cea', titulo: 'GROUP CEA · Tesis', icono: '/cea-isotipo.webp', nota: 'Serie para tesistas con el búho de GROUP CEA: problema, marco teórico, tema, metodología, resultados y sustentación.' },
   { id: 'portal', titulo: 'GROUP CEA · Portal del Cliente', icono: '/cea-isotipo.webp', nota: 'Anuncio con las pantallas reales del portal (chat con el asesor, asistentes de IA y expediente): opción 2 con laptop y celular, opción 2 todo en el celular (la laptop como secundaria) y opción 3, en el celular con el búho.' },
+  { id: 'tutoriales', titulo: 'GROUP CEA · Tutoriales del Portal', icono: '/cea-isotipo.webp', nota: 'Cómo se usa el portal, desde el ingreso, con sus pantallas reales y datos de ejemplo: un tutorial para la tesista y otro para el asesor, cada uno en horizontal (laptop) y en vertical (celular).' },
   { id: 'cursos', titulo: 'GROUP CEA · Cursos', icono: '/cea-isotipo.webp', nota: 'Promo del curso virtual «Aumenta tus ventas con inteligencia artificial» (15 de noviembre, con certificado de participación), con el estilo del flyer del curso.' },
   { id: 'cea2', titulo: 'GROUP CEA · Tesis 2', icono: '/cea-isotipo.webp', nota: 'Serie «CEA EXPLICA»: 5 tutoriales de 25 a 30 s con diseño nuevo (patrones de fondo, subtítulos sincronizados) que cierran con síguenos, guarda o comenta TESIS.' },
   { id: 'ferreteria', titulo: 'Manos a la Obra · Ferretería', icono: '/icono.png', app: true, nota: 'Don José, martillos, alicates y la lista de la Sra. Rosa.' },
@@ -41,6 +51,56 @@ const GRUPOS = [
 
 // portada = segundo del fotograma que se usa como portada
 const VIDEOS = [
+  {
+    slug: 'jurado-01', grupo: 'jurado', tipo: 'Video 1', titulo: '¿Por qué elegiste este tema?', portada: 8.45,
+    archivo: 'group-cea_jurado-01_por-que-elegiste-este-tema_29s_9x16.mp4',
+    desc: 'La tesis recibe un sello rojo de interrogación («¡Cuidado!») y te quedas sin palabras; la pregunta sale de un micrófono en un globo; la respuesta enciende Problemática → Importancia → Aporte, y el consejo ilumina problema, importancia y motivación.',
+  },
+  {
+    slug: 'jurado-02', grupo: 'jurado', tipo: 'Video 2', titulo: '¿Cuál es el aporte de tu investigación?', portada: 7.1,
+    archivo: 'group-cea_jurado-02_aporte-de-tu-investigacion_27s_9x16.mp4',
+    desc: 'Objetivo ≠ aporte junto a un signo de interrogación gigante; la pregunta en un monitor; documentos, un gráfico de dispersión y las palabras clave (evidencia, relación, comprensión, referencia); consejo: no repitas tu objetivo, explica el conocimiento que aportas.',
+  },
+  {
+    slug: 'jurado-03', grupo: 'jurado', tipo: 'Video 3', titulo: '¿Por qué elegiste ese tipo de investigación?', portada: 7.2,
+    archivo: 'group-cea_jurado-03_tipo-de-investigacion_27s_9x16.mp4',
+    desc: 'Descriptiva, correlacional y explicativa: el selector se detiene en correlacional y la lupa del jurado lo nota; la pregunta en una diapositiva; calidad del servicio y satisfacción del cliente unidas por una línea (ejemplo ilustrativo), sin manipular variables.',
+  },
+  {
+    slug: 'jurado-04', grupo: 'jurado', tipo: 'Video 4', titulo: '¿Por qué elegiste el enfoque cuantitativo?', portada: 7.45,
+    archivo: 'group-cea_jurado-04_enfoque-cuantitativo_26s_9x16.mp4',
+    desc: 'La encuesta se vuelve números y gráficos, y «¿porque sí?» queda tachado; la pregunta sobre fondo azul; encuesta → base de datos → gráfico estadístico para responder a los objetivos; consejo: medición, datos y análisis estadístico.',
+  },
+  {
+    slug: 'jurado-05', grupo: 'jurado', tipo: 'Video 5', titulo: '¿Cómo determinaste tu población y muestra?', portada: 7.75,
+    archivo: 'group-cea_jurado-05_poblacion-y-muestra_28s_9x16.mp4',
+    desc: 'Una multitud de íconos se reduce a un grupo pequeño; la pregunta en la pantalla del proyector; población ilustrativa de 200 y muestra de 132 (los puntos se vuelven dorados) y el procedimiento de muestreo; consejo: población, muestra y muestreo.',
+  },
+  {
+    slug: 'jurado-06', grupo: 'jurado', tipo: 'Video 6', titulo: '¿Qué técnica e instrumento utilizaste?', portada: 7.9,
+    archivo: 'group-cea_jurado-06_tecnica-e-instrumento_27s_9x16.mp4',
+    desc: 'Encuesta y cuestionario se intercambian de lugar (¡no los confundas!); la pregunta desde la mesa del jurado (presidente, secretario y vocal, sin personas); la encuesta (técnica) se conecta con el cuestionario (instrumento); técnica = procedimiento, instrumento = herramienta.',
+  },
+  {
+    slug: 'jurado-07', grupo: 'jurado', tipo: 'Video 7', titulo: '¿Cómo validaste tu instrumento?', portada: 6.9,
+    archivo: 'group-cea_jurado-07_validacion-del-instrumento_27s_9x16.mp4',
+    desc: 'El cuestionario recibe un sello de aprobación; la pregunta sobre el instrumento; los expertos revisan claridad, pertinencia y coherencia (si usaste juicio de expertos); consejo con dos sellos: validez ≠ confiabilidad.',
+  },
+  {
+    slug: 'jurado-08', grupo: 'jurado', tipo: 'Video 8', titulo: '¿Qué significan los resultados de tu investigación?', portada: 6.85,
+    archivo: 'group-cea_jurado-08_resultados_27s_9x16.mp4',
+    desc: 'El gráfico se transforma en un signo de interrogación (¡interprétalos!); la pregunta en un monitor; 70 % de satisfacción alta resaltado como dato ilustrativo y tendencia favorable; consejo: el gráfico se conecta con la conclusión y tus objetivos.',
+  },
+  {
+    slug: 'jurado-09', grupo: 'jurado', tipo: 'Video 9', titulo: '¿Cuáles fueron las limitaciones de tu investigación?', portada: 7.55,
+    archivo: 'group-cea_jurado-09_limitaciones_27s_9x16.mp4',
+    desc: 'Tu investigación avanza por un camino y choca con un obstáculo; la pregunta desde la mesa del jurado; el calendario pasa de horarios no disponibles a horarios coordinados; consejo: limitación real → solución.',
+  },
+  {
+    slug: 'jurado-10', grupo: 'jurado', tipo: 'Video 10', titulo: '¿Qué mejorarías si volvieras a realizar tu investigación?', portada: 7.7,
+    archivo: 'group-cea_jurado-10_que-mejorarias_27s_9x16.mp4',
+    desc: 'La tesis terminada se rebobina y aparece una oportunidad de mejora; la pregunta sobre fondo azul marino; el cronograma se reorganiza y el análisis gana tiempo; consejo: reflexión y mejora.',
+  },
   {
     slug: 'cea-marco-teorico', grupo: 'cea', tipo: 'Video 1', titulo: '¿Cómo elaborar un marco teórico?', portada: 5.4,
     archivo: 'group-cea_marco-teorico_44s_9x16.mp4',
@@ -85,6 +145,26 @@ const VIDEOS = [
     slug: 'portal-celular-buho', grupo: 'portal', tipo: 'Opción 3 · celular con el búho', titulo: 'Portal del Cliente · el búho en el celular', portada: 13.4,
     archivo: 'group-cea_portal-cliente_celular-buho_40s_9x16.mp4',
     desc: 'El mismo recorrido en el celular, presentado por el búho de GROUP CEA desde la esquina: habla con la locución, cambia de expresión de vez en cuando y en el cierre se pone el birrete y dice «¡Escríbenos!».',
+  },
+  {
+    slug: 'tut-tesista-h', grupo: 'tutoriales', tipo: 'Tesista · horizontal', titulo: 'Tutorial del Portal del Cliente · laptop', portada: 10.6, horizontal: true,
+    archivo: 'group-cea_tutorial-portal-tesista_56s_16x9.mp4',
+    desc: 'Paso a paso en la laptop, con cursor y acercamientos: ingreso, Mi Expediente (avance, días para la entrega, ruta académica y asesor), Avances de mi Tesis (modo sepia, Word o PDF y observaciones), Baúl de Archivos, Mis Pagos y voucher, Mensajes con notas de voz y Resumen Inteligente, Mi Cuenta y el buscador. Cierra con «¿Tienes dudas?» y el WhatsApp.',
+  },
+  {
+    slug: 'tut-tesista-v', grupo: 'tutoriales', tipo: 'Tesista · vertical', titulo: 'Tutorial del Portal del Cliente · celular', portada: 19.2,
+    archivo: 'group-cea_tutorial-portal-tesista_56s_9x16.mp4',
+    desc: 'El mismo recorrido en el celular, con toques y el menú ☰: la hoja de la tesis y la tabla de cuotas (más anchas que la pantalla) se amplían flotando sobre el teléfono.',
+  },
+  {
+    slug: 'tut-asesor-h', grupo: 'tutoriales', tipo: 'Asesor · horizontal', titulo: 'Tutorial del Portal del Asesor · laptop', portada: 25.7, horizontal: true,
+    archivo: 'group-cea_tutorial-portal-asesor_56s_16x9.mp4',
+    desc: 'Ingreso y Mis Proyectos (avance, semáforo, mensajes sin leer, filtros y buscador), ficha del proyecto, Editor de Tesis APA 7 (estilos, índice, referencias y comentarios), publicar un avance visible (así lo ve el tesista) y el cronograma, Mensajes con Resumen Inteligente y Mi Cuenta.',
+  },
+  {
+    slug: 'tut-asesor-v', grupo: 'tutoriales', tipo: 'Asesor · vertical', titulo: 'Tutorial del Portal del Asesor · celular', portada: 33.7,
+    archivo: 'group-cea_tutorial-portal-asesor_56s_9x16.mp4',
+    desc: 'El mismo recorrido en el celular: la cartera, la ficha, el editor en modo móvil con su panel (índice, referencias, comentarios y versiones con el cronograma), publicar, la bandeja de mensajes y Mi Cuenta.',
   },
   {
     slug: 'curso-ia', grupo: 'cursos', tipo: 'Promo', titulo: 'Curso «Aumenta tus ventas con IA»', portada: 10.1,
@@ -256,6 +336,164 @@ function prepararPortadas(todas) {
   return ok;
 }
 
+// ---------------------------------------------------------------- ZIP para descargar un grupo completo
+// Se arma aquí mismo, sin dependencias: ZIP «stored» (sin comprimir, los MP4 ya vienen comprimidos) con CRC-32 y nombres
+// UTF-8. Queda en export/, junto a los videos (también va en la rama para bajarlo desde GitHub). Se rehace solo si falta
+// o si su contenido ya no coincide con los videos (nombre o tamaño de cada MP4; no se miran las fechas, que cambian al
+// clonar), con fecha interna fija para que el mismo contenido dé siempre el mismo ZIP.
+const ZIP_DIR = EXPORT_DIR;
+const CRC_TABLA = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(buf, crc = 0) {
+  let c = ~crc >>> 0;
+  for (let i = 0; i < buf.length; i++) c = CRC_TABLA[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+  return ~c >>> 0;
+}
+function fechaDos(d) {
+  return {
+    time: (d.getHours() << 11) | (d.getMinutes() << 5) | Math.floor(d.getSeconds() / 2),
+    date: (Math.max(0, d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(),
+  };
+}
+
+const FECHA_ZIP = fechaDos(new Date(2026, 10, 11, 12, 0, 0));
+
+/** Lee el directorio central de un ZIP → [{ nombre, size }] (null si no es un ZIP legible). */
+function entradasZip(f) {
+  const st = statArchivo(f);
+  if (!st || st.size < 22) return null;
+  const fd = fs.openSync(f, 'r');
+  try {
+    const cola = Buffer.alloc(Math.min(st.size, 65557));
+    fs.readSync(fd, cola, 0, cola.length, st.size - cola.length);
+    const i = cola.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+    if (i < 0) return null;
+    const n = cola.readUInt16LE(i + 10);
+    const cd = Buffer.alloc(cola.readUInt32LE(i + 12));
+    fs.readSync(fd, cd, 0, cd.length, cola.readUInt32LE(i + 16));
+    const out = [];
+    let p = 0;
+    for (let k = 0; k < n; k++) {
+      if (cd.readUInt32LE(p) !== 0x02014b50) return null;
+      const largo = cd.readUInt16LE(p + 28);
+      out.push({ nombre: cd.toString('utf8', p + 46, p + 46 + largo), size: cd.readUInt32LE(p + 24) });
+      p += 46 + largo + cd.readUInt16LE(p + 30) + cd.readUInt16LE(p + 32);
+    }
+    return out;
+  } catch {
+    return null;
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function armarZip(destino, archivos) {
+  fs.mkdirSync(path.dirname(destino), { recursive: true });
+  const tmp = `${destino}.tmp`;
+  const fd = fs.openSync(tmp, 'w');
+  const buf = Buffer.allocUnsafe(1 << 20);
+  const central = [];
+  let pos = 0;
+  const escribir = (b) => { fs.writeSync(fd, b, 0, b.length, pos); pos += b.length; };
+  try {
+    for (const a of archivos) {
+      const st = fs.statSync(a.ruta);
+      const nombre = Buffer.from(a.nombre, 'utf8');
+      const { time, date } = FECHA_ZIP;
+      const offset = pos;
+      const h = Buffer.alloc(30);
+      h.writeUInt32LE(0x04034b50, 0);
+      h.writeUInt16LE(20, 4);
+      h.writeUInt16LE(0x0800, 6);          // nombres en UTF-8
+      h.writeUInt16LE(0, 8);               // sin compresión
+      h.writeUInt16LE(time, 10);
+      h.writeUInt16LE(date, 12);
+      h.writeUInt32LE(st.size, 18);
+      h.writeUInt32LE(st.size, 22);
+      h.writeUInt16LE(nombre.length, 26);
+      escribir(h);
+      escribir(nombre);
+      const entrada = fs.openSync(a.ruta, 'r');
+      let crc = 0;
+      let n;
+      try {
+        while ((n = fs.readSync(entrada, buf, 0, buf.length, null)) > 0) {
+          crc = crc32(buf.subarray(0, n), crc);
+          fs.writeSync(fd, buf, 0, n, pos);
+          pos += n;
+        }
+      } finally {
+        fs.closeSync(entrada);
+      }
+      const c = Buffer.alloc(4);
+      c.writeUInt32LE(crc, 0);
+      fs.writeSync(fd, c, 0, 4, offset + 14);   // CRC en la cabecera local
+      central.push({ nombre, crc, size: st.size, time, date, offset });
+    }
+    const inicio = pos;
+    for (const e of central) {
+      const h = Buffer.alloc(46);
+      h.writeUInt32LE(0x02014b50, 0);
+      h.writeUInt16LE(20, 4);
+      h.writeUInt16LE(20, 6);
+      h.writeUInt16LE(0x0800, 8);
+      h.writeUInt16LE(e.time, 12);
+      h.writeUInt16LE(e.date, 14);
+      h.writeUInt32LE(e.crc, 16);
+      h.writeUInt32LE(e.size, 20);
+      h.writeUInt32LE(e.size, 24);
+      h.writeUInt16LE(e.nombre.length, 28);
+      h.writeUInt32LE(e.offset, 42);
+      escribir(h);
+      escribir(e.nombre);
+    }
+    const cierre = Buffer.alloc(22);
+    cierre.writeUInt32LE(0x06054b50, 0);
+    cierre.writeUInt16LE(central.length, 8);
+    cierre.writeUInt16LE(central.length, 10);
+    cierre.writeUInt32LE(pos - inicio, 12);
+    cierre.writeUInt32LE(inicio, 16);
+    escribir(cierre);
+  } finally {
+    fs.closeSync(fd);
+  }
+  fs.renameSync(tmp, destino);
+}
+
+const zipDe = (g) => path.join(ZIP_DIR, g.zip.archivo);
+const videosDelZip = (g) => VIDEOS.filter((v) => v.grupo === g.id);
+
+/** Devuelve la ruta del ZIP del grupo (lo arma si falta o quedó viejo), o null si falta algún video. */
+function asegurarZip(g) {
+  const vids = videosDelZip(g);
+  const sts = vids.map((v) => statArchivo(archivoDe(v)));
+  if (!vids.length || sts.some((st) => !st)) return null;
+  const esperado = vids.map((v, i) => ({ nombre: `${g.zip.carpeta}/${v.archivo}`, size: sts[i].size }));
+  const actual = entradasZip(zipDe(g));
+  if (actual && actual.length === esperado.length && actual.every((e, i) => e.nombre === esperado[i].nombre && e.size === esperado[i].size)) return zipDe(g);
+  const t0 = Date.now();
+  armarZip(zipDe(g), vids.map((v) => ({ ruta: archivoDe(v), nombre: `${g.zip.carpeta}/${v.archivo}` })));
+  console.log(`  zip ${g.zip.archivo} ← ${vids.length} videos · ${coma(statArchivo(zipDe(g)).size / 1048576)} MB (${Date.now() - t0} ms)`);
+  return zipDe(g);
+}
+
+function prepararZips() {
+  for (const g of GRUPOS.filter((x) => x.zip)) {
+    try {
+      if (!asegurarZip(g)) console.warn(`  ! zip ${g.zip.archivo}: falta algún video del grupo`);
+    } catch (e) {
+      console.warn(`  ! no se pudo armar ${g.zip.archivo}: ${e.message}`);
+    }
+  }
+}
+
 // ---------------------------------------------------------------- respuestas
 function noEncontrado(res) {
   res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -350,14 +588,31 @@ video{display:block;width:100%;aspect-ratio:9/16;background:#1d1714;border-radiu
 .card p{margin:0;color:#5a4a43;font-size:.92rem}
 .btn{margin-top:auto;display:block;text-align:center;background:var(--terra);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 14px}
 .btn:hover,.btn:focus-visible{background:var(--terra-osc)}
+.zip{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:11px 20px;border-radius:999px;background:#01255D;color:#F0CF7A;border:2px solid #C89B3C;font-weight:800;text-decoration:none;box-shadow:0 2px 10px rgba(1,37,93,.25)}
+.zip:hover,.zip:focus-visible{background:#0B3A80;color:#fff}
 .falta{aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;text-align:center;background:#f1e9e2;border-radius:12px;color:#7a6a62;padding:16px}
+video.h,.falta.h{aspect-ratio:16/9}
+@media (min-width:621px){.card.h{grid-column:span 2}}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:10px;margin:0 -20px;padding:14px 20px 12px;background:var(--crema);border-bottom:1px solid #e7ddd4;overflow-x:auto}
+.tab{flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#fff;color:var(--cacao);text-decoration:none;font-weight:700;box-shadow:0 1px 6px rgba(46,38,34,.1)}
+.tab:hover,.tab:focus-visible{box-shadow:0 0 0 2px #C89B3C}
+.tab[aria-selected=true]{background:#01255D;color:#fff}
+.tab .cnt{border-radius:999px;padding:0 8px;font-size:.78rem;background:rgba(70,51,43,.1)}
+.tab[aria-selected=true] .cnt{background:#C89B3C;color:#01255D}
+.js .panel:not(.activa){display:none}
+@media (max-width:620px){.tabs{margin:0 -16px;padding:12px 16px 10px}}
 footer{max-width:1160px;margin:0 auto;padding:0 20px 28px;color:#8a7a72;font-size:.85rem}
 @media (max-width:620px){.grid{grid-template-columns:1fr}.marca{padding:14px 16px}main{padding:4px 16px 24px}footer{padding:0 16px 24px}}
 `;
 
 // Solo un video sonando a la vez.
 const JS = `const vids=[...document.querySelectorAll('video')];
-for(const v of vids)v.addEventListener('play',()=>{for(const o of vids)if(o!==v)o.pause();});`;
+for(const v of vids)v.addEventListener('play',()=>{for(const o of vids)if(o!==v)o.pause();});
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function abrir(id,marcar){for(const t of tabs){const on=t.dataset.tab===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById('p-'+t.dataset.tab).classList.toggle('activa',on);}for(const v of document.querySelectorAll('.panel:not(.activa) video'))v.pause();if(marcar)history.replaceState(null,'','#'+id);}
+for(const t of tabs)t.addEventListener('click',(e)=>{e.preventDefault();abrir(t.dataset.tab,true);});
+const h=decodeURIComponent(location.hash.slice(1));if(tabs.some((t)=>t.dataset.tab===h))abrir(h,false);
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(tabs.some((t)=>t.dataset.tab===id))abrir(id,false);});`;
 
 function origen(req) {
   const host = String(req.headers['x-forwarded-host'] || req.headers.host || `localhost:${PORT}`).split(',')[0].trim();
@@ -366,16 +621,28 @@ function origen(req) {
   return `${proto}://${host}`;
 }
 
+/** Botón «Descargar los N videos (ZIP)» si el grupo tiene ZIP y están todos sus videos. */
+function botonZip(g) {
+  if (!g.zip) return '';
+  const vids = videosDelZip(g);
+  const sts = vids.map((v) => statArchivo(archivoDe(v)));
+  if (!vids.length || sts.some((st) => !st)) return '';
+  const z = statArchivo(zipDe(g));
+  const mb = (z ? z.size : sts.reduce((a, st) => a + st.size, 0)) / 1048576;
+  return `<a class="zip" href="/${g.zip.slug}.zip" download="${esc(g.zip.archivo)}">⬇ Descargar los ${vids.length} videos (ZIP · ${coma(mb, 0)} MB)</a>`;
+}
+
 function tarjeta(v) {
   const d = datos(v);
   const info = d ? [d.dur != null ? `${coma(d.dur)} s` : null, `${coma(d.mb)} MB`].filter(Boolean).join(' · ') : 'no disponible';
+  const h = v.horizontal ? ' class="h"' : '';
   const medio = d
-    ? `<video controls playsinline preload="metadata"${d.portada ? ` poster="/${v.slug}.jpg"` : ''} src="/${v.slug}.mp4"></video>`
-    : `<div class="falta">Falta el archivo<br><code>export/${esc(v.archivo)}</code></div>`;
+    ? `<video${h} controls playsinline preload="metadata"${d.portada ? ` poster="/${v.slug}.jpg"` : ''} src="/${v.slug}.mp4"></video>`
+    : `<div class="falta${v.horizontal ? ' h' : ''}">Falta el archivo<br><code>export/${esc(v.archivo)}</code></div>`;
   const boton = d ? `\n    <a class="btn" href="/${v.slug}.mp4?descargar=1" download="${esc(v.archivo)}">Descargar MP4</a>` : '';
   return `
-  <article class="card">
-    <div class="top"><span class="chip${v.tipo === 'Tutorial' ? ' tut' : v.grupo === 'cea' ? ' cea' : ''}">${esc(v.tipo)}</span><span class="info">${info}</span></div>
+  <article class="card${v.horizontal ? ' h' : ''}">
+    <div class="top"><span class="chip${v.tipo === 'Tutorial' ? ' tut' : v.grupo === 'cea' || v.grupo === 'jurado' ? ' cea' : ''}">${esc(v.tipo)}</span><span class="info">${info}</span></div>
     <h3>${esc(v.titulo)}</h3>
     ${medio}
     <p>${esc(v.desc)}</p>${boton}
@@ -383,12 +650,21 @@ function tarjeta(v) {
 }
 
 function pagina(req) {
-  const grupos = GRUPOS.map((g) => `
+  const seccion = (g) => `
 <section>
-  <div class="sec"><h2>${g.icono ? `<span class="gico${g.app ? ' app' : ''}"><img src="${g.icono}" alt="" onerror="this.parentNode.remove()"></span>` : ''}${esc(g.titulo)}</h2><p>${esc(g.nota)}</p></div>
+  <div class="sec"><h2>${g.icono ? `<span class="gico${g.app ? ' app' : ''}"><img src="${g.icono}" alt="" onerror="this.parentNode.remove()"></span>` : ''}${esc(g.titulo)}</h2><p>${esc(g.nota)}</p>${botonZip(g)}</div>
   <div class="grid">${VIDEOS.filter((v) => v.grupo === g.id).map(tarjeta).join('')}
   </div>
-</section>`).join('');
+</section>`;
+  const deLa = (p) => GRUPOS.filter((g) => (g.pestana || 'anteriores') === p.id);
+  const cuenta = (p) => VIDEOS.filter((v) => deLa(p).some((g) => g.id === v.grupo)).length;
+  const barra = `
+<nav class="tabs" role="tablist" aria-label="Pestañas de videos">${PESTANAS.map((p, i) => `
+  <a class="tab" role="tab" id="tab-${p.id}" data-tab="${p.id}" href="#${p.id}" aria-controls="p-${p.id}" aria-selected="${i === 0}"${i === 0 ? '' : ' tabindex="-1"'}>${esc(p.titulo)} <span class="cnt">${cuenta(p)}</span></a>`).join('')}
+</nav>`;
+  const grupos = barra + PESTANAS.map((p, i) => `
+<div class="panel${i === 0 ? ' activa' : ''}" id="p-${p.id}" role="tabpanel" aria-labelledby="tab-${p.id}">${deLa(p).map(seccion).join('')}
+</div>`).join('');
   return `<!doctype html>
 <html lang="es">
 <head>
@@ -399,8 +675,9 @@ function pagina(req) {
 <link rel="icon" href="/icono.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Videos · Manos a la Obra y GROUP CEA">
-<meta property="og:description" content="GROUP CEA · Tesis, Portal del Cliente y Tesis 2 (CEA EXPLICA) · Manos a la Obra: anuncio y tutorial de la app.">
+<meta property="og:description" content="Videos 11/11/2026: GROUP CEA · El jurado pregunta (10 videos con el búho) · Videos anteriores: Tesis, Portal del Cliente, tutoriales del portal, cursos, Tesis 2 (CEA EXPLICA) y Manos a la Obra.">
 <meta property="og:image" content="${esc(origen(req))}/poster.jpg">
+<script>document.documentElement.classList.add('js')</script>
 <style>${CSS}</style>
 </head>
 <body>
@@ -409,14 +686,14 @@ function pagina(req) {
     <span class="icono"><img src="/icono.png" alt="" onerror="this.parentNode.remove()"></span>
     <div>
       <h1>Videos promocionales</h1>
-      <p class="sub">Manos a la Obra · GROUP CEA — verticales 9:16, voz en español</p>
+      <p class="sub">Manos a la Obra · GROUP CEA — verticales 9:16 (y tutoriales también en 16:9), voz en español</p>
       <span class="wa">WhatsApp 997 489 442</span>
     </div>
   </div>
 </header>
 <main>${grupos}
 </main>
-<footer>1080×1920 · 30 fps · H.264 + AAC · −14 LUFS — archivos en <code>video/export/</code></footer>
+<footer>1080×1920 (o 1920×1080) · 30 fps · H.264 + AAC · −14 LUFS — archivos en <code>video/export/</code></footer>
 <script>${JS}</script>
 </body>
 </html>
@@ -453,6 +730,17 @@ const server = http.createServer((req, res) => {
   if (nombre === '' || nombre === 'index.html') return enviarPagina(req, res);
   if (nombre === 'icono.png') return enviarArchivo(req, res, ICON, { tipo: 'image/png', cache: 'public, max-age=3600' });
   if (nombre === 'cea-isotipo.webp') return enviarArchivo(req, res, CEA_ISO, { tipo: 'image/webp', cache: 'public, max-age=3600' });
+  const mz = /^([a-z0-9-]+)\.zip$/.exec(nombre);
+  if (mz) {
+    const g = GRUPOS.find((x) => x.zip && x.zip.slug === mz[1]);
+    let f = null;
+    try {
+      f = g && asegurarZip(g);
+    } catch (e) {
+      console.warn(`  ! ${nombre}: ${e.message}`);
+    }
+    return f ? enviarArchivo(req, res, f, { tipo: 'application/zip', descarga: g.zip.archivo }) : noEncontrado(res);
+  }
   const m = /^([a-z0-9-]+)\.(mp4|jpg)$/.exec(nombre);
   const v = m && POR_SLUG.get(m[1]);
   if (!v) return noEncontrado(res);
@@ -466,6 +754,7 @@ if (process.argv.includes('--portadas')) {
 }
 
 prepararPortadas(false);
+prepararZips();
 server.on('error', (e) => {
   console.error(`No se pudo abrir ${HOST}:${PORT}: ${e.message}`);
   process.exit(1);

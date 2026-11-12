@@ -580,14 +580,39 @@ EXPLICA_TEMPO = {"cea2-problema": 1.10, "cea2-objetivos": 1.10, "cea2-metodologi
                  # Portal del Cliente (mismo divisor de escenas y subtítulos)
                  "cea-portal-motion": 1.02, "cea-portal-celular": 1.02, "cea-portal-celular-buho": 1.02,
                  # curso «Aumenta tus ventas con IA»: promo dinámica (toma de 52 s → ≤ 45 s)
-                 "cea-curso-ia": 1.16}
+                 "cea-curso-ia": 1.16,
+                 # tutoriales del Portal (≈ 1 min): ritmo ágil pero claro, con un respiro entre secciones
+                 "cea-tutorial-tesista-h": 1.02, "cea-tutorial-tesista-v": 1.02,
+                 "cea-tutorial-asesor-h": 1.02, "cea-tutorial-asesor-v": 1.02}
 # proyectos que reutilizan la toma y los cortes de otro (misma locución, otro storyboard)
 EXPLICA_ALIAS = {"cea-portal-celular": "cea-portal-motion",
-                "cea-portal-celular-buho": "cea-portal-motion"}
+                "cea-portal-celular-buho": "cea-portal-motion",
+                # cada tutorial: una sola locución para la versión horizontal (laptop) y la vertical (celular)
+                "cea-tutorial-tesista-h": "cea-tutorial-tesista", "cea-tutorial-tesista-v": "cea-tutorial-tesista",
+                "cea-tutorial-asesor-h": "cea-tutorial-asesor", "cea-tutorial-asesor-v": "cea-tutorial-asesor"}
 # ajustes opcionales por proyecto: pausa máxima dentro de cada escena (general y por escena), cola final y
 # separación entre escenas (p. ej. el temario «relámpago» del curso de IA va casi sin respiro entre frases)
 EXPLICA_OPTS = {"cea-curso-ia": dict(max_inner_pause=0.14, outro_tail=1.6, max_pause={"s1_gancho": 0.2},
                                      gaps={"s4_whatsapp": 0.22, "s5_inventario": 0.22, "s6_asistentes": 0.24})}
+# tutoriales: cada sección empieza con un respiro (el clic y la pantalla nueva) y el cierre deja leer la web
+_TUT = dict(max_inner_pause=0.28, outro_tail=2.4, gap=0.75)
+for _p in ("cea-tutorial-tesista-h", "cea-tutorial-tesista-v", "cea-tutorial-asesor-h", "cea-tutorial-asesor-v"):
+    EXPLICA_OPTS[_p] = _TUT
+
+# serie «EL JURADO PREGUNTA: ¿QUÉ RESPONDERÍAS?» (10 videos de 25–30 s): gancho → pregunta → respuesta modelo →
+# consejo; 1 s antes de la respuesta (el sello «¿Qué responderías?»), 1 s después (la tarjeta completa queda a la vista)
+# y una cola sin voz para el cierre
+# (logo + «Prepárate para responder con seguridad. CEA EXPLICA», que en el guion es solo texto).
+# Tempo por video para que todos queden entre 25 y 30 s sin apurar la voz más de la cuenta.
+JURADO_TEMPO = {1: 1.10, 2: 1.06, 3: 1.02, 4: 1.00, 5: 1.08, 6: 1.07, 7: 1.04, 8: 1.06, 9: 1.09, 10: 1.08}
+for _n, _tempo in JURADO_TEMPO.items():
+    EXPLICA_TEMPO[f"cea-jurado-{_n:02d}"] = _tempo
+    EXPLICA_OPTS[f"cea-jurado-{_n:02d}"] = dict(
+        max_inner_pause=0.22, max_pause={"s3_respuesta": 0.3}, outro_tail=3.0,
+        gaps={"s2_pregunta": 0.45, "s3_respuesta": 1.0, "s4_consejo": 1.0})
+# el 4 es el guion más corto: algo más de aire entre escenas y en el cierre para no bajar de 25 s
+EXPLICA_OPTS["cea-jurado-04"].update(max_inner_pause=0.26, outro_tail=3.2,
+                                    gaps={"s2_pregunta": 0.5, "s3_respuesta": 1.1, "s4_consejo": 1.05})
 
 
 def explica_project(name):
@@ -606,9 +631,10 @@ def explica_project(name):
             seg["max_pause"] = s["max_pause"]
         segs.append(seg)
     sched = {segs[0]["id"]: dict(at=0.35)}
+    gap = opts.get("gap")              # separación general entre escenas (por defecto 0.36 s; 0.40 s antes del cierre)
     for s in segs[1:-1]:
-        sched[s["id"]] = dict(gap=gaps.get(s["id"], 0.36), grid=GRID / 4)
-    sched[segs[-1]["id"]] = dict(gap=gaps.get(segs[-1]["id"], 0.40), grid=GRID / 4)
+        sched[s["id"]] = dict(gap=gaps.get(s["id"], gap or 0.36), grid=GRID / 4)
+    sched[segs[-1]["id"]] = dict(gap=gaps.get(segs[-1]["id"], gap or 0.40), grid=GRID / 4)
     return dict(narr_tempo=EXPLICA_TEMPO[name], max_inner_pause=opts.get("max_inner_pause", 0.2),
                 outro_tail=opts.get("outro_tail", 1.9),
                 sources={d["src"]: "narr"}, segments=segs, schedule=sched)

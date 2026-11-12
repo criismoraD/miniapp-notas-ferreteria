@@ -387,6 +387,32 @@ function tile(kind) {
       x.fillStyle = 'rgba(255,255,255,0.05)';
       x.fillRect(px + 26, py + 6, 22, 5);
     }
+  } else if (kind === 'preguntas') { // signos de interrogación sueltos (serie «El jurado pregunta»)
+    const pts = [[34, 46, 34, -0.2, 1], [148, 30, 22, 0.25, 0], [96, 124, 26, 0.1, 0], [206, 118, 38, -0.15, 1],
+      [30, 196, 22, 0.3, 0], [140, 214, 30, -0.3, 0]];
+    for (const [px, py, sz, rot, g] of pts) {
+      x.save();
+      x.translate(px, py);
+      x.rotate(rot);
+      x.font = `${sz}px M900`;
+      x.textAlign = 'center';
+      x.textBaseline = 'middle';
+      x.fillStyle = g ? 'rgba(221,180,92,0.16)' : 'rgba(255,255,255,0.07)';
+      x.fillText('?', 0, 0);
+      x.restore();
+    }
+  } else if (kind === 'ondas') {    // arcos concéntricos, como ondas de voz
+    for (const [cx, cy] of [[0, 0], [s, s], [s, 0], [0, s]]) {
+      for (let i = 1; i <= 3; i++) {
+        x.beginPath(); x.arc(cx, cy, i * 38, 0, TAU);
+        x.strokeStyle = i === 3 ? 'rgba(221,180,92,0.12)' : 'rgba(255,255,255,0.055)';
+        x.lineWidth = i === 3 ? 2.5 : 2;
+        x.stroke();
+      }
+    }
+    x.beginPath(); x.arc(s / 2, s / 2, 5, 0, TAU);
+    x.fillStyle = 'rgba(221,180,92,0.2)';
+    x.fill();
   } else if (kind === 'hex') {      // hexágonos
     const r = 34, hw = Math.sqrt(3) * r;
     x.strokeStyle = 'rgba(255,255,255,0.06)';
@@ -444,7 +470,7 @@ export function bgExplica(ctx, t, { pattern = 'grid' } = {}) {
 }
 
 // ------------------------------------------------------------------ barra superior y títulos
-export function topBar(ctx, t, { end, alpha = 1 } = {}) {
+export function topBar(ctx, t, { end, alpha = 1, label = 'CEA EXPLICA' } = {}) {
   if (alpha <= 0.001) return;
   ctx.save();
   ctx.globalAlpha *= alpha;
@@ -465,7 +491,6 @@ export function topBar(ctx, t, { end, alpha = 1 } = {}) {
   ctx.fillText('CEA', 60 + w + 14 + gw, 98);
   ctx.letterSpacing = '0px';
   // sello de la serie
-  const label = 'CEA EXPLICA';
   const lw = txtW(ctx, label, 21, 'M800', 3) + 60;
   const x1 = W - 60, y = 96;
   rr(ctx, x1 - lw, y - 25, lw, 50, 25);

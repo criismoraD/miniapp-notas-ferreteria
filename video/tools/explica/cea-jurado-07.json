@@ -1,0 +1,308 @@
+{
+ "src": "jurado_07.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡Esta pregunta puede poner a prueba tu conocimiento metodológico!",
+   "sub": "¡Esta pregunta puede poner a prueba tu conocimiento metodológico!",
+   "cut": [
+    0.0,
+    4.345
+   ],
+   "marks": {
+    "esta": 0.28,
+    "pregunta": 0.29,
+    "puede": 0.74,
+    "poner": 1.22,
+    "a": 1.48,
+    "prueba": 1.62,
+    "tu": 2.0,
+    "conocimiento": 2.12,
+    "metodologico": 3.11
+   },
+   "words": [
+    [
+     "¡Esta",
+     0.28
+    ],
+    [
+     "pregunta",
+     0.29
+    ],
+    [
+     "puede",
+     0.74
+    ],
+    [
+     "poner",
+     1.22
+    ],
+    [
+     "a",
+     1.48
+    ],
+    [
+     "prueba",
+     1.62
+    ],
+    [
+     "tu",
+     2.0
+    ],
+    [
+     "conocimiento",
+     2.12
+    ],
+    [
+     "metodológico!",
+     3.11
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_pregunta",
+   "text": "¿Cómo validaste tu instrumento de investigación?",
+   "sub": "¿Cómo validaste tu instrumento de investigación?",
+   "cut": [
+    4.345,
+    7.62
+   ],
+   "marks": {
+    "como": 4.71,
+    "validaste": 4.93,
+    "tu": 5.53,
+    "instrumento": 5.59,
+    "de": 6.23,
+    "investigacion": 6.29
+   },
+   "words": [
+    [
+     "¿Cómo",
+     4.71
+    ],
+    [
+     "validaste",
+     4.93
+    ],
+    [
+     "tu",
+     5.53
+    ],
+    [
+     "instrumento",
+     5.59
+    ],
+    [
+     "de",
+     6.23
+    ],
+    [
+     "investigación?",
+     6.29
+    ]
+   ]
+  },
+  {
+   "id": "s3_respuesta",
+   "text": "Puedes responder, si utilizaste juicio de expertos: Mi instrumento fue evaluado por especialistas, quienes revisaron la claridad, pertinencia y coherencia de los ítems antes de su aplicación.",
+   "sub": "Puedes responder, si utilizaste juicio de expertos: Mi instrumento fue evaluado por especialistas, quienes revisaron la claridad, pertinencia y coherencia de los ítems antes de su aplicación.",
+   "cut": [
+    7.62,
+    20.675
+   ],
+   "marks": {
+    "puedes": 8.11,
+    "responder": 8.41,
+    "si": 9.31,
+    "utilizaste": 9.35,
+    "juicio": 10.13,
+    "de": 10.44,
+    "expertos": 10.5,
+    "mi": 11.73,
+    "instrumento": 11.79,
+    "fue": 12.37,
+    "evaluado": 12.43,
+    "por": 13.12,
+    "especialistas": 13.28,
+    "quienes": 14.69,
+    "revisaron": 14.71,
+    "la": 15.26,
+    "claridad": 15.5,
+    "pertinencia": 16.57,
+    "y": 17.24,
+    "coherencia": 17.53,
+    "de_2": 18.22,
+    "los": 18.32,
+    "items": 18.52,
+    "antes": 19.11,
+    "de_3": 19.38,
+    "su": 19.54,
+    "aplicacion": 19.6
+   },
+   "words": [
+    [
+     "Puedes",
+     8.11
+    ],
+    [
+     "responder,",
+     8.41
+    ],
+    [
+     "si",
+     9.31
+    ],
+    [
+     "utilizaste",
+     9.35
+    ],
+    [
+     "juicio",
+     10.13
+    ],
+    [
+     "de",
+     10.44
+    ],
+    [
+     "expertos:",
+     10.5
+    ],
+    [
+     "Mi",
+     11.73
+    ],
+    [
+     "instrumento",
+     11.79
+    ],
+    [
+     "fue",
+     12.37
+    ],
+    [
+     "evaluado",
+     12.43
+    ],
+    [
+     "por",
+     13.12
+    ],
+    [
+     "especialistas,",
+     13.28
+    ],
+    [
+     "quienes",
+     14.69
+    ],
+    [
+     "revisaron",
+     14.71
+    ],
+    [
+     "la",
+     15.26
+    ],
+    [
+     "claridad,",
+     15.5
+    ],
+    [
+     "pertinencia",
+     16.57
+    ],
+    [
+     "y",
+     17.24
+    ],
+    [
+     "coherencia",
+     17.53
+    ],
+    [
+     "de",
+     18.22
+    ],
+    [
+     "los",
+     18.32
+    ],
+    [
+     "ítems",
+     18.52
+    ],
+    [
+     "antes",
+     19.11
+    ],
+    [
+     "de",
+     19.38
+    ],
+    [
+     "su",
+     19.54
+    ],
+    [
+     "aplicación.",
+     19.6
+    ]
+   ]
+  },
+  {
+   "id": "s4_consejo",
+   "text": "No confundas validez con confiabilidad. Son procedimientos diferentes.",
+   "sub": "No confundas validez con confiabilidad. Son procedimientos diferentes.",
+   "cut": [
+    20.675,
+    99.0
+   ],
+   "marks": {
+    "no": 21.18,
+    "confundas": 21.24,
+    "validez": 21.56,
+    "con": 22.17,
+    "confiabilidad": 22.45,
+    "son": 23.91,
+    "procedimientos": 23.92,
+    "diferentes": 24.75
+   },
+   "words": [
+    [
+     "No",
+     21.18
+    ],
+    [
+     "confundas",
+     21.24
+    ],
+    [
+     "validez",
+     21.56
+    ],
+    [
+     "con",
+     22.17
+    ],
+    [
+     "confiabilidad.",
+     22.45
+    ],
+    [
+     "Son",
+     23.91
+    ],
+    [
+     "procedimientos",
+     23.92
+    ],
+    [
+     "diferentes.",
+     24.75
+    ]
+   ]
+  }
+ ]
+}
