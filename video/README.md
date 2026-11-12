@@ -18,6 +18,9 @@ y en el mandil de Don José. Todos cierran con el botón **«Escríbenos por Wha
 
 Todos: 1080×1920, 30 fps, H.264 High + AAC 48 kHz, −14 LUFS / ≤ −1.2 dBTP.
 
+
+> **Esta rama no guarda los MP4.** Para liberar espacio se eliminaron todos los videos exportados (`export/*.mp4`, 33 videos, y el ZIP de «El jurado pregunta»: 570 MB). Siguen en el historial de git — por ejemplo `git checkout 0eb9524 -- video/export/<archivo>` — y cualquiera se vuelve a generar con `npm run build:<proyecto>` (las tablas de abajo conservan los nombres de archivo). La vista previa solo lista los videos que existen en `export/`.
+
 ## GROUP CEA · «¿Cómo elaborar un marco teórico?» (44 s)
 
 [`export/group-cea_marco-teorico_44s_9x16.mp4`](export/group-cea_marco-teorico_44s_9x16.mp4) — video 1 de la serie de

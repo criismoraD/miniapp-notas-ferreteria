@@ -469,6 +469,8 @@ function armarZip(destino, archivos) {
 
 const zipDe = (g) => path.join(ZIP_DIR, g.zip.archivo);
 const videosDelZip = (g) => VIDEOS.filter((v) => v.grupo === g.id);
+/** El catálogo conserva los videos eliminados de la rama; la página solo muestra los que tienen su MP4 en export/. */
+const disponible = (v) => Boolean(statArchivo(archivoDe(v)));
 
 /** Devuelve la ruta del ZIP del grupo (lo arma si falta o quedó viejo), o null si falta algún video. */
 function asegurarZip(g) {
@@ -486,6 +488,7 @@ function asegurarZip(g) {
 
 function prepararZips() {
   for (const g of GRUPOS.filter((x) => x.zip)) {
+    if (!videosDelZip(g).every(disponible)) continue;
     try {
       if (!asegurarZip(g)) console.warn(`  ! zip ${g.zip.archivo}: falta algún video del grupo`);
     } catch (e) {
@@ -653,16 +656,19 @@ function pagina(req) {
   const seccion = (g) => `
 <section>
   <div class="sec"><h2>${g.icono ? `<span class="gico${g.app ? ' app' : ''}"><img src="${g.icono}" alt="" onerror="this.parentNode.remove()"></span>` : ''}${esc(g.titulo)}</h2><p>${esc(g.nota)}</p>${botonZip(g)}</div>
-  <div class="grid">${VIDEOS.filter((v) => v.grupo === g.id).map(tarjeta).join('')}
+  <div class="grid">${VIDEOS.filter((v) => v.grupo === g.id && disponible(v)).map(tarjeta).join('')}
   </div>
 </section>`;
-  const deLa = (p) => GRUPOS.filter((g) => (g.pestana || 'anteriores') === p.id);
-  const cuenta = (p) => VIDEOS.filter((v) => deLa(p).some((g) => g.id === v.grupo)).length;
-  const barra = `
-<nav class="tabs" role="tablist" aria-label="Pestañas de videos">${PESTANAS.map((p, i) => `
+  const deLa = (p) => GRUPOS.filter((g) => (g.pestana || 'anteriores') === p.id && VIDEOS.some((v) => v.grupo === g.id && disponible(v)));
+  const cuenta = (p) => VIDEOS.filter((v) => disponible(v) && deLa(p).some((g) => g.id === v.grupo)).length;
+  const visibles = PESTANAS.filter((p) => deLa(p).length);
+  const barra = visibles.length < 2 ? '' : `
+<nav class="tabs" role="tablist" aria-label="Pestañas de videos">${visibles.map((p, i) => `
   <a class="tab" role="tab" id="tab-${p.id}" data-tab="${p.id}" href="#${p.id}" aria-controls="p-${p.id}" aria-selected="${i === 0}"${i === 0 ? '' : ' tabindex="-1"'}>${esc(p.titulo)} <span class="cnt">${cuenta(p)}</span></a>`).join('')}
 </nav>`;
-  const grupos = barra + PESTANAS.map((p, i) => `
+  const vacio = `
+<section class="sec"><h2>Todavía no hay videos en esta rama</h2><p>Los MP4 se generan con <code>npm run build:&lt;proyecto&gt;</code> y aparecen aquí solos.</p></section>`;
+  const grupos = !visibles.length ? vacio : barra + visibles.map((p, i) => `
 <div class="panel${i === 0 ? ' activa' : ''}" id="p-${p.id}" role="tabpanel" aria-labelledby="tab-${p.id}">${deLa(p).map(seccion).join('')}
 </div>`).join('');
   return `<!doctype html>
@@ -761,11 +767,12 @@ server.on('error', (e) => {
 });
 server.listen(PORT, HOST, () => {
   console.log(`Vista previa de los videos en http://${HOST}:${PORT}`);
+  let ausentes = 0;
   for (const v of VIDEOS) {
     const d = datos(v);
-    console.log(d
-      ? `  /${v.slug}.mp4  ${d.dur != null ? coma(d.dur, 2) + ' s' : 'duración ?'} · ${coma(d.mb)} MB · portada ${d.portada ? 'sí' : 'no'}`
-      : `  /${v.slug}.mp4  FALTA export/${v.archivo}`);
+    if (!d) { ausentes++; continue; }
+    console.log(`  /${v.slug}.mp4  ${d.dur != null ? coma(d.dur, 2) + ' s' : 'duración ?'} · ${coma(d.mb)} MB · portada ${d.portada ? 'sí' : 'no'}`);
   }
+  if (ausentes) console.log(`  (${ausentes} videos del catálogo sin MP4 en export/: no se muestran; se regeneran con npm run build:<proyecto>)`);
 });
 for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { server.close(); process.exit(0); });
