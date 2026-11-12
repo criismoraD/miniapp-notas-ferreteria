@@ -533,6 +533,42 @@ subtítulos y la tarjeta las muestran en números (`cifras()`: 200, 132, 70 %). 
 10 % (`JURADO_TEMPO`) para que todos queden entre 25 y 30 s, con 1 s antes y 1 s después de la respuesta (la tarjeta
 completa queda a la vista, con un destello dorado y ✓) y 3 s de cierre sin voz.
 
+## GROUP CEA · App del Portal: «Instala la app» y «Notificaciones» (2 tutoriales verticales de ~45 s)
+
+Dos tutoriales 9:16, solo con voz (`voice-02`), hechos con el portal tal como está en producción (`VIDEO_portal`
+V0.28): las pantallas del portal son **capturas reales** (`tools/portal/pantallas_app.mjs` → `assets/portal/tut_n_*`) y las
+de Android (descarga, instalación, permisos, notificaciones) se dibujan por código, genéricas y sin logos de terceros
+(`src/lib/cea/android.mjs`; la única marca es el ícono oficial de la app).
+
+| Video | Archivo | Duración |
+|---|---|---|
+| Cómo instalar la app del Portal (APK) | `export/group-cea_app-portal-instalar-apk_45s_9x16.mp4` | 44,7 s |
+| Notificaciones del Portal para clientes y asesores | `export/group-cea_app-portal-notificaciones_46s_9x16.mp4` | 46,1 s |
+
+**Instala la app** (`cea-app-instalar`): descarga con el **código QR** —es real y se lee desde el video: lleva a
+`media.grupoceaperu.com/apk/GROUP-CEA-Portal-v1.3-release.apk` (`tools/qr.py` → `assets/cea/qr_apk.json`)— **o con el
+enlace que GROUP CEA le envía a cada cliente**; «Permitir de esta fuente» e «Instalar»; la app arranca, ingreso con correo y
+contraseña; permiso de notificaciones de Android → «Este dispositivo está vinculado» → aviso con la app cerrada; aviso
+«Hay una versión nueva disponible» → «Actualizar». Cierre con el QR, «o abre el enlace que te enviamos» y el WhatsApp.
+
+**Notificaciones** (`cea-app-notificaciones`): en la app se vinculan solas; en el navegador, «Activar» en el aviso
+«Entérate al instante» (permiso de Chrome) o en Mi Cuenta → «Activadas en este dispositivo». El **cliente** recibe aviso
+cuando su asesor le escribe, publica un avance o se registra su pago; el **asesor**, cuando su tesista le escribe o
+**cuando la cuota de su tesista está por vencer** (el asesor no recibe aviso del pago: indicación del cliente, aunque el
+README del portal mencione el voucher). Tocar la notificación abre el chat en ese mensaje; «Enviar prueba» y cómo volver a
+permitirlas si se bloquearon (texto real del portal). Los textos de las notificaciones son de ejemplo (el de prueba usa
+los textos por defecto de `sw.js`: «Portal CEA · Tienes una novedad en tu portal.»).
+
+Capturas: `capturas.mjs` acepta `inyectar` (guion antes de cargar el portal) para simular el puente nativo de la APK
+(`window.PortalNativo`: versión 1.2 o 1.3 y token FCM de ejemplo) o el permiso y la suscripción Web Push del navegador.
+
+```bash
+node tools/portal/api_simulada.mjs                       # API de ejemplo en :8000
+cd ../VIDEO_portal && npm ci && VITE_API_BASE_URL=http://127.0.0.1:8000 npx vite --config ../video/tools/portal/vite.capturas.config.mjs
+node tools/portal/capturas.mjs 'tut_n_*'                 # 12 pantallas del celular
+PYTHON=python3 npm run build:cea-app-instalar            # y build:cea-app-notificaciones
+```
+
 ## Vista previa en el navegador
 
 ```bash
@@ -569,9 +605,10 @@ PYTHON=python3 npm run build:cea-curso-ia        # GROUP CEA · promo del curso 
 PYTHON=python3 npm run build:cea-tutorial-tesista-h   # GROUP CEA · tutorial del portal, tesista 16:9 (y -v, cea-tutorial-asesor-h, -v)
 PYTHON=python3 npm run build:cea2-problema       # GROUP CEA · Tesis 2 (también cea2-objetivos, cea2-metodologia, cea2-encuesta, cea2-jurado)
 PYTHON=python3 npm run build:cea-jurado-01       # GROUP CEA · «El jurado pregunta» 1 (hasta cea-jurado-10)
+PYTHON=python3 npm run build:cea-app-instalar     # GROUP CEA · App del Portal (también cea-app-notificaciones)
 ```
 
-Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion|cea-problema|cea2-problema|cea2-objetivos|cea2-metodologia|cea2-encuesta|cea2-jurado|cea-portal-motion|cea-portal-celular|cea-portal-celular-buho|cea-curso-ia|cea-tutorial-tesista-h|cea-tutorial-tesista-v|cea-tutorial-asesor-h|cea-tutorial-asesor-v|cea-jurado-01 … cea-jurado-10`, por defecto `anuncio`):
+Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion|cea-problema|cea2-problema|cea2-objetivos|cea2-metodologia|cea2-encuesta|cea2-jurado|cea-portal-motion|cea-portal-celular|cea-portal-celular-buho|cea-curso-ia|cea-tutorial-tesista-h|cea-tutorial-tesista-v|cea-tutorial-asesor-h|cea-tutorial-asesor-v|cea-jurado-01 … cea-jurado-10|cea-app-instalar|cea-app-notificaciones`, por defecto `anuncio`):
 
 | Comando | Qué hace |
 |---|---|

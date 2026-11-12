@@ -32,11 +32,13 @@ const HOST = process.env.HOST || '0.0.0.0';
 
 // Pestañas de la página: la serie del 11/11/2026 va en su propia pestaña; el resto, en «Videos anteriores».
 const PESTANAS = [
+  { id: 'app-del-portal', titulo: 'App del Portal' },
   { id: 'videos-11-11-2026', titulo: 'Videos 11/11/2026' },
   { id: 'anteriores', titulo: 'Videos anteriores' },
 ];
 
 const GRUPOS = [
+  { id: 'app', pestana: 'app-del-portal', titulo: 'GROUP CEA · App del Portal (APK y notificaciones)', icono: '/cea-isotipo.webp', nota: 'Dos tutoriales verticales de unos 45 s con las pantallas reales del portal V0.28 y las de Android: cómo instalar la APK (con el código QR o con el enlace que GROUP CEA le envía a cada cliente) y cómo funcionan las notificaciones para clientes y asesores.' },
   { id: 'jurado', pestana: 'videos-11-11-2026', titulo: 'GROUP CEA · El jurado pregunta: ¿qué responderías?', icono: '/cea-isotipo.webp',
     zip: { slug: 'jurado-11-11-2026', archivo: 'group-cea_el-jurado-pregunta_10-videos_11-11-2026.zip', carpeta: 'GROUP-CEA_El-jurado-pregunta_11-11-2026' },
     nota: 'Serie de 10 videos de 25 a 30 s con el búho: gancho, la pregunta del jurado, la respuesta modelo que se escribe palabra por palabra con la voz (cifras y ejemplos marcados como ilustrativos) y un consejo. Cierra con el logo y «Prepárate para responder con seguridad. CEA EXPLICA».' },
@@ -51,6 +53,16 @@ const GRUPOS = [
 
 // portada = segundo del fotograma que se usa como portada
 const VIDEOS = [
+  {
+    slug: 'app-instalar', grupo: 'app', tipo: 'Instalar la app', titulo: 'Cómo instalar la app del Portal (APK)', portada: 7.8,
+    archivo: 'group-cea_app-portal-instalar-apk_45s_9x16.mp4',
+    desc: 'Descarga con el código QR (escaneable desde el video) o con el enlace que GROUP CEA envía; permitir esta fuente e instalar; ingreso con correo y contraseña; permiso de notificaciones y «Este dispositivo está vinculado»; aviso «Hay una versión nueva disponible» → Actualizar. Cierra con el QR, el enlace y el WhatsApp.',
+  },
+  {
+    slug: 'app-notificaciones', grupo: 'app', tipo: 'Notificaciones', titulo: 'Notificaciones del Portal para clientes y asesores', portada: 3.4,
+    archivo: 'group-cea_app-portal-notificaciones_46s_9x16.mp4',
+    desc: 'En la app se activan solas; en el navegador, «Activar» en el aviso o en Mi Cuenta. Cliente: mensaje del asesor, avance publicado y pago registrado. Asesor: mensaje de su tesista y cuota por vencer. Tocar el aviso abre el chat; «Enviar prueba» y cómo volver a permitirlas si se bloquearon.',
+  },
   {
     slug: 'jurado-01', grupo: 'jurado', tipo: 'Video 1', titulo: '¿Por qué elegiste este tema?', portada: 8.45,
     archivo: 'group-cea_jurado-01_por-que-elegiste-este-tema_29s_9x16.mp4',
@@ -645,7 +657,7 @@ function tarjeta(v) {
   const boton = d ? `\n    <a class="btn" href="/${v.slug}.mp4?descargar=1" download="${esc(v.archivo)}">Descargar MP4</a>` : '';
   return `
   <article class="card${v.horizontal ? ' h' : ''}">
-    <div class="top"><span class="chip${v.tipo === 'Tutorial' ? ' tut' : v.grupo === 'cea' || v.grupo === 'jurado' ? ' cea' : ''}">${esc(v.tipo)}</span><span class="info">${info}</span></div>
+    <div class="top"><span class="chip${v.tipo === 'Tutorial' ? ' tut' : v.grupo === 'cea' || v.grupo === 'jurado' || v.grupo === 'app' ? ' cea' : ''}">${esc(v.tipo)}</span><span class="info">${info}</span></div>
     <h3>${esc(v.titulo)}</h3>
     ${medio}
     <p>${esc(v.desc)}</p>${boton}
