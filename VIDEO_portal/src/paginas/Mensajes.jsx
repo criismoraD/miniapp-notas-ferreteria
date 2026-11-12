@@ -106,8 +106,11 @@ export default function Mensajes() {
       <CabeceraDelAsesor expediente={expediente} />
 
       {/* El chat crece para llenar el alto disponible: en una pagina dedicada el
-          hilo tiene que aprovechar la pantalla, no quedar en un cuadro corto. */}
-      <div className="mt-4 flex min-h-[480px] flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[0_18px_40px_-24px_rgba(0,59,122,0.35)]">
+          hilo tiene que aprovechar la pantalla, no quedar en un cuadro corto.
+          min-h-0 (no un min-height fijo): en pantallas bajas la tarjeta se
+          encoge y el hilo se desplaza, asi la caja de texto nunca queda fuera
+          de la vista. */}
+      <div className="mt-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[0_18px_40px_-24px_rgba(0,59,122,0.35)]">
         <ChatAsesor
           miId={usuario?.id}
           sinAsesor={!expediente?.asesor}

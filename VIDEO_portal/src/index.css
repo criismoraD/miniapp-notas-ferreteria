@@ -36,9 +36,10 @@
 
   /* Burbujas del chat al estilo WhatsApp: lo que escribe cada quien sale en su
      propio color, desde el punto de vista de quien mira. Asi el cliente ve sus
-     mensajes en azul y el asesor los suyos en dorado oscuro. */
+     mensajes en azul y el asesor los suyos en azul marino corporativo
+     (#0F265C, el color del avatar y los botones del PORTAL DEL ASESOR). */
   --chat-propio-cliente: 211 100% 24%; /* azul corporativo #003B7A */
-  --chat-propio-asesor: 40 60% 28%;   /* dorado oscuro #72561D */
+  --chat-propio-asesor: 222 72% 21%;  /* azul marino #0F265C */
   --chat-ajeno: 210 22% 92%;          /* gris claro de la burbuja recibida */
 }
 

@@ -15,6 +15,8 @@ import {
   AlertCircle,
   ArrowLeft,
   BookOpen,
+  Eye,
+  EyeOff,
   FileDown,
   History,
   ListTree,
@@ -37,6 +39,12 @@ import { BarraMovilTesis } from "@/componentes/editor_tesis/BarraMovilTesis";
 import { FormularioReferencia } from "@/componentes/editor_tesis/FormularioReferencia";
 import { ModalImportarWord } from "@/componentes/editor_tesis/ModalImportarWord";
 import { SaltoPagina } from "@/lib/extensionSaltoPagina";
+import {
+  contarImagenesPendientes,
+  olvidarImagenesSubidas,
+  subirImagenesPendientes,
+} from "@/lib/imagenesPendientes";
+import { urlImagenTesis } from "@/lib/urlImagenTesis";
 import {
   descargarRespaldoLocal,
   guardarBorradorLocal,
@@ -63,8 +71,29 @@ import {
   obtenerCronograma,
   obtenerDocumento,
   previsualizarCita,
+  subirImagenEditor,
 } from "@/servicios/servicioEditorTesisPortal";
 import { cn } from "@/lib/utilidades";
+
+/**
+ * Extensión de imagen que traduce `almacenamiento:<clave>` a una URL servible.
+ *
+ * El JSON del documento guarda la clave (estable y liviana). Al pintar, el
+ * atributo `src` se reescribe con el endpoint autenticado y el token vigente,
+ * así una imagen publicada hoy se sigue viendo después de renovar la sesión.
+ */
+const ImagenTesis = Image.extend({
+  renderHTML({ HTMLAttributes }) {
+    return [
+      "img",
+      {
+        ...this.options.HTMLAttributes,
+        ...HTMLAttributes,
+        src: urlImagenTesis(HTMLAttributes.src),
+      },
+    ];
+  },
+});
 
 const EXTENSIONES = [
   StarterKit.configure({ heading: { levels: [1, 2, 3, 4, 5] } }),
@@ -74,7 +103,9 @@ const EXTENSIONES = [
   TableRow,
   TableHeader,
   TableCell,
-  Image.configure({ inline: false, allowBase64: true }),
+  // allowBase64 se conserva para pegar imágenes de otras apps y para abrir
+  // documentos antiguos; al guardar, el backend las compacta a R2.
+  ImagenTesis.configure({ inline: false, allowBase64: true }),
   Superscript,
   Subscript,
   SaltoPagina,
@@ -150,9 +181,12 @@ export default function EditorTesis() {
   const [modoBorrador, setModoBorrador] = useState(false);
   const [enfoque, setEnfoque] = useState(false);
   const [ortografiaActiva, setOrtografiaActiva] = useState(true);
+  const [vistaPreviaLimpia, setVistaPreviaLimpia] = useState(false);
 
   const [palabras, setPalabras] = useState(0);
   const [capitulos, setCapitulos] = useState(0);
+  // Imágenes que están solo en la laptop (aún no viajaron al servidor).
+  const [imagenesPendientes, setImagenesPendientes] = useState(0);
   const [estadoGuardado, setEstadoGuardado] = useState("guardado");
   const [ultimaVezGuardado, setUltimaVezGuardado] = useState("");
 
@@ -217,6 +251,9 @@ export default function EditorTesis() {
         const palabrasIniciales = contarPalabras(documentoCargado.contenido_borrador);
         setPalabras(palabrasIniciales);
         setCapitulos(contarCapitulos(documentoCargado.contenido_borrador));
+        setImagenesPendientes(
+          contarImagenesPendientes(documentoCargado.contenido_borrador),
+        );
 
         const local = await leerBorradorLocal(proyectoId).catch(() => null);
         if (vigente && local && JSON.stringify(local.contenido) !== JSON.stringify(documentoCargado.contenido_borrador)) {
@@ -235,6 +272,10 @@ export default function EditorTesis() {
     cargar();
     return () => {
       vigente = false;
+      // La caché firma->clave es de la pestaña y vale para este proyecto.
+      // Al cambiar de proyecto (o salir del editor) se olvida para no
+      // reutilizar claves de imágenes de otro documento.
+      olvidarImagenesSubidas();
     };
   }, [proyectoId]);
 
@@ -244,16 +285,34 @@ export default function EditorTesis() {
   const guardarEnNube = useCallback(
     async (json, totalPalabras) => {
       const actual = documentoRef.current;
-      if (!actual) return;
+      if (!actual) return false;
       setEstadoGuardado("guardando");
       try {
+        // Las imágenes viven en la laptop mientras se edita. Aquí, al
+        // guardar, se suben y el JSON viaja liviano: solo referencias.
+        // Si una subida falla, se manda el base64 y el backend lo compacta.
+        const { contenido: contenidoParaGuardar, subidas } =
+          await subirImagenesPendientes(json, (archivo) =>
+            subirImagenEditor(actual.id, archivo),
+          );
+        if (subidas > 0) {
+          mostrarAviso(
+            subidas === 1
+              ? "Imagen guardada en el servidor."
+              : `${subidas} imágenes guardadas en el servidor.`,
+          );
+        }
+
         const actualizado = await guardarBorrador(actual.id, {
-          contenido: json,
+          contenido: contenidoParaGuardar,
           conteoPalabras: totalPalabras,
           configuracionPagina: actual.configuracion_pagina,
         });
         documentoRef.current = { ...actual, ...actualizado };
         setDocumento((previo) => (previo ? { ...previo, ...actualizado } : previo));
+        // Se recuenta sobre el árbol que acaba de viajar: lo que quedó en
+        // base64 es exactamente lo que falló al subir.
+        setImagenesPendientes(contarImagenesPendientes(contenidoParaGuardar));
         setEstadoGuardado("guardado");
         setUltimaVezGuardado(
           `Guardado ${new Date().toLocaleTimeString("es-PE", {
@@ -261,11 +320,18 @@ export default function EditorTesis() {
             minute: "2-digit",
           })}`,
         );
-      } catch {
+        return true;
+      } catch (excepcion) {
         setEstadoGuardado("error");
+        // Antes el fallo era silencioso y el asesor seguía escribiendo sobre
+        // un guardado que no existía. Ahora se avisa.
+        mostrarAviso(
+          `No se pudo guardar: ${extraerMensajeDeError(excepcion)}`,
+        );
+        return false;
       }
     },
-    [],
+    [mostrarAviso],
   );
 
   const programarGuardado = useCallback(
@@ -285,6 +351,7 @@ export default function EditorTesis() {
       const total = contarPalabras(json);
       setPalabras(total);
       setCapitulos(contarCapitulos(json));
+      setImagenesPendientes(contarImagenesPendientes(json));
       // La copia local se escribe con retardo corto: serializar el árbol en
       // cada tecla castiga los documentos largos sin aportar nada.
       if (temporizadorLocalRef.current) window.clearTimeout(temporizadorLocalRef.current);
@@ -312,6 +379,35 @@ export default function EditorTesis() {
     onUpdate: ({ editor: instancia }) => alActualizar(instancia),
   });
 
+  // Va debajo de `useEditor`: su arreglo de dependencias lee `editor` en el
+  // momento del render, y declararlo antes lanzaba
+  // "Cannot access 'editor' before initialization".
+  const alternarVistaPrevia = useCallback(() => {
+    setVistaPreviaLimpia((prev) => {
+      const siguiente = !prev;
+      if (editor) {
+        editor.setEditable(!siguiente);
+      }
+      if (siguiente) {
+        mostrarAviso("Vista previa limpia (solo lectura). Presiona Esc para salir.");
+      } else {
+        mostrarAviso("Modo edición reanudado.");
+      }
+      return siguiente;
+    });
+  }, [editor, mostrarAviso]);
+
+  // Tecla Escape para salir de vista previa limpia
+  useEffect(() => {
+    function manejarEscape(evento) {
+      if (evento.key === "Escape" && vistaPreviaLimpia) {
+        alternarVistaPrevia();
+      }
+    }
+    window.addEventListener("keydown", manejarEscape);
+    return () => window.removeEventListener("keydown", manejarEscape);
+  }, [vistaPreviaLimpia, alternarVistaPrevia]);
+
   // Aplica el contenido del documento una sola vez.
   useEffect(() => {
     if (!editor || !documento || contenidoAplicadoRef.current) return;
@@ -320,6 +416,7 @@ export default function EditorTesis() {
     const total = contarPalabras(documento.contenido_borrador);
     setPalabras(total);
     setCapitulos(contarCapitulos(documento.contenido_borrador));
+    setImagenesPendientes(contarImagenesPendientes(documento.contenido_borrador));
   }, [editor, documento]);
 
   // Guarda lo pendiente al salir de la página: primero local (síncrono para
@@ -370,17 +467,27 @@ export default function EditorTesis() {
   }, [editor]);
 
   const insertarImagen = useCallback(
-    (evento) => {
+    async (evento) => {
       const archivo = evento.target.files?.[0];
       evento.target.value = "";
       if (!archivo || !editor) return;
-      if (archivo.size > 4 * 1024 * 1024) {
-        mostrarAviso("La imagen supera los 4 MB. Comprímela antes de insertarla.");
+
+      if (archivo.size > 8 * 1024 * 1024) {
+        mostrarAviso("La imagen supera los 8 MB. Comprímela antes de insertarla.");
         return;
       }
+
+      // La imagen NO sale de la laptop al insertarla: se incrusta como base64
+      // y se guarda en el borrador local (IndexedDB). La subida a R2 ocurre
+      // recién en el siguiente guardado (ver `guardarEnNube`), donde el JSON
+      // que viaja al servidor ya lleva solo la referencia de la imagen.
       const lector = new FileReader();
       lector.onload = () => {
-        editor.chain().focus().setImage({ src: lector.result }).run();
+        editor
+          .chain()
+          .focus()
+          .setImage({ src: lector.result, alt: archivo.name })
+          .run();
       };
       lector.readAsDataURL(archivo);
     },
@@ -569,6 +676,20 @@ export default function EditorTesis() {
       if (!documento) return;
       setPublicando(true);
       try {
+        // Publicar congela el borrador guardado. Si el asesor insertó una
+        // imagen hace dos segundos, el autoguardado aún no corrió: se fuerza
+        // ahora para que la foto inmutable y el DOCX del R2 incluyan la
+        // imagen con su clave definitiva y no un base64 a medio subir.
+        if (editor) {
+          const json = editor.getJSON();
+          const guardado = await guardarEnNube(json, contarPalabras(json));
+          if (!guardado) {
+            mostrarAviso(
+              "No se pudo guardar el borrador, así que la versión no se publicó. Revisa tu conexión e inténtalo otra vez.",
+            );
+            return;
+          }
+        }
         await crearVersion(documento.id, datos);
         const lista = await listarVersiones(documento.id);
         setVersiones(lista);
@@ -583,7 +704,7 @@ export default function EditorTesis() {
         setPublicando(false);
       }
     },
-    [documento, mostrarAviso, recargarCronograma],
+    [documento, editor, guardarEnNube, mostrarAviso, recargarCronograma],
   );
 
   const retirarVersion = useCallback(
@@ -815,47 +936,115 @@ export default function EditorTesis() {
   return (
     <div className="flex h-screen w-full flex-col overflow-hidden border border-slate-200 bg-slate-100">
       {/* Cabecera */}
-      <header className="flex shrink-0 items-center gap-2.5 border-b border-white/10 bg-[#071b33] px-3 py-2 text-white">
-        <button
-          type="button"
-          onClick={() => navegar("/asesor")}
-          className="grid h-8 w-8 place-items-center rounded-md border border-white/15 bg-white/5 hover:bg-white/15"
-          title="Volver a Gestión Académica"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </button>
+      {vistaPreviaLimpia ? (
+        <header className="flex shrink-0 items-center justify-between gap-3 border-b border-[#D4AF37]/35 bg-gradient-to-r from-[#071739] via-[#0F265C] to-[#0A1B3F] px-4 py-2.5 text-white shadow-md z-30 animate-in fade-in duration-200">
+          <div className="flex items-center gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#D4AF37]/20 text-[#F3E5AB] border border-[#D4AF37]/40 shadow-xs">
+              <Eye className="h-4 w-4" />
+            </span>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <p className="text-[13px] font-bold text-white tracking-wide">
+                  Vista Previa Limpia
+                </p>
+                <span className="rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider">
+                  Solo Lectura
+                </span>
+              </div>
+              <p className="text-[10.5px] text-slate-300 truncate max-w-md">
+                {tituloDocumento} · Hoja A4 como la verá el cliente e impresa
+              </p>
+            </div>
+          </div>
 
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-[12.5px] font-semibold">{tituloDocumento}</p>
-          <p className="truncate text-[10px] text-slate-400">
-            {proyecto?.cliente_nombre ? `${proyecto.cliente_nombre} · ` : ""}
-            {documento?.plantilla?.codigo || "APA7"} ·{" "}
-            {documento?.plantilla?.universidad || "Norma general"}
-          </p>
-        </div>
+          <div className="flex items-center gap-2.5">
+            <div className="hidden sm:flex items-center gap-1 rounded-lg border border-white/15 bg-white/10 px-2 py-1 text-xs">
+              <button
+                type="button"
+                onClick={() => setZoom((prev) => Math.max(50, prev - 10))}
+                className="hover:text-[#F3E5AB] px-1.5 font-bold transition-colors"
+                title="Alejar"
+              >
+                -
+              </button>
+              <span className="font-mono text-[11px] text-[#F3E5AB] px-1">{zoom}%</span>
+              <button
+                type="button"
+                onClick={() => setZoom((prev) => Math.min(200, prev + 10))}
+                className="hover:text-[#F3E5AB] px-1.5 font-bold transition-colors"
+                title="Acercar"
+              >
+                +
+              </button>
+            </div>
 
-        <span className="hidden rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-[#f0dfa8] sm:inline">
-          Borrador privado
-        </span>
+            <button
+              type="button"
+              onClick={alternarVistaPrevia}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#D4AF37] px-3.5 py-1.5 text-xs font-bold text-[#071b33] shadow-md transition-all hover:brightness-105 active:scale-95"
+              title="Salir de la vista previa (Esc)"
+            >
+              <EyeOff className="h-3.5 w-3.5" />
+              Salir de vista previa
+              <kbd className="hidden sm:inline-block rounded bg-black/20 px-1.5 py-0.5 text-[9px] font-mono text-[#071b33]">
+                Esc
+              </kbd>
+            </button>
+          </div>
+        </header>
+      ) : (
+        <header className="flex shrink-0 items-center gap-2.5 border-b border-white/10 bg-[#071b33] px-3 py-2 text-white">
+          <button
+            type="button"
+            onClick={() => navegar("/asesor")}
+            className="grid h-8 w-8 place-items-center rounded-md border border-white/15 bg-white/5 hover:bg-white/15"
+            title="Volver a Gestión Académica"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
 
-        <button
-          type="button"
-          onClick={() => setModalPublicar(true)}
-          className="inline-flex items-center gap-1.5 rounded-md bg-[#d4af37] px-2.5 py-1.5 text-[11.5px] font-bold text-[#0a1a2f] hover:brightness-105"
-        >
-          <Send className="h-3.5 w-3.5" /> Publicar
-        </button>
-        <button
-          type="button"
-          onClick={() => setModalExportar(true)}
-          className="hidden items-center gap-1.5 rounded-md border border-white/20 px-2.5 py-1.5 text-[11.5px] hover:bg-white/10 sm:inline-flex"
-        >
-          <FileDown className="h-3.5 w-3.5" /> Exportar
-        </button>
-      </header>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[12.5px] font-semibold">{tituloDocumento}</p>
+            <p className="truncate text-[10px] text-slate-400">
+              {proyecto?.cliente_nombre ? `${proyecto.cliente_nombre} · ` : ""}
+              {documento?.plantilla?.codigo || "APA7"} ·{" "}
+              {documento?.plantilla?.universidad || "Norma general"}
+            </p>
+          </div>
+
+          <span className="hidden rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-[#f0dfa8] sm:inline">
+            Borrador privado
+          </span>
+
+          <button
+            type="button"
+            onClick={alternarVistaPrevia}
+            className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/10 px-2.5 py-1.5 text-[11.5px] font-medium text-slate-100 transition-all hover:bg-white/20"
+            title="Ver la hoja A4 limpia sin paneles ni barras (Solo Lectura)"
+          >
+            <Eye className="h-3.5 w-3.5 text-[#F3E5AB]" />
+            <span className="hidden sm:inline">Vista Previa</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setModalPublicar(true)}
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#d4af37] px-2.5 py-1.5 text-[11.5px] font-bold text-[#0a1a2f] hover:brightness-105"
+          >
+            <Send className="h-3.5 w-3.5" /> Publicar
+          </button>
+          <button
+            type="button"
+            onClick={() => setModalExportar(true)}
+            className="hidden items-center gap-1.5 rounded-md border border-white/20 px-2.5 py-1.5 text-[11.5px] hover:bg-white/10 sm:inline-flex"
+          >
+            <FileDown className="h-3.5 w-3.5" /> Exportar
+          </button>
+        </header>
+      )}
 
       {/* Aviso de borrador local */}
-      {borradorLocal && (
+      {!vistaPreviaLimpia && borradorLocal && (
         <div className="flex shrink-0 items-center gap-2 border-b border-amber-200 bg-amber-50 px-3 py-1.5 text-[11px] text-amber-800">
           <AlertCircle className="h-3.5 w-3.5 shrink-0" />
           <span className="min-w-0 flex-1">
@@ -879,40 +1068,43 @@ export default function EditorTesis() {
       )}
 
       {/* Cinta o barra móvil */}
-      {esMovil ? (
-        <BarraMovilTesis
-          editor={editor}
-          alAbrirPanel={abrirPanel}
-          alInsertarCita={() => abrirPanel("referencias")}
-          alPublicar={() => setModalPublicar(true)}
-          estiloActual={estiloActual}
-          alCambiarEstilo={cambiarEstilo}
-        />
-      ) : (
-        <CintaEditorTesis
-          editor={editor}
-          pestana={pestana}
-          alCambiarPestana={setPestana}
-          alInsertarSalto={insertarSalto}
-          alInsertarTabla={insertarTabla}
-          alInsertarImagen={insertarImagen}
-          alImportarWord={() => setModalImportar(true)}
-          alAbrirPanel={abrirPanel}
-          alPublicar={() => setModalPublicar(true)}
-          alExportar={() => setModalExportar(true)}
-          alGuardarRespaldo={descargarRespaldo}
-          alRestaurarRespaldo={() => archivoRespaldoRef.current?.click()}
-          alActualizarBibliografia={actualizarBibliografia}
-          alGuardarAhora={guardarAhora}
-          estadoGuardado={estadoGuardado}
-          zoom={zoom}
-          alCambiarZoom={(delta) => setZoom((previo) => Math.max(50, Math.min(200, previo + delta)))}
-          modoBorrador={modoBorrador}
-          alCambiarModo={(modo) => setModoBorrador(modo === "borrador")}
-          alAlternarEnfoque={() => setEnfoque((previo) => !previo)}
-          alAlternarOrtografia={() => setOrtografiaActiva((previo) => !previo)}
-          ortografiaActiva={ortografiaActiva}
-        />
+      {!vistaPreviaLimpia && (
+        esMovil ? (
+          <BarraMovilTesis
+            editor={editor}
+            alAbrirPanel={abrirPanel}
+            alInsertarCita={() => abrirPanel("referencias")}
+            alPublicar={() => setModalPublicar(true)}
+            estiloActual={estiloActual}
+            alCambiarEstilo={cambiarEstilo}
+          />
+        ) : (
+          <CintaEditorTesis
+            editor={editor}
+            pestana={pestana}
+            alCambiarPestana={setPestana}
+            alInsertarSalto={insertarSalto}
+            alInsertarTabla={insertarTabla}
+            alInsertarImagen={insertarImagen}
+            alImportarWord={() => setModalImportar(true)}
+            alAbrirPanel={abrirPanel}
+            alPublicar={() => setModalPublicar(true)}
+            alExportar={() => setModalExportar(true)}
+            alGuardarRespaldo={descargarRespaldo}
+            alRestaurarRespaldo={() => archivoRespaldoRef.current?.click()}
+            alActualizarBibliografia={actualizarBibliografia}
+            alGuardarAhora={guardarAhora}
+            estadoGuardado={estadoGuardado}
+            zoom={zoom}
+            alCambiarZoom={(delta) => setZoom((previo) => Math.max(50, Math.min(200, previo + delta)))}
+            modoBorrador={modoBorrador}
+            alCambiarModo={(modo) => setModoBorrador(modo === "borrador")}
+            alAlternarEnfoque={() => setEnfoque((previo) => !previo)}
+            alAlternarOrtografia={() => setOrtografiaActiva((previo) => !previo)}
+            ortografiaActiva={ortografiaActiva}
+            alAlternarVistaPrevia={alternarVistaPrevia}
+          />
+        )
       )}
 
       <input
@@ -925,7 +1117,7 @@ export default function EditorTesis() {
 
       {/* Cuerpo */}
       <div className="flex min-h-0 flex-1">
-        {!esMovil && panelAbierto && !enfoque && (
+        {!vistaPreviaLimpia && !esMovil && panelAbierto && !enfoque && (
           <aside className="flex w-[260px] shrink-0 flex-col border-r border-slate-200 bg-slate-50">
             <div className="flex border-b border-slate-200 bg-white">
               {PESTANAS_PANEL.map((item) => (
@@ -1062,14 +1254,17 @@ export default function EditorTesis() {
         )}
       </div>
 
-      <BarraEstadoTesis
-        palabras={palabras}
-        capitulos={capitulos}
-        zoom={esMovil ? 100 : zoom}
-        alCambiarZoom={(delta) => setZoom((previo) => Math.max(50, Math.min(200, previo + delta)))}
-        estadoGuardado={estadoGuardado}
-        ultimaVezGuardado={ultimaVezGuardado}
-      />
+      {!vistaPreviaLimpia && (
+        <BarraEstadoTesis
+          palabras={palabras}
+          capitulos={capitulos}
+          zoom={esMovil ? 100 : zoom}
+          alCambiarZoom={(delta) => setZoom((previo) => Math.max(50, Math.min(200, previo + delta)))}
+          estadoGuardado={estadoGuardado}
+          ultimaVezGuardado={ultimaVezGuardado}
+          imagenesPendientes={imagenesPendientes}
+        />
+      )}
 
       <ModalPublicarVersion
         abierto={modalPublicar}

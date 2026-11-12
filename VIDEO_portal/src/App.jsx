@@ -11,10 +11,7 @@ import LimiteDeErrores from "@/componentes/comunes/LimiteDeErrores";
 import CascaronPortal from "@/componentes/diseno/CascaronPortal";
 import IniciarSesionPortal from "@/paginas/IniciarSesionPortal";
 
-// Cada pantalla se pide SOLO cuando se abre. Antes todas venían en el mismo
-// paquete: quien entraba a "Mi Expediente" descargaba también el editor de
-// Word (TipTap, que pesa lo suyo) y las dos pantallas del asesor, sin usarlas
-// nunca. En el móvil, esa espera se nota.
+// Cada pantalla se pide SOLO cuando se abre para rendimiento óptimo
 const MiExpediente = lazy(() => import("@/paginas/MiExpediente"));
 const MisPagos = lazy(() => import("@/paginas/MisPagos"));
 const MisProyectos = lazy(() => import("@/paginas/MisProyectos"));
@@ -57,8 +54,9 @@ export default function App() {
   return (
     <ProveedorAutenticacionPortal>
       <BrowserRouter>
-        <Suspense fallback={<Cargando />}>
-          <Routes>
+        <LimiteDeErrores>
+          <Suspense fallback={<Cargando />}>
+            <Routes>
             <Route path="/ingresar" element={<IniciarSesionPortal />} />
 
             {/* El editor de tesis va FUERA del cascaron: necesita todo el ancho y
@@ -147,7 +145,8 @@ export default function App() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
-      </BrowserRouter>
-    </ProveedorAutenticacionPortal>
-  );
+      </LimiteDeErrores>
+    </BrowserRouter>
+  </ProveedorAutenticacionPortal>
+);
 }

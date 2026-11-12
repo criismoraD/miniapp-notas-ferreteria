@@ -61,6 +61,27 @@ export async function guardarBorrador(
 }
 
 // ---------------------------------------------------------------------------
+// Imágenes del documento
+// ---------------------------------------------------------------------------
+/**
+ * Sube una imagen y devuelve su referencia estable (`almacenamiento:<clave>`).
+ *
+ * El editor guarda esa referencia, no el base64: así el autoguardado manda
+ * unos pocos KB y las imágenes ya no se pierden al recargar. El backend además
+ * usa esos bytes para incrustarlas en el .docx exportado.
+ */
+export async function subirImagenEditor(documentoId, archivo) {
+  const formulario = new FormData();
+  formulario.append("archivo", archivo);
+  // Sin Content-Type manual: axios pone el boundary del multipart.
+  const { data } = await clientePortal.post(
+    `/api/editor-tesis/documentos/${documentoId}/imagenes`,
+    formulario,
+  );
+  return data; // { clave, src, tipo_mime, tamano_bytes, nombre, url }
+}
+
+// ---------------------------------------------------------------------------
 // Versiones
 // ---------------------------------------------------------------------------
 export async function crearVersion(documentoId, payload) {

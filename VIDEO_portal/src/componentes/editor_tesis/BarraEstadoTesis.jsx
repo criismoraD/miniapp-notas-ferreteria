@@ -1,4 +1,4 @@
-import { Cloud, CloudOff, Loader2, Minus, Plus } from "lucide-react";
+import { Cloud, CloudOff, Image as IconoImagen, Loader2, Minus, Plus } from "lucide-react";
 
 /** Barra inferior con los datos que el asesor mira mientras escribe. */
 export function BarraEstadoTesis({
@@ -8,6 +8,7 @@ export function BarraEstadoTesis({
   alCambiarZoom,
   estadoGuardado,
   ultimaVezGuardado,
+  imagenesPendientes = 0,
 }) {
   const estado = {
     guardando: { Icono: Loader2, texto: "Guardando…", clase: "text-amber-300", girar: true },
@@ -24,6 +25,19 @@ export function BarraEstadoTesis({
       </span>
 
       <div className="ml-auto flex items-center gap-3">
+        {/* Aviso honesto: estas imágenes todavía viven en la laptop del asesor
+            y viajan al servidor en el próximo guardado. */}
+        {imagenesPendientes > 0 && (
+          <span
+            className="inline-flex items-center gap-1.5 text-[10px] text-sky-300"
+            title="Estas imágenes están solo en tu equipo y se enviarán al guardar el documento."
+          >
+            <IconoImagen className="h-3.5 w-3.5" />
+            {imagenesPendientes === 1
+              ? "1 imagen sin enviar"
+              : `${imagenesPendientes} imágenes sin enviar`}
+          </span>
+        )}
         {ultimaVezGuardado && (
           <span className="hidden text-[10px] text-slate-400 sm:inline">
             {ultimaVezGuardado}

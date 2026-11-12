@@ -1,0 +1,23 @@
+# Cloudflare Pages: cabeceras del Portal del Cliente.
+#
+# El service worker debe poder controlar todo el origen y no puede quedar
+# cacheado por el CDN: si se sirve una versión vieja, la app sigue mostrando
+# notificaciones con el código anterior.
+
+/sw.js
+  Cache-Control: no-cache, no-store, must-revalidate
+  Service-Worker-Allowed: /
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=3600
+
+/.well-known/assetlinks.json
+  Content-Type: application/json
+  Cache-Control: public, max-age=3600
+
+/icons/*
+  Cache-Control: public, max-age=604800, immutable
+
+/offline.html
+  Cache-Control: public, max-age=3600

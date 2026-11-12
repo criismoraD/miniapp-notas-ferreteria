@@ -8,6 +8,7 @@ import {
   BookOpen,
   Cloud,
   Download,
+  Eye,
   FileDown,
   FileText,
   FileUp,
@@ -104,6 +105,7 @@ export function CintaEditorTesis({
   alAlternarEnfoque,
   alAlternarOrtografia,
   ortografiaActiva,
+  alAlternarVistaPrevia,
 }) {
   const archivoRef = useRef(null);
 
@@ -430,6 +432,12 @@ export function CintaEditorTesis({
               </Boton>
               <Boton titulo="Modo enfoque" onClick={alAlternarEnfoque}>
                 <Maximize2 className="h-4 w-4" /> Enfoque
+              </Boton>
+              <Boton
+                titulo="Vista previa limpia (solo lectura, sin paneles ni cintas)"
+                onClick={alAlternarVistaPrevia}
+              >
+                <Eye className="h-4 w-4" /> Vista previa
               </Boton>
             </Grupo>
 

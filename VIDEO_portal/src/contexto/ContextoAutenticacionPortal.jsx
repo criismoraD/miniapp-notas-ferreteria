@@ -8,6 +8,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 import * as servicioAutenticacion from "@/servicios/servicioAutenticacionPortal";
+import { desactivarDispositivoFcm } from "@/lib/gestorFcmPortal";
 
 const ContextoAutenticacionPortal = createContext(null);
 
@@ -18,21 +19,41 @@ export function ProveedorAutenticacionPortal({ children }) {
 
   // Al montar: si hay token guardado, confirmar que sigue siendo valido.
   useEffect(() => {
+    let activo = true;
     const token = localStorage.getItem(servicioAutenticacion.CLAVE_TOKEN_PORTAL);
     if (!token) {
       setCargandoSesion(false);
       return;
     }
 
+    // Temporizador de seguridad: si el backend demora mas de 5s, desbloquear la interfaz
+    const temporizador = setTimeout(() => {
+      if (activo) {
+        setCargandoSesion(false);
+      }
+    }, 5000);
+
     servicioAutenticacion
       .obtenerUsuarioActual()
-      .then((datos) => setUsuario(datos))
+      .then((datos) => {
+        if (activo) setUsuario(datos);
+      })
       .catch(() => {
         // Token expirado, revocado o cuenta desactivada: limpiar la sesion.
-        servicioAutenticacion.cerrarSesionLocal();
-        setUsuario(null);
+        if (activo) {
+          servicioAutenticacion.cerrarSesionLocal();
+          setUsuario(null);
+        }
       })
-      .finally(() => setCargandoSesion(false));
+      .finally(() => {
+        clearTimeout(temporizador);
+        if (activo) setCargandoSesion(false);
+      });
+
+    return () => {
+      activo = false;
+      clearTimeout(temporizador);
+    };
   }, []);
 
   /** Login por correo. Lanza Error con el mensaje ya traducido del backend. */
@@ -54,6 +75,9 @@ export function ProveedorAutenticacionPortal({ children }) {
   }
 
   function cerrarSesion() {
+    // Mejor esfuerzo: avisar al backend para desactivar el token FCM de este
+    // dispositivo ANTES de borrar el token (la petición usa el JWT).
+    desactivarDispositivoFcm().catch(() => {});
     servicioAutenticacion.cerrarSesionLocal();
     setUsuario(null);
   }

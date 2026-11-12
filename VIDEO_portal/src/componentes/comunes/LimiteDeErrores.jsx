@@ -30,6 +30,10 @@ export default class LimiteDeErrores extends Component {
   }
 
   reiniciar = () => {
+    if (this.state.error?.message?.includes("dynamically imported module")) {
+      window.location.reload();
+      return;
+    }
     this.setState({ error: null });
   };
 

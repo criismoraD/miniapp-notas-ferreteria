@@ -80,6 +80,23 @@ export async function listarMensajesDeProyecto(proyectoId) {
   }
 }
 
+/**
+ * Credenciales para escuchar en vivo el hilo de un proyecto de mi cartera.
+ *
+ * El backend comprueba primero que el proyecto sea del asesor y solo entonces
+ * emite el token con el canal de SU expediente.
+ */
+export async function obtenerCredencialesTiempoRealDeProyecto(proyectoId) {
+  try {
+    const { data } = await clientePortal.get(
+      `/api/portal/asesor/proyectos/${proyectoId}/mensajes/tiempo-real`,
+    );
+    return data;
+  } catch (error) {
+    throw new Error(extraerMensajeDeError(error));
+  }
+}
+
 /** Responder en el hilo de un proyecto de mi cartera. */
 export async function enviarMensajeAProyecto(proyectoId, contenido) {
   try {
@@ -187,6 +204,77 @@ export async function guardarComoEntregableAsesor(proyectoId, { capitulo_o_hito,
 export async function obtenerResumenIaChatAsesor(proyectoId) {
   try {
     const { data } = await clientePortal.post(`/api/portal/asesor/proyectos/${proyectoId}/mensajes/resumen-ia`);
+    return data;
+  } catch (error) {
+    throw new Error(extraerMensajeDeError(error));
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Baúl de archivos del proyecto (misma lista que ve el cliente)
+// ---------------------------------------------------------------------------
+/**
+ * Lista el baúl del proyecto con la MISMA llamada de servicio que el cliente.
+ *
+ * Esto es lo que garantiza la simetría: si un archivo aparece aquí, aparece
+ * en el portal del cliente, porque el backend usa un único `solo_visibles`.
+ */
+export async function listarArchivosDeProyecto(proyectoId) {
+  try {
+    const { data } = await clientePortal.get(
+      `/api/portal/asesor/proyectos/${proyectoId}/archivos`,
+    );
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    throw new Error(extraerMensajeDeError(error));
+  }
+}
+
+/** Descarga un archivo del baúl como URL temporal (exige JWT en cabecera). */
+export async function descargarArchivoDelProyecto(proyectoId, archivoId) {
+  try {
+    const respuesta = await clientePortal.get(
+      `/api/portal/asesor/proyectos/${proyectoId}/archivos/${encodeURIComponent(archivoId)}/descargar`,
+      { responseType: "blob" },
+    );
+    return URL.createObjectURL(respuesta.data);
+  } catch (error) {
+    throw new Error(extraerMensajeDeError(error));
+  }
+}
+
+/**
+ * Publica un archivo del baúl (chat o editor) como avance oficial.
+ *
+ * El original sigue en el baúl: el backend copia los bytes a una clave
+ * inmutable bajo `entregables/` y registra la versión siguiente del hito.
+ * Sirve para cualquier tipo de archivo, no solo Word.
+ */
+export async function promoverArchivoAOficial(proyectoId, archivoId, capituloOHito) {
+  try {
+    const { data } = await clientePortal.post(
+      `/api/portal/asesor/proyectos/${proyectoId}/archivos/${encodeURIComponent(archivoId)}/promover-a-oficial`,
+      { capitulo_o_hito: capituloOHito },
+    );
+    return data;
+  } catch (error) {
+    throw new Error(extraerMensajeDeError(error));
+  }
+}
+
+/**
+ * Pide etiquetas y descripciones con IA para los archivos pendientes.
+ *
+ * El backend procesa solo lo que no está en caché y hace una única llamada
+ * por lote de 10: el coste no crece con el número de archivos ya etiquetados.
+ */
+export async function etiquetarArchivosDelProyecto(proyectoId, limite = 20) {
+  try {
+    const { data } = await clientePortal.post(
+      `/api/portal/asesor/proyectos/${proyectoId}/archivos/etiquetar`,
+      null,
+      { params: { limite } },
+    );
     return data;
   } catch (error) {
     throw new Error(extraerMensajeDeError(error));

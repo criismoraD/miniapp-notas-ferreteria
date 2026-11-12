@@ -167,13 +167,13 @@ export default function MensajesAsesor() {
   }
 
   return (
-    <div className="flex h-[calc(100vh-9rem)] flex-col">
-      <header className="mb-3">
+    <div className="flex h-full min-h-0 flex-1 flex-col">
+      <header className="mb-2 shrink-0">
         <h1 className="flex items-center gap-2.5 font-display text-xl font-bold text-[#0F265C]">
           <MessageCircle className="h-5 w-5 text-[#D4AF37]" />
           Mensajes
         </h1>
-        <p className="mt-1 text-[12.5px] text-slate-500">
+        <p className="mt-0.5 text-[12px] text-slate-500">
           Conversaciones con los tesistas de tu cartera. Elige un cliente de la lista.
         </p>
       </header>
@@ -224,17 +224,19 @@ export default function MensajesAsesor() {
         <section className="flex min-w-0 flex-1 flex-col">
           {proyectoId ? (
             <>
-              <div className="flex items-center gap-2.5 border-b border-slate-200 bg-slate-50 px-4 py-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0F265C] font-display text-xs font-black text-[#F3E5AB]">
+              <div className="flex items-center gap-3 border-b border-slate-200/80 bg-white px-4 py-2.5 sm:px-5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0F265C] font-display text-sm font-black text-[#F3E5AB] shadow-xs">
                   {(proyecto?.cliente_nombre || "?").charAt(0).toUpperCase()}
                 </span>
-                <div className="min-w-0">
-                  <p className="truncate text-[13px] font-bold text-slate-900">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[13.5px] font-bold text-slate-900 leading-tight">
                     {proyecto?.cliente_nombre || "Cliente"}
                   </p>
-                  <p className="truncate text-[10.5px] text-slate-500">
-                    {proyecto?.codigo_expediente}
-                    {proyecto?.titulo_tesis ? ` · ${proyecto.titulo_tesis}` : ""}
+                  <p
+                    className="mt-0.5 truncate text-[11px] text-slate-500 cursor-default"
+                    title={proyecto?.titulo_tesis ? `Tema de tesis: ${proyecto.titulo_tesis}` : undefined}
+                  >
+                    Expediente: <span className="font-semibold text-slate-700">{proyecto?.codigo_expediente || "Sin código"}</span>
                   </p>
                 </div>
               </div>

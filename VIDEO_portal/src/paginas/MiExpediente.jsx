@@ -7,8 +7,6 @@ import {
   FolderOpen,
   GraduationCap,
   BookOpen,
-  FileText,
-  Download,
   UserCircle2,
   CalendarClock,
   ShieldCheck,
@@ -204,6 +202,20 @@ export default function MiExpediente() {
     };
   }, []);
 
+  // Regla de Hooks: este calculo debe ejecutarse en TODOS los renderizados,
+  // tambien mientras se carga, cuando hay error o cuando la cuenta no tiene
+  // expediente. Ubicarlo despues de los retornos anticipados hacia que React
+  // contara 5 hooks en el primer render y 6 en el siguiente, lanzando
+  // "Rendered more hooks than during the previous render".
+  const diasRestantes = useMemo(() => {
+    if (!expediente?.fecha_limite) return null;
+    const fin = new Date(expediente.fecha_limite);
+    const hoy = new Date();
+    fin.setHours(0, 0, 0, 0);
+    hoy.setHours(0, 0, 0, 0);
+    return Math.round((fin.getTime() - hoy.getTime()) / (1000 * 60 * 60 * 24));
+  }, [expediente?.fecha_limite]);
+
   if (cargando) {
     return (
       <div className="flex flex-col items-center justify-center gap-3 py-24 text-sm text-slate-500">
@@ -264,15 +276,6 @@ export default function MiExpediente() {
       })
     : null;
 
-  const diasRestantes = useMemo(() => {
-    if (!expediente?.fecha_limite) return null;
-    const fin = new Date(expediente.fecha_limite);
-    const hoy = new Date();
-    fin.setHours(0, 0, 0, 0);
-    hoy.setHours(0, 0, 0, 0);
-    return Math.round((fin.getTime() - hoy.getTime()) / (1000 * 60 * 60 * 24));
-  }, [expediente?.fecha_limite]);
-
   return (
     <div className="space-y-6">
       {/* --- HERO HEADER EJECUTIVO (AZUL CORPORATIVO Y DORADO) --- */}
@@ -290,7 +293,7 @@ export default function MiExpediente() {
               Mi Expediente Académico
             </h1>
             <p className="mt-1 text-sm text-slate-200 max-w-xl">
-              Monitoreo integral de tu tesis, entregables oficiales y avances publicados por tu asesor.
+              Estado de tu tesis, tu asesor asignado y todos tus archivos en un solo baúl.
             </p>
             {diasRestantes !== null && (
               <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -352,6 +355,7 @@ export default function MiExpediente() {
           <button
             type="button"
             onClick={() => setPestanaActiva("tesis")}
+            title="Leer y comentar los avances publicados en formato hoja A4; los archivos se descargan desde el baúl"
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all ${
               pestanaActiva === "tesis"
                 ? "bg-[#D4AF37] text-[#071b33] shadow-md"
@@ -359,7 +363,7 @@ export default function MiExpediente() {
             }`}
           >
             <Eye className="h-4 w-4" />
-            Avances de mi Tesis
+            Lectura de avances
           </button>
           <button
             type="button"
@@ -389,7 +393,9 @@ export default function MiExpediente() {
         </div>
       ) : pestanaActiva === "archivos" ? (
         <div className="animate-aparicion-suave">
-          <BaulArchivosExpediente versiones={expediente.versiones_publicadas} />
+          {/* El baúl ya no recibe las versiones por props: pide la lista única
+              a /api/portal/archivos, que incluye chat, editor y entregables. */}
+          <BaulArchivosExpediente />
         </div>
       ) : (
         <div className="space-y-6 animate-aparicion-suave">
@@ -513,91 +519,36 @@ export default function MiExpediente() {
             </Tarjeta>
           </div>
 
-          {/* --- VERSIONES ENTREGADAS --- */}
-          <Tarjeta className="p-6 shadow-md transition-all hover:border-[#D4AF37]/40 hover:shadow-lg">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#0F265C] border border-[#D4AF37]/25">
-                  <FileText className="h-4.5 w-4.5" />
-                </div>
-                <div>
-                  <h3 className="font-display text-[15px] font-bold text-[#0F265C]">
-                    Versiones entregadas y validadas
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    Historial de entregables formales aprobados por tu asesor.
-                  </p>
-                </div>
-              </div>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-600">
-                {expediente.versiones_publicadas?.length ?? 0} versión(es)
+          {/* --- ACCESO ÚNICO A LOS ARCHIVOS --- */}
+          {/* Aquí existía una segunda lista ("Versiones entregadas y
+              validadas") que repetía, con otro filtro y con URLs firmadas que
+              caducaban, lo que ya muestra el baúl. Se deja solo el acceso:
+              la lista de archivos vive en UN único lugar. */}
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#D4AF37]/35 bg-gradient-to-r from-blue-50/70 to-amber-50/60 p-5 shadow-sm">
+            <div className="flex min-w-0 items-start gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/30 bg-white text-[#0F265C] shadow-xs">
+                <FolderArchive className="h-5 w-5" />
               </span>
-            </div>
-
-            {(expediente.versiones_publicadas ?? []).length === 0 ? (
-              <div className="mt-6 rounded-xl border border-dashed border-slate-200 bg-slate-50/50 p-6 text-center text-sm text-slate-500">
-                <FolderOpen className="mx-auto h-8 w-8 text-slate-400" />
-                {/* Un avance del editor NO es un entregable: vive en la otra
-                    pestaña. Sin este aviso, el cliente veía "0 versiones" y
-                    creía que su asesor no había publicado nada. */}
-                {expediente.avances_visibles > 0 ? (
-                  <>
-                    <p className="mt-2 font-medium">
-                      No hay entregas formales, pero tu asesor publicó{" "}
-                      {expediente.avances_visibles} avance(s).
-                    </p>
-                    <p className="text-xs text-slate-400">
-                      Los encuentras en la pestaña «Avances de mi Tesis».
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setPestanaActiva("tesis")}
-                      className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#0F265C] px-3.5 py-2 text-xs font-bold text-white transition-all hover:brightness-110 active:scale-95"
-                    >
-                      <Eye className="h-3.5 w-3.5 text-[#D4AF37]" />
-                      Ver mis avances
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <p className="mt-2 font-medium">Aún no hay entregas formales registradas.</p>
-                    <p className="text-xs text-slate-400">
-                      Puedes guardar versiones directamente desde la pestaña "Documento de Trabajo (Word)".
-                    </p>
-                  </>
-                )}
+              <div className="min-w-0">
+                <h3 className="font-display text-[15px] font-bold text-[#0F265C]">
+                  Todos tus archivos, en un solo lugar
+                </h3>
+                <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
+                  Adjuntos del chat, versiones del editor y entregables oficiales
+                  se descargan desde el Baúl de Archivos. No hay listas separadas.
+                </p>
               </div>
-            ) : (
-              <ul className="mt-4 space-y-2.5">
-                {expediente.versiones_publicadas.map((version) => (
-                  <li
-                    key={version.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-xs transition-all hover:border-[#D4AF37]/50 hover:shadow-sm"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold text-slate-900">
-                        {version.capitulo_o_hito}
-                      </p>
-                      <p className="mt-0.5 text-xs text-slate-500">
-                        Versión {version.numero_version}
-                        {version.fecha_entrega_real &&
-                          ` · Entregado el ${new Date(version.fecha_entrega_real).toLocaleDateString("es-PE")}`}
-                      </p>
-                    </div>
-                    <a
-                      href={version.archivo_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0F265C] to-[#1E3A8A] px-4 py-2 text-xs font-bold text-white shadow-xs transition-all hover:shadow-md hover:brightness-110 active:scale-95"
-                    >
-                      <Download className="h-3.5 w-3.5 text-[#D4AF37]" />
-                      Descargar Documento
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Tarjeta>
+            </div>
+            <button
+              type="button"
+              onClick={() => setPestanaActiva("archivos")}
+              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-r from-[#0F265C] to-[#1E3A8A] px-4 py-2.5 text-xs font-bold text-white shadow-md transition-all hover:shadow-lg hover:brightness-110 active:scale-95"
+            >
+              <FolderOpen className="h-4 w-4 text-[#F3E5AB]" />
+              Abrir baúl de archivos
+              <ArrowRight className="h-3.5 w-3.5 text-[#F3E5AB]" />
+            </button>
+          </div>
 
           {/* --- SERVICIOS ADICIONALES --- */}
           {expediente.servicios_plus && (

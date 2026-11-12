@@ -6,6 +6,7 @@ import { Tarjeta } from "@/componentes/comunes/Tarjeta";
 import { Boton } from "@/componentes/comunes/Boton";
 import BotonGoogleIdentity from "@/componentes/autenticacion/BotonGoogleIdentity";
 import { IDENTIFICADOR_CLIENTE_GOOGLE } from "@/lib/identidadGoogle";
+import { TarjetaNotificaciones } from "@/componentes/notificaciones/TarjetaNotificaciones";
 import * as servicioAutenticacion from "@/servicios/servicioAutenticacionPortal";
 import { obtenerEtiquetaDeRol, ROLES_DEL_PORTAL } from "@/lib/utilidades";
 
@@ -187,6 +188,10 @@ export default function MiCuenta() {
           descripcion={definicionRol?.descripcion}
         />
       </Tarjeta>
+
+      {/* Notificaciones push (Web Push / VAPID): llegan aunque la app esté
+          cerrada; se administran por dispositivo. */}
+      <TarjetaNotificaciones />
 
       {/* Cuenta de Google vinculada (solo se permite una por usuario) */}
       <Tarjeta className="animate-aparicion-suave p-6 space-y-4">

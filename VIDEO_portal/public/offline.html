@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071739" />
+    <title>Sin conexión · Portal CEA</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --azul-marino: #071739;
+        --azul: #0f265c;
+        --dorado: #d4af37;
+        --texto: #f8fafc;
+        --texto-suave: #cbd5e1;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14), transparent 42%),
+          linear-gradient(160deg, var(--azul-marino) 0%, var(--azul) 100%);
+        color: var(--texto);
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+
+      main {
+        width: min(460px, 100%);
+        text-align: center;
+      }
+
+      .icono {
+        width: 76px;
+        height: 76px;
+        margin: 0 auto 22px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--dorado);
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(1.45rem, 4vw, 1.85rem);
+        letter-spacing: -0.02em;
+      }
+
+      p {
+        margin: 0 0 24px;
+        color: var(--texto-suave);
+        font-size: 0.98rem;
+        line-height: 1.65;
+      }
+
+      button {
+        width: 100%;
+        border: 1px solid rgba(212, 175, 55, 0.7);
+        border-radius: 12px;
+        padding: 13px 18px;
+        background: linear-gradient(135deg, #eab308, var(--dorado));
+        color: #071b33;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      button:active {
+        transform: translateY(1px);
+      }
+
+      .marca {
+        margin-top: 26px;
+        color: #94a3b8;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 8.82a15 15 0 0 1 20 0" />
+          <path d="M5 12.86a10 10 0 0 1 14 0" />
+          <path d="M8.5 16.9a5 5 0 0 1 7 0" />
+          <path d="M12 20h.01" />
+          <path d="m2 2 20 20" />
+        </svg>
+      </div>
+      <h1>No hay conexión</h1>
+      <p>
+        No pudimos cargar el Portal del Cliente. Revisa tu internet y vuelve a
+        intentarlo. Tus datos siguen seguros en GROUP CEA.
+      </p>
+      <button type="button" onclick="window.location.reload()">Reintentar</button>
+      <div class="marca">GROUP CEA · Chiclayo, Perú</div>
+    </main>
+  </body>
+</html>

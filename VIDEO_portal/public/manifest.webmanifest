@@ -1,0 +1,66 @@
+{
+  "id": "/",
+  "name": "Portal del Cliente · GROUP CEA",
+  "short_name": "Portal CEA",
+  "description": "Acceso al expediente, avances, pagos y mensajes con tu asesor de GROUP CEA.",
+  "lang": "es-PE",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#071739",
+  "theme_color": "#0F265C",
+  "categories": ["education", "business", "productivity"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mensajes",
+      "short_name": "Mensajes",
+      "description": "Conversación con tu asesor",
+      "url": "/mensajes",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Mis pagos",
+      "short_name": "Pagos",
+      "description": "Cuotas y estado de cuenta",
+      "url": "/pagos",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Mi expediente",
+      "short_name": "Expediente",
+      "description": "Avance de tu tesis y documentos",
+      "url": "/expediente",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

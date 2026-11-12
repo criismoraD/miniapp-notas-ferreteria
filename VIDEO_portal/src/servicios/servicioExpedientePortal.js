@@ -49,6 +49,23 @@ export async function listarMensajes() {
   }
 }
 
+/**
+ * Credenciales para escuchar el hilo en vivo (Supabase Realtime).
+ *
+ * El backend responde { habilitado, url, anon_key, token, canales }. El canal
+ * lo decide el servidor a partir del expediente del usuario: el navegador no
+ * puede pedir el hilo de otro cliente. Si `habilitado` es false, el chat usa
+ * su sondeo de respaldo.
+ */
+export async function obtenerCredencialesTiempoRealChat() {
+  try {
+    const { data } = await clientePortal.get("/api/portal/mensajes/tiempo-real");
+    return data;
+  } catch (error) {
+    throw new Error(extraerMensajeDeError(error));
+  }
+}
+
 export async function enviarMensaje(contenido) {
   try {
     const { data } = await clientePortal.post("/api/portal/mensajes", { contenido });
@@ -174,8 +191,8 @@ export async function solicitarMejoraRedaccion(texto, instruccion = "mejorar") {
 /**
  * Transcribe un audio/video a texto (RF-03.3).
  *
- * Va como multipart/form-data. Devuelve texto_transcrito +
- * dimension_embedding (768, listo para pgvector del Módulo 16).
+ * Va como multipart/form-data. Devuelve texto_transcrito, extension y
+ * proveedor.
  */
 export async function solicitarTranscripcion(archivo) {
   const datos = new FormData();
@@ -205,6 +222,44 @@ export async function obtenerResumenIaChatCliente() {
   try {
     const { data } = await clientePortal.post("/api/portal/mensajes/resumen-ia");
     return data;
+  } catch (error) {
+    throw new Error(extraerMensajeDeError(error));
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Baúl de archivos del proyecto (chat + editor + avances oficiales)
+// ---------------------------------------------------------------------------
+/**
+ * Lista ÚNICA del baúl, la misma que ve el asesor.
+ *
+ * Antes esta pantalla mezclaba `versiones_publicadas` (URLs firmadas de 7
+ * días, que caducaban y dejaban de abrir) con los adjuntos del chat. Ahora el
+ * backend arma una sola lista con categoría BAUL / AVANCE_OFICIAL, etiquetas
+ * y descripción, y la sirve igual a los dos portales.
+ */
+export async function listarArchivosDelBaul() {
+  try {
+    const { data } = await clientePortal.get("/api/portal/archivos");
+    return Array.isArray(data) ? data : [];
+  } catch (error) {
+    throw new Error(extraerMensajeDeError(error));
+  }
+}
+
+/**
+ * Descarga un archivo del baúl y devuelve una URL temporal.
+ *
+ * Se pide como blob porque el endpoint exige JWT en cabecera. Nunca se usa la
+ * URL directa de un entregable: las firmas caducaban a los 7 días.
+ */
+export async function descargarArchivoDelBaul(archivoId) {
+  try {
+    const respuesta = await clientePortal.get(
+      `/api/portal/archivos/${encodeURIComponent(archivoId)}/descargar`,
+      { responseType: "blob" },
+    );
+    return URL.createObjectURL(respuesta.data);
   } catch (error) {
     throw new Error(extraerMensajeDeError(error));
   }

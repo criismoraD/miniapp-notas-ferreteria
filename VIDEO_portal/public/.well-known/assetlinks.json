@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "pe.grupocea.portal",
+      "sha256_cert_fingerprints": [
+        "64:6D:AC:6D:7E:8E:67:FE:9F:67:BF:77:61:13:88:FB:06:D5:00:C8:12:41:83:D1:D7:F5:A7:8C:50:D5:25:6D",
+        "0B:47:01:8C:B2:73:CE:9B:8D:94:E3:26:8D:16:07:DF:20:3C:72:E5:55:7B:18:80:B3:8C:56:4C:B2:DD:97:A3"
+      ]
+    }
+  }
+]

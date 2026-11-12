@@ -35,7 +35,10 @@ const URL_BASE_API = import.meta.env.DEV
  */
 export const CLAVE_TOKEN_PORTAL = "cea_portal_token";
 
-const clientePortal = axios.create({ baseURL: URL_BASE_API });
+const clientePortal = axios.create({
+  baseURL: URL_BASE_API,
+  timeout: 10000, // 10s maximo para evitar promesas colgadas
+});
 
 // Adjunta el JWT del portal a cada request saliente (si existe).
 clientePortal.interceptors.request.use((configuracion) => {

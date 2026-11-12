@@ -1,5 +1,12 @@
 # Portal del Cliente — GROUP CEA
 
+> **Snapshot del portal tal como está en producción (2026-11-12, `VERSION_PORTAL 0.28`):**
+> APK nativa con menú inferior y vínculos directos, notificaciones FCM (Web Push en
+> navegador), `/app-update.json` para aviso de actualización, iconos oficiales, manifiesto PWA,
+> `sw.js`, `_headers`, APK del portal descargable desde `https://media.grupoceaperu.com/apk/…`.
+> Este directorio es copia exacta del frontend real para que el motor de video capture las
+> mismas pantallas que ve el cliente (`Mi Cuenta → Notificaciones`, barra inferior estilo app).
+
 Frontend del **Portal del Cliente**, para tesistas y asesores registrados.
 
 Es un proyecto **independiente del backoffice**, pero consume **el mismo backend**
@@ -100,7 +107,11 @@ hilo largo y adjuntos, no un bloque mas de la ficha del expediente.
 | GET | `/api/portal/mensajes/{id}/archivo` | Descargar el adjunto de un mensaje |
 | GET | `/api/portal/mensajes/no-leidos` | Contador de mensajes sin leer |
 | POST | `/api/portal/asistencia-redaccion` | Mejorar un borrador con IA (`texto` + `instruccion`: mejorar/formalizar/resumir/corregir) |
-| POST | `/api/portal/transcribir` | Transcribir audio/video a texto (multipart: `archivo`), devuelve embedding 768 |
+| POST | `/api/portal/transcribir` | Transcribir audio/video a texto (multipart: `archivo`), devuelve el texto transcrito |
+| GET | `/api/portal/notificaciones/clave-publica` | Clave publica VAPID para suscribir este navegador |
+| POST | `/api/portal/notificaciones/suscripcion` | Registrar/renovar la suscripcion push de este dispositivo |
+| POST | `/api/portal/notificaciones/desuscripcion` | Eliminar la suscripcion push de este dispositivo |
+| POST | `/api/portal/notificaciones/test` | Notificacion de prueba al usuario autenticado |
 
 **Ninguno de estos endpoints acepta un `expediente_id`:** el backend siempre
 resuelve el expediente a partir del usuario del token. Por eso no hay forma de
@@ -141,8 +152,7 @@ src/
 - **IA de redacción**: botón "Mejorar con IA" → `POST /api/portal/asistencia-redaccion`
   (mock local por defecto; OpenAI/Gemini con llaves). Reemplaza el borrador.
 - **Transcripción**: botón "Transcribir audio/video" → `POST /api/portal/transcribir`
-  (mp3/wav/m4a/ogg/webm/mp4/mov/avi/mkv). El texto se agrega al borrador y el
-  embedding 768 queda listo para pgvector del Módulo 16.
+  (mp3/wav/m4a/ogg/webm/mp4/mov/avi/mkv). El texto se agrega al borrador.
 - **Guardado local**: el borrador vive en `localStorage` (`cea-portal-borrador-avance`).
 - **Envío al asesor**: manda el texto plano por `POST /api/portal/mensajes`
   (queda trazabilidad en el chat, RF-03.3).
@@ -158,3 +168,18 @@ npm run build     # genera dist/
 
 `public\_redirects` ya incluye la regla `/*  /index.html  200` de Cloudflare
 Pages para que las rutas del portal funcionen al recargar.
+
+## Aplicacion Android (APK)
+
+El portal tambien se distribuye como **APK directo** (fuera del Play Store),
+compilado en `APP_BACKOFFICE\app_portal_android`. Es una **TWA**: abre el portal
+en Chrome con icono propio y permite **notificaciones push con la app cerrada**
+(Web Push / VAPID, sin Firebase). Para que Chrome verifique la app, este
+proyecto publica en `public\.well-known\assetlinks.json` las huellas SHA-256 de
+los keystores que firman el APK. Detalles completos de compilacion, firma,
+distribucion y limitaciones: `APP_BACKOFFICE\app_portal_android\README.md`.
+
+Las notificaciones se activan en el portal en **Mi Cuenta -> Notificaciones en
+tu celular** (o con el aviso que aparece en la barra superior). Llegan cuando:
+el asesor escribre un mensaje, publica un avance de la tesis, el backoffice
+registra un pago, o el cliente sube un voucher (avisa al asesor).

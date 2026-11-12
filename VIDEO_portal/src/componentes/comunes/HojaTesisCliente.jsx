@@ -1,5 +1,7 @@
 import { Fragment } from "react";
 
+import { urlImagenTesis } from "@/lib/urlImagenTesis";
+
 /**
  * Render de solo lectura del documento de tesis.
  *
@@ -170,7 +172,15 @@ function Bloque({ nodo, indice }) {
   if (tipo === "image") {
     const src = nodo.attrs?.src;
     if (!src) return null;
-    return <img src={src} alt={nodo.attrs?.alt || "Figura de la tesis"} />;
+    // Las versiones nuevas guardan `almacenamiento:<clave>`; las antiguas
+    // conservan el data URI. La helper deja pasar ambos sin romper nada.
+    return (
+      <img
+        src={urlImagenTesis(src)}
+        alt={nodo.attrs?.alt || "Figura de la tesis"}
+        loading="lazy"
+      />
+    );
   }
 
   if (tipo === "horizontalRule") return <hr />;

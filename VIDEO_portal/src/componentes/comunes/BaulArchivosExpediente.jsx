@@ -1,141 +1,126 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   FolderArchive,
   Download,
   Loader2,
-  FileText,
   Search,
-  Filter,
-  CheckCircle2,
-  Calendar,
-  User,
+  RefreshCw,
+  BadgeCheck,
   Paperclip,
+  Sparkles,
+  AlertCircle,
 } from "lucide-react";
-import { listarMensajes, descargarArchivo } from "@/servicios/servicioExpedientePortal";
 
-function formatearTamano(bytes) {
-  if (!bytes) return "";
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
+import {
+  descargarArchivoDelBaul,
+  listarArchivosDelBaul,
+} from "@/servicios/servicioExpedientePortal";
+import {
+  clasificarArchivo,
+  etiquetaDeOrigen,
+  formatearFecha,
+  formatearTamano,
+  textoBuscable,
+} from "@/lib/archivosBaul";
 
-function clasificarArchivo(nombre = "") {
-  const n = (nombre || "").toLowerCase();
-  if (/\.(docx?|odt|rtf|txt)$/.test(n)) {
-    return { tipo: "DOC", badge: "bg-blue-100 text-blue-800 border-blue-200", categoria: "documento" };
-  }
-  if (/\.pdf$/.test(n)) {
-    return { tipo: "PDF", badge: "bg-rose-100 text-rose-800 border-rose-200", categoria: "pdf" };
-  }
-  if (/\.(xlsx?|ods|csv)$/.test(n)) {
-    return { tipo: "XLS", badge: "bg-emerald-100 text-emerald-800 border-emerald-200", categoria: "documento" };
-  }
-  if (/\.(png|jpe?g|webp|gif)$/.test(n)) {
-    return { tipo: "IMG", badge: "bg-purple-100 text-purple-800 border-purple-200", categoria: "imagen" };
-  }
-  if (/\.(mp3|wav|ogg|webm|m4a)$/.test(n)) {
-    return { tipo: "AUDIO", badge: "bg-indigo-100 text-indigo-800 border-indigo-200", categoria: "audio" };
-  }
-  if (/\.(zip|rar|7z)$/.test(n)) {
-    return { tipo: "ZIP", badge: "bg-slate-100 text-slate-800 border-slate-200", categoria: "comprimido" };
-  }
-  return { tipo: "ARCH", badge: "bg-slate-100 text-slate-800 border-slate-200", categoria: "otro" };
-}
+/**
+ * Baúl de archivos del expediente (vista del CLIENTE).
+ *
+ * Una sola fuente de verdad: `GET /api/portal/archivos`. El asesor consulta
+ * el mismo servicio con el mismo filtro, así que ya no puede pasar que él vea
+ * archivos que el cliente no ve.
+ *
+ * Dos categorías separadas a propósito:
+ * - BAUL: todo lo que se intercambió por chat o se adjuntó al editor, de
+ *   cualquier tipo (documento, imagen, audio, video, comprimido).
+ * - AVANCE_OFICIAL: versiones publicadas y entregables. No se mezclan con el
+ *   material de trabajo.
+ *
+ * La descarga SIEMPRE pasa por el endpoint autenticado (blob). Antes se abría
+ * `archivo_url`, una URL firmada que caducaba a los 7 días y dejaba enlaces
+ * muertos sin que nadie hubiera tocado nada.
+ */
 
-export function BaulArchivosExpediente({ versiones = [] }) {
-  const [archivosChat, setArchivosChat] = useState([]);
+const CATEGORIAS = [
+  { id: "todos", etiqueta: "Todo" },
+  { id: "BAUL", etiqueta: "Baúl de trabajo" },
+  { id: "AVANCE_OFICIAL", etiqueta: "Avances oficiales" },
+];
+
+const FILTROS_TIPO = [
+  { id: "todos", etiqueta: "Todos" },
+  { id: "documento", etiqueta: "Documentos" },
+  { id: "imagen", etiqueta: "Imágenes" },
+  { id: "audio", etiqueta: "Audios" },
+  { id: "video", etiqueta: "Videos" },
+  { id: "otro", etiqueta: "Otros" },
+];
+
+export function BaulArchivosExpediente() {
+  const [archivos, setArchivos] = useState([]);
   const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState("");
   const [descargandoId, setDescargandoId] = useState(null);
   const [busqueda, setBusqueda] = useState("");
-  const [filtroCategoria, setFiltroCategoria] = useState("todos");
+  const [categoria, setCategoria] = useState("todos");
+  const [tipo, setTipo] = useState("todos");
 
-  useEffect(() => {
-    let vigente = true;
-    listarMensajes()
-      .then((mensajes) => {
-        if (!vigente) return;
-        const conAdjunto = (Array.isArray(mensajes) ? mensajes : [])
-          .filter((m) => Boolean(m.archivo_nombre))
-          .map((m) => ({
-            id: `chat-${m.id}`,
-            mensajeId: m.id,
-            nombre: m.archivo_nombre,
-            tamano: m.archivo_tamano,
-            fecha: m.created_at,
-            autorRol: m.autor_rol,
-            origen: "Chat con Asesor",
-            esChat: true,
-          }));
-        setArchivosChat(conAdjunto);
-      })
-      .catch(() => {
-        if (vigente) setArchivosChat([]);
-      })
-      .finally(() => {
-        if (vigente) setCargando(false);
-      });
-
-    return () => {
-      vigente = false;
-    };
+  const cargar = useCallback(async () => {
+    setCargando(true);
+    setError("");
+    try {
+      const lista = await listarArchivosDelBaul();
+      setArchivos(lista);
+    } catch (excepcion) {
+      setError(excepcion.message || "No se pudo cargar el baúl.");
+      setArchivos([]);
+    } finally {
+      setCargando(false);
+    }
   }, []);
 
-  // Consolidar entregables de versiones + adjuntos del chat
-  const listaConsolidada = useMemo(() => {
-    const entregables = (versiones || [])
-      .filter((v) => Boolean(v.archivo_url))
-      .map((v) => ({
-        id: `version-${v.id}`,
-        nombre: v.capitulo_o_hito ? `${v.capitulo_o_hito}.docx` : `Entregable_v${v.numero_version}.docx`,
-        tamano: null,
-        fecha: v.fecha_entrega_real || v.created_at,
-        autorRol: "COORDINACION",
-        origen: `Entregable Oficial (v${v.numero_version})`,
-        urlDirecta: v.archivo_url,
-        esChat: false,
-      }));
+  useEffect(() => {
+    cargar();
+  }, [cargar]);
 
-    return [...entregables, ...archivosChat].sort((a, b) => {
-      const fechaA = new Date(a.fecha || 0).getTime();
-      const fechaB = new Date(b.fecha || 0).getTime();
-      return fechaB - fechaA;
+  const conteos = useMemo(() => {
+    return archivos.reduce(
+      (acumulado, archivo) => {
+        acumulado.todos += 1;
+        if (archivo.categoria === "BAUL") acumulado.baul += 1;
+        if (archivo.categoria === "AVANCE_OFICIAL") acumulado.oficial += 1;
+        return acumulado;
+      },
+      { todos: 0, baul: 0, oficial: 0 },
+    );
+  }, [archivos]);
+
+  const filtrados = useMemo(() => {
+    const texto = busqueda.trim().toLowerCase();
+    return archivos.filter((archivo) => {
+      if (categoria !== "todos" && archivo.categoria !== categoria) return false;
+
+      const info = clasificarArchivo(archivo);
+      if (tipo !== "todos" && info.familia !== tipo) return false;
+
+      if (!texto) return true;
+      return textoBuscable(archivo).includes(texto);
     });
-  }, [versiones, archivosChat]);
+  }, [archivos, busqueda, categoria, tipo]);
 
-  // Filtrado por texto y categoría
-  const archivosFiltrados = useMemo(() => {
-    return listaConsolidada.filter((item) => {
-      const info = clasificarArchivo(item.nombre);
-      const coincideTexto = (item.nombre || "").toLowerCase().includes(busqueda.trim().toLowerCase());
-      const coincideCat =
-        filtroCategoria === "todos" ||
-        (filtroCategoria === "documentos" && (info.categoria === "documento" || info.categoria === "pdf")) ||
-        (filtroCategoria === "pdf" && info.categoria === "pdf") ||
-        (filtroCategoria === "imagenes" && info.categoria === "imagen") ||
-        (filtroCategoria === "audio" && info.categoria === "audio");
-
-      return coincideTexto && coincideCat;
-    });
-  }, [listaConsolidada, busqueda, filtroCategoria]);
-
-  const descargarItem = async (item) => {
-    if (!item.esChat && item.urlDirecta) {
-      window.open(item.urlDirecta, "_blank", "noopener,noreferrer");
-      return;
-    }
-    setDescargandoId(item.id);
+  const descargar = async (archivo) => {
+    setDescargandoId(archivo.id);
     try {
-      const url = await descargarArchivo(item.mensajeId);
+      const url = await descargarArchivoDelBaul(archivo.id);
       const enlace = document.createElement("a");
       enlace.href = url;
-      enlace.download = item.nombre || "archivo";
+      enlace.download = archivo.nombre || "archivo";
       document.body.appendChild(enlace);
       enlace.click();
       document.body.removeChild(enlace);
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
-    } catch (err) {
-      alert(err.message || "No se pudo descargar el archivo.");
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    } catch (excepcion) {
+      setError(excepcion.message || "No se pudo descargar el archivo.");
     } finally {
       setDescargandoId(null);
     }
@@ -143,126 +128,219 @@ export function BaulArchivosExpediente({ versiones = [] }) {
 
   if (cargando) {
     return (
-      <div className="flex flex-col items-center justify-center py-16 text-slate-500 rounded-2xl border border-slate-200 bg-white">
-        <Loader2 className="h-6 w-6 animate-spin text-[#0F265C] mb-2" />
-        <span className="text-xs font-semibold">Organizando los archivos de tu expediente...</span>
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white py-16 text-slate-500">
+        <Loader2 className="mb-2 h-6 w-6 animate-spin text-[#0F265C]" />
+        <span className="text-xs font-semibold">
+          Organizando los archivos de tu expediente...
+        </span>
       </div>
     );
   }
 
   return (
     <div className="space-y-4">
-      {/* Barra de cabecera con buscador y filtros */}
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h3 className="font-display text-lg font-bold text-[#0F265C] flex items-center gap-2">
+            <h3 className="flex items-center gap-2 font-display text-lg font-bold text-[#0F265C]">
               <FolderArchive className="h-5 w-5 text-[#D4AF37]" />
               Baúl de Archivos del Proyecto
             </h3>
-            <p className="mt-0.5 text-xs text-slate-500">
-              Todos los documentos, entregables, guías y audios intercambiados en tu proceso de tesis.
+            <p className="mt-0.5 max-w-xl text-xs text-slate-500">
+              Único lugar donde están tus archivos: material de trabajo del chat,
+              versiones del editor y entregables oficiales. Filtra por
+              «Baúl de trabajo» o «Avances oficiales» sin cambiar de lista.
             </p>
           </div>
-          <span className="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-bold text-[#0F265C]">
-            {listaConsolidada.length} archivo(s) registrados
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-bold text-[#0F265C]">
+              {conteos.todos} archivo(s)
+            </span>
+            <button
+              type="button"
+              onClick={cargar}
+              title="Actualizar"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
 
-        {/* Buscador y botones de filtro */}
-        <div className="mt-4 flex flex-wrap items-center gap-2.5 pt-3 border-t border-slate-100">
-          <div className="relative flex-1 min-w-[200px]">
-            <Search className="h-3.5 w-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="search"
-              value={busqueda}
-              onChange={(e) => setBusqueda(e.target.value)}
-              placeholder="Buscar por nombre de archivo..."
-              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50/70 pl-8 pr-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#D4AF37] focus:bg-white focus:outline-none"
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            {[
-              { id: "todos", etiqueta: "Todos" },
-              { id: "documentos", etiqueta: "Documentos / Word" },
-              { id: "pdf", etiqueta: "PDFs" },
-              { id: "imagenes", etiqueta: "Imágenes" },
-              { id: "audio", etiqueta: "Audios" },
-            ].map((f) => (
+        <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3">
+          {CATEGORIAS.map((opcion) => {
+            const activa = categoria === opcion.id;
+            const total =
+              opcion.id === "todos"
+                ? conteos.todos
+                : opcion.id === "BAUL"
+                  ? conteos.baul
+                  : conteos.oficial;
+            return (
               <button
-                key={f.id}
+                key={opcion.id}
                 type="button"
-                onClick={() => setFiltroCategoria(f.id)}
-                className={`h-8 px-3 rounded-lg text-xs font-semibold transition ${
-                  filtroCategoria === f.id
+                onClick={() => setCategoria(opcion.id)}
+                className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition ${
+                  activa
                     ? "bg-[#0F265C] text-white shadow-xs"
                     : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
                 }`}
               >
-                {f.etiqueta}
+                {opcion.id === "AVANCE_OFICIAL" && (
+                  <BadgeCheck className="h-3.5 w-3.5" />
+                )}
+                {opcion.id === "BAUL" && <Paperclip className="h-3.5 w-3.5" />}
+                {opcion.etiqueta}
+                <span
+                  className={`rounded-full px-1.5 text-[10px] ${
+                    activa ? "bg-white/20" : "bg-slate-200 text-slate-600"
+                  }`}
+                >
+                  {total}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-3 flex flex-wrap items-center gap-2.5">
+          <div className="relative min-w-[200px] flex-1">
+            <Search className="absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+            <input
+              type="search"
+              value={busqueda}
+              onChange={(evento) => setBusqueda(evento.target.value)}
+              placeholder="Buscar por nombre, etiqueta o descripción..."
+              className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50/70 pl-8 pr-3 text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#D4AF37] focus:bg-white focus:outline-none"
+            />
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {FILTROS_TIPO.map((opcion) => (
+              <button
+                key={opcion.id}
+                type="button"
+                onClick={() => setTipo(opcion.id)}
+                className={`h-8 rounded-lg px-2.5 text-[11px] font-semibold transition ${
+                  tipo === opcion.id
+                    ? "bg-[#D4AF37] text-white"
+                    : "border border-slate-200 bg-white text-slate-500 hover:bg-slate-50"
+                }`}
+              >
+                {opcion.etiqueta}
               </button>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Lista de archivos */}
-      {archivosFiltrados.length === 0 ? (
+      {error && (
+        <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span>{error}</span>
+        </div>
+      )}
+
+      {filtrados.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-12 text-center text-slate-400">
-          <FolderArchive className="mx-auto h-10 w-10 text-slate-300 mb-2" />
-          <p className="text-sm font-semibold text-slate-700">No se encontraron archivos</p>
+          <FolderArchive className="mx-auto mb-2 h-10 w-10 text-slate-300" />
+          <p className="text-sm font-semibold text-slate-700">
+            No hay archivos en esta vista
+          </p>
           <p className="mt-1 text-xs text-slate-500">
-            {busqueda
-              ? "Ningún archivo coincide con tu búsqueda."
-              : "Los documentos compartidos en el chat o como entregables aparecerán aquí automáticamente."}
+            {busqueda || categoria !== "todos" || tipo !== "todos"
+              ? "Prueba con otro filtro o borra la búsqueda."
+              : "Cuando tu asesor envíe material o publique un avance, aparecerá aquí."}
           </p>
         </div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {archivosFiltrados.map((item) => {
-            const info = clasificarArchivo(item.nombre);
-            const descargando = descargandoId === item.id;
+          {filtrados.map((archivo) => {
+            const info = clasificarArchivo(archivo);
+            const descargando = descargandoId === archivo.id;
+            const esOficial = archivo.categoria === "AVANCE_OFICIAL";
 
             return (
               <div
-                key={item.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-white p-4 shadow-2xs hover:border-[#D4AF37]/50 hover:shadow-sm transition"
+                key={archivo.id}
+                className={`flex flex-col justify-between rounded-xl border bg-white p-4 shadow-2xs transition hover:shadow-sm ${
+                  esOficial
+                    ? "border-[#D4AF37]/45 hover:border-[#D4AF37]"
+                    : "border-slate-200/90 hover:border-[#D4AF37]/50"
+                }`}
               >
                 <div className="flex items-start gap-3">
                   <span
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border font-mono text-xs font-black uppercase shadow-2xs ${info.badge}`}
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border font-mono text-[10px] font-black uppercase shadow-2xs ${info.badge}`}
                   >
                     {info.tipo}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-bold text-slate-900" title={item.nombre}>
-                      {item.nombre}
+                    <p
+                      className="truncate text-xs font-bold text-slate-900"
+                      title={archivo.nombre}
+                    >
+                      {archivo.nombre}
                     </p>
-                    <p className="mt-0.5 text-[11px] font-medium text-[#0F265C]">
-                      {item.origen}
+                    <p className="mt-0.5 flex items-center gap-1 text-[11px] font-medium text-[#0F265C]">
+                      {esOficial && (
+                        <BadgeCheck className="h-3 w-3 text-[#D4AF37]" />
+                      )}
+                      {etiquetaDeOrigen(archivo, true)}
                     </p>
-                    <div className="mt-1 flex items-center gap-2 text-[10.5px] text-slate-400">
-                      {item.tamano && <span>{formatearTamano(item.tamano)}</span>}
-                      {item.tamano && <span>&middot;</span>}
-                      <span>
-                        {item.fecha
-                          ? new Date(item.fecha).toLocaleDateString("es-PE", {
-                              day: "2-digit",
-                              month: "short",
-                            })
-                          : ""}
-                      </span>
+
+                    {/* Capítulo o hito del avance oficial: antes vivía en una
+                        lista aparte de "versiones entregadas". */}
+                    {esOficial && archivo.titulo && (
+                      <p
+                        className="mt-1 truncate text-[11px] font-semibold text-slate-700"
+                        title={archivo.titulo}
+                      >
+                        {archivo.titulo}
+                      </p>
+                    )}
+
+                    {archivo.descripcion && (
+                      <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-slate-500">
+                        {archivo.descripcion}
+                      </p>
+                    )}
+
+                    {(archivo.etiquetas || []).length > 0 && (
+                      <div className="mt-1.5 flex flex-wrap gap-1">
+                        {(archivo.etiquetas || []).slice(0, 4).map((etiqueta) => (
+                          <span
+                            key={etiqueta}
+                            className="inline-flex items-center gap-0.5 rounded-full border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium text-slate-600"
+                          >
+                            {archivo.origen_etiquetas === "modelo" && (
+                              <Sparkles className="h-2.5 w-2.5 text-[#D4AF37]" />
+                            )}
+                            {etiqueta}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="mt-1.5 flex items-center gap-2 text-[10.5px] text-slate-400">
+                      {archivo.tamano_bytes ? (
+                        <span>{formatearTamano(archivo.tamano_bytes)}</span>
+                      ) : null}
+                      {archivo.tamano_bytes ? <span>&middot;</span> : null}
+                      <span>{formatearFecha(archivo.fecha)}</span>
+                      {esOficial && archivo.estado ? (
+                        <span>&middot; {String(archivo.estado).replace(/_/g, " ")}</span>
+                      ) : null}
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-end">
+                <div className="mt-3.5 flex items-center justify-end border-t border-slate-100 pt-3">
                   <button
                     type="button"
-                    onClick={() => descargarItem(item)}
+                    onClick={() => descargar(archivo)}
                     disabled={descargando}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 hover:bg-[#0F265C] hover:text-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-[#0F265C] hover:text-white disabled:opacity-50"
                   >
                     {descargando ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />

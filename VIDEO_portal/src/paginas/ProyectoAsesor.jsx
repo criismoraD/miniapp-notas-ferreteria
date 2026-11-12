@@ -5,23 +5,19 @@ import {
   ArrowLeft,
   BookOpen,
   CalendarClock,
-  Download,
-  Eye,
   FileText,
   GraduationCap,
   Loader2,
   MessageCircle,
   ShieldCheck,
-  FolderOpen,
   Sparkles,
   FileEdit,
-  Trash2,
 } from "lucide-react";
 import { obtenerProyectoDeMiCartera } from "@/servicios/servicioAsesorPortal";
+import { BaulArchivosProyecto } from "@/componentes/comunes/BaulArchivosProyecto";
 import {
   anularVersion,
   eliminarHitoCronograma,
-  listarVersiones,
   obtenerDocumento,
 } from "@/servicios/servicioEditorTesisPortal";
 import { Tarjeta } from "@/componentes/comunes/Tarjeta";
@@ -58,17 +54,6 @@ function obtenerPrimerNombre(nombre) {
   return nombre.trim().split(" ")[0];
 }
 
-function formatearFechaCorta(valor) {
-  if (!valor) return "";
-  const fecha = new Date(valor);
-  if (Number.isNaN(fecha.getTime())) return "";
-  return fecha.toLocaleDateString("es-PE", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
-}
-
 function sanitizarTituloTesis(titulo, nombreCompleto) {
   if (!titulo) return "Proyecto de tesis";
   if (nombreCompleto) {
@@ -82,30 +67,22 @@ export default function ProyectoAsesor() {
   const { proyectoId } = useParams();
   const navegar = useNavigate();
   const [proyecto, setProyecto] = useState(null);
-  const [avances, setAvances] = useState([]);
   const [documentoId, setDocumentoId] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
 
-  // Se reutiliza al retirar: tras borrar un avance o un entregable hay que
-  // volver a pedir la ficha para que las listas reflejen lo que queda.
+  // La ficha ya no pide la lista de versiones: el baúl unificado es la única
+  // fuente de archivos. Solo se necesita el id del documento del editor para
+  // poder anular una versión publicada por error desde el propio baúl.
   const cargarFicha = useCallback(async () => {
-    const [datos, datosEditor] = await Promise.all([
+    const [datos, idDocumento] = await Promise.all([
       obtenerProyectoDeMiCartera(proyectoId),
-      // Los avances del editor son un registro distinto de los entregables.
-      // Se piden aparte para poder listarlos en la ficha sin abrir el editor.
       obtenerDocumento(proyectoId)
-        .then(async (respuesta) => ({
-          documentoId: respuesta.documento.id,
-          versiones: await listarVersiones(respuesta.documento.id),
-        }))
-        .catch(() => ({ documentoId: null, versiones: [] })),
+        .then((respuesta) => respuesta.documento.id)
+        .catch(() => null),
     ]);
     setProyecto(datos);
-    setDocumentoId(datosEditor.documentoId);
-    setAvances(
-      (datosEditor.versiones || []).filter((version) => version.visible_para_cliente),
-    );
+    setDocumentoId(idDocumento);
   }, [proyectoId]);
 
   useEffect(() => {
@@ -127,39 +104,44 @@ export default function ProyectoAsesor() {
   }, [cargarFicha]);
 
   /**
-   * Retira un avance publicado. No se borra: se anula y deja de verse en el
-   * portal del cliente, conservando quién lo retiró y por qué.
+   * Retira un avance oficial desde el propio baúl, que ahora es el único
+   * sitio donde se listan archivos. Las versiones del editor se ANULAN (se
+   * conserva el historial y quién lo retiró) y los entregables se quitan del
+   * hito; en ambos casos el cliente deja de verlos.
+   *
+   * Devuelve true solo cuando hubo un cambio, para que el baúl no se recargue
+   * innecesariamente si el asesor cancela el diálogo.
    */
-  const retirarAvance = async (avance) => {
-    if (!documentoId) return;
-    const motivo = window.prompt(
-      `¿Retirar el avance «${avance.titulo_version}» (v${avance.numero_version})?\n\n` +
-        "Dejará de verse en el portal del cliente. El historial se conserva.\n\n" +
-        "Motivo (opcional):",
-      "",
-    );
-    if (motivo === null) return; // canceló
-    try {
-      await anularVersion(documentoId, avance.id, motivo);
-      await cargarFicha();
-    } catch (excepcion) {
-      setError(excepcion.message);
-    }
-  };
+  const retirarArchivoDelBaul = async (archivo) => {
+    const [origen, referencia] = String(archivo.id).split(":", 2);
+    const titulo = archivo.titulo || archivo.nombre || "este archivo";
 
-  /** Quita un entregable: si es un plan vacío se borra; si tiene historia, se anula. */
-  const retirarEntregable = async (entregable) => {
-    const confirmado = window.confirm(
-      `¿Quitar «${entregable.capitulo_o_hito}» de los entregables?\n\n` +
-        "Si ya tiene archivo o versiones, se conserva el historial y solo deja de listarse.",
-    );
-    if (!confirmado) return;
-    try {
-      await eliminarHitoCronograma(proyectoId, entregable.id);
-      await cargarFicha();
-    } catch (excepcion) {
-      setError(excepcion.message);
+    if (origen === "version") {
+      if (!documentoId) {
+        throw new Error("No se pudo identificar el documento del editor.");
+      }
+      const motivo = window.prompt(
+        `¿Retirar «${titulo}»?\n\n` +
+          "Dejará de verse en el portal del cliente. El historial se conserva.\n\n" +
+          "Motivo (opcional):",
+        "",
+      );
+      if (motivo === null) return false;
+      await anularVersion(documentoId, referencia, motivo);
+      return true;
     }
+
+    if (origen === "entregable") {
+      const confirmado = window.confirm(
+        `¿Quitar «${titulo}» de los entregables?\n\n` +
+          "Si ya tiene archivo o versiones, se conserva el historial y solo deja de listarse.",
+      );
+      if (!confirmado) return false;
+      await eliminarHitoCronograma(proyectoId, referencia);
+      return true;
+    }
+
+    throw new Error("Este archivo no se puede retirar desde el baúl.");
   };
 
   if (cargando) {
@@ -249,7 +231,7 @@ export default function ProyectoAsesor() {
           </div>
         </div>
 
-        {/* Acciones internas: la ficha actual y el acceso al editor de tesis */}
+        {/* Acciones: atajo al chat del proyecto y acceso al editor de tesis */}
         <div className="relative z-10 mt-6 flex gap-2 border-t border-white/15 pt-4">
           {/* El chat dejó de incrustarse en esta ficha: tiene su propio módulo
               con la lista de clientes. Este botón es el atajo a esa charla. */}
@@ -263,9 +245,8 @@ export default function ProyectoAsesor() {
             <MessageCircle className="h-4 w-4" />
             Conversación con {proyecto.cliente_nombre ?? "el cliente"}
           </button>
-          {/* El editor de tesis es una pantalla completa aparte (lienzo A4, cinta
-              de opciones y paneles), asi que esta pestana navega en vez de
-              cambiar de contenido aqui dentro. */}
+          {/* El editor de tesis es una pantalla completa aparte (lienzo A4,
+              cinta de opciones y paneles), asi que navega a su propia ruta. */}
           <button
             type="button"
             onClick={() => navegar(`/asesor/${proyecto.proyecto_id}/editor`)}
@@ -280,166 +261,56 @@ export default function ProyectoAsesor() {
         </div>
       </div>
 
-      {/* --- CONTENIDO CONDICIONAL POR PESTAÑA --- */}
-      {/* --- CONTENIDO DE LA FICHA --- */}
+      {/* --- FICHA TÉCNICA + ÚNICO BAÚL DE ARCHIVOS --- */}
       <div className="space-y-6 animate-aparicion-suave">
-          {/* --- DATOS GENERALES --- */}
-          <Tarjeta className="p-6 shadow-md border-t-4 border-t-[#D4AF37]">
-            <h3 className="font-display text-[15px] font-bold text-[#0F265C] mb-4">
+        {/* --- DATOS GENERALES: banda compacta, no otra tarjeta de archivos --- */}
+        <Tarjeta className="p-5 shadow-md border-t-4 border-t-[#D4AF37]">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h3 className="font-display text-[15px] font-bold text-[#0F265C]">
               Ficha Técnica de la Tesis
             </h3>
-            <div className="grid gap-3.5 sm:grid-cols-2">
-              <Dato icono={BookOpen} etiqueta="Tesista Asignado" valor={obtenerPrimerNombre(proyecto.cliente_nombre)} />
-              <Dato icono={GraduationCap} etiqueta="Universidad" valor={proyecto.universidad} />
-              <Dato icono={GraduationCap} etiqueta="Carrera / Programa" valor={proyecto.carrera} />
-              <Dato icono={CalendarClock} etiqueta="Fecha Límite Pactada" valor={fechaLimite} />
-              <Dato icono={FileText} etiqueta="Estado del Proyecto" valor={proyecto.estado_etiqueta} />
-            </div>
-          </Tarjeta>
-
-          {/* --- AVANCES PUBLICADOS DESDE EL EDITOR --- */}
-          {/* Los entregables y los avances del editor son registros distintos:
-              este bloque existe para que el asesor vea lo que el tesista ya
-              tiene disponible sin tener que abrir el editor. */}
-          <Tarjeta className="p-6 shadow-md border-t-4 border-t-[#0F265C]">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#0F265C] border border-[#D4AF37]/25">
-                  <Eye className="h-4.5 w-4.5" />
-                </div>
-                <div>
-                  <h3 className="font-display text-[15px] font-bold text-[#0F265C]">
-                    Avances publicados al cliente
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    Versiones del editor que el tesista ya puede ver en su portal.
-                  </p>
-                </div>
-              </div>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-600">
-                {avances.length} avance(s)
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                Avance
+              </span>
+              <span className="font-display text-base font-black text-[#0F265C]">
+                {avance}%
               </span>
             </div>
+          </div>
+          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-100 border border-slate-200/70">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#0F265C] to-[#D4AF37] transition-all duration-700"
+              style={{ width: `${avance}%` }}
+              role="progressbar"
+              aria-valuenow={avance}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Avance de la tesis"
+            />
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <Dato icono={BookOpen} etiqueta="Tesista Asignado" valor={obtenerPrimerNombre(proyecto.cliente_nombre)} />
+            <Dato icono={GraduationCap} etiqueta="Universidad" valor={proyecto.universidad} />
+            <Dato icono={GraduationCap} etiqueta="Carrera / Programa" valor={proyecto.carrera} />
+            <Dato icono={CalendarClock} etiqueta="Fecha Límite Pactada" valor={fechaLimite} />
+            <Dato icono={FileText} etiqueta="Estado del Proyecto" valor={proyecto.estado_etiqueta} />
+          </div>
+        </Tarjeta>
 
-            {avances.length === 0 ? (
-              <div className="mt-6 rounded-xl border border-dashed border-slate-200 bg-slate-50/50 p-6 text-center text-sm text-slate-500">
-                <Eye className="mx-auto h-8 w-8 text-slate-400" />
-                <p className="mt-2 font-medium">Aún no hay avances visibles para el cliente.</p>
-                <p className="text-xs text-slate-400">
-                  Publica uno desde el editor para que aparezca en el portal del tesista.
-                </p>
-              </div>
-            ) : (
-              <ul className="mt-4 space-y-2.5">
-                {avances.map((avance) => (
-                  <li
-                    key={avance.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-xs transition-all hover:border-[#D4AF37]/50 hover:shadow-sm"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold text-slate-900">
-                        {avance.titulo_version}
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        v{avance.numero_version}
-                        {avance.created_at ? ` · ${formatearFechaCorta(avance.created_at)}` : ""}
-                        {avance.conteo_palabras ? ` · ${avance.conteo_palabras} palabras` : ""}
-                      </p>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => retirarAvance(avance)}
-                        title="Retirar este avance: deja de verse en el portal del cliente"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 text-slate-400 transition-all hover:border-rose-200 hover:bg-rose-50 hover:text-rose-500 active:scale-95"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => navegar(`/asesor/${proyecto.proyecto_id}/editor`)}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-[#0F265C]/20 bg-white px-3.5 py-2 text-xs font-bold text-[#0F265C] transition-all hover:border-[#D4AF37] hover:bg-slate-50 active:scale-95"
-                      >
-                        <FileEdit className="h-3.5 w-3.5 text-[#D4AF37]" />
-                        Abrir en el editor
-                      </button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Tarjeta>
-
-          {/* --- ENTREGABLES --- */}
-          <Tarjeta className="p-6 shadow-md transition-all hover:border-[#D4AF37]/40 hover:shadow-lg">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#0F265C] border border-[#D4AF37]/25">
-                  <FileText className="h-4.5 w-4.5" />
-                </div>
-                <div>
-                  <h3 className="font-display text-[15px] font-bold text-[#0F265C]">
-                    Entregables y Versiones Oficiales
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    Documentos registrados como hitos del proyecto.
-                  </p>
-                </div>
-              </div>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-600">
-                {proyecto.entregables?.length ?? 0} entregable(s)
-              </span>
-            </div>
-
-            {(proyecto.entregables ?? []).length === 0 ? (
-              <div className="mt-6 rounded-xl border border-dashed border-slate-200 bg-slate-50/50 p-6 text-center text-sm text-slate-500">
-                <FolderOpen className="mx-auto h-8 w-8 text-slate-400" />
-                <p className="mt-2 font-medium">No hay entregables registrados en este proyecto.</p>
-                <p className="text-xs text-slate-400">
-                  Puedes publicar entregables directamente desde el editor Word en la pestaña superior.
-                </p>
-              </div>
-            ) : (
-              <ul className="mt-4 space-y-2.5">
-                {(proyecto.entregables ?? []).map((entregable) => (
-                  <li
-                    key={entregable.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-xs transition-all hover:border-[#D4AF37]/50 hover:shadow-sm"
-                  >
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold text-slate-900">
-                        {entregable.capitulo_o_hito}
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        Versión {entregable.numero_version} &middot; {entregable.estado}
-                      </p>
-                    </div>
-                    <div className="flex shrink-0 items-center gap-2">
-                      {entregable.archivo_url && (
-                        <a
-                          href={entregable.archivo_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#0F265C] to-[#1E3A8A] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-all hover:shadow-md hover:brightness-110 active:scale-95"
-                        >
-                          <Download className="h-3.5 w-3.5 text-[#D4AF37]" />
-                          Descargar
-                        </a>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => retirarEntregable(entregable)}
-                        title="Quitar este entregable"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 text-slate-400 transition-all hover:border-rose-200 hover:bg-rose-50 hover:text-rose-500 active:scale-95"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Tarjeta>
+        {/* --- ÚNICO ESPACIO DE ARCHIVOS --- */}
+        {/* Antes se apilaban tres listas: "Avances publicados al cliente",
+            "Entregables y Versiones Oficiales" y el baúl. Mostraban los mismos
+            registros con filtros distintos y el asesor veía cosas que el
+            cliente no. Ahora queda una sola lista: la misma que ve el cliente
+            (mismo servicio, mismo filtro de visibilidad). No se envuelve en
+            otra Tarjeta porque el baúl ya trae su propia cabecera. */}
+        <section aria-label="Baúl de archivos del proyecto">
+          <BaulArchivosProyecto
+            proyectoId={proyectoId}
+            alRetirarArchivo={retirarArchivoDelBaul}
+          />
+        </section>
       </div>
     </div>
   );
