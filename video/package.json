@@ -52,6 +52,8 @@
     "build:cea-jurado-07": "PROJECT=cea-jurado-07 npm run _build",
     "build:cea-jurado-08": "PROJECT=cea-jurado-08 npm run _build",
     "build:cea-jurado-09": "PROJECT=cea-jurado-09 npm run _build",
-    "build:cea-jurado-10": "PROJECT=cea-jurado-10 npm run _build"
+    "build:cea-jurado-10": "PROJECT=cea-jurado-10 npm run _build",
+    "build:cea-app-instalar": "PROJECT=cea-app-instalar npm run _build",
+    "build:cea-app-notificaciones": "PROJECT=cea-app-notificaciones npm run _build"
   }
 }
