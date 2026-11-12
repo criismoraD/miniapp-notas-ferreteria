@@ -228,8 +228,8 @@ for _n, _esc in JURADO.items():
 
 # GROUP CEA · App del Portal (V0.28): «Instala la app» (APK, con QR de descarga) y «Notificaciones» (clientes y asesores).
 # Verticales de ~45 s con las pantallas reales del portal; la voz dice «Grupo Cea» y los subtítulos muestran GROUP CEA.
-# Indicaciones del cliente: la APK se baja con el QR o con el enlace que GROUP CEA le envía a cada cliente, y el asesor
-# NO recibe aviso cuando el cliente paga: solo cuando su cuota está por vencer (además de los mensajes del chat).
+# Indicaciones del cliente: la APK se baja con el QR o con el enlace que GROUP CEA le envía a cada cliente, y al asesor
+# solo le llegan avisos de mensajes y comentarios de su tesista (nada de pagos).
 EXPLICA['cea-app-instalar'] = ('app_instalar_apk.wav', [
     ('s1_intro', 'Lleva tu Portal del Cliente en el celular: así instalas la app de Grupo Cea.',
      'Lleva tu Portal del Cliente en el celular: así instalas la app de GROUP CEA.'),
@@ -245,7 +245,9 @@ EXPLICA['cea-app-notificaciones'] = ('app_notificaciones.wav', [
      '¿Mensajes, avances o pagos nuevos? Entérate al instante con las notificaciones del Portal de GROUP CEA.'),
     ('s2_activar', 'En la app se activan solas. En el navegador, toca Activar en el aviso o en Mi Cuenta.', None),
     ('s3_cliente', 'Si eres cliente, te avisamos cuando tu asesor te escribe, publica un avance o se registra tu pago.', None),
-    ('s4_asesor', 'Si eres asesor, te avisamos cuando tu tesista te escribe o cuando su cuota está por vencer.', None),
+    # (frase grabada aparte y empalmada en la toma, de silencio a silencio: el asesor solo recibe avisos de mensajes y
+    #  comentarios de su tesista, nada de pagos)
+    ('s4_asesor', 'Si eres asesor, te avisamos cuando tu tesista te escribe o te deja un comentario.', None),
     ('s5_abrir', 'Toca la notificación y el portal se abre justo en esa novedad.', None),
     ('s6_prueba', 'Usa Enviar prueba para comprobarlo; y si las bloqueaste, vuelve a permitirlas en los ajustes.', None),
     ('s7_cierre', 'Grupo Cea: expertos en tu crecimiento profesional.', 'GROUP CEA: expertos en tu crecimiento profesional.'),

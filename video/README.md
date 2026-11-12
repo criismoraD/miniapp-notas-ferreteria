@@ -543,7 +543,7 @@ de Android (descarga, instalación, permisos, notificaciones) se dibujan por có
 | Video | Archivo | Duración |
 |---|---|---|
 | Cómo instalar la app del Portal (APK) | `export/group-cea_app-portal-instalar-apk_45s_9x16.mp4` | 44,7 s |
-| Notificaciones del Portal para clientes y asesores | `export/group-cea_app-portal-notificaciones_46s_9x16.mp4` | 46,1 s |
+| Notificaciones del Portal para clientes y asesores | `export/group-cea_app-portal-notificaciones_46s_9x16.mp4` | 45,6 s |
 
 **Instala la app** (`cea-app-instalar`): descarga con el **código QR** —es real y se lee desde el video: lleva a
 `media.grupoceaperu.com/apk/GROUP-CEA-Portal-v1.3-release.apk` (`tools/qr.py` → `assets/cea/qr_apk.json`)— **o con el
@@ -553,9 +553,9 @@ contraseña; permiso de notificaciones de Android → «Este dispositivo está v
 
 **Notificaciones** (`cea-app-notificaciones`): en la app se vinculan solas; en el navegador, «Activar» en el aviso
 «Entérate al instante» (permiso de Chrome) o en Mi Cuenta → «Activadas en este dispositivo». El **cliente** recibe aviso
-cuando su asesor le escribe, publica un avance o se registra su pago; el **asesor**, cuando su tesista le escribe o
-**cuando la cuota de su tesista está por vencer** (el asesor no recibe aviso del pago: indicación del cliente, aunque el
-README del portal mencione el voucher). Tocar la notificación abre el chat en ese mensaje; «Enviar prueba» y cómo volver a
+cuando su asesor le escribe, publica un avance o se registra su pago; al **asesor** solo le llegan avisos cuando su
+tesista **le escribe o le deja un comentario** (nada de pagos: indicación del cliente, aunque el README del portal
+mencione el voucher; la frase del asesor se grabó aparte y se empalmó en la toma). Tocar la notificación abre el chat en ese mensaje; «Enviar prueba» y cómo volver a
 permitirlas si se bloquearon (texto real del portal). Los textos de las notificaciones son de ejemplo (el de prueba usa
 los textos por defecto de `sw.js`: «Portal CEA · Tienes una novedad en tu portal.»).
 

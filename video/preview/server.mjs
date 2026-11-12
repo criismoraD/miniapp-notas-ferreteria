@@ -61,7 +61,7 @@ const VIDEOS = [
   {
     slug: 'app-notificaciones', grupo: 'app', tipo: 'Notificaciones', titulo: 'Notificaciones del Portal para clientes y asesores', portada: 3.4,
     archivo: 'group-cea_app-portal-notificaciones_46s_9x16.mp4',
-    desc: 'En la app se activan solas; en el navegador, «Activar» en el aviso o en Mi Cuenta. Cliente: mensaje del asesor, avance publicado y pago registrado. Asesor: mensaje de su tesista y cuota por vencer. Tocar el aviso abre el chat; «Enviar prueba» y cómo volver a permitirlas si se bloquearon.',
+    desc: 'En la app se activan solas; en el navegador, «Activar» en el aviso o en Mi Cuenta. Cliente: mensaje del asesor, avance publicado y pago registrado. Asesor: solo mensajes y comentarios de su tesista (nada de pagos). Tocar el aviso abre el chat; «Enviar prueba» y cómo volver a permitirlas si se bloquearon.',
   },
   {
     slug: 'jurado-01', grupo: 'jurado', tipo: 'Video 1', titulo: '¿Por qué elegiste este tema?', portada: 8.45,

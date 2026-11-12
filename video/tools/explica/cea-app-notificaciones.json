@@ -204,7 +204,7 @@
    "sub": "Si eres cliente, te avisamos cuando tu asesor te escribe, publica un avance o se registra tu pago.",
    "cut": [
     14.185,
-    20.895
+    20.93
    ],
    "marks": {
     "si": 14.66,
@@ -303,99 +303,89 @@
   },
   {
    "id": "s4_asesor",
-   "text": "Si eres asesor, te avisamos cuando tu tesista te escribe o cuando su cuota está por vencer.",
-   "sub": "Si eres asesor, te avisamos cuando tu tesista te escribe o cuando su cuota está por vencer.",
+   "text": "Si eres asesor, te avisamos cuando tu tesista te escribe o te deja un comentario.",
+   "sub": "Si eres asesor, te avisamos cuando tu tesista te escribe o te deja un comentario.",
    "cut": [
-    20.895,
-    26.875
+    20.93,
+    26.57
    ],
    "marks": {
-    "si": 21.35,
-    "eres": 21.41,
-    "asesor": 21.57,
-    "te": 22.44,
-    "avisamos": 22.46,
-    "cuando": 23.0,
-    "tu": 23.25,
-    "tesista": 23.37,
-    "te_2": 23.85,
-    "escribe": 23.91,
-    "o": 24.35,
-    "cuando_2": 24.68,
-    "su": 24.94,
-    "cuota": 25.08,
-    "esta": 25.46,
-    "por": 25.89,
-    "vencer": 26.01
+    "si": 21.54,
+    "eres": 21.6,
+    "asesor": 21.82,
+    "te": 22.74,
+    "avisamos": 22.74,
+    "cuando": 23.28,
+    "tu": 23.54,
+    "tesista": 23.66,
+    "te_2": 24.15,
+    "escribe": 24.21,
+    "o": 24.78,
+    "te_3": 24.92,
+    "deja": 25.04,
+    "un": 25.29,
+    "comentario": 25.43
    },
    "words": [
     [
      "Si",
-     21.35
+     21.54
     ],
     [
      "eres",
-     21.41
+     21.6
     ],
     [
      "asesor,",
-     21.57
+     21.82
     ],
     [
      "te",
-     22.44
+     22.74
     ],
     [
      "avisamos",
-     22.46
+     22.74
     ],
     [
      "cuando",
-     23.0
+     23.28
     ],
     [
      "tu",
-     23.25
+     23.54
     ],
     [
      "tesista",
-     23.37
+     23.66
     ],
     [
      "te",
-     23.85
+     24.15
     ],
     [
      "escribe",
-     23.91
+     24.21
     ],
     [
      "o",
-     24.35
+     24.78
     ],
     [
-     "cuando",
-     24.68
+     "te",
+     24.92
     ],
     [
-     "su",
-     24.94
+     "deja",
+     25.04
     ],
     [
-     "cuota",
-     25.08
+     "un",
+     25.29
     ],
     [
-     "está",
-     25.46
-    ],
-    [
-     "por",
-     25.89
-    ],
-    [
-     "vencer.",
-     26.01
+     "comentario.",
+     25.43
     ]
    ]
   },
@@ -404,71 +394,71 @@
    "text": "Toca la notificación y el portal se abre justo en esa novedad.",
    "sub": "Toca la notificación y el portal se abre justo en esa novedad.",
    "cut": [
-    26.875,
-    31.425
+    26.57,
+    31.145
    ],
    "marks": {
-    "toca": 27.34,
-    "la": 27.45,
-    "notificacion": 27.65,
-    "y": 28.74,
-    "el": 28.8,
-    "portal": 28.91,
-    "se": 29.43,
-    "abre": 29.49,
-    "justo": 29.7,
-    "en": 30.13,
-    "esa": 30.29,
-    "novedad": 30.56
+    "toca": 27.06,
+    "la": 27.17,
+    "notificacion": 27.37,
+    "y": 28.47,
+    "el": 28.53,
+    "portal": 28.63,
+    "se": 29.16,
+    "abre": 29.22,
+    "justo": 29.42,
+    "en": 29.85,
+    "esa": 30.02,
+    "novedad": 30.28
    },
    "words": [
     [
      "Toca",
-     27.34
+     27.06
     ],
     [
      "la",
-     27.45
+     27.17
     ],
     [
      "notificación",
-     27.65
+     27.37
     ],
     [
      "y",
-     28.74
+     28.47
     ],
     [
      "el",
-     28.8
+     28.53
     ],
     [
      "portal",
-     28.91
+     28.63
     ],
     [
      "se",
-     29.43
+     29.16
     ],
     [
      "abre",
-     29.49
+     29.22
     ],
     [
      "justo",
-     29.7
+     29.42
     ],
     [
      "en",
-     30.13
+     29.85
     ],
     [
      "esa",
-     30.29
+     30.02
     ],
     [
      "novedad.",
-     30.56
+     30.28
     ]
    ]
   },
@@ -477,86 +467,86 @@
    "text": "Usa Enviar prueba para comprobarlo; y si las bloqueaste, vuelve a permitirlas en los ajustes.",
    "sub": "Usa Enviar prueba para comprobarlo; y si las bloqueaste, vuelve a permitirlas en los ajustes.",
    "cut": [
-    31.425,
-    38.14
+    31.145,
+    37.87
    ],
    "marks": {
-    "usa": 31.89,
-    "enviar": 32.35,
-    "prueba": 32.9,
-    "para": 33.46,
-    "comprobarlo": 33.6,
-    "y": 34.7,
-    "si": 34.69,
-    "las": 34.69,
-    "bloqueaste": 34.87,
-    "vuelve": 36.01,
-    "a": 36.07,
-    "permitirlas": 36.07,
-    "en": 36.8,
-    "los": 37.07,
-    "ajustes": 37.2
+    "usa": 31.61,
+    "enviar": 32.07,
+    "prueba": 32.63,
+    "para": 33.19,
+    "comprobarlo": 33.33,
+    "y": 34.42,
+    "si": 34.42,
+    "las": 34.42,
+    "bloqueaste": 34.6,
+    "vuelve": 35.73,
+    "a": 35.79,
+    "permitirlas": 35.79,
+    "en": 36.52,
+    "los": 36.8,
+    "ajustes": 36.92
    },
    "words": [
     [
      "Usa",
-     31.89
+     31.61
     ],
     [
      "Enviar",
-     32.35
+     32.07
     ],
     [
      "prueba",
-     32.9
+     32.63
     ],
     [
      "para",
-     33.46
+     33.19
     ],
     [
      "comprobarlo;",
-     33.6
+     33.33
     ],
     [
      "y",
-     34.7
+     34.42
     ],
     [
      "si",
-     34.69
+     34.42
     ],
     [
      "las",
-     34.69
+     34.42
     ],
     [
      "bloqueaste,",
-     34.87
+     34.6
     ],
     [
      "vuelve",
-     36.01
+     35.73
     ],
     [
      "a",
-     36.07
+     35.79
     ],
     [
      "permitirlas",
-     36.07
+     35.79
     ],
     [
      "en",
-     36.8
+     36.52
     ],
     [
      "los",
-     37.07
+     36.8
     ],
     [
      "ajustes.",
-     37.2
+     36.92
     ]
    ]
   },
@@ -565,46 +555,46 @@
    "text": "Grupo Cea: expertos en tu crecimiento profesional.",
    "sub": "GROUP CEA: expertos en tu crecimiento profesional.",
    "cut": [
-    38.14,
+    37.87,
     99.0
    ],
    "marks": {
-    "grupo": 38.63,
-    "cea": 38.81,
-    "expertos": 39.61,
-    "en": 40.02,
-    "tu": 40.15,
-    "crecimiento": 40.29,
-    "profesional": 41.02
+    "grupo": 38.36,
+    "cea": 38.53,
+    "expertos": 39.33,
+    "en": 39.75,
+    "tu": 39.88,
+    "crecimiento": 40.02,
+    "profesional": 40.74
    },
    "words": [
     [
      "GROUP",
-     38.63
+     38.36
     ],
     [
      "CEA:",
-     38.81
+     38.53
     ],
     [
      "expertos",
-     39.61
+     39.33
     ],
     [
      "en",
-     40.02
+     39.75
     ],
     [
      "tu",
-     40.15
+     39.88
     ],
     [
      "crecimiento",
-     40.29
+     40.02
     ],
     [
      "profesional.",
-     41.02
+     40.74
     ]
    ]
   }

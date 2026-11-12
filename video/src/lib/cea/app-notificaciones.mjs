@@ -4,7 +4,7 @@
 //  1) Actívalas: en la app se vinculan solas («Este dispositivo está vinculado»); en el navegador, «Activar» en el
 //     aviso «Entérate al instante» (permiso de Chrome) o en Mi Cuenta → «Activadas en este dispositivo».
 //  2) Cliente: mensaje del asesor, avance publicado y pago registrado.
-//  3) Asesor: mensaje de su tesista y cuota por vencer (el asesor NO recibe aviso del pago: indicación del cliente).
+//  3) Asesor: mensaje o comentario de su tesista (al asesor no le llega nada de pagos: indicación del cliente).
 //  4) Ábrelas: tocar la notificación abre el chat justo en ese mensaje.
 //  5) Pruébalas: «Enviar prueba» → aviso de prueba; si están bloqueadas, cómo volver a permitirlas (texto real).
 //  Cierre: «¿Tienes dudas?» + WhatsApp + portal.grupoceaperu.com · «Expertos en tu crecimiento profesional.»
@@ -20,7 +20,7 @@ const N = {
   avance: { titulo: 'Nuevo avance publicado', cuerpo: 'Tu asesor publicó «Capítulo III · Metodología» en tu portal.' },
   pago: { titulo: 'Pago registrado', cuerpo: 'Registramos el pago de tu cuota 3 de 5. ¡Gracias!' },
   tesista: { titulo: 'Nuevo mensaje de Valeria Rojas', cuerpo: 'Entendido. ¿Podemos revisarlo juntos el jueves?' },
-  cuota: { titulo: 'Cuota por vencer', cuerpo: 'La cuota 3 de Valeria Rojas vence el 15 de noviembre.' },
+  comentario: { titulo: 'Nuevo comentario de Valeria Rojas', cuerpo: '¿Incluyo el cálculo del tamaño de la muestra en los anexos?' },
   prueba: { titulo: 'Portal CEA', cuerpo: 'Tienes una novedad en tu portal.' },     // textos por defecto del service worker
 };
 
@@ -110,7 +110,7 @@ export async function storyboardNotificaciones(tl, L, { output }) {
     { t0: 0, t1: T.nav[0] + 0.3, sale: 0.3, estado: 'transparente', dibujo: (c, g, t) => AN.bloqueo(c, g, { t, notifs: [{ ...N.mensaje, k: k(t, T.n1) }, { ...N.avance, k: k(t, T.n2) }, { ...N.pago, k: k(t, T.n3) }] }) },
     { t0: T.permisoWeb, t1: T.permitir + 0.45, opaco: false, entra: 0, sale: 0.2, dibujo: (c, g, t) => AN.permisoWeb(c, g, { t, k: clamp((t - T.permisoWeb) / 0.3) * (1 - clamp((t - T.permitir - 0.15) / 0.25)), toque: T.permitir }) },
     { t0: T.cortinaC, t1: T.asesor + 0.05, opaco: false, entra: 0, sale: 0.2, dibujo: (c, g, t) => AN.cortina(c, g, { t, p: clamp((t - T.cortinaC) / 0.45), alto: 590, notifs: [{ ...N.mensaje, k: k(t, M[2].escribe) }, { ...N.avance, k: k(t, M[2].avance) }, { ...N.pago, k: k(t, M[2].pago) }] }) },
-    { t0: T.cortinaA, t1: T.bloqueo + 0.05, opaco: false, entra: 0, sale: 0.2, dibujo: (c, g, t) => AN.cortina(c, g, { t, p: clamp((t - T.cortinaA) / 0.45), alto: 470, notifs: [{ ...N.tesista, k: k(t, M[3].escribe) }, { ...N.cuota, k: k(t, M[3].cuota) }] }) },
+    { t0: T.cortinaA, t1: T.bloqueo + 0.05, opaco: false, entra: 0, sale: 0.2, dibujo: (c, g, t) => AN.cortina(c, g, { t, p: clamp((t - T.cortinaA) / 0.45), alto: 470, notifs: [{ ...N.tesista, k: k(t, M[3].escribe) }, { ...N.comentario, k: k(t, M[3].comentario) }] }) },
     { t0: T.bloqueo, t1: T.chat + 0.35, entra: 0.25, sale: 0.35, estado: 'transparente', dibujo: (c, g, t) => { AN.bloqueo(c, g, { t, notifs: [{ ...N.mensaje, k: clamp((t - T.bloqueo - 0.1) / 0.35) }] }); AN.tocar(c, AN.zona(g), 195, 312, t, T.tocarNotif); } },
     { t0: T.notifPrueba, t1: T.bloqueado + 0.1, opaco: false, entra: 0, sale: 0, dibujo: (c, g, t) => AN.emergente(c, g, N.prueba, { k: clamp((t - T.notifPrueba) / 0.35), salir: clamp((t - T.bloqueado + 0.45) / 0.35) }) },
   ]);
@@ -155,7 +155,7 @@ export async function storyboardNotificaciones(tl, L, { output }) {
   cue(T.permitir, 'tap', { gain: 0.32 });
   cue(T.tocarNotif, 'tap', { gain: 0.32 });
   T.nav.forEach((tn) => cue(tn - 0.05, 'whoosh', { dur: 0.4, gain: 0.2 }));
-  for (const tt of [M[2].escribe, M[2].avance, M[2].pago, M[3].escribe, M[3].cuota, T.notifPrueba]) cue(tt - 0.03, 'blip', { gain: 0.28, pitch: 1.2 });
+  for (const tt of [M[2].escribe, M[2].avance, M[2].pago, M[3].escribe, M[3].comentario, T.notifPrueba]) cue(tt - 0.03, 'blip', { gain: 0.28, pitch: 1.2 });
   cue(T.cortinaC, 'swipe', { gain: 0.24 });
   cue(T.cortinaA, 'swipe', { gain: 0.24 });
   cue(T.fin - 0.3, 'whoosh', { dur: 0.5, gain: 0.42 });
