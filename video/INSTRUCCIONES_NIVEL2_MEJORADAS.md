@@ -7,8 +7,9 @@ mismo nivel y en menos tiempo, a partir de lo aprendido en el video 1.
 
 > **Cambio respecto del PDF (pedido del cliente después de la primera versión del video 1):** las escenas son 2D, con
 > **personas** (jurado y tesistas) que interactúan como en el video de referencia, y **solo algunos elementos van en
-> 3D**. El búho es **el mismo presentador 3D** de siempre y además **entra a la escena** (salta al escritorio, al
-> atril…). El PDF decía «sin personajes humanos»; esa regla queda reemplazada.
+> 3D**. El búho es **el de siempre: la serie de imágenes (PNG) con 13 expresiones** de GROUP CEA; narra desde su
+> podio y además **entra a la escena** (salta al escritorio, al atril…). El PDF decía «sin personajes humanos»; esa
+> regla queda reemplazada. (Se probó un búho 3D y el cliente prefirió el de imágenes.)
 
 ## 1. Formato
 
@@ -18,7 +19,7 @@ mismo nivel y en menos tiempo, a partir de lo aprendido en el video 1.
 | Paleta | azul marino `#0B2E59` (fondos), dorado `#C89B3C` / `#F2C96A` (acentos, claves), blanco (texto) |
 | Tipografía | Montserrat (700–900 en titulares y subtítulos, 600 en notas) |
 | Estética | **híbrida**: escenas vectoriales 2D con degradados suaves (sala de sustentación, mesa del jurado, pantalla de proyección, atril, cuarto del tesista de noche), polvo dorado, trazos de luz y viñeta; **pocas piezas 3D** (three.js) en los momentos clave: señal «!», libro TEORÍAS, tesis que se abre, el gran «?», escudo, marcador |
-| Personajes | **personas 2D** (bustos vectoriales, cabeza grande, como en la referencia): el jurado de tres (presidente, secretaria, vocal) y el tesista; parpadean, respiran, hablan, asienten, anotan, levantan la mano, aplauden, sudan en las preguntas y sonríen en las respuestas. Los autores siguen siendo tarjetas sin rostro. El búho 3D es el presentador |
+| Personajes | **personas 2D** (bustos vectoriales, cabeza grande, como en la referencia): el jurado de tres (presidente, secretaria, vocal) y el tesista; parpadean, respiran, hablan, asienten, anotan, levantan la mano, aplauden, sudan en las preguntas y sonríen en las respuestas. Los autores siguen siendo tarjetas sin rostro. El búho de imágenes es el presentador |
 | Marca | logo oficial de GROUP CEA, WhatsApp 997 489 442 y grupoceaperu.com en el cierre |
 
 ## 2. Duración: elegir antes de grabar
@@ -68,18 +69,20 @@ Nunca se acelera la voz para «meter» el texto: las respuestas modelo van más 
 - Durante las respuestas no hay subtítulos aparte: la tarjeta cumple esa función.
 - Márgenes internos amplios en tarjetas y píldoras (el texto nunca toca el borde).
 
-## 6. El búho (presentador 3D, también dentro de la escena)
+## 6. El búho (el de imágenes, también dentro de la escena)
 
-- Es la mascota de GROUP CEA en 3D: azul, con lentes y plumón claro; se pone el birrete en el cierre. Es **el mismo**
-  búho en todo el video: narra desde su podio y también **interactúa con las personas**.
-- Posición: abajo a la derecha sobre su podio; **abajo a la izquierda y más pequeño** en las respuestas (para no tapar
-  la tarjeta); al centro en el cierre. En algunas tomas **salta a la escena** (sin podio): sobre la pila de libros del
-  escritorio del tesista, sobre el atril junto a la diapositiva. Entre un lugar y otro vuela en arco batiendo las alas.
-- Habla con la voz (pico sincronizado), parpadea y se balancea suave. Cambia de expresión con **cambio seco** (nunca con
-  fundido): sorprendido o serio en el gancho, curioso en las preguntas, confiado o feliz en las respuestas, guiño en el
-  llamado a la acción.
-- Gestos en las palabras clave: señala hacia la pieza que se nombra, piensa (ala al mentón) durante las preguntas,
-  pequeño salto en la idea principal, alas abiertas con «CEA EXPLICA».
+- Es la mascota de GROUP CEA de siempre: **la serie de imágenes PNG** (`assets/cea/buho/`, 13 expresiones: feliz,
+  curioso, guiño, sorprendido, serio, pensativo, emocionado, confundido, idea, riendo, preocupado, confiado y con
+  birrete). Es **el mismo** búho en todo el video: narra desde su podio y también **interactúa con las personas**.
+- Posición: abajo a la derecha sobre su podio azul con aro dorado; **abajo a la izquierda y más pequeño** en las
+  respuestas (para no tapar la tarjeta); al centro en el cierre. En algunas tomas **salta a la escena** (sin podio):
+  sobre la pila de libros del escritorio del tesista, sobre el atril junto a la diapositiva. Entre un lugar y otro salta
+  en arco (se inclina hacia donde va, se estira al despegar, se aplasta al aterrizar y deja un aro dorado).
+- Habla con la voz (pico sincronizado), flota y se balancea suave. Cambia de expresión con **cambio seco** (nunca con
+  fundido): sorprendido o serio en el gancho, curioso o pensativo en las preguntas, confiado o feliz en las respuestas,
+  guiño en el llamado a la acción y **birrete** en el cierre.
+- Gestos en las palabras clave: se inclina hacia la pieza que se nombra, ladea la cabeza al pensar durante las
+  preguntas, pequeño salto en la idea principal y saltitos de entusiasmo al empezar y con «CEA EXPLICA».
 
 ## 7. Voz
 
