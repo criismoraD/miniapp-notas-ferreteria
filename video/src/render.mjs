@@ -56,13 +56,14 @@ if (stills) {
   for (const s of String(stills).split(',')) {
     const t = parseFloat(s);
     const t0 = Date.now();
-    sb.renderFrame(ctx, t);
+    await sb.renderFrame(ctx, t);   // (los storyboards 3D dibujan de forma asíncrona)
     const ms = Date.now() - t0;
     sctx.drawImage(canvas, 0, 0, small.width, small.height);
     const file = path.join(dir, `t${t.toFixed(2).padStart(6, '0')}.png`);
     fs.writeFileSync(file, small.encodeSync('png'));
     console.log(`${file}  (${ms} ms)`);
   }
+  await sb.close?.();
   process.exit(0);
 }
 
@@ -84,7 +85,7 @@ if (withAudio) ffArgs.push('-i', mix);
 ffArgs.push(
   '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
   // crf: los storyboards pueden pedir otra calidad (los tutoriales de pantallas se ven igual con 21 y pesan la mitad)
-  '-c:v', 'libx264', '-preset', partial ? 'veryfast' : 'slow', '-crf', partial ? '22' : String(sb.crf ?? 17),
+  '-c:v', 'libx264', '-preset', partial ? 'veryfast' : (sb.preset ?? 'slow'), '-crf', partial ? '22' : String(sb.crf ?? 17),
   '-profile:v', 'high', '-level:v', '4.2', '-g', String(fps * 2), '-bf', '2',
   '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
 );
@@ -95,14 +96,16 @@ const ff = spawn(ffmpegPath(), ffArgs, { stdio: ['pipe', 'inherit', 'inherit'] }
 const done = new Promise((res, rej) => ff.on('close', (c) => (c === 0 ? res() : rej(new Error('ffmpeg salió con código ' + c)))));
 const t0 = Date.now();
 for (let f = fromF; f < toF; f++) {
-  sb.renderFrame(ctx, f / fps);
+  // pista: el fotograma siguiente (el motor 3D lo va dibujando mientras aquí se compone y codifica este)
+  await sb.renderFrame(ctx, f / fps, { next: f + 1 < toF ? (f + 1) / fps : null });
   const buf = Buffer.from(canvas.data());
   if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
   if ((f - fromF) % 60 === 0) {
     const el = (Date.now() - t0) / 1000;
-    process.stdout.write(`\rfotograma ${f}/${toF}  ${((f - fromF + 1) / el).toFixed(1)} fps   `);
+    process.stdout.write(`${process.stdout.isTTY ? '\r' : ''}fotograma ${f}/${toF}  ${((f - fromF + 1) / el).toFixed(2)} fps${process.stdout.isTTY ? '   ' : '\n'}`);
   }
 }
 ff.stdin.end();
 await done;
+await sb.close?.();
 console.log(`\n✔ ${out}  (${toF - fromF} fotogramas, ${((Date.now() - t0) / 1000).toFixed(1)} s${withAudio ? ', con audio' : ', sin audio'})`);

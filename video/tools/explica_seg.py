@@ -253,6 +253,27 @@ EXPLICA['cea-app-notificaciones'] = ('app_notificaciones.wav', [
     ('s7_cierre', 'Grupo Cea: expertos en tu crecimiento profesional.', 'GROUP CEA: expertos en tu crecimiento profesional.'),
 ])
 
+# GROUP CEA · «EL JURADO PREGUNTA: ¿QUÉ RESPONDERÍAS? – NIVEL 2» (INSTRUCIONES_NUEVAS.pdf), estética 3D (three.js).
+# Ocho bloques por video: gancho, introducción, información útil, pregunta al aire, respuesta, segunda pregunta,
+# segunda respuesta y llamado a la acción. La voz dice «Cea Explica» y los subtítulos muestran CEA EXPLICA.
+JURADO2 = {
+    1: [
+        ('s1_gancho', '¡Cuidado! El jurado puede descubrir si realmente dominas las teorías de tu tesis.', None),
+        ('s2_intro', 'Quédate y aprende cómo defender el sustento teórico de tu investigación.', None),
+        ('s3_info', 'No basta con mencionar autores. Debes explicar qué teoría respalda tus variables.', None),
+        ('s4_pregunta', 'Pero, ¿qué debes responder si te preguntan por qué elegiste esa teoría?', None),
+        ('s5_respuesta', 'Puedes decir: Elegí esta teoría porque permite explicar los fundamentos de la variable que '
+                         'estudio, y proporciona el respaldo conceptual para analizar mi problemática.', None),
+        ('s6_pregunta2', '¿Y si el jurado te pregunta por qué utilizaste ese autor?', None),
+        ('s7_respuesta2', 'Responde: Porque sus planteamientos son pertinentes para mi variable, y se relacionan con '
+                          'el enfoque de mi investigación.', None),
+        ('s8_cta', 'Guarda este video y prepárate para defender tu tesis. Cea Explica.',
+         'Guarda este video y prepárate para defender tu tesis. CEA EXPLICA.'),
+    ],
+}
+for _n, _esc in JURADO2.items():
+    EXPLICA[f'cea-jurado2-{_n:02d}'] = (f'jurado2_{_n:02d}.wav', _esc)
+
 # escenas que se alinean (para no descuadrar el resto de la toma) pero no van en el video
 OMITIR = {}
 
@@ -286,11 +307,53 @@ FIX = {
 }
 
 
+def repartir(r, min_pausa=0.2):
+    """Reparte las palabras por sílabas dentro de cada tramo con voz (entre pausas ≥ min_pausa).
+
+    El DTW acierta el tramo de cada palabra (las pausas largas son inequívocas) pero a veces junta dos o tres palabras
+    en el mismo instante («sus planteamientos», «y si el»); dentro de una frase el ritmo silábico es casi parejo, así
+    que cada palabra empieza en la fracción de sílabas acumuladas del tramo (la última se alarga un poco, como al
+    hablar antes de una pausa). Así los subtítulos palabra por palabra no saltan de a varias."""
+    v0, v1 = r['voz']
+    cortes = [(a, b) for a, b in r['pausas'] if b - a >= min_pausa and v0 < a and b < v1]
+    tramos, ini = [], v0
+    for a, b in cortes:
+        tramos.append((ini, a))
+        ini = b
+    tramos.append((ini, v1))
+
+    def tramo_de(t):
+        for k, (a, b) in enumerate(tramos):
+            if t < b:
+                return k if t >= a - 0.05 or k == 0 else (k if a - t < t - tramos[k - 1][1] else k - 1)
+        return len(tramos) - 1
+
+    grupos = {}
+    for i, t in enumerate(r['inicios']):
+        grupos.setdefault(tramo_de(t), []).append(i)
+    nuevos = list(r['inicios'])
+    for k, idx in grupos.items():
+        a, b = tramos[k]
+        pesos = [max(1, r['sil'][i]) + 0.25 for i in idx]
+        pesos[-1] += 0.35
+        tot, acc = sum(pesos), 0.0
+        for i, w in zip(idx, pesos):
+            nuevos[i] = round(a + (b - a) * acc / tot, 3)
+            acc += w
+    return nuevos
+
+
+# proyectos cuyos tiempos por palabra se reparten por sílabas dentro de cada frase (ver repartir)
+REPARTO = ('cea-jurado2-',)
+
+
 def build(project):
     src, scenes = EXPLICA[project]
     path = RAW / src
     full = ' '.join(s[1] for s in scenes)
     r = alinear(str(path), full)
+    if project.startswith(REPARTO):
+        r['inicios'] = repartir(r)
     words, starts, pauses = r['palabras'], r['inicios'], r['pausas']
     segs, i = [], 0
     for idx, (sid, text, sub) in enumerate(scenes):

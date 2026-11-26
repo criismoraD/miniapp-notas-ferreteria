@@ -622,6 +622,21 @@ EXPLICA_TEMPO.update({"cea-app-instalar": 1.0, "cea-app-notificaciones": 1.0})
 EXPLICA_OPTS["cea-app-instalar"] = {**_APP, "outro_tail": 4.6, "gaps": {"s2_qr": 1.0, "s3_instalar": 1.0, "s5_avisos": 1.0}}
 EXPLICA_OPTS["cea-app-notificaciones"] = {**_APP, "gaps": {"s3_cliente": 1.0, "s4_asesor": 0.9, "s5_abrir": 0.9}}
 
+# «EL JURADO PREGUNTA – NIVEL 2» (estética 3D): voz ágil en el gancho, las preguntas y el cierre, y algo más pausada en
+# las dos respuestas modelo (lo pide el cliente: «la respuesta modelo debe tener un ritmo más pausado»). Un respiro
+# antes de cada respuesta (la pregunta queda en el aire) y otro después (la tarjeta completa queda a la vista).
+# Tempo general y tempo de las respuestas por video (≈ 45 s: el guion completo no entra en 30 s sin apurar la voz).
+JURADO2_TEMPO = {1: (1.12, 1.04)}
+for _n, (_tempo, _resp) in JURADO2_TEMPO.items():
+    EXPLICA_TEMPO[f"cea-jurado2-{_n:02d}"] = _tempo
+    EXPLICA_OPTS[f"cea-jurado2-{_n:02d}"] = dict(
+        at=0.30, max_inner_pause=0.2, outro_tail=2.7,
+        max_pause={"s5_respuesta": 0.32, "s7_respuesta2": 0.32},
+        tempos={"s5_respuesta": _resp, "s7_respuesta2": _resp},
+        gaps={"s2_intro": 0.3, "s3_info": 0.32, "s4_pregunta": 0.34, "s5_respuesta": 0.58, "s6_pregunta2": 0.58,
+              "s7_respuesta2": 0.5, "s8_cta": 0.62})
+
+
 def explica_project(name):
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explica", f"{EXPLICA_ALIAS.get(name, name)}.json")
     with open(path, encoding="utf-8") as f:
@@ -636,6 +651,8 @@ def explica_project(name):
             seg["max_pause"] = max_pause[s["id"]]
         elif "max_pause" in s:
             seg["max_pause"] = s["max_pause"]
+        if s["id"] in opts.get("tempos", {}):      # tempo propio de la escena (p. ej. respuestas más pausadas)
+            seg["tempo"] = opts["tempos"][s["id"]]
         segs.append(seg)
     sched = {segs[0]["id"]: dict(at=opts.get("at", 0.35))}   # «at»: cuándo empieza la voz (apertura más larga)
     gap = opts.get("gap")              # separación general entre escenas (por defecto 0.36 s; 0.40 s antes del cierre)
@@ -838,12 +855,27 @@ def main():
             sources[name] = (load_wav(path), 1.0)
     sil_cache = {k: find_silences(v[0], min_len=0.06) for k, v in sources.items()}
 
+    def variante(name, tempo):
+        """La misma toma con otro tempo (escenas con «tempo» propio)."""
+        key = f"{name}@{tempo:.3f}"
+        if key not in sources:
+            path = os.path.join(RAW, name)
+            if abs(tempo - 1.0) > 1e-6:
+                fast = os.path.join(BUILD, name.replace(".wav", f"_tempo{tempo:.3f}.wav"))
+                stretch(path, fast, tempo)
+                sources[key] = (load_wav(fast), 1.0 / tempo)
+            else:
+                sources[key] = (load_wav(path), 1.0)
+            sil_cache[key] = find_silences(sources[key][0], min_len=0.06)
+        return key
+
     placed = []
     prev_end = 0.0
     for seg in SEGMENTS:
-        x, k = sources[seg["src"]]
+        key = variante(seg["src"], seg["tempo"]) if "tempo" in seg else seg["src"]
+        x, k = sources[key]
         total = len(x) / SR
-        sils = sil_cache[seg["src"]]
+        sils = sil_cache[key]
         ca, cb = seg["cut"][0] * k, seg["cut"][1] * k
         sa = snap_cut(sils, ca, total)
         sb = snap_cut(sils, cb, total)

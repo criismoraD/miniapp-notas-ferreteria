@@ -1,0 +1,670 @@
+{
+ "src": "jurado2_01.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡Cuidado! El jurado puede descubrir si realmente dominas las teorías de tu tesis.",
+   "sub": "¡Cuidado! El jurado puede descubrir si realmente dominas las teorías de tu tesis.",
+   "cut": [
+    0.0,
+    5.955
+   ],
+   "marks": {
+    "cuidado": 0.25,
+    "el": 1.22,
+    "jurado": 1.407,
+    "puede": 1.895,
+    "descubrir": 2.232,
+    "si": 2.719,
+    "realmente": 2.907,
+    "dominas": 3.544,
+    "las": 4.031,
+    "teorias": 4.218,
+    "de": 4.855,
+    "tu": 5.043,
+    "tesis": 5.23
+   },
+   "words": [
+    [
+     "¡Cuidado!",
+     0.25
+    ],
+    [
+     "El",
+     1.22
+    ],
+    [
+     "jurado",
+     1.407
+    ],
+    [
+     "puede",
+     1.895
+    ],
+    [
+     "descubrir",
+     2.232
+    ],
+    [
+     "si",
+     2.719
+    ],
+    [
+     "realmente",
+     2.907
+    ],
+    [
+     "dominas",
+     3.544
+    ],
+    [
+     "las",
+     4.031
+    ],
+    [
+     "teorías",
+     4.218
+    ],
+    [
+     "de",
+     4.855
+    ],
+    [
+     "tu",
+     5.043
+    ],
+    [
+     "tesis.",
+     5.23
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_intro",
+   "text": "Quédate y aprende cómo defender el sustento teórico de tu investigación.",
+   "sub": "Quédate y aprende cómo defender el sustento teórico de tu investigación.",
+   "cut": [
+    5.955,
+    10.73
+   ],
+   "marks": {
+    "quedate": 6.29,
+    "y": 6.723,
+    "aprende": 6.89,
+    "como": 7.322,
+    "defender": 7.622,
+    "el": 8.055,
+    "sustento": 8.222,
+    "teorico": 8.655,
+    "de": 9.221,
+    "tu": 9.387,
+    "investigacion": 9.554
+   },
+   "words": [
+    [
+     "Quédate",
+     6.29
+    ],
+    [
+     "y",
+     6.723
+    ],
+    [
+     "aprende",
+     6.89
+    ],
+    [
+     "cómo",
+     7.322
+    ],
+    [
+     "defender",
+     7.622
+    ],
+    [
+     "el",
+     8.055
+    ],
+    [
+     "sustento",
+     8.222
+    ],
+    [
+     "teórico",
+     8.655
+    ],
+    [
+     "de",
+     9.221
+    ],
+    [
+     "tu",
+     9.387
+    ],
+    [
+     "investigación.",
+     9.554
+    ]
+   ]
+  },
+  {
+   "id": "s3_info",
+   "text": "No basta con mencionar autores. Debes explicar qué teoría respalda tus variables.",
+   "sub": "No basta con mencionar autores. Debes explicar qué teoría respalda tus variables.",
+   "cut": [
+    10.73,
+    16.83
+   ],
+   "marks": {
+    "no": 11.16,
+    "basta": 11.337,
+    "con": 11.655,
+    "mencionar": 11.832,
+    "autores": 12.291,
+    "debes": 13.33,
+    "explicar": 13.692,
+    "que": 14.214,
+    "teoria": 14.415,
+    "respalda": 15.098,
+    "tus": 15.62,
+    "variables": 15.821
+   },
+   "words": [
+    [
+     "No",
+     11.16
+    ],
+    [
+     "basta",
+     11.337
+    ],
+    [
+     "con",
+     11.655
+    ],
+    [
+     "mencionar",
+     11.832
+    ],
+    [
+     "autores.",
+     12.291
+    ],
+    [
+     "Debes",
+     13.33
+    ],
+    [
+     "explicar",
+     13.692
+    ],
+    [
+     "qué",
+     14.214
+    ],
+    [
+     "teoría",
+     14.415
+    ],
+    [
+     "respalda",
+     15.098
+    ],
+    [
+     "tus",
+     15.62
+    ],
+    [
+     "variables.",
+     15.821
+    ]
+   ]
+  },
+  {
+   "id": "s4_pregunta",
+   "text": "Pero, ¿qué debes responder si te preguntan por qué elegiste esa teoría?",
+   "sub": "Pero, ¿qué debes responder si te preguntan por qué elegiste esa teoría?",
+   "cut": [
+    16.83,
+    22.095
+   ],
+   "marks": {
+    "pero": 17.26,
+    "que": 17.8,
+    "debes": 17.98,
+    "responder": 18.304,
+    "si": 18.772,
+    "te": 18.952,
+    "preguntan": 19.133,
+    "por": 19.601,
+    "que_2": 19.781,
+    "elegiste": 19.961,
+    "esa": 20.573,
+    "teoria": 20.897
+   },
+   "words": [
+    [
+     "Pero,",
+     17.26
+    ],
+    [
+     "¿qué",
+     17.8
+    ],
+    [
+     "debes",
+     17.98
+    ],
+    [
+     "responder",
+     18.304
+    ],
+    [
+     "si",
+     18.772
+    ],
+    [
+     "te",
+     18.952
+    ],
+    [
+     "preguntan",
+     19.133
+    ],
+    [
+     "por",
+     19.601
+    ],
+    [
+     "qué",
+     19.781
+    ],
+    [
+     "elegiste",
+     19.961
+    ],
+    [
+     "esa",
+     20.573
+    ],
+    [
+     "teoría?",
+     20.897
+    ]
+   ]
+  },
+  {
+   "id": "s5_respuesta",
+   "text": "Puedes decir: Elegí esta teoría porque permite explicar los fundamentos de la variable que estudio, y proporciona el respaldo conceptual para analizar mi problemática.",
+   "sub": "Puedes decir: Elegí esta teoría porque permite explicar los fundamentos de la variable que estudio, y proporciona el respaldo conceptual para analizar mi problemática.",
+   "cut": [
+    22.095,
+    32.98
+   ],
+   "marks": {
+    "puedes": 22.63,
+    "decir": 22.927,
+    "elegi": 24.02,
+    "esta": 24.443,
+    "teoria": 24.735,
+    "porque": 25.288,
+    "permite": 25.581,
+    "explicar": 26.003,
+    "los": 26.426,
+    "fundamentos": 26.589,
+    "de": 27.141,
+    "la": 27.304,
+    "variable": 27.467,
+    "que": 27.889,
+    "estudio": 28.052,
+    "y": 28.87,
+    "proporciona": 29.041,
+    "el": 29.621,
+    "respaldo": 29.791,
+    "conceptual": 30.235,
+    "para": 30.678,
+    "analizar": 30.985,
+    "mi": 31.565,
+    "problematica": 31.736
+   },
+   "words": [
+    [
+     "Puedes",
+     22.63
+    ],
+    [
+     "decir:",
+     22.927
+    ],
+    [
+     "Elegí",
+     24.02
+    ],
+    [
+     "esta",
+     24.443
+    ],
+    [
+     "teoría",
+     24.735
+    ],
+    [
+     "porque",
+     25.288
+    ],
+    [
+     "permite",
+     25.581
+    ],
+    [
+     "explicar",
+     26.003
+    ],
+    [
+     "los",
+     26.426
+    ],
+    [
+     "fundamentos",
+     26.589
+    ],
+    [
+     "de",
+     27.141
+    ],
+    [
+     "la",
+     27.304
+    ],
+    [
+     "variable",
+     27.467
+    ],
+    [
+     "que",
+     27.889
+    ],
+    [
+     "estudio,",
+     28.052
+    ],
+    [
+     "y",
+     28.87
+    ],
+    [
+     "proporciona",
+     29.041
+    ],
+    [
+     "el",
+     29.621
+    ],
+    [
+     "respaldo",
+     29.791
+    ],
+    [
+     "conceptual",
+     30.235
+    ],
+    [
+     "para",
+     30.678
+    ],
+    [
+     "analizar",
+     30.985
+    ],
+    [
+     "mi",
+     31.565
+    ],
+    [
+     "problemática.",
+     31.736
+    ]
+   ]
+  },
+  {
+   "id": "s6_pregunta2",
+   "text": "¿Y si el jurado te pregunta por qué utilizaste ese autor?",
+   "sub": "¿Y si el jurado te pregunta por qué utilizaste ese autor?",
+   "cut": [
+    32.98,
+    37.205
+   ],
+   "marks": {
+    "y": 33.46,
+    "si": 33.63,
+    "el": 33.799,
+    "jurado": 33.969,
+    "te": 34.41,
+    "pregunta": 34.579,
+    "por": 35.02,
+    "que": 35.19,
+    "utilizaste": 35.36,
+    "ese": 36.072,
+    "autor": 36.377
+   },
+   "words": [
+    [
+     "¿Y",
+     33.46
+    ],
+    [
+     "si",
+     33.63
+    ],
+    [
+     "el",
+     33.799
+    ],
+    [
+     "jurado",
+     33.969
+    ],
+    [
+     "te",
+     34.41
+    ],
+    [
+     "pregunta",
+     34.579
+    ],
+    [
+     "por",
+     35.02
+    ],
+    [
+     "qué",
+     35.19
+    ],
+    [
+     "utilizaste",
+     35.36
+    ],
+    [
+     "ese",
+     36.072
+    ],
+    [
+     "autor?",
+     36.377
+    ]
+   ]
+  },
+  {
+   "id": "s7_respuesta2",
+   "text": "Responde: Porque sus planteamientos son pertinentes para mi variable, y se relacionan con el enfoque de mi investigación.",
+   "sub": "Responde: Porque sus planteamientos son pertinentes para mi variable, y se relacionan con el enfoque de mi investigación.",
+   "cut": [
+    37.205,
+    45.07
+   ],
+   "marks": {
+    "responde": 37.68,
+    "porque": 38.99,
+    "sus": 39.288,
+    "planteamientos": 39.454,
+    "son": 40.15,
+    "pertinentes": 40.316,
+    "para": 40.879,
+    "mi": 41.177,
+    "variable": 41.343,
+    "y": 42.15,
+    "se": 42.299,
+    "relacionan": 42.447,
+    "con": 42.953,
+    "el": 43.101,
+    "enfoque": 43.25,
+    "de": 43.637,
+    "mi_2": 43.785,
+    "investigacion": 43.934
+   },
+   "words": [
+    [
+     "Responde:",
+     37.68
+    ],
+    [
+     "Porque",
+     38.99
+    ],
+    [
+     "sus",
+     39.288
+    ],
+    [
+     "planteamientos",
+     39.454
+    ],
+    [
+     "son",
+     40.15
+    ],
+    [
+     "pertinentes",
+     40.316
+    ],
+    [
+     "para",
+     40.879
+    ],
+    [
+     "mi",
+     41.177
+    ],
+    [
+     "variable,",
+     41.343
+    ],
+    [
+     "y",
+     42.15
+    ],
+    [
+     "se",
+     42.299
+    ],
+    [
+     "relacionan",
+     42.447
+    ],
+    [
+     "con",
+     42.953
+    ],
+    [
+     "el",
+     43.101
+    ],
+    [
+     "enfoque",
+     43.25
+    ],
+    [
+     "de",
+     43.637
+    ],
+    [
+     "mi",
+     43.785
+    ],
+    [
+     "investigación.",
+     43.934
+    ]
+   ]
+  },
+  {
+   "id": "s8_cta",
+   "text": "Guarda este video y prepárate para defender tu tesis. Cea Explica.",
+   "sub": "Guarda este video y prepárate para defender tu tesis. CEA EXPLICA.",
+   "cut": [
+    45.07,
+    99.0
+   ],
+   "marks": {
+    "guarda": 45.54,
+    "este": 45.835,
+    "video": 46.129,
+    "y": 46.555,
+    "preparate": 46.719,
+    "para": 47.275,
+    "defender": 47.57,
+    "tu": 47.996,
+    "tesis": 48.159,
+    "cea": 49.24,
+    "explica": 49.521
+   },
+   "words": [
+    [
+     "Guarda",
+     45.54
+    ],
+    [
+     "este",
+     45.835
+    ],
+    [
+     "video",
+     46.129
+    ],
+    [
+     "y",
+     46.555
+    ],
+    [
+     "prepárate",
+     46.719
+    ],
+    [
+     "para",
+     47.275
+    ],
+    [
+     "defender",
+     47.57
+    ],
+    [
+     "tu",
+     47.996
+    ],
+    [
+     "tesis.",
+     48.159
+    ],
+    [
+     "CEA",
+     49.24
+    ],
+    [
+     "EXPLICA.",
+     49.521
+    ]
+   ]
+  }
+ ]
+}

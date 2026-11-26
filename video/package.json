@@ -12,7 +12,9 @@
     "@fontsource/playfair-display": "^5.3.0",
     "@fontsource/poppins": "^5.3.0",
     "@fontsource/roboto": "^5.3.0",
-    "@napi-rs/canvas": "^1.0.13"
+    "@napi-rs/canvas": "^1.0.13",
+    "puppeteer-core": "^25.19.0",
+    "three": "^0.187.0"
   },
   "scripts": {
     "build:anuncio": "PROJECT=anuncio npm run _build",
@@ -54,6 +56,10 @@
     "build:cea-jurado-09": "PROJECT=cea-jurado-09 npm run _build",
     "build:cea-jurado-10": "PROJECT=cea-jurado-10 npm run _build",
     "build:cea-app-instalar": "PROJECT=cea-app-instalar npm run _build",
-    "build:cea-app-notificaciones": "PROJECT=cea-app-notificaciones npm run _build"
+    "build:cea-app-notificaciones": "PROJECT=cea-app-notificaciones npm run _build",
+    "build:cea-jurado2-01": "PROJECT=cea-jurado2-01 npm run _build"
+  },
+  "optionalDependencies": {
+    "@sparticuz/chromium": "^158.0.0"
   }
 }
