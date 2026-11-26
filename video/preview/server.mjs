@@ -40,7 +40,7 @@ const PESTANAS = [
 
 const GRUPOS = [
   { id: 'jurado2', pestana: 'jurado-nivel-2', titulo: 'GROUP CEA · El jurado pregunta: ¿qué responderías? – Nivel 2', icono: '/cea-isotipo.webp',
-    nota: 'Serie nueva con estética 3D (three.js) al estilo del video de ejemplo y el búho en 3D como presentador: gancho, introducción, información útil, dos preguntas del jurado con su respuesta modelo en pantalla (orientativa) y cierre con el logo. Por ahora, el video 1.' },
+    nota: 'Serie nueva al estilo del video de ejemplo: escenas 2D con personas que interactúan (el jurado y el tesista), algunas piezas en 3D (three.js) y el búho 3D como presentador, que también entra a la escena. Gancho, introducción, información útil, dos preguntas del jurado con su respuesta modelo en pantalla (orientativa) y cierre con el logo. Por ahora, el video 1.' },
   { id: 'app', pestana: 'app-del-portal', titulo: 'GROUP CEA · App del Portal (APK y notificaciones)', icono: '/cea-isotipo.webp', nota: 'Dos tutoriales verticales de unos 45 s con las pantallas reales del portal V0.28 y las de Android: cómo instalar la APK (con el código QR o con el enlace que GROUP CEA le envía a cada cliente) y cómo funcionan las notificaciones para clientes y asesores.' },
   { id: 'jurado', pestana: 'videos-11-11-2026', titulo: 'GROUP CEA · El jurado pregunta: ¿qué responderías?', icono: '/cea-isotipo.webp',
     zip: { slug: 'jurado-11-11-2026', archivo: 'group-cea_el-jurado-pregunta_10-videos_11-11-2026.zip', carpeta: 'GROUP-CEA_El-jurado-pregunta_11-11-2026' },
@@ -57,9 +57,9 @@ const GRUPOS = [
 // portada = segundo del fotograma que se usa como portada
 const VIDEOS = [
   {
-    slug: 'jurado2-01', grupo: 'jurado2', tipo: 'Video 1', titulo: '¿En qué teorías se sustenta tu investigación?', portada: 16.6,
+    slug: 'jurado2-01', grupo: 'jurado2', tipo: 'Video 1', titulo: '¿En qué teorías se sustenta tu investigación?', portada: 17.6,
     archivo: 'group-cea_jurado2-01_teorias-de-tu-investigacion_45s_9x16.mp4',
-    desc: 'Una pila de libros donde se ilumina TEORÍAS; la tesis se abre en el marco teórico; teoría, autor y variable; el jurado pregunta por qué elegiste esa teoría y por qué ese autor; respuestas modelo con sus claves (fundamentos, respaldo conceptual, pertinencia, enfoque) y «Guarda este video». Música nueva.',
+    desc: 'En la sala de sustentación el jurado reacciona al «¡Cuidado!» y sube el libro 3D TEORÍAS; de noche, el búho salta al escritorio del tesista y le abre la tesis en el marco teórico; el tesista expone (teoría → variable); el presidente y luego el vocal preguntan por qué esa teoría y por qué ese autor; respuestas modelo con sus claves (fundamentos, respaldo conceptual, pertinencia, enfoque) mientras el jurado asiente, y «Guarda este video» con aplausos. Música nueva.',
   },
   {
     slug: 'app-instalar', grupo: 'app', tipo: 'Instalar la app', titulo: 'Cómo instalar la app del Portal (APK)', portada: 7.8,

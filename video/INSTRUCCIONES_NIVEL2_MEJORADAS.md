@@ -1,9 +1,14 @@
 # «El jurado pregunta: ¿qué responderías? – Nivel 2» · instrucciones mejoradas
 
 Versión de trabajo de `INSTRUCIONES_NUEVAS.pdf`. **La idea principal no cambia**: videos verticales educativos en los
-que el jurado hace una pregunta difícil de la sustentación y se muestra una respuesta modelo clara, con estética 3D en
-azul marino y dorado y el búho de GROUP CEA como presentador. Lo nuevo son reglas concretas para producir los 10 videos
-con el mismo nivel y en menos tiempo, a partir de lo aprendido en el video 1.
+que el jurado hace una pregunta difícil de la sustentación y se muestra una respuesta modelo clara, en azul marino y
+dorado y con el búho de GROUP CEA como presentador. Lo nuevo son reglas concretas para producir los 10 videos con el
+mismo nivel y en menos tiempo, a partir de lo aprendido en el video 1.
+
+> **Cambio respecto del PDF (pedido del cliente después de la primera versión del video 1):** las escenas son 2D, con
+> **personas** (jurado y tesistas) que interactúan como en el video de referencia, y **solo algunos elementos van en
+> 3D**. El búho es **el mismo presentador 3D** de siempre y además **entra a la escena** (salta al escritorio, al
+> atril…). El PDF decía «sin personajes humanos»; esa regla queda reemplazada.
 
 ## 1. Formato
 
@@ -12,8 +17,8 @@ con el mismo nivel y en menos tiempo, a partir de lo aprendido en el video 1.
 | Lienzo | 9:16 · 1080×1920 · 30 fps · MP4 H.264 + AAC, −14 LUFS |
 | Paleta | azul marino `#0B2E59` (fondos), dorado `#C89B3C` / `#F2C96A` (acentos, claves), blanco (texto) |
 | Tipografía | Montserrat (700–900 en titulares y subtítulos, 600 en notas) |
-| Estética | escenario 3D (three.js): fondo azul con viñeta, piso con grilla dorada, polvo y trazos de luz, objetos académicos con volumen (libros, tesis, fichas, lupa, gráficos, micrófono, escudos, flechas y arcos de luz) |
-| Personajes | sin personas: los autores son tarjetas sin rostro. El único personaje es **el búho 3D** |
+| Estética | **híbrida**: escenas vectoriales 2D con degradados suaves (sala de sustentación, mesa del jurado, pantalla de proyección, atril, cuarto del tesista de noche), polvo dorado, trazos de luz y viñeta; **pocas piezas 3D** (three.js) en los momentos clave: señal «!», libro TEORÍAS, tesis que se abre, el gran «?», escudo, marcador |
+| Personajes | **personas 2D** (bustos vectoriales, cabeza grande, como en la referencia): el jurado de tres (presidente, secretaria, vocal) y el tesista; parpadean, respiran, hablan, asienten, anotan, levantan la mano, aplauden, sudan en las preguntas y sonríen en las respuestas. Los autores siguen siendo tarjetas sin rostro. El búho 3D es el presentador |
 | Marca | logo oficial de GROUP CEA, WhatsApp 997 489 442 y grupoceaperu.com en el cierre |
 
 ## 2. Duración: elegir antes de grabar
@@ -31,23 +36,26 @@ Nunca se acelera la voz para «meter» el texto: las respuestas modelo van más 
 
 | Tiempo | Voz | En pantalla | Regla |
 |---|---|---|---|
-| 1. Gancho | 1–2 frases con energía | objeto que se transforma desde el **fotograma 0** (pila de libros, alerta «!», lupa) | el gancho se ve y se oye en el primer segundo |
-| 2. Introducción | qué vas a aprender | el objeto central se abre o se acerca (tesis → capítulo) | corte con destello o barrido |
-| 3. Información útil | el concepto clave | 2–3 piezas que se conectan (tríada, flechas, arcos con punto viajero) | cada pieza entra con su palabra |
-| 4. Pregunta 1 | «Supongamos que te preguntan…» | etiqueta «PREGUNTA DEL JURADO · 1», un «?» 3D, luz cenital | **no** mostrar la respuesta todavía |
-| 5. Respuesta 1 | «Puedes decir: …» (más lento) | tarjeta RESPUESTA MODELO abajo + ilustración arriba | la tarjeta se queda completa toda la respuesta |
-| 6. Pregunta 2 | repregunta del jurado | etiqueta «PREGUNTA DEL JURADO · 2», piezas en duda | igual que la pregunta 1 |
-| 7. Respuesta 2 | «Responde: …» (más lento) | tarjeta + criterios con visto (✓) | claves en dorado |
-| 8. Llamado a la acción | «Guarda este video y prepárate…» + «CEA EXPLICA» | marcador «guardar» y cierre de marca | breve y ligado al aprendizaje |
+| 1. Gancho | 1–2 frases con energía | la sala de sustentación desde el **fotograma 0**: el jurado reacciona (lentes, brazos cruzados, anota), señal «!» 3D, el tesista de espaldas suda | el gancho se ve y se oye en el primer segundo |
+| 2. Introducción | qué vas a aprender | el tesista estudiando; el búho entra a la escena y le muestra la pieza 3D (tesis → capítulo) | corte con zoom y destello o barrido |
+| 3. Información útil | el concepto clave | el tesista expone frente a una diapositiva que se arma con la voz (2–3 piezas que se conectan); el búho señala | cada pieza entra con su palabra |
+| 4. Pregunta 1 | «Supongamos que te preguntan…» | etiqueta «PREGUNTA DEL JURADO · 1»; un jurado pregunta (micrófono encendido) y aparece el «?» 3D; el tesista piensa | **no** mostrar la respuesta todavía |
+| 5. Respuesta 1 | «Puedes decir: …» (más lento) | tarjeta RESPUESTA MODELO abajo; arriba, el tesista responde con su diapositiva y el jurado asiente y anota | la tarjeta se queda completa toda la respuesta |
+| 6. Pregunta 2 | repregunta del jurado | etiqueta «PREGUNTA DEL JURADO · 2»; otro jurado levanta la mano; piezas en duda | igual que la pregunta 1 |
+| 7. Respuesta 2 | «Responde: …» (más lento) | tarjeta + criterios con visto (✓); el jurado aprueba | claves en dorado |
+| 8. Llamado a la acción | «Guarda este video y prepárate…» + «CEA EXPLICA» | el jurado aplaude, marcador 3D «guardar» y cierre de marca | breve y ligado al aprendizaje |
 
 ## 4. Ritmo visual
 
 - Un cambio visible cada **2–3 s**, siempre amarrado a una palabra de la voz (las marcas por palabra de
   `timeline.json`): entra una pieza, la cámara se acerca o gira, algo se ilumina o se marca.
-- Movimientos permitidos: acercamiento lento continuo, barrido lateral, subida, giro corto alrededor del objeto, corte
-  con destello dorado. Nada queda quieto: si no pasa nada, la cámara deriva o los objetos flotan.
+- Movimientos permitidos: acercamiento lento continuo, barrido lateral (con desenfoque de movimiento), zoom que se
+  «zambulle» en un objeto con destello dorado, planos cortos de un jurado. Nada queda quieto: si no pasa nada, la cámara
+  deriva, las personas respiran y parpadean, y las piezas 3D flotan.
+- Cada toma cambia de punto de vista (sala con el jurado → tesista → diapositiva → primer plano de quien pregunta).
 - Efectos con medida: anillos de pulso, brillo en el objeto clave, partículas lentas. Sin parpadeos ni sacudidas largas.
-- Los objetos no se salen del cuadro ni quedan debajo de los textos (subtítulos arriba, tarjeta abajo).
+- Los objetos no se salen del cuadro ni quedan debajo de los textos (subtítulos arriba, tarjeta abajo). En los planos
+  cortos del jurado se oculta el letrero de la pared para que no choque con la cabecera.
 
 ## 5. Textos en pantalla
 
@@ -60,11 +68,13 @@ Nunca se acelera la voz para «meter» el texto: las respuestas modelo van más 
 - Durante las respuestas no hay subtítulos aparte: la tarjeta cumple esa función.
 - Márgenes internos amplios en tarjetas y píldoras (el texto nunca toca el borde).
 
-## 6. El búho (presentador 3D)
+## 6. El búho (presentador 3D, también dentro de la escena)
 
-- Es la mascota de GROUP CEA en 3D: azul, con lentes y plumón claro; se pone el birrete en el cierre.
-- Posición: abajo a la derecha; **abajo a la izquierda y más pequeño** en las respuestas (para no tapar la tarjeta);
-  al centro en el cierre. Entra y sale con un rebote corto.
+- Es la mascota de GROUP CEA en 3D: azul, con lentes y plumón claro; se pone el birrete en el cierre. Es **el mismo**
+  búho en todo el video: narra desde su podio y también **interactúa con las personas**.
+- Posición: abajo a la derecha sobre su podio; **abajo a la izquierda y más pequeño** en las respuestas (para no tapar
+  la tarjeta); al centro en el cierre. En algunas tomas **salta a la escena** (sin podio): sobre la pila de libros del
+  escritorio del tesista, sobre el atril junto a la diapositiva. Entre un lugar y otro vuela en arco batiendo las alas.
 - Habla con la voz (pico sincronizado), parpadea y se balancea suave. Cambia de expresión con **cambio seco** (nunca con
   fundido): sorprendido o serio en el gancho, curioso en las preguntas, confiado o feliz en las respuestas, guiño en el
   llamado a la acción.
@@ -98,6 +108,8 @@ Nunca se acelera la voz para «meter» el texto: las respuestas modelo van más 
 - [ ] Las preguntas no adelantan la respuesta; las respuestas quedan completas en pantalla con sus claves.
 - [ ] Nota «orientativa» en cada tarjeta de respuesta.
 - [ ] Nada se corta en los bordes; el búho no tapa textos.
+- [ ] Las personas reaccionan a lo que se dice (miran, asienten, anotan, levantan la mano) y el búho interactúa con
+      ellas al menos en dos tomas.
 - [ ] Cierre con logo, «CEA EXPLICA», WhatsApp y web.
 - [ ] Audio a −14 LUFS, voz clara por encima de la música.
 
@@ -106,7 +118,8 @@ Nunca se acelera la voz para «meter» el texto: las respuestas modelo van más 
 1. Guion del PDF (o el corte de 25–30 s) en `tools/explica_seg.py` → `JURADO2[NN]` (bloques `s1_gancho` … `s8_cta`).
 2. Toma de voz con `voice-02` en `assets/audio/raw/jurado2_NN.wav` y `python tools/explica_seg.py cea-jurado2-NN`.
 3. Tempo en `tools/audio_prep.py` (`JURADO2_TEMPO[NN] = (general, respuestas)`) y `python tools/audio_prep.py --project cea-jurado2-NN`.
-4. Sets 3D en `src/tres/jurado2/vNN.js` (reutilizando `src/tres/piezas.js`) y proyecto `src/projects/cea-jurado2-NN.mjs`
-   (palabras clave, gestos del búho y efectos).
+4. Escenas 2D y tomas en `src/lib/cea/jurado2/vNN.mjs` (reutilizando `escenas.mjs`, `rodaje.mjs` y las personas de
+   `src/lib/cea/personas.mjs`), las pocas piezas 3D en `src/tres/jurado2/vNN.js` (reutilizando `src/tres/piezas.js`) y
+   el proyecto `src/projects/cea-jurado2-NN.mjs` (palabras clave, gestos del búho y efectos).
 5. Script `build:cea-jurado2-NN` en `package.json` y `npm run build:cea-jurado2-NN` (con `PYTHON` apuntando al Python
    con numpy, scipy e imageio-ffmpeg).

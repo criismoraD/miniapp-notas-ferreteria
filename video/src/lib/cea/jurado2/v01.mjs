@@ -279,8 +279,8 @@ export function crearEscenas({ m, sw, tFin, END }) {
     escritorio(ctx, { y: 1530 });
     persona(ctx, TESISTA_CASA, tesista.pose(t), { x: 360, y: 1235, s: 1.05, partes: 'brazos' });
     laptop(ctx, 650, 1510, { s: 1 });
-    taza(ctx, 800, 1522, t);
-    pilaLibros(ctx, 915, 1512, { s: 1 });
+    taza(ctx, 772, 1522, t);
+    pilaLibros(ctx, 898, 1512, { s: 1 });
     pintar('tesis');
   }
 
@@ -554,7 +554,7 @@ export function crearEscenas({ m, sw, tFin, END }) {
   // ---------------------------------------------------------------- búho
   const ruta = rutaBuho([
     [0, { esquina: 'RD' }],
-    [sw[1] - 0.12, { toma: 'B', x: 915, pie: 1372, h: 380 }],
+    [sw[1] - 0.12, { toma: 'B', x: 898, pie: 1372, h: 380 }],
     [sw[2] - 0.12, { toma: 'C', x: 830, pie: 1557, h: 400 }],
     [sw[3] - 0.12, { esquina: 'RD' }],
     [sw[4] - 0.12, { esquina: 'RI' }],

@@ -14,7 +14,7 @@ export const PIE_BUHO = 0.889;   // los pies del búho quedan a esta fracción d
 /** Rectángulo del búho con los pies en (cx, pie) y alto h (ancho = alto: deja sitio a las alas). */
 export function rectBuho(cx, pie, h) { return [cx - h / 2, pie - PIE_BUHO * h, h, h]; }
 /** Esquinas del presentador: abajo a la derecha · abajo a la izquierda (respuestas) · centro (cierre). */
-export const ESQUINA = { RD: { cx: 860, pie: 1837, h: 460 }, RI: { cx: 162, pie: 1878, h: 326 }, RC: { cx: 540, pie: 1817, h: 460 } };
+export const ESQUINA = { RD: { cx: 840, pie: 1837, h: 460 }, RI: { cx: 166, pie: 1878, h: 326 }, RC: { cx: 540, pie: 1817, h: 460 } };
 
 const eIn = (k) => { k = clamp(k); return k * k * k; };
 const eOut = (k) => { k = clamp(k); return 1 - (1 - k) ** 3; };
