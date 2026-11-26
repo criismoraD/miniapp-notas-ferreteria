@@ -67,7 +67,7 @@ export function aPantalla(cam, r, prof = 1) {
 
 // ------------------------------------------------------------------ sala de sustentación
 /** Pared del fondo: listones verticales azules, zócalo, franja dorada y letrero iluminado. */
-export function paredSala(ctx, { y1 = 1300, letrero = 'SUSTENTACIÓN DE TESIS', yLetrero = 690, t = 0, ancho = [-500, 1580] } = {}) {
+export function paredSala(ctx, { y1 = 1300, letrero = 'SUSTENTACIÓN DE TESIS', yLetrero = 690, t = 0, ancho = [-500, 1580], alfaLetrero = 1 } = {}) {
   const [x0, x1] = ancho;
   ctx.fillStyle = lin(ctx, 0, -300, 0, y1, [[0, '#0A2550'], [0.5, '#0E3366'], [1, '#0B2A55']]);
   ctx.fillRect(x0, -400, x1 - x0, y1 + 400);
@@ -87,9 +87,10 @@ export function paredSala(ctx, { y1 = 1300, letrero = 'SUSTENTACIÓN DE TESIS', 
   ctx.fillRect(x0, yz, x1 - x0, y1 - yz);
   ctx.fillStyle = lin(ctx, x0, 0, x1, 0, [[0, P.oroD], [0.5, P.oroL], [1, P.oroD]]);
   ctx.fillRect(x0, yz - 6, x1 - x0, 6);
-  if (letrero) {
+  if (letrero && alfaLetrero > 0.01) {
     // letrero: placa azul oscura con texto dorado iluminado desde atrás
     ctx.save();
+    ctx.globalAlpha *= alfaLetrero;
     ctx.font = '800 40px M800';
     ctx.letterSpacing = '9px';
     const w = ctx.measureText(letrero).width + 110, h = 88;

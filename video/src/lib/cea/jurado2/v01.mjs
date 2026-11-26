@@ -151,8 +151,8 @@ export function crearEscenas({ m, sw, tFin, END }) {
       [T.cuidado, { cejas: { y: -4, ang: -0.1 }, cabeza: { dy: -4 } }, 0.15],
       [T.jurado - 0.1, { brazoD: BRAZOS.lentes(), cejas: { y: 2, ang: -0.18 } }],
       [T.realmente, { brazoD: BRAZOS.mesa() }],
-      [T.teorias - 0.15, { brazoD: BRAZOS.palma(), cejas: { y: -2, ang: 0 } }],
-      [T.tesis + 0.2, { brazoD: BRAZOS.mesa() }],
+      [T.teorias - 0.15, { brazoD: BRAZOS.palma(), cejas: { y: -4, ang: 0.05 }, ojos: { mira: [0, -0.9] }, cabeza: { inc: -0.06 } }],
+      [T.tesis + 0.2, { brazoD: BRAZOS.mesa(), ojos: { mira: [0, 0] }, cabeza: { inc: 0 } }],
       // pregunta 1
       [sw[3] + 0.05, { brazoD: BRAZOS.mesa(), cejas: { y: 0, ang: -0.1 } }],
       [T.pero, { brazoD: BRAZOS.indiceArriba(), cejas: { y: -5, ang: 0.08 }, boca: 'neutra' }],
@@ -176,7 +176,8 @@ export function crearEscenas({ m, sw, tFin, END }) {
     base: { brazoI: BRAZOS.mesa(), brazoD: BRAZOS.mesaPluma(0), boca: 'neutra', ojos: { mira: [0.2, 0] } },
     claves: [
       [T.cuidado, { cejas: { y: -4 }, cabeza: { dy: -3 } }, 0.15],
-      [T.teorias, { cabeza: { giro: 0.3 }, ojos: { mira: [0.7, 0.1] } }],
+      [T.teorias, { cabeza: { giro: 0.3, inc: -0.05 }, ojos: { mira: [0.7, -0.8] } }],
+      [T.tesis + 0.3, { cabeza: { giro: 0.1, inc: 0 }, ojos: { mira: [0.2, 0] } }],
       [sw[4], { cabeza: { giro: 0.15 }, ojos: { mira: [0.4, 0] }, boca: 'sonrisa' }],
       [sw[5], { cabeza: { giro: 0.5 }, ojos: { mira: [1, 0] }, boca: 'neutra' }],
       [sw[7], { boca: 'amplia', ojos: { feliz: 1 } }],
@@ -191,7 +192,8 @@ export function crearEscenas({ m, sw, tFin, END }) {
     claves: [
       [T.cuidado, { cejas: { y: -4 }, cabeza: { dy: -3 } }, 0.15],
       [T.descubrir - 0.1, { brazoI: BRAZOS.cruzado(), brazoD: BRAZOS.cruzado(), cejas: { y: 3, ang: -0.22 }, torso: { dy: -6 } }],
-      [T.tesis + 0.1, { cejas: { y: 2, ang: -0.15 } }],
+      [T.teorias - 0.05, { cabeza: { giro: -0.3, inc: -0.05 }, ojos: { mira: [-0.7, -0.8] } }],
+      [T.tesis + 0.1, { cejas: { y: 2, ang: -0.15 }, cabeza: { giro: 0, inc: 0 }, ojos: { mira: [0, 0] } }],
       [sw[5], { brazoI: BRAZOS.mesa(), brazoD: BRAZOS.mesa(), cejas: { y: 0, ang: 0 } }],
       [T.jurado6 - 0.15, { brazoD: BRAZOS.levanta(), cejas: { y: -4, ang: 0.1 }, cabeza: { giro: -0.2 } }],
       [T.utilizaste, { brazoD: BRAZOS.indiceArriba() }],
@@ -241,8 +243,8 @@ export function crearEscenas({ m, sw, tFin, END }) {
   // A · sala con el jurado (de frente)
   const MESA_Y = 1270, CUELLO_J = 1010, SJ = 0.92;
   const XJ = { secretaria: 230, presidente: 540, vocal: 850 };
-  function salaJurado(ctx, t, { pintar, tesistaEspalda = true, piezaMesa = null, piezaFrente = null, focoA = 1 }) {
-    paredSala(ctx, { y1: 1250, yLetrero: 640, t });
+  function salaJurado(ctx, t, { pintar, tesistaEspalda = true, piezaMesa = null, piezaFrente = null, focoA = 1, letrero = true, alfaLetrero = 1 }) {
+    paredSala(ctx, { y1: 1250, yLetrero: 640, t, letrero: letrero ? 'SUSTENTACIÓN DE TESIS' : null, alfaLetrero });
     piso(ctx, { y0: 1250 });
     focos(ctx, [[XJ.secretaria, -120, 1250, 40, 360, 0.8], [XJ.presidente, -120, 1250, 40, 400, 1.1], [XJ.vocal, -120, 1250, 40, 360, 0.8]], focoA);
     for (const [nombre, A] of [['secretaria', secretaria], ['presidente', presidente], ['vocal', vocal]]) {
@@ -272,13 +274,13 @@ export function crearEscenas({ m, sw, tFin, END }) {
     paredCuarto(ctx, { y1: 1480, t });
     ventanaNoche(ctx, { x: 80, y: 640, w: 320, h: 390, t });
     repisa(ctx, 620, 770, 400, { semilla: 3 });
-    lampara(ctx, 120, 1428, { s: 1 });
-    persona(ctx, TESISTA_CASA, tesista.pose(t), { x: 360, y: 1170, s: 1.05, partes: 'cuerpo' });
-    escritorio(ctx, { y: 1470 });
-    persona(ctx, TESISTA_CASA, tesista.pose(t), { x: 360, y: 1170, s: 1.05, partes: 'brazos' });
-    laptop(ctx, 650, 1450, { s: 1 });
-    taza(ctx, 800, 1462, t);
-    pilaLibros(ctx, 915, 1452, { s: 1 });
+    lampara(ctx, 120, 1488, { s: 1 });
+    persona(ctx, TESISTA_CASA, tesista.pose(t), { x: 360, y: 1235, s: 1.05, partes: 'cuerpo' });
+    escritorio(ctx, { y: 1530 });
+    persona(ctx, TESISTA_CASA, tesista.pose(t), { x: 360, y: 1235, s: 1.05, partes: 'brazos' });
+    laptop(ctx, 650, 1510, { s: 1 });
+    taza(ctx, 800, 1522, t);
+    pilaLibros(ctx, 915, 1512, { s: 1 });
     pintar('tesis');
   }
 
@@ -300,7 +302,7 @@ export function crearEscenas({ m, sw, tFin, END }) {
 
   // E/G · plano de respuesta (todo arriba de la tarjeta): tesista a la izquierda, diapositiva a la derecha,
   // el jurado de espaldas abajo (bajo la tarjeta) y el búho en la esquina izquierda.
-  const PR = { x: 560, y: 250, w: 470, h: 300 };
+  const PR = { x: 400, y: 236, w: 630, h: 380 };
   function planoRespuesta(ctx, t, { pintar, diapo, pieza = null }) {
     paredSala(ctx, { y1: 1000, letrero: null, t });
     piso(ctx, { y0: 1000 });
@@ -309,8 +311,8 @@ export function crearEscenas({ m, sw, tFin, END }) {
     ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
     diapo(ctx, r, t);
     ctx.restore();
-    focos(ctx, [[340, -100, 1000, 40, 420, 1]]);
-    persona(ctx, tesista.P, tesista.pose(t), { x: 340, y: 800, s: 1.12 });
+    focos(ctx, [[220, -100, 1000, 40, 420, 1]]);
+    persona(ctx, tesista.P, tesista.pose(t), { x: 220, y: 860, s: 1.2 });
     if (pieza) pintar(pieza);
     // jurado de espaldas (primer plano, bajo la tarjeta)
     persona(ctx, FICHAS.presidente, presidente.pose(t), { x: 760, y: 1850, s: 1.3, vista: 'espalda' });
@@ -403,7 +405,7 @@ export function crearEscenas({ m, sw, tFin, END }) {
     ctx.translate(cx, cy);
     const s = Math.min(1.1, k) * (1 + 0.06 * elegido);
     ctx.scale(s, s);
-    ctx.globalAlpha *= clamp(k * 2) * (1 - 0.6 * apagado);
+    ctx.globalAlpha *= clamp(k * 2) * clamp(1 - 0.6 * apagado);
     if (elegido > 0) halo(ctx, 0, 0, w, '242,201,106', 0.5 * elegido);
     ctx.shadowColor = 'rgba(11,27,51,0.3)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6;
     rr(ctx, -w / 2, -h / 2, w, h, 16);
@@ -433,9 +435,10 @@ export function crearEscenas({ m, sw, tFin, END }) {
     const kA = spring(t - (sw[5] - 0.2), 2.4, 0.6), kB = spring(t - (sw[5] - 0.05), 2.4, 0.6);
     const kE = eio(prog(t, elegir, 0.5));
     const w = r.w * 0.3, h = r.h * 0.62;
-    const xa = r.x + r.w * lerp(0.25, 0.3, kE), xb = r.x + r.w * 0.75, cy = r.y + r.h * 0.6;
+    const xa = r.x + r.w * lerp(0.25, 0.3, kE), xb = r.x + r.w * lerp(0.75, 0.98, kE), cy = r.y + r.h * 0.6;
     tarjetaAutor(ctx, xa, cy, w, h, 'AUTOR A', '2018', { k: kA, elegido: kE });
-    tarjetaAutor(ctx, xb, cy, w, h, 'AUTOR B', '2021', { k: kB, apagado: kE });
+    // el autor B se aparta y se apaga: su lugar lo ocupan los criterios
+    tarjetaAutor(ctx, xb, cy, w, h, 'AUTOR B', '2021', { k: kB * lerp(1, 0.75, kE), apagado: kE * 1.5 });
     pills.forEach(([txt, t0], i) => {
       const k = t < t0 ? 0 : spring(t - t0, 2.6, 0.5);
       const px = r.x + r.w * 0.72, py = r.y + r.h * (0.42 + i * 0.3);
@@ -449,16 +452,20 @@ export function crearEscenas({ m, sw, tFin, END }) {
   // ---------------------------------------------------------------- tomas
   const tomas = [
     { // A · el jurado
-      id: 'A', desde: 0, entrada: 'corte', foco: [540, 1120],
+      id: 'A', desde: 0, entrada: 'corte', foco: [540, 720],   // al salir se zambulle en el libro TEORÍAS
       camara: (t) => {
         const k = eio(prog(t, 0.45, 4.2));
         return { x: 540, y: lerp(990, 1010, k), z: lerp(1.0, 1.1, k) + 0.07 * golpe(t, T.cuidado - 0.03, 0.5), rot: sacudir(t, T.cuidado, 0.5, 0.012) };
       },
-      dibujar: (ctx, t, cam, pintar) => salaJurado(ctx, t, { pintar, piezaFrente: 'teorias' }),
-      piezas: (t) => [
-        t < T.jurado + 0.4 ? { id: 'alerta', rect: [410, 590, 260, 260], p: { k: vida(t, T.cuidado - 0.06, T.jurado, 2.6, 0.42) } } : null,
-        t > T.teorias - 0.3 ? { id: 'teorias', rect: [380, 950, 320, 300], p: { k: vida(t, T.teorias - 0.2, Infinity, 2.2, 0.55), brillo: 0.3 + 0.3 * golpe(t, T.tesis, 0.6), pulso: golpe(t, T.tesis, 0.6) } } : null,
-      ],
+      dibujar: (ctx, t, cam, pintar) => salaJurado(ctx, t, { pintar, piezaFrente: 'teorias', alfaLetrero: 1 - 0.85 * eio(prog(t, T.teorias, 0.5)) }),
+      piezas: (t) => {
+        const kS = eio(prog(t, T.teorias - 0.15, 0.7));
+        return [
+          t < T.jurado + 0.4 ? { id: 'alerta', rect: [410, 600, 260, 260], p: { k: vida(t, T.cuidado - 0.06, T.jurado, 2.6, 0.42), sacude: sacudir(t, T.cuidado, 0.5, 0.15) } } : null,
+          t > T.teorias - 0.3 ? { id: 'teorias', rect: [lerp(450, 390, kS), lerp(1090, 590, kS), lerp(180, 300, kS), lerp(160, 260, kS)],
+            p: { k: vida(t, T.teorias - 0.2, Infinity, 2.2, 0.55), brillo: 0.3 + 0.35 * golpe(t, T.tesis, 0.6), pulso: golpe(t, T.tesis, 0.6), giro: (1 - kS) * 0.5 } } : null,
+        ];
+      },
     },
     { // B · el cuarto del tesista
       id: 'B', desde: sw[1], entrada: 'zoom',
@@ -466,7 +473,7 @@ export function crearEscenas({ m, sw, tFin, END }) {
       dibujar: (ctx, t, cam, pintar) => cuarto(ctx, t, { pintar }),
       piezas: (t) => {
         const kS = eio(prog(t, T.aprende - 0.15, 0.6));
-        return [{ id: 'tesis', rect: [lerp(560, 410, kS), lerp(1240, 560, kS), lerp(160, 460, kS), lerp(180, 520, kS)],
+        return [{ id: 'tesis', rect: [lerp(800, 410, kS), lerp(1250, 570, kS), lerp(140, 460, kS), lerp(160, 520, kS)],
           p: { k: Math.min(1, kS * 1.4), abrir: eio(prog(t, T.aprende + 0.15, 0.8)), hojear: eo(prog(t, T.aprende + 0.3, 1.0)),
             resalte: vida(t, T.sustento - 0.1, Infinity, 2.0, 0.55), halo: eo(prog(t, T.aprende, 0.6)), destello: golpe(t, T.investigacion - 0.05, 0.7) } }];
       },
@@ -482,7 +489,7 @@ export function crearEscenas({ m, sw, tFin, END }) {
     { // D1 · el presidente pregunta
       id: 'D1', desde: sw[3], entrada: 'barrido',
       camara: (t) => { const k = eio(prog(t, sw[3], tD2 - sw[3])); return { x: lerp(560, 540, k), y: 1005, z: lerp(2.2, 2.4, k) }; },
-      dibujar: (ctx, t, cam, pintar) => salaJurado(ctx, t, { pintar, tesistaEspalda: false, piezaFrente: 'pregunta' }),
+      dibujar: (ctx, t, cam, pintar) => salaJurado(ctx, t, { pintar, tesistaEspalda: false, piezaFrente: 'pregunta', letrero: false }),
       piezas: (t) => [{ id: 'pregunta', rect: [318, 838, 150, 180], p: { k: vida(t, T.que4 - 0.05, Infinity, 2.3, 0.5) } }],
     },
     { // D2 · el tesista piensa
@@ -493,31 +500,31 @@ export function crearEscenas({ m, sw, tFin, END }) {
         piso(ctx, { y0: 1500 });
         focos(ctx, [[540, -100, 1500, 40, 600, 1.2]]);
         halo(ctx, 540, 1150, 520, '120,170,255', 0.12);
-        persona(ctx, tesista.P, tesista.pose(t), { x: 540, y: 1420, s: 2.0 });
+        persona(ctx, tesista.P, tesista.pose(t), { x: 470, y: 1420, s: 2.0 });
         pintar('pregunta');
       },
       piezas: (t) => [{ id: 'pregunta', rect: [650, 640, 300, 360], p: { k: vida(t, tD2 + 0.12, Infinity, 2.3, 0.5), destello: golpe(t, T.teoria4, 0.6) } }],
     },
     { // E1 · responde (TEORÍA → VARIABLE)
       id: 'E1', desde: sw[4], entrada: 'barrido',
-      camara: (t) => { const k = eio(prog(t, sw[4], tE2 - sw[4])); return { x: 540, y: lerp(960, 930, k), z: lerp(1.0, 1.05, k) }; },
+      camara: (t) => { const k = eio(prog(t, sw[4], tE2 - sw[4])); return { x: 540, y: lerp(950, 930, k), z: lerp(1.0, 1.05, k) }; },
       dibujar: (ctx, t, cam, pintar) => planoRespuesta(ctx, t, { pintar, diapo: diapoRespuesta1 }),
     },
     { // E2 · el jurado asiente y anota
       id: 'E2', desde: tE2, entrada: 'barrido',
       camara: (t) => { const k = eio(prog(t, tE2, tE3 - tE2)); return { x: lerp(420, 380, k), y: 1300, z: lerp(1.55, 1.62, k) }; },
-      dibujar: (ctx, t, cam, pintar) => salaJurado(ctx, t, { pintar, tesistaEspalda: false }),
+      dibujar: (ctx, t, cam, pintar) => salaJurado(ctx, t, { pintar, tesistaEspalda: false, letrero: false }),
     },
     { // E3 · respaldo conceptual (escudo 3D) y la problemática
       id: 'E3', desde: tE3, entrada: 'barrido',
-      camara: (t) => { const k = eio(prog(t, tE3, sw[5] - tE3)); return { x: lerp(560, 600, k), y: lerp(700, 680, k), z: lerp(1.12, 1.2, k) }; },
+      camara: (t) => { const k = eio(prog(t, tE3, sw[5] - tE3)); return { x: lerp(540, 560, k), y: 930, z: lerp(1.05, 1.08, k) }; },
       dibujar: (ctx, t, cam, pintar) => planoRespuesta(ctx, t, { pintar, diapo: diapoRespuesta1, pieza: 'escudo' }),
-      piezas: (t) => [{ id: 'escudo', rect: [70, 300, 200, 220], p: { k: vida(t, T.respaldo - 0.1, Infinity, 2.3, 0.5), destello: golpe(t, T.conceptual, 0.6) } }],
+      piezas: (t) => [{ id: 'escudo', rect: [80, 262, 230, 250], p: { k: vida(t, T.respaldo - 0.1, Infinity, 2.3, 0.5), destello: golpe(t, T.conceptual, 0.6) } }],
     },
     { // F1 · el vocal pregunta
       id: 'F1', desde: sw[5], entrada: 'barrido',
       camara: (t) => { const k = eio(prog(t, sw[5], tF2 - sw[5])); return { x: lerp(690, 710, k), y: 1080, z: lerp(1.28, 1.34, k) }; },
-      dibujar: (ctx, t, cam, pintar) => salaJurado(ctx, t, { pintar, tesistaEspalda: false }),
+      dibujar: (ctx, t, cam, pintar) => salaJurado(ctx, t, { pintar, tesistaEspalda: false, letrero: false }),
     },
     { // F2 · dos autores y el «?»
       id: 'F2', desde: tF2, entrada: 'barrido',
@@ -527,13 +534,13 @@ export function crearEscenas({ m, sw, tFin, END }) {
     },
     { // G1 · responde: se elige el AUTOR A
       id: 'G1', desde: sw[6], entrada: 'zoom',
-      camara: (t) => { const k = eio(prog(t, sw[6], tG2 - sw[6])); return { x: lerp(560, 600, k), y: lerp(960, 900, k), z: lerp(1.0, 1.06, k) }; },
+      camara: (t) => { const k = eio(prog(t, sw[6], tG2 - sw[6])); return { x: lerp(540, 560, k), y: lerp(960, 930, k), z: lerp(1.0, 1.06, k) }; },
       dibujar: (ctx, t, cam, pintar) => planoRespuesta(ctx, t, { pintar, diapo: (c, r, tt) => diapoAutores(c, r, tt, { elegir: T.planteamientos - 0.1, pills: [['PERTINENCIA', T.pertinentes - 0.05], ['RELEVANCIA', T.relacionan - 0.05]] }) }),
     },
     { // G2 · el jurado aprueba
       id: 'G2', desde: tG2, entrada: 'barrido',
       camara: (t) => { const k = eio(prog(t, tG2, sw[7] - tG2)); return { x: lerp(720, 690, k), y: 1300, z: lerp(1.55, 1.6, k) }; },
-      dibujar: (ctx, t, cam, pintar) => salaJurado(ctx, t, { pintar, tesistaEspalda: false }),
+      dibujar: (ctx, t, cam, pintar) => salaJurado(ctx, t, { pintar, tesistaEspalda: false, letrero: false }),
     },
     { // H · cierre: aplausos y «Guarda este video»
       id: 'H', desde: sw[7], entrada: 'barrido',
@@ -547,7 +554,7 @@ export function crearEscenas({ m, sw, tFin, END }) {
   // ---------------------------------------------------------------- búho
   const ruta = rutaBuho([
     [0, { esquina: 'RD' }],
-    [sw[1] - 0.12, { toma: 'B', x: 915, pie: 1312, h: 380 }],
+    [sw[1] - 0.12, { toma: 'B', x: 915, pie: 1372, h: 380 }],
     [sw[2] - 0.12, { toma: 'C', x: 830, pie: 1557, h: 400 }],
     [sw[3] - 0.12, { esquina: 'RD' }],
     [sw[4] - 0.12, { esquina: 'RI' }],

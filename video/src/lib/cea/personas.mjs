@@ -440,7 +440,16 @@ function mano(ctx, P, tipo, ang) {
     else if (tipo === 'frente') {   // índice hacia la cámara (escorzo): la yema
       ctx.beginPath(); ctx.arc(-6, 30, 9, 0, TAU); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.ellipse(-6, 30, 4, 3, 0, 0, TAU); ctx.fill();
-    } else if (tipo === 'pulgar') { R(ctx, -27, -26, 11, 32, 5.5); ctx.fill(); }
+    } else if (tipo === 'pulgar') {
+      // pulgar siempre hacia arriba en pantalla (sea cual sea el ángulo del antebrazo)
+      ctx.save();
+      ctx.translate(-4, 8);
+      ctx.rotate(-ang);
+      ctx.fillStyle = lin(ctx, -11, 0, 11, 0, [[0, P.pielL], [1, P.pielS]]);
+      R(ctx, -11, -56, 22, 54, 11); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.32)'; R(ctx, -6, -51, 11, 13, 5.5); ctx.fill();
+      ctx.restore();
+    }
     else if (tipo === 'pluma') {
       ctx.save(); ctx.rotate(0.55);
       ctx.fillStyle = '#1F2633'; R(ctx, -4, -34, 8, 82, 4); ctx.fill();
@@ -535,6 +544,15 @@ function espalda(ctx, P, pose) {
   ctx.fill();
   ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(0, 20); ctx.lineTo(0, 330); ctx.stroke();
+  // luz de contorno (separa la silueta del fondo oscuro)
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.strokeStyle = 'rgba(120,170,255,0.30)'; ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.moveTo(-W - 10, 300); ctx.lineTo(-W, 52); ctx.bezierCurveTo(-W + 8, 4, -70, -6, -30, -16);
+  ctx.moveTo(30, -16); ctx.bezierCurveTo(70, -6, W - 8, 4, W, 52); ctx.lineTo(W + 10, 300);
+  ctx.stroke();
+  ctx.restore();
   ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 10;
   ctx.beginPath(); ctx.moveTo(-W + 14, 60); ctx.bezierCurveTo(-W + 30, 20, -60, 4, -30, -4); ctx.stroke();
   // cuello del saco y de la camisa
@@ -562,6 +580,11 @@ function espalda(ctx, P, pose) {
   ctx.bezierCurveTo(-36, -72, -54, -86, -57, -112);
   ctx.closePath();
   ctx.fill();
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.strokeStyle = 'rgba(140,185,255,0.28)'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(-57, -112); ctx.bezierCurveTo(-64, -172, -36, -206, 2, -206); ctx.bezierCurveTo(40, -206, 66, -172, 57, -112); ctx.stroke();
+  ctx.restore();
   ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
   for (const [a, b2] of [[-24, -186], [0, -194], [22, -186]]) { ctx.beginPath(); ctx.moveTo(a, b2); ctx.quadraticCurveTo(a + 6, b2 + 40, a - 4, b2 + 80); ctx.stroke(); }
   const sd = clamp(pose.sudor || 0);

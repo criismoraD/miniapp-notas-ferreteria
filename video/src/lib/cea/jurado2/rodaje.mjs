@@ -82,9 +82,11 @@ export function crearRodaje(tomas) {
     const tm = tomas[i];
     const cam = camara(i, t);
     const porId = Object.fromEntries((capas || []).map((c) => [c.id, c]));
+    const pintadas = new Set(['buho']);
     const pintar = (id, alpha = 1) => {
       const c = porId[id];
-      if (!c) return;
+      if (!c || pintadas.has(id)) return;
+      pintadas.add(id);
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.globalAlpha *= alpha;
@@ -95,6 +97,8 @@ export function crearRodaje(tomas) {
     aplicarCamara(ctx, cam);
     tm.dibujar(ctx, t, cam, pintar);
     ctx.restore();
+    // las piezas que la toma no ubicó en una capa van encima de toda la escena
+    for (const c of capas || []) pintar(c.id);
     return { toma: tm, cam };
   }
   return { tomas, tomaEn, camara, destelloEn, velocidad, piezas, dibujar };
