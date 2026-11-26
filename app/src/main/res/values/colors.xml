@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF2E2622</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta Material 3 "Terracota & Crema": terracota #C05B36 sobre crema,
+         placas cacao #46332B con acento claro #F0A987 (contraste AA).
+         Superficies tonales, radios amplios y elevación suave (M3). -->
+    <color name="md_primary">#FFC05B36</color>
+    <color name="md_on_primary">#FFFFF6F0</color>
+    <color name="md_primary_container">#FFF6DCCF</color>
+    <color name="md_on_primary_container">#FF3A241A</color>
+    <color name="md_primary_dark">#FFA44A2A</color>
+    <color name="md_primary_deep">#FFA44A2A</color>
+
+    <color name="md_secondary">#FF46332B</color>
+    <color name="md_on_secondary">#FFF6EDE7</color>
+    <color name="md_secondary_container">#FF5C463C</color>
+    <color name="md_on_secondary_container">#FFF6DCCF</color>
+    <color name="md_secondary_highlight">#FFF0A987</color>
+    <color name="md_plate_accent">#FFF0A987</color>
+
+    <color name="md_surface">#FFF7F3EE</color>
+    <color name="md_surface_container">#FFEEE7E0</color>
+    <color name="md_surface_container_high">#FFE4DBD2</color>
+    <color name="md_surface_white">#FFFFFEFA</color>
+    <color name="md_on_surface">#FF2E2622</color>
+    <color name="md_on_surface_variant">#FF6B5D54</color>
+    <color name="md_outline">#FFA08D80</color>
+    <color name="md_outline_variant">#FFE2D8CF</color>
+    <color name="md_error">#FFB3261E</color>
+    <color name="md_success">#FF147A48</color>
+    <color name="md_muted_on_dark">#FFE8DDD6</color>
+    <color name="md_label_on_dark">#FFCBB6AB</color>
+
+    <!-- Aliases heredados: mapean al ámbar miel y al gris metálico. -->
+    <color name="corp_navy_deep">#FF46332B</color>
+    <color name="corp_blue">#FF46332B</color>
+    <color name="corp_blue_royal">#FF5C463C</color>
+    <color name="corp_blue_light">#FFB49B8C</color>
+    <color name="corp_blue_soft">#FFF6DCCF</color>
+    <color name="corp_blue_ice">#FFFBF1EA</color>
+    <color name="corp_gold">#FFC05B36</color>
+    <color name="corp_gold_bright">#FFC05B36</color>
+    <color name="corp_gold_deep">#FF46332B</color>
+    <color name="corp_gold_soft">#FFC05B36</color>
+    <color name="corp_gold_border">#FF46332B</color>
+    <color name="corp_paper">#FFF7F3EE</color>
+    <color name="corp_muted">#FF6B5D54</color>
+    <color name="corp_line">#FFA08D80</color>
+</resources>

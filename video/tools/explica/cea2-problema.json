@@ -1,0 +1,401 @@
+{
+ "src": "ce2_problema.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¿No sabes cómo formular el problema de tu tesis? Sigue estos tres pasos.",
+   "sub": "¿No sabes cómo formular el problema de tu tesis? Sigue estos tres pasos.",
+   "cut": [
+    0.0,
+    5.235
+   ],
+   "marks": {
+    "no": 0.24,
+    "sabes": 0.55,
+    "como": 0.92,
+    "formular": 1.19,
+    "el": 1.61,
+    "problema": 1.83,
+    "de": 2.23,
+    "tu": 2.37,
+    "tesis": 2.51,
+    "sigue": 3.58,
+    "estos": 3.8,
+    "tres": 4.33,
+    "pasos": 4.62
+   },
+   "words": [
+    [
+     "¿No",
+     0.24
+    ],
+    [
+     "sabes",
+     0.55
+    ],
+    [
+     "cómo",
+     0.92
+    ],
+    [
+     "formular",
+     1.19
+    ],
+    [
+     "el",
+     1.61
+    ],
+    [
+     "problema",
+     1.83
+    ],
+    [
+     "de",
+     2.23
+    ],
+    [
+     "tu",
+     2.37
+    ],
+    [
+     "tesis?",
+     2.51
+    ],
+    [
+     "Sigue",
+     3.58
+    ],
+    [
+     "estos",
+     3.8
+    ],
+    [
+     "tres",
+     4.33
+    ],
+    [
+     "pasos.",
+     4.62
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_identifica",
+   "text": "Primero, identifica una situación real que necesite ser estudiada.",
+   "sub": "Primero, identifica una situación real que necesite ser estudiada.",
+   "cut": [
+    5.235,
+    10.1
+   ],
+   "marks": {
+    "primero": 5.58,
+    "identifica": 6.34,
+    "una": 6.77,
+    "situacion": 7.06,
+    "real": 7.53,
+    "que": 8.25,
+    "necesite": 8.33,
+    "ser": 9.08,
+    "estudiada": 9.13
+   },
+   "words": [
+    [
+     "Primero,",
+     5.58
+    ],
+    [
+     "identifica",
+     6.34
+    ],
+    [
+     "una",
+     6.77
+    ],
+    [
+     "situación",
+     7.06
+    ],
+    [
+     "real",
+     7.53
+    ],
+    [
+     "que",
+     8.25
+    ],
+    [
+     "necesite",
+     8.33
+    ],
+    [
+     "ser",
+     9.08
+    ],
+    [
+     "estudiada.",
+     9.13
+    ]
+   ]
+  },
+  {
+   "id": "s3_pregunta",
+   "text": "Segundo, convierte esa situación en una pregunta clara y específica. Por ejemplo: ¿cómo se relaciona la calidad del servicio con la satisfacción del cliente?",
+   "sub": "Segundo, convierte esa situación en una pregunta clara y específica. Por ejemplo: ¿cómo se relaciona la calidad del servicio con la satisfacción del cliente?",
+   "cut": [
+    10.1,
+    20.635
+   ],
+   "marks": {
+    "segundo": 10.43,
+    "convierte": 11.32,
+    "esa": 11.76,
+    "situacion": 11.94,
+    "en": 12.44,
+    "una": 12.54,
+    "pregunta": 12.78,
+    "clara": 13.24,
+    "y": 13.71,
+    "especifica": 14.02,
+    "por": 15.36,
+    "ejemplo": 15.47,
+    "como": 16.45,
+    "se": 16.7,
+    "relaciona": 16.81,
+    "la": 17.35,
+    "calidad": 17.51,
+    "del": 18.15,
+    "servicio": 18.3,
+    "con": 18.85,
+    "la_2": 19.0,
+    "satisfaccion": 19.13,
+    "del_2": 19.64,
+    "cliente": 19.91
+   },
+   "words": [
+    [
+     "Segundo,",
+     10.43
+    ],
+    [
+     "convierte",
+     11.32
+    ],
+    [
+     "esa",
+     11.76
+    ],
+    [
+     "situación",
+     11.94
+    ],
+    [
+     "en",
+     12.44
+    ],
+    [
+     "una",
+     12.54
+    ],
+    [
+     "pregunta",
+     12.78
+    ],
+    [
+     "clara",
+     13.24
+    ],
+    [
+     "y",
+     13.71
+    ],
+    [
+     "específica.",
+     14.02
+    ],
+    [
+     "Por",
+     15.36
+    ],
+    [
+     "ejemplo:",
+     15.47
+    ],
+    [
+     "¿cómo",
+     16.45
+    ],
+    [
+     "se",
+     16.7
+    ],
+    [
+     "relaciona",
+     16.81
+    ],
+    [
+     "la",
+     17.35
+    ],
+    [
+     "calidad",
+     17.51
+    ],
+    [
+     "del",
+     18.15
+    ],
+    [
+     "servicio",
+     18.3
+    ],
+    [
+     "con",
+     18.85
+    ],
+    [
+     "la",
+     19.0
+    ],
+    [
+     "satisfacción",
+     19.13
+    ],
+    [
+     "del",
+     19.64
+    ],
+    [
+     "cliente?",
+     19.91
+    ]
+   ]
+  },
+  {
+   "id": "s4_coherencia",
+   "text": "Tercero, verifica que tu objetivo general responda a esa pregunta y que ambos sean coherentes.",
+   "sub": "Tercero, verifica que tu objetivo general responda a esa pregunta y que ambos sean coherentes.",
+   "cut": [
+    20.635,
+    27.815
+   ],
+   "marks": {
+    "tercero": 21.01,
+    "verifica": 21.9,
+    "que": 22.45,
+    "tu": 22.59,
+    "objetivo": 22.65,
+    "general": 23.29,
+    "responda": 24.15,
+    "a": 24.57,
+    "esa": 24.62,
+    "pregunta": 24.81,
+    "y": 25.19,
+    "que_2": 25.65,
+    "ambos": 25.7,
+    "sean": 25.79,
+    "coherentes": 26.39
+   },
+   "words": [
+    [
+     "Tercero,",
+     21.01
+    ],
+    [
+     "verifica",
+     21.9
+    ],
+    [
+     "que",
+     22.45
+    ],
+    [
+     "tu",
+     22.59
+    ],
+    [
+     "objetivo",
+     22.65
+    ],
+    [
+     "general",
+     23.29
+    ],
+    [
+     "responda",
+     24.15
+    ],
+    [
+     "a",
+     24.57
+    ],
+    [
+     "esa",
+     24.62
+    ],
+    [
+     "pregunta",
+     24.81
+    ],
+    [
+     "y",
+     25.19
+    ],
+    [
+     "que",
+     25.65
+    ],
+    [
+     "ambos",
+     25.7
+    ],
+    [
+     "sean",
+     25.79
+    ],
+    [
+     "coherentes.",
+     26.39
+    ]
+   ]
+  },
+  {
+   "id": "s5_cta",
+   "text": "Síguenos y guarda este video.",
+   "sub": "Síguenos y guarda este video.",
+   "cut": [
+    27.815,
+    99.0
+   ],
+   "marks": {
+    "siguenos": 27.85,
+    "y": 27.92,
+    "guarda": 28.46,
+    "este": 28.66,
+    "video": 29.07
+   },
+   "words": [
+    [
+     "Síguenos",
+     27.85
+    ],
+    [
+     "y",
+     27.92
+    ],
+    [
+     "guarda",
+     28.46
+    ],
+    [
+     "este",
+     28.66
+    ],
+    [
+     "video.",
+     29.07
+    ]
+   ]
+  }
+ ]
+}

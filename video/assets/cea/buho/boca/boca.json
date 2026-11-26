@@ -1,0 +1,93 @@
+{
+  "birrete": {
+    "x": 258,
+    "y": 420,
+    "w": 247,
+    "h": 223,
+    "tipo": "abierta"
+  },
+  "confiado": {
+    "x": 259,
+    "y": 419,
+    "w": 242,
+    "h": 228,
+    "tipo": "abierta"
+  },
+  "confundido": {
+    "x": 259,
+    "y": 420,
+    "w": 239,
+    "h": 223,
+    "tipo": "abierta"
+  },
+  "curioso": {
+    "x": 258,
+    "y": 423,
+    "w": 243,
+    "h": 223,
+    "tipo": "abierta"
+  },
+  "emocionado": {
+    "x": 254,
+    "y": 420,
+    "w": 254,
+    "h": 252,
+    "tipo": "cerrada"
+  },
+  "feliz": {
+    "x": 258,
+    "y": 420,
+    "w": 240,
+    "h": 214,
+    "tipo": "cerrada"
+  },
+  "guino": {
+    "x": 258,
+    "y": 423,
+    "w": 243,
+    "h": 234,
+    "tipo": "abierta"
+  },
+  "idea": {
+    "x": 258,
+    "y": 420,
+    "w": 246,
+    "h": 242,
+    "tipo": "cerrada"
+  },
+  "pensativo": {
+    "x": 255,
+    "y": 416,
+    "w": 252,
+    "h": 245,
+    "tipo": "abierta"
+  },
+  "preocupado": {
+    "x": 262,
+    "y": 422,
+    "w": 239,
+    "h": 218,
+    "tipo": "abierta"
+  },
+  "riendo": {
+    "x": 258,
+    "y": 419,
+    "w": 248,
+    "h": 239,
+    "tipo": "cerrada"
+  },
+  "serio": {
+    "x": 259,
+    "y": 421,
+    "w": 244,
+    "h": 244,
+    "tipo": "abierta"
+  },
+  "sorprendido": {
+    "x": 263,
+    "y": 422,
+    "w": 236,
+    "h": 238,
+    "tipo": "cerrada"
+  }
+}

@@ -1,0 +1,3 @@
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/patron_ferreteria_cat"
+    android:tileMode="repeat" />

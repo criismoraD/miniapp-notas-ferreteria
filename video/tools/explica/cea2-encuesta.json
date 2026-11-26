@@ -1,0 +1,396 @@
+{
+ "src": "ce2_encuesta.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¿Necesitas aplicar una encuesta para tu tesis? Depende de lo que quieras investigar.",
+   "sub": "¿Necesitas aplicar una encuesta para tu tesis? Depende de lo que quieras investigar.",
+   "cut": [
+    0.0,
+    5.555
+   ],
+   "marks": {
+    "necesitas": 0.24,
+    "aplicar": 0.55,
+    "una": 0.96,
+    "encuesta": 1.17,
+    "para": 1.85,
+    "tu": 2.11,
+    "tesis": 2.25,
+    "depende": 3.29,
+    "de": 3.75,
+    "lo": 3.86,
+    "que": 3.96,
+    "quieras": 4.1,
+    "investigar": 4.54
+   },
+   "words": [
+    [
+     "¿Necesitas",
+     0.24
+    ],
+    [
+     "aplicar",
+     0.55
+    ],
+    [
+     "una",
+     0.96
+    ],
+    [
+     "encuesta",
+     1.17
+    ],
+    [
+     "para",
+     1.85
+    ],
+    [
+     "tu",
+     2.11
+    ],
+    [
+     "tesis?",
+     2.25
+    ],
+    [
+     "Depende",
+     3.29
+    ],
+    [
+     "de",
+     3.75
+    ],
+    [
+     "lo",
+     3.86
+    ],
+    [
+     "que",
+     3.96
+    ],
+    [
+     "quieras",
+     4.1
+    ],
+    [
+     "investigar.",
+     4.54
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_encuesta",
+   "text": "Si necesitas recoger respuestas estandarizadas para medir opiniones, características o variables, una encuesta podría ser adecuada.",
+   "sub": "Si necesitas recoger respuestas estandarizadas para medir opiniones, características o variables, una encuesta podría ser adecuada.",
+   "cut": [
+    5.555,
+    14.36
+   ],
+   "marks": {
+    "si": 5.95,
+    "necesitas": 5.98,
+    "recoger": 6.17,
+    "respuestas": 6.59,
+    "estandarizadas": 7.0,
+    "para": 8.18,
+    "medir": 8.58,
+    "opiniones": 8.72,
+    "caracteristicas": 10.08,
+    "o": 11.0,
+    "variables": 11.09,
+    "una": 12.13,
+    "encuesta": 12.19,
+    "podria": 12.78,
+    "ser": 13.17,
+    "adecuada": 13.4
+   },
+   "words": [
+    [
+     "Si",
+     5.95
+    ],
+    [
+     "necesitas",
+     5.98
+    ],
+    [
+     "recoger",
+     6.17
+    ],
+    [
+     "respuestas",
+     6.59
+    ],
+    [
+     "estandarizadas",
+     7.0
+    ],
+    [
+     "para",
+     8.18
+    ],
+    [
+     "medir",
+     8.58
+    ],
+    [
+     "opiniones,",
+     8.72
+    ],
+    [
+     "características",
+     10.08
+    ],
+    [
+     "o",
+     11.0
+    ],
+    [
+     "variables,",
+     11.09
+    ],
+    [
+     "una",
+     12.13
+    ],
+    [
+     "encuesta",
+     12.19
+    ],
+    [
+     "podría",
+     12.78
+    ],
+    [
+     "ser",
+     13.17
+    ],
+    [
+     "adecuada.",
+     13.4
+    ]
+   ]
+  },
+  {
+   "id": "s3_entrevista",
+   "text": "Pero si buscas comprender experiencias o conocer opiniones en profundidad, una entrevista podría ser más apropiada.",
+   "sub": "Pero si buscas comprender experiencias o conocer opiniones en profundidad, una entrevista podría ser más apropiada.",
+   "cut": [
+    14.36,
+    22.145
+   ],
+   "marks": {
+    "pero": 14.75,
+    "si": 14.95,
+    "buscas": 15.1,
+    "comprender": 15.53,
+    "experiencias": 15.93,
+    "o": 16.74,
+    "conocer": 17.13,
+    "opiniones": 17.21,
+    "en": 18.19,
+    "profundidad": 18.37,
+    "una": 19.55,
+    "entrevista": 19.6,
+    "podria": 20.45,
+    "ser": 20.89,
+    "mas": 21.02,
+    "apropiada": 21.16
+   },
+   "words": [
+    [
+     "Pero",
+     14.75
+    ],
+    [
+     "si",
+     14.95
+    ],
+    [
+     "buscas",
+     15.1
+    ],
+    [
+     "comprender",
+     15.53
+    ],
+    [
+     "experiencias",
+     15.93
+    ],
+    [
+     "o",
+     16.74
+    ],
+    [
+     "conocer",
+     17.13
+    ],
+    [
+     "opiniones",
+     17.21
+    ],
+    [
+     "en",
+     18.19
+    ],
+    [
+     "profundidad,",
+     18.37
+    ],
+    [
+     "una",
+     19.55
+    ],
+    [
+     "entrevista",
+     19.6
+    ],
+    [
+     "podría",
+     20.45
+    ],
+    [
+     "ser",
+     20.89
+    ],
+    [
+     "más",
+     21.02
+    ],
+    [
+     "apropiada.",
+     21.16
+    ]
+   ]
+  },
+  {
+   "id": "s4_elige",
+   "text": "La elección depende de tus objetivos, tu enfoque metodológico y la información que necesitas obtener.",
+   "sub": "La elección depende de tus objetivos, tu enfoque metodológico y la información que necesitas obtener.",
+   "cut": [
+    22.145,
+    29.03
+   ],
+   "marks": {
+    "la": 22.56,
+    "eleccion": 22.74,
+    "depende": 23.16,
+    "de": 23.59,
+    "tus": 23.73,
+    "objetivos": 23.87,
+    "tu": 24.98,
+    "enfoque": 25.03,
+    "metodologico": 25.46,
+    "y": 26.22,
+    "la_2": 26.71,
+    "informacion": 26.77,
+    "que": 27.14,
+    "necesitas": 27.39,
+    "obtener": 28.03
+   },
+   "words": [
+    [
+     "La",
+     22.56
+    ],
+    [
+     "elección",
+     22.74
+    ],
+    [
+     "depende",
+     23.16
+    ],
+    [
+     "de",
+     23.59
+    ],
+    [
+     "tus",
+     23.73
+    ],
+    [
+     "objetivos,",
+     23.87
+    ],
+    [
+     "tu",
+     24.98
+    ],
+    [
+     "enfoque",
+     25.03
+    ],
+    [
+     "metodológico",
+     25.46
+    ],
+    [
+     "y",
+     26.22
+    ],
+    [
+     "la",
+     26.71
+    ],
+    [
+     "información",
+     26.77
+    ],
+    [
+     "que",
+     27.14
+    ],
+    [
+     "necesitas",
+     27.39
+    ],
+    [
+     "obtener.",
+     28.03
+    ]
+   ]
+  },
+  {
+   "id": "s5_cta",
+   "text": "Síguenos y guarda este video.",
+   "sub": "Síguenos y guarda este video.",
+   "cut": [
+    29.03,
+    99.0
+   ],
+   "marks": {
+    "siguenos": 29.44,
+    "y": 29.53,
+    "guarda": 30.03,
+    "este": 30.21,
+    "video": 30.63
+   },
+   "words": [
+    [
+     "Síguenos",
+     29.44
+    ],
+    [
+     "y",
+     29.53
+    ],
+    [
+     "guarda",
+     30.03
+    ],
+    [
+     "este",
+     30.21
+    ],
+    [
+     "video.",
+     30.63
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,602 @@
+{
+ "src": "app_notificaciones.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¿Mensajes, avances o pagos nuevos? Entérate al instante con las notificaciones del Portal de Grupo Cea.",
+   "sub": "¿Mensajes, avances o pagos nuevos? Entérate al instante con las notificaciones del Portal de GROUP CEA.",
+   "cut": [
+    0.0,
+    7.58
+   ],
+   "marks": {
+    "mensajes": 0.28,
+    "avances": 1.29,
+    "o": 2.04,
+    "pagos": 2.2,
+    "nuevos": 2.57,
+    "enterate": 3.43,
+    "al": 3.71,
+    "instante": 3.8,
+    "con": 4.42,
+    "las": 4.56,
+    "notificaciones": 4.7,
+    "del": 5.6,
+    "portal": 5.78,
+    "de": 6.26,
+    "grupo": 6.41,
+    "cea": 6.79
+   },
+   "words": [
+    [
+     "¿Mensajes,",
+     0.28
+    ],
+    [
+     "avances",
+     1.29
+    ],
+    [
+     "o",
+     2.04
+    ],
+    [
+     "pagos",
+     2.2
+    ],
+    [
+     "nuevos?",
+     2.57
+    ],
+    [
+     "Entérate",
+     3.43
+    ],
+    [
+     "al",
+     3.71
+    ],
+    [
+     "instante",
+     3.8
+    ],
+    [
+     "con",
+     4.42
+    ],
+    [
+     "las",
+     4.56
+    ],
+    [
+     "notificaciones",
+     4.7
+    ],
+    [
+     "del",
+     5.6
+    ],
+    [
+     "Portal",
+     5.78
+    ],
+    [
+     "de",
+     6.26
+    ],
+    [
+     "GROUP",
+     6.41
+    ],
+    [
+     "CEA.",
+     6.79
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_activar",
+   "text": "En la app se activan solas. En el navegador, toca Activar en el aviso o en Mi Cuenta.",
+   "sub": "En la app se activan solas. En el navegador, toca Activar en el aviso o en Mi Cuenta.",
+   "cut": [
+    7.58,
+    14.185
+   ],
+   "marks": {
+    "en": 7.87,
+    "la": 7.87,
+    "app": 7.87,
+    "se": 7.98,
+    "activan": 8.04,
+    "solas": 8.76,
+    "en_2": 9.85,
+    "el": 9.89,
+    "navegador": 10.04,
+    "toca": 10.85,
+    "activar": 11.33,
+    "en_3": 11.66,
+    "el_2": 12.14,
+    "aviso": 12.32,
+    "o": 12.7,
+    "en_4": 12.7,
+    "mi": 13.02,
+    "cuenta": 13.38
+   },
+   "words": [
+    [
+     "En",
+     7.87
+    ],
+    [
+     "la",
+     7.87
+    ],
+    [
+     "app",
+     7.87
+    ],
+    [
+     "se",
+     7.98
+    ],
+    [
+     "activan",
+     8.04
+    ],
+    [
+     "solas.",
+     8.76
+    ],
+    [
+     "En",
+     9.85
+    ],
+    [
+     "el",
+     9.89
+    ],
+    [
+     "navegador,",
+     10.04
+    ],
+    [
+     "toca",
+     10.85
+    ],
+    [
+     "Activar",
+     11.33
+    ],
+    [
+     "en",
+     11.66
+    ],
+    [
+     "el",
+     12.14
+    ],
+    [
+     "aviso",
+     12.32
+    ],
+    [
+     "o",
+     12.7
+    ],
+    [
+     "en",
+     12.7
+    ],
+    [
+     "Mi",
+     13.02
+    ],
+    [
+     "Cuenta.",
+     13.38
+    ]
+   ]
+  },
+  {
+   "id": "s3_cliente",
+   "text": "Si eres cliente, te avisamos cuando tu asesor te escribe, publica un avance o se registra tu pago.",
+   "sub": "Si eres cliente, te avisamos cuando tu asesor te escribe, publica un avance o se registra tu pago.",
+   "cut": [
+    14.185,
+    20.93
+   ],
+   "marks": {
+    "si": 14.66,
+    "eres": 14.72,
+    "cliente": 15.04,
+    "te": 15.73,
+    "avisamos": 15.74,
+    "cuando": 16.31,
+    "tu": 16.58,
+    "asesor": 16.64,
+    "te_2": 17.19,
+    "escribe": 17.19,
+    "publica": 18.09,
+    "un": 18.35,
+    "avance": 18.55,
+    "o": 19.38,
+    "se": 19.47,
+    "registra": 19.57,
+    "tu_2": 20.04,
+    "pago": 20.18
+   },
+   "words": [
+    [
+     "Si",
+     14.66
+    ],
+    [
+     "eres",
+     14.72
+    ],
+    [
+     "cliente,",
+     15.04
+    ],
+    [
+     "te",
+     15.73
+    ],
+    [
+     "avisamos",
+     15.74
+    ],
+    [
+     "cuando",
+     16.31
+    ],
+    [
+     "tu",
+     16.58
+    ],
+    [
+     "asesor",
+     16.64
+    ],
+    [
+     "te",
+     17.19
+    ],
+    [
+     "escribe,",
+     17.19
+    ],
+    [
+     "publica",
+     18.09
+    ],
+    [
+     "un",
+     18.35
+    ],
+    [
+     "avance",
+     18.55
+    ],
+    [
+     "o",
+     19.38
+    ],
+    [
+     "se",
+     19.47
+    ],
+    [
+     "registra",
+     19.57
+    ],
+    [
+     "tu",
+     20.04
+    ],
+    [
+     "pago.",
+     20.18
+    ]
+   ]
+  },
+  {
+   "id": "s4_asesor",
+   "text": "Si eres asesor, te avisamos cuando tu tesista te escribe o te deja un comentario.",
+   "sub": "Si eres asesor, te avisamos cuando tu tesista te escribe o te deja un comentario.",
+   "cut": [
+    20.93,
+    26.57
+   ],
+   "marks": {
+    "si": 21.54,
+    "eres": 21.6,
+    "asesor": 21.82,
+    "te": 22.74,
+    "avisamos": 22.74,
+    "cuando": 23.28,
+    "tu": 23.54,
+    "tesista": 23.66,
+    "te_2": 24.15,
+    "escribe": 24.21,
+    "o": 24.78,
+    "te_3": 24.92,
+    "deja": 25.04,
+    "un": 25.29,
+    "comentario": 25.43
+   },
+   "words": [
+    [
+     "Si",
+     21.54
+    ],
+    [
+     "eres",
+     21.6
+    ],
+    [
+     "asesor,",
+     21.82
+    ],
+    [
+     "te",
+     22.74
+    ],
+    [
+     "avisamos",
+     22.74
+    ],
+    [
+     "cuando",
+     23.28
+    ],
+    [
+     "tu",
+     23.54
+    ],
+    [
+     "tesista",
+     23.66
+    ],
+    [
+     "te",
+     24.15
+    ],
+    [
+     "escribe",
+     24.21
+    ],
+    [
+     "o",
+     24.78
+    ],
+    [
+     "te",
+     24.92
+    ],
+    [
+     "deja",
+     25.04
+    ],
+    [
+     "un",
+     25.29
+    ],
+    [
+     "comentario.",
+     25.43
+    ]
+   ]
+  },
+  {
+   "id": "s5_abrir",
+   "text": "Toca la notificación y el portal se abre justo en esa novedad.",
+   "sub": "Toca la notificación y el portal se abre justo en esa novedad.",
+   "cut": [
+    26.57,
+    31.145
+   ],
+   "marks": {
+    "toca": 27.06,
+    "la": 27.17,
+    "notificacion": 27.37,
+    "y": 28.47,
+    "el": 28.53,
+    "portal": 28.63,
+    "se": 29.16,
+    "abre": 29.22,
+    "justo": 29.42,
+    "en": 29.85,
+    "esa": 30.02,
+    "novedad": 30.28
+   },
+   "words": [
+    [
+     "Toca",
+     27.06
+    ],
+    [
+     "la",
+     27.17
+    ],
+    [
+     "notificación",
+     27.37
+    ],
+    [
+     "y",
+     28.47
+    ],
+    [
+     "el",
+     28.53
+    ],
+    [
+     "portal",
+     28.63
+    ],
+    [
+     "se",
+     29.16
+    ],
+    [
+     "abre",
+     29.22
+    ],
+    [
+     "justo",
+     29.42
+    ],
+    [
+     "en",
+     29.85
+    ],
+    [
+     "esa",
+     30.02
+    ],
+    [
+     "novedad.",
+     30.28
+    ]
+   ]
+  },
+  {
+   "id": "s6_prueba",
+   "text": "Usa Enviar prueba para comprobarlo; y si las bloqueaste, vuelve a permitirlas en los ajustes.",
+   "sub": "Usa Enviar prueba para comprobarlo; y si las bloqueaste, vuelve a permitirlas en los ajustes.",
+   "cut": [
+    31.145,
+    37.87
+   ],
+   "marks": {
+    "usa": 31.61,
+    "enviar": 32.07,
+    "prueba": 32.63,
+    "para": 33.19,
+    "comprobarlo": 33.33,
+    "y": 34.42,
+    "si": 34.42,
+    "las": 34.42,
+    "bloqueaste": 34.6,
+    "vuelve": 35.73,
+    "a": 35.79,
+    "permitirlas": 35.79,
+    "en": 36.52,
+    "los": 36.8,
+    "ajustes": 36.92
+   },
+   "words": [
+    [
+     "Usa",
+     31.61
+    ],
+    [
+     "Enviar",
+     32.07
+    ],
+    [
+     "prueba",
+     32.63
+    ],
+    [
+     "para",
+     33.19
+    ],
+    [
+     "comprobarlo;",
+     33.33
+    ],
+    [
+     "y",
+     34.42
+    ],
+    [
+     "si",
+     34.42
+    ],
+    [
+     "las",
+     34.42
+    ],
+    [
+     "bloqueaste,",
+     34.6
+    ],
+    [
+     "vuelve",
+     35.73
+    ],
+    [
+     "a",
+     35.79
+    ],
+    [
+     "permitirlas",
+     35.79
+    ],
+    [
+     "en",
+     36.52
+    ],
+    [
+     "los",
+     36.8
+    ],
+    [
+     "ajustes.",
+     36.92
+    ]
+   ]
+  },
+  {
+   "id": "s7_cierre",
+   "text": "Grupo Cea: expertos en tu crecimiento profesional.",
+   "sub": "GROUP CEA: expertos en tu crecimiento profesional.",
+   "cut": [
+    37.87,
+    99.0
+   ],
+   "marks": {
+    "grupo": 38.36,
+    "cea": 38.53,
+    "expertos": 39.33,
+    "en": 39.75,
+    "tu": 39.88,
+    "crecimiento": 40.02,
+    "profesional": 40.74
+   },
+   "words": [
+    [
+     "GROUP",
+     38.36
+    ],
+    [
+     "CEA:",
+     38.53
+    ],
+    [
+     "expertos",
+     39.33
+    ],
+    [
+     "en",
+     39.75
+    ],
+    [
+     "tu",
+     39.88
+    ],
+    [
+     "crecimiento",
+     40.02
+    ],
+    [
+     "profesional.",
+     40.74
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,567 @@
+{
+ "src": "app_instalar_apk.wav",
+ "segments": [
+  {
+   "id": "s1_intro",
+   "text": "Lleva tu Portal del Cliente en el celular: así instalas la app de Grupo Cea.",
+   "sub": "Lleva tu Portal del Cliente en el celular: así instalas la app de GROUP CEA.",
+   "cut": [
+    0.0,
+    6.03
+   ],
+   "marks": {
+    "lleva": 0.26,
+    "tu": 0.51,
+    "portal": 0.75,
+    "del": 1.11,
+    "cliente": 1.26,
+    "en": 1.78,
+    "el": 1.95,
+    "celular": 2.15,
+    "asi": 3.22,
+    "instalas": 3.23,
+    "la": 3.8,
+    "app": 3.81,
+    "de": 4.3,
+    "grupo": 4.64,
+    "cea": 5.01
+   },
+   "words": [
+    [
+     "Lleva",
+     0.26
+    ],
+    [
+     "tu",
+     0.51
+    ],
+    [
+     "Portal",
+     0.75
+    ],
+    [
+     "del",
+     1.11
+    ],
+    [
+     "Cliente",
+     1.26
+    ],
+    [
+     "en",
+     1.78
+    ],
+    [
+     "el",
+     1.95
+    ],
+    [
+     "celular:",
+     2.15
+    ],
+    [
+     "así",
+     3.22
+    ],
+    [
+     "instalas",
+     3.23
+    ],
+    [
+     "la",
+     3.8
+    ],
+    [
+     "app",
+     3.81
+    ],
+    [
+     "de",
+     4.3
+    ],
+    [
+     "GROUP",
+     4.64
+    ],
+    [
+     "CEA.",
+     5.01
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_qr",
+   "text": "Escanea este código con tu celular Android, o abre el enlace que te enviaremos, y descarga la aplicación.",
+   "sub": "Escanea este código con tu celular Android, o abre el enlace que te enviaremos, y descarga la aplicación.",
+   "cut": [
+    6.03,
+    13.275
+   ],
+   "marks": {
+    "escanea": 6.55,
+    "este": 6.86,
+    "codigo": 7.33,
+    "con": 7.71,
+    "tu": 7.87,
+    "celular": 8.0,
+    "android": 8.49,
+    "o": 9.34,
+    "abre": 9.39,
+    "el": 9.39,
+    "enlace": 9.56,
+    "que": 10.24,
+    "te": 10.36,
+    "enviaremos": 10.42,
+    "y": 11.45,
+    "descarga": 11.52,
+    "la": 12.05,
+    "aplicacion": 12.11
+   },
+   "words": [
+    [
+     "Escanea",
+     6.55
+    ],
+    [
+     "este",
+     6.86
+    ],
+    [
+     "código",
+     7.33
+    ],
+    [
+     "con",
+     7.71
+    ],
+    [
+     "tu",
+     7.87
+    ],
+    [
+     "celular",
+     8.0
+    ],
+    [
+     "Android,",
+     8.49
+    ],
+    [
+     "o",
+     9.34
+    ],
+    [
+     "abre",
+     9.39
+    ],
+    [
+     "el",
+     9.39
+    ],
+    [
+     "enlace",
+     9.56
+    ],
+    [
+     "que",
+     10.24
+    ],
+    [
+     "te",
+     10.36
+    ],
+    [
+     "enviaremos,",
+     10.42
+    ],
+    [
+     "y",
+     11.45
+    ],
+    [
+     "descarga",
+     11.52
+    ],
+    [
+     "la",
+     12.05
+    ],
+    [
+     "aplicación.",
+     12.11
+    ]
+   ]
+  },
+  {
+   "id": "s3_instalar",
+   "text": "Ábrelo. Si Android te lo pide, permite instalar desde esta fuente y toca Instalar.",
+   "sub": "Ábrelo. Si Android te lo pide, permite instalar desde esta fuente y toca Instalar.",
+   "cut": [
+    13.275,
+    21.055
+   ],
+   "marks": {
+    "abrelo": 13.74,
+    "si": 14.92,
+    "android": 14.98,
+    "te": 15.31,
+    "lo": 15.33,
+    "pide": 15.56,
+    "permite": 16.22,
+    "instalar": 16.6,
+    "desde": 17.23,
+    "esta": 17.68,
+    "fuente": 18.01,
+    "y": 18.82,
+    "toca": 19.02,
+    "instalar_2": 19.53
+   },
+   "words": [
+    [
+     "Ábrelo.",
+     13.74
+    ],
+    [
+     "Si",
+     14.92
+    ],
+    [
+     "Android",
+     14.98
+    ],
+    [
+     "te",
+     15.31
+    ],
+    [
+     "lo",
+     15.33
+    ],
+    [
+     "pide,",
+     15.56
+    ],
+    [
+     "permite",
+     16.22
+    ],
+    [
+     "instalar",
+     16.6
+    ],
+    [
+     "desde",
+     17.23
+    ],
+    [
+     "esta",
+     17.68
+    ],
+    [
+     "fuente",
+     18.01
+    ],
+    [
+     "y",
+     18.82
+    ],
+    [
+     "toca",
+     19.02
+    ],
+    [
+     "Instalar.",
+     19.53
+    ]
+   ]
+  },
+  {
+   "id": "s4_ingresar",
+   "text": "Abre la app e inicia sesión con tu correo y tu contraseña de siempre.",
+   "sub": "Abre la app e inicia sesión con tu correo y tu contraseña de siempre.",
+   "cut": [
+    21.055,
+    25.475
+   ],
+   "marks": {
+    "abre": 21.17,
+    "la": 21.44,
+    "app": 21.5,
+    "e": 21.81,
+    "inicia": 22.0,
+    "sesion": 22.49,
+    "con": 22.88,
+    "tu": 23.03,
+    "correo": 23.19,
+    "y": 23.73,
+    "tu_2": 23.79,
+    "contrasena": 23.91,
+    "de": 24.46,
+    "siempre": 24.64
+   },
+   "words": [
+    [
+     "Abre",
+     21.17
+    ],
+    [
+     "la",
+     21.44
+    ],
+    [
+     "app",
+     21.5
+    ],
+    [
+     "e",
+     21.81
+    ],
+    [
+     "inicia",
+     22.0
+    ],
+    [
+     "sesión",
+     22.49
+    ],
+    [
+     "con",
+     22.88
+    ],
+    [
+     "tu",
+     23.03
+    ],
+    [
+     "correo",
+     23.19
+    ],
+    [
+     "y",
+     23.73
+    ],
+    [
+     "tu",
+     23.79
+    ],
+    [
+     "contraseña",
+     23.91
+    ],
+    [
+     "de",
+     24.46
+    ],
+    [
+     "siempre.",
+     24.64
+    ]
+   ]
+  },
+  {
+   "id": "s5_avisos",
+   "text": "Permite las notificaciones: tu celular queda vinculado y te avisaremos aunque la app esté cerrada.",
+   "sub": "Permite las notificaciones: tu celular queda vinculado y te avisaremos aunque la app esté cerrada.",
+   "cut": [
+    25.475,
+    32.17
+   ],
+   "marks": {
+    "permite": 25.94,
+    "las": 26.2,
+    "notificaciones": 26.3,
+    "tu": 27.92,
+    "celular": 28.01,
+    "queda": 28.45,
+    "vinculado": 28.65,
+    "y": 29.14,
+    "te": 29.48,
+    "avisaremos": 29.48,
+    "aunque": 30.2,
+    "la": 30.52,
+    "app": 30.58,
+    "este": 30.94,
+    "cerrada": 31.23
+   },
+   "words": [
+    [
+     "Permite",
+     25.94
+    ],
+    [
+     "las",
+     26.2
+    ],
+    [
+     "notificaciones:",
+     26.3
+    ],
+    [
+     "tu",
+     27.92
+    ],
+    [
+     "celular",
+     28.01
+    ],
+    [
+     "queda",
+     28.45
+    ],
+    [
+     "vinculado",
+     28.65
+    ],
+    [
+     "y",
+     29.14
+    ],
+    [
+     "te",
+     29.48
+    ],
+    [
+     "avisaremos",
+     29.48
+    ],
+    [
+     "aunque",
+     30.2
+    ],
+    [
+     "la",
+     30.52
+    ],
+    [
+     "app",
+     30.58
+    ],
+    [
+     "esté",
+     30.94
+    ],
+    [
+     "cerrada.",
+     31.23
+    ]
+   ]
+  },
+  {
+   "id": "s6_actualizar",
+   "text": "Cuando haya una versión nueva, la app te avisará: solo toca Actualizar.",
+   "sub": "Cuando haya una versión nueva, la app te avisará: solo toca Actualizar.",
+   "cut": [
+    32.17,
+    38.12
+   ],
+   "marks": {
+    "cuando": 32.66,
+    "haya": 32.88,
+    "una": 33.06,
+    "version": 33.34,
+    "nueva": 33.73,
+    "la": 34.46,
+    "app": 34.52,
+    "te": 34.91,
+    "avisara": 34.94,
+    "solo": 36.09,
+    "toca": 36.32,
+    "actualizar": 36.95
+   },
+   "words": [
+    [
+     "Cuando",
+     32.66
+    ],
+    [
+     "haya",
+     32.88
+    ],
+    [
+     "una",
+     33.06
+    ],
+    [
+     "versión",
+     33.34
+    ],
+    [
+     "nueva,",
+     33.73
+    ],
+    [
+     "la",
+     34.46
+    ],
+    [
+     "app",
+     34.52
+    ],
+    [
+     "te",
+     34.91
+    ],
+    [
+     "avisará:",
+     34.94
+    ],
+    [
+     "solo",
+     36.09
+    ],
+    [
+     "toca",
+     36.32
+    ],
+    [
+     "Actualizar.",
+     36.95
+    ]
+   ]
+  },
+  {
+   "id": "s7_cierre",
+   "text": "Grupo Cea: tu asesor, siempre cerca.",
+   "sub": "GROUP CEA: tu asesor, siempre cerca.",
+   "cut": [
+    38.12,
+    99.0
+   ],
+   "marks": {
+    "grupo": 38.67,
+    "cea": 38.85,
+    "tu": 39.9,
+    "asesor": 39.94,
+    "siempre": 40.92,
+    "cerca": 41.27
+   },
+   "words": [
+    [
+     "GROUP",
+     38.67
+    ],
+    [
+     "CEA:",
+     38.85
+    ],
+    [
+     "tu",
+     39.9
+    ],
+    [
+     "asesor,",
+     39.94
+    ],
+    [
+     "siempre",
+     40.92
+    ],
+    [
+     "cerca.",
+     41.27
+    ]
+   ]
+  }
+ ]
+}

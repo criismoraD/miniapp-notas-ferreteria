@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+"""Serie «CEA EXPLICA» (GROUP CEA · Tesis 2): una locución por video → escenas para audio_prep.
+
+    python tools/explica_seg.py cea2-problema [cea2-objetivos …]     (sin argumentos: los cinco)
+
+Cada video se graba en una sola toma TTS (todas las escenas + la llamada final). Este script:
+  1. alinea todas las palabras con align_words.alinear (DTW sin reconocimiento de voz),
+  2. reparte las palabras entre las escenas (mismo corte de palabras que align_words),
+  3. corta en el centro de la pausa entre escenas (audio_prep ajusta el corte al silencio más cercano),
+  4. escribe tools/explica/<proyecto>.json con, por escena: id, text (lo que dice la voz), sub (texto de los
+     subtítulos, p. ej. «TESIS» en mayúsculas), cut, marks (todas las palabras, claves como align_words, con
+     _2, _3… si se repiten dentro de la escena) y words [[palabra visible, t], …] para los subtítulos.
+Las correcciones manuales (palabras cortas o fundidas que el DTW ubica mal) van en FIX[proyecto][escena].
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from align_words import alinear, clave  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / 'assets' / 'audio' / 'raw'
+OUT = Path(__file__).resolve().parent / 'explica'
+TOKEN = re.compile(r"[¿¡]?[\wáéíóúüñÁÉÍÓÚÜÑ]+[^\s\w]*")
+
+EXPLICA = {
+    'cea2-problema': ('ce2_problema.wav', [
+        ('s1_gancho', '¿No sabes cómo formular el problema de tu tesis? Sigue estos tres pasos.', None),
+        ('s2_identifica', 'Primero, identifica una situación real que necesite ser estudiada.', None),
+        ('s3_pregunta', 'Segundo, convierte esa situación en una pregunta clara y específica. Por ejemplo: '
+                        '¿cómo se relaciona la calidad del servicio con la satisfacción del cliente?', None),
+        ('s4_coherencia', 'Tercero, verifica que tu objetivo general responda a esa pregunta y que ambos sean '
+                          'coherentes.', None),
+        ('s5_cta', 'Síguenos y guarda este video.', None),
+    ]),
+    'cea2-objetivos': ('ce2_objetivos.wav', [
+        ('s1_gancho', '¿Confundes el objetivo general con los objetivos específicos? Mira esta diferencia.', None),
+        ('s2_general', 'El objetivo general expresa el propósito principal de tu investigación.', None),
+        ('s3_especificos', 'Los objetivos específicos descomponen ese propósito en acciones concretas que te '
+                           'ayudarán a alcanzarlo.', None),
+        ('s4_coherencia', 'Recuerda: los objetivos específicos deben contribuir al objetivo general y ser '
+                          'coherentes con tu problema de investigación.', None),
+        ('s5_cta', 'Síguenos para más videos.', None),
+    ]),
+    'cea2-metodologia': ('ce2_metodologia.wav', [
+        ('s1_gancho', '¿Y si el jurado te pregunta por qué elegiste esa metodología? ¡No improvises!', None),
+        ('s2_relaciona', 'Tu respuesta debe relacionar tus objetivos con los datos que necesitabas obtener.', None),
+        ('s3_ejemplo', 'Por ejemplo: elegí un enfoque cuantitativo porque necesitaba medir la satisfacción de los '
+                       'clientes mediante datos numéricos.', None),
+        ('s4_justifica', 'Recuerda: justifica tu elección según los objetivos y las características reales de tu '
+                         'investigación.', None),
+        ('s5_cta', 'Comenta tesis para más información.', 'Comenta TESIS para más información.'),
+    ]),
+    'cea2-encuesta': ('ce2_encuesta.wav', [
+        ('s1_gancho', '¿Necesitas aplicar una encuesta para tu tesis? Depende de lo que quieras investigar.', None),
+        ('s2_encuesta', 'Si necesitas recoger respuestas estandarizadas para medir opiniones, características o '
+                        'variables, una encuesta podría ser adecuada.', None),
+        ('s3_entrevista', 'Pero si buscas comprender experiencias o conocer opiniones en profundidad, una '
+                          'entrevista podría ser más apropiada.', None),
+        ('s4_elige', 'La elección depende de tus objetivos, tu enfoque metodológico y la información que necesitas '
+                     'obtener.', None),
+        ('s5_cta', 'Síguenos y guarda este video.', None),
+    ]),
+    'cea2-jurado': ('ce2_jurado.wav', [
+        ('s1_gancho', '¿Quieres prepararte para las preguntas del jurado? Empieza repasando estos tres puntos.', None),
+        ('s2_problema', 'Primero, practica cómo explicar qué problema investigaste y por qué es importante.', None),
+        ('s3_metodo', 'Segundo, prepárate para justificar tu metodología y explicar tus principales resultados.', None),
+        ('s4_practica', 'Tercero, realiza un simulacro, responde en voz alta y revisa qué necesitas mejorar. '
+                        'Practicar te ayudará a explicar tu investigación con mayor claridad.', None),
+        ('s5_cta', 'Comenta tesis para más información.', 'Comenta TESIS para más información.'),
+    ]),
+    # GROUP CEA · Portal del Cliente: opción 2 (laptop + celular) y su versión en celular (cea-portal-celular
+    # usa esta misma toma y estos cortes: ver EXPLICA_ALIAS en audio_prep.py)
+    # (toma recortada: se quitó «y tus cursos» de la escena 5, de silencio a silencio, sin regrabar)
+    'cea-portal-motion': ('portal_motion_sin_cursos.wav', [
+        ('s1_gancho', 'Tu tesis avanza mejor cuando estás en contacto con tu asesor.', None),
+        ('s2_portal', 'Por eso, Grupo Cea creó el Portal del Cliente: una app para seguir tu tesis paso a paso, junto a '
+                      'tu asesor.',
+         'Por eso, GROUP CEA creó el Portal del Cliente: una app para seguir tu tesis paso a paso, junto a tu asesor.'),
+        ('s3_chat', 'Chatea con tu asesor, comparte tus archivos y recibe sus respuestas en el mismo hilo, desde tu '
+                    'celular o tu computadora.', None),
+        ('s4_ia', 'Sus asistentes de inteligencia artificial te ayudan a mejorar tu redacción, transcribir audios y '
+                  'resumir cada conversación.', None),
+        ('s5_todo', 'Además, revisa tu avance, la fecha de tu entrega, tus versiones, todo en un solo lugar.', None),
+        ('s6_cta', '¿Aún no tienes acceso? Contrata tu asesoría y escríbenos al WhatsApp. Grupo Cea: tu asesor, siempre '
+                   'cerca.',
+         '¿Aún no tienes acceso? Contrata tu asesoría y escríbenos al WhatsApp. GROUP CEA: tu asesor, siempre cerca.'),
+    ]),
+    # GROUP CEA · curso «Aumenta tus ventas con inteligencia artificial» (promo en motion graphics). El temario
+    # (10 sesiones) se reparte en cinco escenas cortas para que cada una tenga su propia animación.
+    'cea-curso-ia': ('curso_ia_ventas.wav', [
+        ('s1_gancho', '¿Quieres crear publicidad atractiva, atraer más clientes, organizar tus ventas y ahorrar tiempo?',
+         None),
+        ('s2_curso', 'Lógralo con el curso: Aumenta tus ventas con inteligencia artificial, de Grupo Cea.',
+         'Lógralo con el curso: Aumenta tus ventas con inteligencia artificial, de GROUP CEA.'),
+        ('s3_anuncios', 'En diez sesiones aprenderás a crear anuncios y promociones que venden, aunque no seas '
+                        'diseñador;', None),
+        ('s4_whatsapp', 'a atender y vender más por WhatsApp;', None),
+        ('s5_inventario', 'a ordenar tu inventario y descubrir qué productos se venden más;', None),
+        ('s6_asistentes', 'a ahorrar horas con asistentes inteligentes, siempre con ética y supervisión humana.', None),
+        ('s7_plan', 'Y terminas con un plan de siete días para transformar tu negocio.', None),
+        ('s8_publico', 'Si eres emprendedor, comerciante o microempresario, este curso es para ti.', None),
+        ('s9_fecha', 'Te esperamos este quince de noviembre, en modalidad virtual y con certificado.',
+         'Te esperamos este 15 de noviembre, en modalidad virtual y con certificado.'),
+        ('s10_cta', '¡No te quedes atrás! Inscríbete ahora por WhatsApp. Grupo Cea: impulsamos tu crecimiento '
+                    'empresarial.',
+         '¡No te quedes atrás! Inscríbete ahora por WhatsApp. GROUP CEA: impulsamos tu crecimiento empresarial.'),
+    ]),
+    # GROUP CEA · tutoriales del Portal (una toma por perfil; la usan sus dos versiones, horizontal con la laptop y
+    # vertical con el celular: ver EXPLICA_ALIAS en audio_prep.py)
+    'cea-tutorial-tesista': ('tutorial_tesista.wav', [
+        ('s1_intro', 'Así funciona el Portal del Cliente de Grupo Cea.', 'Así funciona el Portal del Cliente de GROUP CEA.'),
+        ('s2_ingreso', 'Entra al portal e inicia sesión con tu correo y tu contraseña.', None),
+        ('s3_expediente', 'En Mi Expediente ves el avance de tu tesis, los días que faltan para tu entrega, tu ruta '
+                          'académica y a tu asesor.', None),
+        ('s4_avances', 'En Avances de mi Tesis lees cada versión que publica tu asesor, la descargas en Word o PDF y le '
+                       'dejas observaciones.', None),
+        ('s5_baul', 'El Baúl de Archivos guarda todos tus documentos en un solo lugar.', None),
+        ('s6_pagos', 'En Mis Pagos revisas tus cuotas y adjuntas tu voucher.', None),
+        ('s7_mensajes', 'En Mensajes chateas con tu asesor, envías archivos y notas de voz, y con el Resumen Inteligente '
+                        'repasas lo acordado.', None),
+        ('s8_cuenta', 'En Mi Cuenta cambias tu contraseña o vinculas tu cuenta de Google. Y con el buscador llegas a '
+                      'cualquier sección.', None),
+        ('s9_cierre', '¿Tienes dudas? Escríbenos al WhatsApp. Grupo Cea: tu asesor, siempre cerca.',
+         '¿Tienes dudas? Escríbenos al WhatsApp. GROUP CEA: tu asesor, siempre cerca.'),
+    ]),
+    'cea-tutorial-asesor': ('tutorial_asesor.wav', [
+        ('s1_intro', 'Así funciona el Portal del Asesor de Grupo Cea.', 'Así funciona el Portal del Asesor de GROUP CEA.'),
+        ('s2_ingreso', 'Inicia sesión con tu correo y tu contraseña, y entrarás directo a Mis Proyectos.', None),
+        ('s3_proyectos', 'Ahí ves a tus tesistas con su avance, su semáforo y sus mensajes sin leer; fíltralos o '
+                         'búscalos al instante.', None),
+        ('s4_ficha', 'Abre un proyecto para ver su ficha técnica, los avances publicados y los entregables.', None),
+        ('s5_editor', 'En el Editor de Tesis redactas con normas APA siete: índice automático, referencias y '
+                      'comentarios.',
+         'En el Editor de Tesis redactas con normas APA 7: índice automático, referencias y comentarios.'),
+        ('s6_publicar', 'Cuando el avance esté listo, publícalo y tu tesista lo verá en su portal. Además, organiza los '
+                        'hitos en el cronograma.', None),
+        ('s7_mensajes', 'En Mensajes atiendes a todos tus tesistas desde una sola bandeja, y con el Resumen Inteligente '
+                        'repasas cada conversación.', None),
+        # (la frase de Mi Cuenta se grabó aparte y se insertó en la pausa previa al cierre, de silencio a silencio)
+        ('s8_cuenta', 'Y en Mi Cuenta actualizas tu contraseña cuando quieras.', None),
+        ('s9_cierre', 'Grupo Cea: expertos en tu crecimiento profesional.', 'GROUP CEA: expertos en tu crecimiento profesional.'),
+    ]),
+}
+
+
+def cifras(texto, reemplazos):
+    """Subtítulos ficha por ficha cuando la voz dice una cifra en palabras: cada frase dicha
+    («ciento treinta y dos») se muestra como una sola ficha («132») y las demás quedan vacías ('')."""
+    toks = TOKEN.findall(texto)
+    vis = list(toks)
+    for dicho, visto in reemplazos.items():
+        frase = dicho.split()
+        for i in range(len(toks) - len(frase) + 1):
+            cola = toks[i + len(frase) - 1]
+            if [clave(x) for x in toks[i:i + len(frase)]] == [clave(x) for x in frase]:
+                vis[i] = visto + cola[len(cola.rstrip('.,;:!?')):]   # conserva la puntuación final
+                for j in range(i + 1, i + len(frase)):
+                    vis[j] = ''
+    return vis
+
+
+# GROUP CEA · serie «EL JURADO PREGUNTA: ¿QUÉ RESPONDERÍAS?» (10 videos de 25–30 s, guiones del cliente al pie
+# de la letra). Las tomas TTS se grabaron de a dos videos (tools/jurado_tomas.py las separa en el silencio entre
+# ambos → jurado_01.wav … jurado_10.wav). Las cifras se dicen en palabras para el alineador y se ven en números.
+_NBSP = '\u00a0'
+JURADO = {
+    1: ('¡Cuidado! Esta pregunta puede dejarte sin palabras durante tu sustentación.',
+        'El jurado te pregunta: ¿Por qué elegiste este tema de investigación?',
+        'Puedes responder: Elegí este tema porque identifiqué una problemática en mi área de estudio que considero '
+        'importante investigar. Además, busco aportar evidencia que ayude a comprender mejor esta situación.',
+        'Recuerda: explica el problema, su importancia y qué te motivó a investigarlo.'),
+    2: ('¡No confundas tu objetivo con el aporte de tu investigación!',
+        'El jurado te pregunta: ¿Cuál es el aporte de tu investigación?',
+        'Puedes responder: Mi investigación aporta evidencia sobre la relación entre las variables estudiadas. Esto '
+        'permite comprender mejor la problemática y puede servir como referencia para futuras investigaciones.',
+        'No repitas tu objetivo. Explica qué conocimiento aporta tu estudio.'),
+    3: ('¡Si no sabes justificar tu tipo de investigación, el jurado lo notará!',
+        '¿Por qué elegiste ese tipo de investigación?',
+        'Puedes responder: Mi investigación es correlacional porque busca determinar si existe una relación entre la '
+        'calidad del servicio y la satisfacción del cliente, sin manipular las variables.',
+        'Adapta esta explicación al tipo y alcance que realmente tiene tu investigación.'),
+    4: ('¡Decir que elegiste el enfoque cuantitativo porque sí, no es una justificación!',
+        '¿Por qué elegiste el enfoque cuantitativo?',
+        'Puedes responder: Elegí el enfoque cuantitativo porque necesitaba medir las variables mediante datos '
+        'numéricos y analizarlos estadísticamente para responder a los objetivos de mi investigación.',
+        'Relaciona siempre tu enfoque con los datos que necesitabas obtener.'),
+    5: ('¡Atención! El jurado puede pedirte que expliques de dónde salió tu muestra.',
+        '¿Cómo determinaste tu población y muestra?',
+        'Puedes responder: Mi población estuvo conformada por doscientos clientes y mi muestra por ciento treinta y '
+        'dos participantes. El tamaño se determinó mediante el procedimiento de muestreo establecido en mi '
+        'investigación.',
+        'Memoriza tus cifras reales y conoce cómo calculaste tu muestra.'),
+    6: ('¡No confundas técnica con instrumento! Son cosas diferentes.',
+        '¿Qué técnica e instrumento utilizaste para recolectar tus datos?',
+        'Puedes responder: Utilicé la encuesta como técnica de recolección de datos y el cuestionario como '
+        'instrumento, porque me permitió obtener información directamente de los participantes.',
+        'Recuerda: la técnica es el procedimiento; el instrumento es la herramienta.'),
+    7: ('¡Esta pregunta puede poner a prueba tu conocimiento metodológico!',
+        '¿Cómo validaste tu instrumento de investigación?',
+        'Puedes responder, si utilizaste juicio de expertos: Mi instrumento fue evaluado por especialistas, quienes '
+        'revisaron la claridad, pertinencia y coherencia de los ítems antes de su aplicación.',
+        'No confundas validez con confiabilidad. Son procedimientos diferentes.'),
+    8: ('¡No basta con mostrar gráficos! Tienes que saber interpretarlos.',
+        '¿Qué significan los resultados de tu investigación?',
+        'Puedes responder: Los resultados muestran que el setenta por ciento de los participantes presenta un nivel '
+        'alto de satisfacción, lo que evidencia una tendencia favorable en la población estudiada.',
+        'Utiliza tus resultados reales y explica qué significan en relación con tus objetivos.'),
+    9: ('¡Decir que tu investigación no tuvo limitaciones puede jugarte en contra!',
+        '¿Cuáles fueron las limitaciones de tu investigación?',
+        'Puedes responder: Una de las limitaciones fue el acceso a los participantes debido a sus horarios '
+        'disponibles. Para afrontarlo, organicé la recopilación de datos mediante horarios previamente coordinados.',
+        'Reconoce una limitación real y explica cómo la afrontaste.'),
+    10: ('¡El jurado también quiere saber si eres capaz de reconocer tus propios errores!',
+         '¿Qué mejorarías si volvieras a realizar tu investigación?',
+         'Puedes responder: Mejoraría la planificación del tiempo destinado a la recopilación de datos, porque me '
+         'permitiría organizar mejor las actividades y disponer de más tiempo para analizar los resultados.',
+         'Responde con sinceridad y demuestra que aprendiste durante el proceso.'),
+}
+JURADO_CIFRAS = {5: {'doscientos': '200', 'ciento treinta y dos': '132'}, 8: {'setenta por ciento': f'70{_NBSP}%'}}
+for _n, _esc in JURADO.items():
+    _ids = ('s1_gancho', 's2_pregunta', 's3_respuesta', 's4_consejo')
+    EXPLICA[f'cea-jurado-{_n:02d}'] = (f'jurado_{_n:02d}.wav', [
+        (sid, txt, cifras(txt, JURADO_CIFRAS[_n]) if sid == 's3_respuesta' and _n in JURADO_CIFRAS else None)
+        for sid, txt in zip(_ids, _esc)])
+
+# GROUP CEA · App del Portal (V0.28): «Instala la app» (APK, con QR de descarga) y «Notificaciones» (clientes y asesores).
+# Verticales de ~45 s con las pantallas reales del portal; la voz dice «Grupo Cea» y los subtítulos muestran GROUP CEA.
+# Indicaciones del cliente: la APK se baja con el QR o con el enlace que GROUP CEA le envía a cada cliente, y al asesor
+# solo le llegan avisos de mensajes y comentarios de su tesista (nada de pagos).
+EXPLICA['cea-app-instalar'] = ('app_instalar_apk.wav', [
+    ('s1_intro', 'Lleva tu Portal del Cliente en el celular: así instalas la app de Grupo Cea.',
+     'Lleva tu Portal del Cliente en el celular: así instalas la app de GROUP CEA.'),
+    ('s2_qr', 'Escanea este código con tu celular Android, o abre el enlace que te enviaremos, y descarga la aplicación.', None),
+    ('s3_instalar', 'Ábrelo. Si Android te lo pide, permite instalar desde esta fuente y toca Instalar.', None),
+    ('s4_ingresar', 'Abre la app e inicia sesión con tu correo y tu contraseña de siempre.', None),
+    ('s5_avisos', 'Permite las notificaciones: tu celular queda vinculado y te avisaremos aunque la app esté cerrada.', None),
+    ('s6_actualizar', 'Cuando haya una versión nueva, la app te avisará: solo toca Actualizar.', None),
+    ('s7_cierre', 'Grupo Cea: tu asesor, siempre cerca.', 'GROUP CEA: tu asesor, siempre cerca.'),
+])
+EXPLICA['cea-app-notificaciones'] = ('app_notificaciones.wav', [
+    ('s1_gancho', '¿Mensajes, avances o pagos nuevos? Entérate al instante con las notificaciones del Portal de Grupo Cea.',
+     '¿Mensajes, avances o pagos nuevos? Entérate al instante con las notificaciones del Portal de GROUP CEA.'),
+    ('s2_activar', 'En la app se activan solas. En el navegador, toca Activar en el aviso o en Mi Cuenta.', None),
+    ('s3_cliente', 'Si eres cliente, te avisamos cuando tu asesor te escribe, publica un avance o se registra tu pago.', None),
+    # (frase grabada aparte y empalmada en la toma, de silencio a silencio: el asesor solo recibe avisos de mensajes y
+    #  comentarios de su tesista, nada de pagos)
+    ('s4_asesor', 'Si eres asesor, te avisamos cuando tu tesista te escribe o te deja un comentario.', None),
+    ('s5_abrir', 'Toca la notificación y el portal se abre justo en esa novedad.', None),
+    ('s6_prueba', 'Usa Enviar prueba para comprobarlo; y si las bloqueaste, vuelve a permitirlas en los ajustes.', None),
+    ('s7_cierre', 'Grupo Cea: expertos en tu crecimiento profesional.', 'GROUP CEA: expertos en tu crecimiento profesional.'),
+])
+
+# escenas que se alinean (para no descuadrar el resto de la toma) pero no van en el video
+OMITIR = {}
+
+# correcciones manuales verificadas con tools/plot_align.py (tiempo del archivo original)
+FIX = {
+    'cea2-problema': {'s3_pregunta': {'ejemplo': 15.47}, 's4_coherencia': {'esa': 24.62, 'ambos': 25.70}},
+    'cea2-metodologia': {'s1_gancho': {'si': 0.40, 'el': 0.50, 'jurado': 0.56}, 's3_ejemplo': {'ejemplo': 11.12}},
+    # curso de IA: palabras ubicadas por las sibilantes (quiere[s], tu[s], venta[s], [s]esiones, aprenderá[s],
+    # anun[c]ios, termina[s], [s]iete, día[s], tran[s]formar, nego[c]io, cur[s]o, e[s], quede[s], atrá[s]…)
+    'cea-curso-ia': {
+        's1_gancho': {'crear': 0.68, 'atractiva': 1.70, 'tus': 4.76, 'ventas': 4.93, 'y': 5.62, 'ahorrar': 5.70},
+        's2_curso': {'tus': 8.95, 'ventas': 9.17, 'inteligencia': 9.64, 'artificial': 10.49, 'grupo': 11.84,
+                     'cea': 12.27},
+        's3_anuncios': {'diez': 13.40, 'sesiones': 13.66, 'aprenderas': 14.31, 'a': 14.86, 'crear': 14.92,
+                        'anuncios': 15.18, 'y': 15.75, 'promociones': 15.82, 'no': 17.58, 'seas': 17.76,
+                        'disenador': 18.02},
+        's6_asistentes': {'con': 26.95, 'asistentes': 27.03, 'inteligentes': 27.70, 'siempre': 28.71,
+                          'etica': 29.15, 'humana': 30.30},
+        's7_plan': {'terminas': 31.50, 'con': 32.02, 'un': 32.17, 'plan': 32.32, 'de': 32.55, 'siete': 32.72,
+                    'dias': 33.12, 'para': 33.40, 'transformar': 33.71, 'tu': 34.30, 'negocio': 34.40},
+        's8_publico': {'si': 35.50, 'eres': 35.62, 'curso': 39.28, 'es': 39.52, 'para': 39.77},
+        's9_fecha': {'en': 42.80, 'modalidad': 42.90},
+        's10_cta': {'te': 45.67, 'quedes': 45.80, 'atras': 46.06, 'grupo': 48.72},
+    },
+    # tutorial de la tesista: «inicia» y «sesión» por sus sibilantes (ini[c]ia, [s]e[s]ión); «archivos» por la «ch»
+    'cea-tutorial-tesista': {
+        's2_ingreso': {'al': 4.36, 'portal': 4.46, 'e': 5.05, 'inicia': 5.27, 'sesion': 5.80, 'con': 6.10, 'tu': 6.22,
+                       'correo': 6.38, 'y': 6.66, 'tu_2': 6.80},
+        's7_mensajes': {'archivos': 38.12, 'y': 38.82, 'resumen': 40.30},
+    },
+}
+
+
+def build(project):
+    src, scenes = EXPLICA[project]
+    path = RAW / src
+    full = ' '.join(s[1] for s in scenes)
+    r = alinear(str(path), full)
+    words, starts, pauses = r['palabras'], r['inicios'], r['pausas']
+    segs, i = [], 0
+    for idx, (sid, text, sub) in enumerate(scenes):
+        toks = TOKEN.findall(text)
+        n = len(toks)
+        w, t = words[i:i + n], starts[i:i + n]
+        if isinstance(sub, list):              # fichas visibles una a una ('' = se funde con la anterior)
+            if len(sub) != n:
+                raise SystemExit(f'{project}/{sid}: {len(sub)} fichas de subtítulo para {n} palabras')
+            vis, sub = sub, ' '.join(v for v in sub if v)
+        else:
+            vis = TOKEN.findall(sub) if sub else toks
+            if len(vis) != n:
+                vis = toks
+        seen, marks = {}, {}
+        for p, tt in zip(w, t):
+            k = clave(p)
+            seen[k] = seen.get(k, 0) + 1
+            marks[k if seen[k] == 1 else f'{k}_{seen[k]}'] = tt
+        marks.update(FIX.get(project, {}).get(sid, {}))
+        segs.append(dict(id=sid, text=text, sub=sub or text, first=t[0], marks=marks,
+                         words=[[v, marks.get(k, tt)] for v, tt, k in zip(vis, t, list(marks.keys())[:n]) if v]))
+        i += n
+    if i != len(words):
+        raise SystemExit(f'{project}: {len(words)} palabras alineadas, {i} repartidas')
+    # cortes en el centro de la pausa que precede a cada escena
+    for a, b in zip(segs, segs[1:]):
+        tb = b['first']
+        prev = [(pa, pb) for pa, pb in pauses if pb <= tb + 0.06 and pb >= tb - 0.6]
+        cut = (prev[-1][0] + prev[-1][1]) / 2 if prev else tb - 0.08
+        a['cut_b'] = b['cut_a'] = round(cut, 3)
+    segs[0]['cut_a'], segs[-1]['cut_b'] = 0.0, 99.0
+    out = dict(src=src, segments=[])
+    for s in segs:
+        if s['id'] in OMITIR.get(project, set()):
+            continue
+        d = dict(id=s['id'], text=s['text'], sub=s['sub'], cut=[s['cut_a'], s['cut_b']], marks=s['marks'],
+                 words=s['words'])
+        if s is segs[0]:
+            d['max_pause'] = 0.30
+        out['segments'].append(d)
+    OUT.mkdir(exist_ok=True)
+    (OUT / f'{project}.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    print(f'{project}: {r["dur"]:.2f} s · voz {r["voz"][0]:.2f}–{r["voz"][1]:.2f} · pausas '
+          + ', '.join(f'{a:.2f}–{b:.2f}' for a, b in pauses if b - a >= 0.25))
+    for s in out['segments']:
+        print(f'  {s["id"]:<15} cut {s["cut"][0]:6.2f}–{s["cut"][1]:6.2f} · '
+              + '  '.join(f'{k}={v:.2f}' for k, v in s['marks'].items()))
+
+
+if __name__ == '__main__':
+    for p in (sys.argv[1:] or list(EXPLICA)):
+        build(p)

@@ -1,0 +1,333 @@
+{
+ "src": "jurado_09.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡Decir que tu investigación no tuvo limitaciones puede jugarte en contra!",
+   "sub": "¡Decir que tu investigación no tuvo limitaciones puede jugarte en contra!",
+   "cut": [
+    0.0,
+    5.26
+   ],
+   "marks": {
+    "decir": 0.25,
+    "que": 0.5,
+    "tu": 0.67,
+    "investigacion": 0.73,
+    "no": 1.49,
+    "tuvo": 1.89,
+    "limitaciones": 2.25,
+    "puede": 3.49,
+    "jugarte": 3.77,
+    "en": 4.18,
+    "contra": 4.38
+   },
+   "words": [
+    [
+     "¡Decir",
+     0.25
+    ],
+    [
+     "que",
+     0.5
+    ],
+    [
+     "tu",
+     0.67
+    ],
+    [
+     "investigación",
+     0.73
+    ],
+    [
+     "no",
+     1.49
+    ],
+    [
+     "tuvo",
+     1.89
+    ],
+    [
+     "limitaciones",
+     2.25
+    ],
+    [
+     "puede",
+     3.49
+    ],
+    [
+     "jugarte",
+     3.77
+    ],
+    [
+     "en",
+     4.18
+    ],
+    [
+     "contra!",
+     4.38
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_pregunta",
+   "text": "¿Cuáles fueron las limitaciones de tu investigación?",
+   "sub": "¿Cuáles fueron las limitaciones de tu investigación?",
+   "cut": [
+    5.26,
+    8.84
+   ],
+   "marks": {
+    "cuales": 5.76,
+    "fueron": 5.79,
+    "las": 6.4,
+    "limitaciones": 6.59,
+    "de": 7.33,
+    "tu": 7.51,
+    "investigacion": 7.57
+   },
+   "words": [
+    [
+     "¿Cuáles",
+     5.76
+    ],
+    [
+     "fueron",
+     5.79
+    ],
+    [
+     "las",
+     6.4
+    ],
+    [
+     "limitaciones",
+     6.59
+    ],
+    [
+     "de",
+     7.33
+    ],
+    [
+     "tu",
+     7.51
+    ],
+    [
+     "investigación?",
+     7.57
+    ]
+   ]
+  },
+  {
+   "id": "s3_respuesta",
+   "text": "Puedes responder: Una de las limitaciones fue el acceso a los participantes debido a sus horarios disponibles. Para afrontarlo, organicé la recopilación de datos mediante horarios previamente coordinados.",
+   "sub": "Puedes responder: Una de las limitaciones fue el acceso a los participantes debido a sus horarios disponibles. Para afrontarlo, organicé la recopilación de datos mediante horarios previamente coordinados.",
+   "cut": [
+    8.84,
+    23.185
+   ],
+   "marks": {
+    "puedes": 9.38,
+    "responder": 9.65,
+    "una": 11.1,
+    "de": 11.16,
+    "las": 11.22,
+    "limitaciones": 11.34,
+    "fue": 12.7,
+    "el": 12.76,
+    "acceso": 12.8,
+    "a": 13.21,
+    "los": 13.28,
+    "participantes": 13.51,
+    "debido": 14.27,
+    "a_2": 14.69,
+    "sus": 14.76,
+    "horarios": 14.97,
+    "disponibles": 15.4,
+    "para": 17.1,
+    "afrontarlo": 17.2,
+    "organice": 18.25,
+    "la": 18.64,
+    "recopilacion": 18.74,
+    "de_2": 19.46,
+    "datos": 19.58,
+    "mediante": 19.96,
+    "horarios_2": 20.32,
+    "previamente": 20.82,
+    "coordinados": 21.63
+   },
+   "words": [
+    [
+     "Puedes",
+     9.38
+    ],
+    [
+     "responder:",
+     9.65
+    ],
+    [
+     "Una",
+     11.1
+    ],
+    [
+     "de",
+     11.16
+    ],
+    [
+     "las",
+     11.22
+    ],
+    [
+     "limitaciones",
+     11.34
+    ],
+    [
+     "fue",
+     12.7
+    ],
+    [
+     "el",
+     12.76
+    ],
+    [
+     "acceso",
+     12.8
+    ],
+    [
+     "a",
+     13.21
+    ],
+    [
+     "los",
+     13.28
+    ],
+    [
+     "participantes",
+     13.51
+    ],
+    [
+     "debido",
+     14.27
+    ],
+    [
+     "a",
+     14.69
+    ],
+    [
+     "sus",
+     14.76
+    ],
+    [
+     "horarios",
+     14.97
+    ],
+    [
+     "disponibles.",
+     15.4
+    ],
+    [
+     "Para",
+     17.1
+    ],
+    [
+     "afrontarlo,",
+     17.2
+    ],
+    [
+     "organicé",
+     18.25
+    ],
+    [
+     "la",
+     18.64
+    ],
+    [
+     "recopilación",
+     18.74
+    ],
+    [
+     "de",
+     19.46
+    ],
+    [
+     "datos",
+     19.58
+    ],
+    [
+     "mediante",
+     19.96
+    ],
+    [
+     "horarios",
+     20.32
+    ],
+    [
+     "previamente",
+     20.82
+    ],
+    [
+     "coordinados.",
+     21.63
+    ]
+   ]
+  },
+  {
+   "id": "s4_consejo",
+   "text": "Reconoce una limitación real y explica cómo la afrontaste.",
+   "sub": "Reconoce una limitación real y explica cómo la afrontaste.",
+   "cut": [
+    23.185,
+    99.0
+   ],
+   "marks": {
+    "reconoce": 23.84,
+    "una": 24.17,
+    "limitacion": 24.53,
+    "real": 25.07,
+    "y": 25.97,
+    "explica": 26.03,
+    "como": 26.48,
+    "la": 26.84,
+    "afrontaste": 26.96
+   },
+   "words": [
+    [
+     "Reconoce",
+     23.84
+    ],
+    [
+     "una",
+     24.17
+    ],
+    [
+     "limitación",
+     24.53
+    ],
+    [
+     "real",
+     25.07
+    ],
+    [
+     "y",
+     25.97
+    ],
+    [
+     "explica",
+     26.03
+    ],
+    [
+     "cómo",
+     26.48
+    ],
+    [
+     "la",
+     26.84
+    ],
+    [
+     "afrontaste.",
+     26.96
+    ]
+   ]
+  }
+ ]
+}

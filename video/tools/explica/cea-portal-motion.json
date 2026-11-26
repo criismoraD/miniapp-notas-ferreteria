@@ -1,0 +1,604 @@
+{
+ "src": "portal_motion_sin_cursos.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "Tu tesis avanza mejor cuando estás en contacto con tu asesor.",
+   "sub": "Tu tesis avanza mejor cuando estás en contacto con tu asesor.",
+   "cut": [
+    0.0,
+    3.865
+   ],
+   "marks": {
+    "tu": 0.28,
+    "tesis": 0.41,
+    "avanza": 0.77,
+    "mejor": 1.26,
+    "cuando": 1.74,
+    "estas": 1.95,
+    "en": 2.23,
+    "contacto": 2.4,
+    "con": 2.89,
+    "tu_2": 3.06,
+    "asesor": 3.12
+   },
+   "words": [
+    [
+     "Tu",
+     0.28
+    ],
+    [
+     "tesis",
+     0.41
+    ],
+    [
+     "avanza",
+     0.77
+    ],
+    [
+     "mejor",
+     1.26
+    ],
+    [
+     "cuando",
+     1.74
+    ],
+    [
+     "estás",
+     1.95
+    ],
+    [
+     "en",
+     2.23
+    ],
+    [
+     "contacto",
+     2.4
+    ],
+    [
+     "con",
+     2.89
+    ],
+    [
+     "tu",
+     3.06
+    ],
+    [
+     "asesor.",
+     3.12
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_portal",
+   "text": "Por eso, Grupo Cea creó el Portal del Cliente: una app para seguir tu tesis paso a paso, junto a tu asesor.",
+   "sub": "Por eso, GROUP CEA creó el Portal del Cliente: una app para seguir tu tesis paso a paso, junto a tu asesor.",
+   "cut": [
+    3.865,
+    11.645
+   ],
+   "marks": {
+    "por": 4.13,
+    "eso": 4.18,
+    "grupo": 4.89,
+    "cea": 4.95,
+    "creo": 5.26,
+    "el": 5.95,
+    "portal": 6.16,
+    "del": 6.55,
+    "cliente": 6.83,
+    "una": 7.65,
+    "app": 7.92,
+    "para": 8.28,
+    "seguir": 8.47,
+    "tu": 8.8,
+    "tesis": 8.95,
+    "paso": 9.48,
+    "a": 9.77,
+    "paso_2": 9.86,
+    "junto": 10.47,
+    "a_2": 10.71,
+    "tu_2": 10.8,
+    "asesor": 10.86
+   },
+   "words": [
+    [
+     "Por",
+     4.13
+    ],
+    [
+     "eso,",
+     4.18
+    ],
+    [
+     "GROUP",
+     4.89
+    ],
+    [
+     "CEA",
+     4.95
+    ],
+    [
+     "creó",
+     5.26
+    ],
+    [
+     "el",
+     5.95
+    ],
+    [
+     "Portal",
+     6.16
+    ],
+    [
+     "del",
+     6.55
+    ],
+    [
+     "Cliente:",
+     6.83
+    ],
+    [
+     "una",
+     7.65
+    ],
+    [
+     "app",
+     7.92
+    ],
+    [
+     "para",
+     8.28
+    ],
+    [
+     "seguir",
+     8.47
+    ],
+    [
+     "tu",
+     8.8
+    ],
+    [
+     "tesis",
+     8.95
+    ],
+    [
+     "paso",
+     9.48
+    ],
+    [
+     "a",
+     9.77
+    ],
+    [
+     "paso,",
+     9.86
+    ],
+    [
+     "junto",
+     10.47
+    ],
+    [
+     "a",
+     10.71
+    ],
+    [
+     "tu",
+     10.8
+    ],
+    [
+     "asesor.",
+     10.86
+    ]
+   ]
+  },
+  {
+   "id": "s3_chat",
+   "text": "Chatea con tu asesor, comparte tus archivos y recibe sus respuestas en el mismo hilo, desde tu celular o tu computadora.",
+   "sub": "Chatea con tu asesor, comparte tus archivos y recibe sus respuestas en el mismo hilo, desde tu celular o tu computadora.",
+   "cut": [
+    11.645,
+    19.625
+   ],
+   "marks": {
+    "chatea": 11.96,
+    "con": 12.34,
+    "tu": 12.51,
+    "asesor": 12.57,
+    "comparte": 13.37,
+    "tus": 13.81,
+    "archivos": 13.95,
+    "y": 14.73,
+    "recibe": 14.81,
+    "sus": 15.23,
+    "respuestas": 15.4,
+    "en": 15.97,
+    "el": 16.09,
+    "mismo": 16.33,
+    "hilo": 16.64,
+    "desde": 17.38,
+    "tu_2": 17.41,
+    "celular": 17.5,
+    "o": 17.97,
+    "tu_3": 18.38,
+    "computadora": 18.46
+   },
+   "words": [
+    [
+     "Chatea",
+     11.96
+    ],
+    [
+     "con",
+     12.34
+    ],
+    [
+     "tu",
+     12.51
+    ],
+    [
+     "asesor,",
+     12.57
+    ],
+    [
+     "comparte",
+     13.37
+    ],
+    [
+     "tus",
+     13.81
+    ],
+    [
+     "archivos",
+     13.95
+    ],
+    [
+     "y",
+     14.73
+    ],
+    [
+     "recibe",
+     14.81
+    ],
+    [
+     "sus",
+     15.23
+    ],
+    [
+     "respuestas",
+     15.4
+    ],
+    [
+     "en",
+     15.97
+    ],
+    [
+     "el",
+     16.09
+    ],
+    [
+     "mismo",
+     16.33
+    ],
+    [
+     "hilo,",
+     16.64
+    ],
+    [
+     "desde",
+     17.38
+    ],
+    [
+     "tu",
+     17.41
+    ],
+    [
+     "celular",
+     17.5
+    ],
+    [
+     "o",
+     17.97
+    ],
+    [
+     "tu",
+     18.38
+    ],
+    [
+     "computadora.",
+     18.46
+    ]
+   ]
+  },
+  {
+   "id": "s4_ia",
+   "text": "Sus asistentes de inteligencia artificial te ayudan a mejorar tu redacción, transcribir audios y resumir cada conversación.",
+   "sub": "Sus asistentes de inteligencia artificial te ayudan a mejorar tu redacción, transcribir audios y resumir cada conversación.",
+   "cut": [
+    19.625,
+    27.275
+   ],
+   "marks": {
+    "sus": 20.0,
+    "asistentes": 20.09,
+    "de": 20.68,
+    "inteligencia": 20.74,
+    "artificial": 21.48,
+    "te": 22.23,
+    "ayudan": 22.29,
+    "a": 22.57,
+    "mejorar": 22.75,
+    "tu": 23.17,
+    "redaccion": 23.28,
+    "transcribir": 24.13,
+    "audios": 24.51,
+    "y": 24.93,
+    "resumir": 25.4,
+    "cada": 26.02,
+    "conversacion": 26.26
+   },
+   "words": [
+    [
+     "Sus",
+     20.0
+    ],
+    [
+     "asistentes",
+     20.09
+    ],
+    [
+     "de",
+     20.68
+    ],
+    [
+     "inteligencia",
+     20.74
+    ],
+    [
+     "artificial",
+     21.48
+    ],
+    [
+     "te",
+     22.23
+    ],
+    [
+     "ayudan",
+     22.29
+    ],
+    [
+     "a",
+     22.57
+    ],
+    [
+     "mejorar",
+     22.75
+    ],
+    [
+     "tu",
+     23.17
+    ],
+    [
+     "redacción,",
+     23.28
+    ],
+    [
+     "transcribir",
+     24.13
+    ],
+    [
+     "audios",
+     24.51
+    ],
+    [
+     "y",
+     24.93
+    ],
+    [
+     "resumir",
+     25.4
+    ],
+    [
+     "cada",
+     26.02
+    ],
+    [
+     "conversación.",
+     26.26
+    ]
+   ]
+  },
+  {
+   "id": "s5_todo",
+   "text": "Además, revisa tu avance, la fecha de tu entrega, tus versiones, todo en un solo lugar.",
+   "sub": "Además, revisa tu avance, la fecha de tu entrega, tus versiones, todo en un solo lugar.",
+   "cut": [
+    27.275,
+    33.785
+   ],
+   "marks": {
+    "ademas": 27.62,
+    "revisa": 28.37,
+    "tu": 28.8,
+    "avance": 28.86,
+    "la": 29.62,
+    "fecha": 29.77,
+    "de": 30.02,
+    "tu_2": 30.17,
+    "entrega": 30.23,
+    "tus": 31.08,
+    "versiones": 31.2,
+    "todo": 32.16,
+    "en": 32.34,
+    "un": 32.6,
+    "solo": 32.87,
+    "lugar": 33.08
+   },
+   "words": [
+    [
+     "Además,",
+     27.62
+    ],
+    [
+     "revisa",
+     28.37
+    ],
+    [
+     "tu",
+     28.8
+    ],
+    [
+     "avance,",
+     28.86
+    ],
+    [
+     "la",
+     29.62
+    ],
+    [
+     "fecha",
+     29.77
+    ],
+    [
+     "de",
+     30.02
+    ],
+    [
+     "tu",
+     30.17
+    ],
+    [
+     "entrega,",
+     30.23
+    ],
+    [
+     "tus",
+     31.08
+    ],
+    [
+     "versiones,",
+     31.2
+    ],
+    [
+     "todo",
+     32.16
+    ],
+    [
+     "en",
+     32.34
+    ],
+    [
+     "un",
+     32.6
+    ],
+    [
+     "solo",
+     32.87
+    ],
+    [
+     "lugar.",
+     33.08
+    ]
+   ]
+  },
+  {
+   "id": "s6_cta",
+   "text": "¿Aún no tienes acceso? Contrata tu asesoría y escríbenos al WhatsApp. Grupo Cea: tu asesor, siempre cerca.",
+   "sub": "¿Aún no tienes acceso? Contrata tu asesoría y escríbenos al WhatsApp. GROUP CEA: tu asesor, siempre cerca.",
+   "cut": [
+    33.785,
+    99.0
+   ],
+   "marks": {
+    "aun": 34.11,
+    "no": 34.47,
+    "tienes": 34.56,
+    "acceso": 34.77,
+    "contrata": 35.69,
+    "tu": 36.19,
+    "asesoria": 36.25,
+    "y": 36.97,
+    "escribenos": 37.01,
+    "al": 37.62,
+    "whatsapp": 37.78,
+    "grupo": 38.76,
+    "cea": 38.99,
+    "tu_2": 39.86,
+    "asesor": 39.89,
+    "siempre": 40.77,
+    "cerca": 41.1
+   },
+   "words": [
+    [
+     "¿Aún",
+     34.11
+    ],
+    [
+     "no",
+     34.47
+    ],
+    [
+     "tienes",
+     34.56
+    ],
+    [
+     "acceso?",
+     34.77
+    ],
+    [
+     "Contrata",
+     35.69
+    ],
+    [
+     "tu",
+     36.19
+    ],
+    [
+     "asesoría",
+     36.25
+    ],
+    [
+     "y",
+     36.97
+    ],
+    [
+     "escríbenos",
+     37.01
+    ],
+    [
+     "al",
+     37.62
+    ],
+    [
+     "WhatsApp.",
+     37.78
+    ],
+    [
+     "GROUP",
+     38.76
+    ],
+    [
+     "CEA:",
+     38.99
+    ],
+    [
+     "tu",
+     39.86
+    ],
+    [
+     "asesor,",
+     39.89
+    ],
+    [
+     "siempre",
+     40.77
+    ],
+    [
+     "cerca.",
+     41.1
+    ]
+   ]
+  }
+ ]
+}

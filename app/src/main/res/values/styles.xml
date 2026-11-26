@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Material 1.10 no expone itemActiveIndicatorColor como atributo:
+        el color y el tamano del indicador se personalizan mediante el estilo.
+    -->
+    <style name="CatBottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/md_primary_container</item>
+        <item name="android:width">56dp</item>
+        <item name="android:height">28dp</item>
+    </style>
+</resources>

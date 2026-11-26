@@ -1,0 +1,351 @@
+{
+ "src": "ce2_objetivos.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¿Confundes el objetivo general con los objetivos específicos? Mira esta diferencia.",
+   "sub": "¿Confundes el objetivo general con los objetivos específicos? Mira esta diferencia.",
+   "cut": [
+    0.0,
+    6.03
+   ],
+   "marks": {
+    "confundes": 0.28,
+    "el": 0.83,
+    "objetivo": 0.93,
+    "general": 1.58,
+    "con": 2.24,
+    "los": 2.35,
+    "objetivos": 2.53,
+    "especificos": 3.13,
+    "mira": 4.51,
+    "esta": 4.57,
+    "diferencia": 4.92
+   },
+   "words": [
+    [
+     "¿Confundes",
+     0.28
+    ],
+    [
+     "el",
+     0.83
+    ],
+    [
+     "objetivo",
+     0.93
+    ],
+    [
+     "general",
+     1.58
+    ],
+    [
+     "con",
+     2.24
+    ],
+    [
+     "los",
+     2.35
+    ],
+    [
+     "objetivos",
+     2.53
+    ],
+    [
+     "específicos?",
+     3.13
+    ],
+    [
+     "Mira",
+     4.51
+    ],
+    [
+     "esta",
+     4.57
+    ],
+    [
+     "diferencia.",
+     4.92
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_general",
+   "text": "El objetivo general expresa el propósito principal de tu investigación.",
+   "sub": "El objetivo general expresa el propósito principal de tu investigación.",
+   "cut": [
+    6.03,
+    11.07
+   ],
+   "marks": {
+    "el": 6.37,
+    "objetivo": 6.43,
+    "general": 7.05,
+    "expresa": 7.7,
+    "el_2": 8.04,
+    "proposito": 8.17,
+    "principal": 9.01,
+    "de": 9.62,
+    "tu": 9.75,
+    "investigacion": 9.89
+   },
+   "words": [
+    [
+     "El",
+     6.37
+    ],
+    [
+     "objetivo",
+     6.43
+    ],
+    [
+     "general",
+     7.05
+    ],
+    [
+     "expresa",
+     7.7
+    ],
+    [
+     "el",
+     8.04
+    ],
+    [
+     "propósito",
+     8.17
+    ],
+    [
+     "principal",
+     9.01
+    ],
+    [
+     "de",
+     9.62
+    ],
+    [
+     "tu",
+     9.75
+    ],
+    [
+     "investigación.",
+     9.89
+    ]
+   ]
+  },
+  {
+   "id": "s3_especificos",
+   "text": "Los objetivos específicos descomponen ese propósito en acciones concretas que te ayudarán a alcanzarlo.",
+   "sub": "Los objetivos específicos descomponen ese propósito en acciones concretas que te ayudarán a alcanzarlo.",
+   "cut": [
+    11.07,
+    18.32
+   ],
+   "marks": {
+    "los": 11.4,
+    "objetivos": 11.55,
+    "especificos": 12.11,
+    "descomponen": 12.89,
+    "ese": 13.76,
+    "proposito": 14.07,
+    "en": 14.74,
+    "acciones": 15.01,
+    "concretas": 15.39,
+    "que": 16.11,
+    "te": 16.33,
+    "ayudaran": 16.6,
+    "a": 17.09,
+    "alcanzarlo": 17.25
+   },
+   "words": [
+    [
+     "Los",
+     11.4
+    ],
+    [
+     "objetivos",
+     11.55
+    ],
+    [
+     "específicos",
+     12.11
+    ],
+    [
+     "descomponen",
+     12.89
+    ],
+    [
+     "ese",
+     13.76
+    ],
+    [
+     "propósito",
+     14.07
+    ],
+    [
+     "en",
+     14.74
+    ],
+    [
+     "acciones",
+     15.01
+    ],
+    [
+     "concretas",
+     15.39
+    ],
+    [
+     "que",
+     16.11
+    ],
+    [
+     "te",
+     16.33
+    ],
+    [
+     "ayudarán",
+     16.6
+    ],
+    [
+     "a",
+     17.09
+    ],
+    [
+     "alcanzarlo.",
+     17.25
+    ]
+   ]
+  },
+  {
+   "id": "s4_coherencia",
+   "text": "Recuerda: los objetivos específicos deben contribuir al objetivo general y ser coherentes con tu problema de investigación.",
+   "sub": "Recuerda: los objetivos específicos deben contribuir al objetivo general y ser coherentes con tu problema de investigación.",
+   "cut": [
+    18.32,
+    26.635
+   ],
+   "marks": {
+    "recuerda": 18.66,
+    "los": 19.51,
+    "objetivos": 19.67,
+    "especificos": 20.26,
+    "deben": 21.02,
+    "contribuir": 21.23,
+    "al": 21.78,
+    "objetivo": 22.03,
+    "general": 22.73,
+    "y": 23.19,
+    "ser": 23.76,
+    "coherentes": 23.9,
+    "con": 24.82,
+    "tu": 24.94,
+    "problema": 25.11,
+    "de": 25.48,
+    "investigacion": 25.54
+   },
+   "words": [
+    [
+     "Recuerda:",
+     18.66
+    ],
+    [
+     "los",
+     19.51
+    ],
+    [
+     "objetivos",
+     19.67
+    ],
+    [
+     "específicos",
+     20.26
+    ],
+    [
+     "deben",
+     21.02
+    ],
+    [
+     "contribuir",
+     21.23
+    ],
+    [
+     "al",
+     21.78
+    ],
+    [
+     "objetivo",
+     22.03
+    ],
+    [
+     "general",
+     22.73
+    ],
+    [
+     "y",
+     23.19
+    ],
+    [
+     "ser",
+     23.76
+    ],
+    [
+     "coherentes",
+     23.9
+    ],
+    [
+     "con",
+     24.82
+    ],
+    [
+     "tu",
+     24.94
+    ],
+    [
+     "problema",
+     25.11
+    ],
+    [
+     "de",
+     25.48
+    ],
+    [
+     "investigación.",
+     25.54
+    ]
+   ]
+  },
+  {
+   "id": "s5_cta",
+   "text": "Síguenos para más videos.",
+   "sub": "Síguenos para más videos.",
+   "cut": [
+    26.635,
+    99.0
+   ],
+   "marks": {
+    "siguenos": 26.99,
+    "para": 27.19,
+    "mas": 27.48,
+    "videos": 27.63
+   },
+   "words": [
+    [
+     "Síguenos",
+     26.99
+    ],
+    [
+     "para",
+     27.19
+    ],
+    [
+     "más",
+     27.48
+    ],
+    [
+     "videos.",
+     27.63
+    ]
+   ]
+  }
+ ]
+}

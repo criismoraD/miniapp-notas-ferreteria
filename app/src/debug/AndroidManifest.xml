@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Solo para builds de debug.
+
+  El backend local se sirve por HTTP sin cifrar (http://10.0.2.2:8000), y el
+  manifest principal bloquea el tráfico en claro. Aquí se habilita únicamente
+  en debug; el APK de release sigue exigiendo HTTPS.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:usesCleartextTraffic="true"
+        tools:replace="android:usesCleartextTraffic" />
+
+</manifest>

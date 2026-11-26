@@ -1,0 +1,818 @@
+{
+ "src": "tutorial_tesista.wav",
+ "segments": [
+  {
+   "id": "s1_intro",
+   "text": "Así funciona el Portal del Cliente de Grupo Cea.",
+   "sub": "Así funciona el Portal del Cliente de GROUP CEA.",
+   "cut": [
+    0.0,
+    3.705
+   ],
+   "marks": {
+    "asi": 0.27,
+    "funciona": 0.64,
+    "el": 1.14,
+    "portal": 1.3,
+    "del": 1.72,
+    "cliente": 2.06,
+    "de": 2.42,
+    "grupo": 2.55,
+    "cea": 2.77
+   },
+   "words": [
+    [
+     "Así",
+     0.27
+    ],
+    [
+     "funciona",
+     0.64
+    ],
+    [
+     "el",
+     1.14
+    ],
+    [
+     "Portal",
+     1.3
+    ],
+    [
+     "del",
+     1.72
+    ],
+    [
+     "Cliente",
+     2.06
+    ],
+    [
+     "de",
+     2.42
+    ],
+    [
+     "GROUP",
+     2.55
+    ],
+    [
+     "CEA.",
+     2.77
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_ingreso",
+   "text": "Entra al portal e inicia sesión con tu correo y tu contraseña.",
+   "sub": "Entra al portal e inicia sesión con tu correo y tu contraseña.",
+   "cut": [
+    3.705,
+    8.265
+   ],
+   "marks": {
+    "entra": 4.12,
+    "al": 4.36,
+    "portal": 4.46,
+    "e": 5.05,
+    "inicia": 5.27,
+    "sesion": 5.8,
+    "con": 6.1,
+    "tu": 6.22,
+    "correo": 6.38,
+    "y": 6.66,
+    "tu_2": 6.8,
+    "contrasena": 6.97
+   },
+   "words": [
+    [
+     "Entra",
+     4.12
+    ],
+    [
+     "al",
+     4.36
+    ],
+    [
+     "portal",
+     4.46
+    ],
+    [
+     "e",
+     5.05
+    ],
+    [
+     "inicia",
+     5.27
+    ],
+    [
+     "sesión",
+     5.8
+    ],
+    [
+     "con",
+     6.1
+    ],
+    [
+     "tu",
+     6.22
+    ],
+    [
+     "correo",
+     6.38
+    ],
+    [
+     "y",
+     6.66
+    ],
+    [
+     "tu",
+     6.8
+    ],
+    [
+     "contraseña.",
+     6.97
+    ]
+   ]
+  },
+  {
+   "id": "s3_expediente",
+   "text": "En Mi Expediente ves el avance de tu tesis, los días que faltan para tu entrega, tu ruta académica y a tu asesor.",
+   "sub": "En Mi Expediente ves el avance de tu tesis, los días que faltan para tu entrega, tu ruta académica y a tu asesor.",
+   "cut": [
+    8.265,
+    16.77
+   ],
+   "marks": {
+    "en": 8.76,
+    "mi": 8.99,
+    "expediente": 9.05,
+    "ves": 9.67,
+    "el": 10.15,
+    "avance": 10.31,
+    "de": 10.86,
+    "tu": 10.99,
+    "tesis": 11.12,
+    "los": 11.92,
+    "dias": 11.98,
+    "que": 12.48,
+    "faltan": 12.58,
+    "para": 12.9,
+    "tu_2": 13.12,
+    "entrega": 13.18,
+    "tu_3": 14.16,
+    "ruta": 14.27,
+    "academica": 14.49,
+    "y": 15.15,
+    "a": 15.15,
+    "tu_4": 15.52,
+    "asesor": 15.72
+   },
+   "words": [
+    [
+     "En",
+     8.76
+    ],
+    [
+     "Mi",
+     8.99
+    ],
+    [
+     "Expediente",
+     9.05
+    ],
+    [
+     "ves",
+     9.67
+    ],
+    [
+     "el",
+     10.15
+    ],
+    [
+     "avance",
+     10.31
+    ],
+    [
+     "de",
+     10.86
+    ],
+    [
+     "tu",
+     10.99
+    ],
+    [
+     "tesis,",
+     11.12
+    ],
+    [
+     "los",
+     11.92
+    ],
+    [
+     "días",
+     11.98
+    ],
+    [
+     "que",
+     12.48
+    ],
+    [
+     "faltan",
+     12.58
+    ],
+    [
+     "para",
+     12.9
+    ],
+    [
+     "tu",
+     13.12
+    ],
+    [
+     "entrega,",
+     13.18
+    ],
+    [
+     "tu",
+     14.16
+    ],
+    [
+     "ruta",
+     14.27
+    ],
+    [
+     "académica",
+     14.49
+    ],
+    [
+     "y",
+     15.15
+    ],
+    [
+     "a",
+     15.15
+    ],
+    [
+     "tu",
+     15.52
+    ],
+    [
+     "asesor.",
+     15.72
+    ]
+   ]
+  },
+  {
+   "id": "s4_avances",
+   "text": "En Avances de mi Tesis lees cada versión que publica tu asesor, la descargas en Word o PDF y le dejas observaciones.",
+   "sub": "En Avances de mi Tesis lees cada versión que publica tu asesor, la descargas en Word o PDF y le dejas observaciones.",
+   "cut": [
+    16.77,
+    25.655
+   ],
+   "marks": {
+    "en": 17.28,
+    "avances": 17.36,
+    "de": 17.85,
+    "mi": 17.96,
+    "tesis": 18.14,
+    "lees": 18.9,
+    "cada": 19.32,
+    "version": 19.54,
+    "que": 19.95,
+    "publica": 20.09,
+    "tu": 20.53,
+    "asesor": 20.59,
+    "la": 21.57,
+    "descargas": 21.69,
+    "en_2": 22.46,
+    "word": 22.67,
+    "o": 22.89,
+    "pdf": 23.05,
+    "y": 23.14,
+    "le": 23.47,
+    "dejas": 23.96,
+    "observaciones": 24.22
+   },
+   "words": [
+    [
+     "En",
+     17.28
+    ],
+    [
+     "Avances",
+     17.36
+    ],
+    [
+     "de",
+     17.85
+    ],
+    [
+     "mi",
+     17.96
+    ],
+    [
+     "Tesis",
+     18.14
+    ],
+    [
+     "lees",
+     18.9
+    ],
+    [
+     "cada",
+     19.32
+    ],
+    [
+     "versión",
+     19.54
+    ],
+    [
+     "que",
+     19.95
+    ],
+    [
+     "publica",
+     20.09
+    ],
+    [
+     "tu",
+     20.53
+    ],
+    [
+     "asesor,",
+     20.59
+    ],
+    [
+     "la",
+     21.57
+    ],
+    [
+     "descargas",
+     21.69
+    ],
+    [
+     "en",
+     22.46
+    ],
+    [
+     "Word",
+     22.67
+    ],
+    [
+     "o",
+     22.89
+    ],
+    [
+     "PDF",
+     23.05
+    ],
+    [
+     "y",
+     23.14
+    ],
+    [
+     "le",
+     23.47
+    ],
+    [
+     "dejas",
+     23.96
+    ],
+    [
+     "observaciones.",
+     24.22
+    ]
+   ]
+  },
+  {
+   "id": "s5_baul",
+   "text": "El Baúl de Archivos guarda todos tus documentos en un solo lugar.",
+   "sub": "El Baúl de Archivos guarda todos tus documentos en un solo lugar.",
+   "cut": [
+    25.655,
+    30.405
+   ],
+   "marks": {
+    "el": 26.17,
+    "baul": 26.37,
+    "de": 26.57,
+    "archivos": 26.63,
+    "guarda": 27.4,
+    "todos": 27.59,
+    "tus": 27.97,
+    "documentos": 28.22,
+    "en": 28.75,
+    "un": 28.89,
+    "solo": 29.34,
+    "lugar": 29.55
+   },
+   "words": [
+    [
+     "El",
+     26.17
+    ],
+    [
+     "Baúl",
+     26.37
+    ],
+    [
+     "de",
+     26.57
+    ],
+    [
+     "Archivos",
+     26.63
+    ],
+    [
+     "guarda",
+     27.4
+    ],
+    [
+     "todos",
+     27.59
+    ],
+    [
+     "tus",
+     27.97
+    ],
+    [
+     "documentos",
+     28.22
+    ],
+    [
+     "en",
+     28.75
+    ],
+    [
+     "un",
+     28.89
+    ],
+    [
+     "solo",
+     29.34
+    ],
+    [
+     "lugar.",
+     29.55
+    ]
+   ]
+  },
+  {
+   "id": "s6_pagos",
+   "text": "En Mis Pagos revisas tus cuotas y adjuntas tu voucher.",
+   "sub": "En Mis Pagos revisas tus cuotas y adjuntas tu voucher.",
+   "cut": [
+    30.405,
+    34.76
+   ],
+   "marks": {
+    "en": 30.89,
+    "mis": 31.01,
+    "pagos": 31.26,
+    "revisas": 31.96,
+    "tus": 32.44,
+    "cuotas": 32.64,
+    "y": 33.19,
+    "adjuntas": 33.25,
+    "tu": 33.73,
+    "voucher": 33.84
+   },
+   "words": [
+    [
+     "En",
+     30.89
+    ],
+    [
+     "Mis",
+     31.01
+    ],
+    [
+     "Pagos",
+     31.26
+    ],
+    [
+     "revisas",
+     31.96
+    ],
+    [
+     "tus",
+     32.44
+    ],
+    [
+     "cuotas",
+     32.64
+    ],
+    [
+     "y",
+     33.19
+    ],
+    [
+     "adjuntas",
+     33.25
+    ],
+    [
+     "tu",
+     33.73
+    ],
+    [
+     "voucher.",
+     33.84
+    ]
+   ]
+  },
+  {
+   "id": "s7_mensajes",
+   "text": "En Mensajes chateas con tu asesor, envías archivos y notas de voz, y con el Resumen Inteligente repasas lo acordado.",
+   "sub": "En Mensajes chateas con tu asesor, envías archivos y notas de voz, y con el Resumen Inteligente repasas lo acordado.",
+   "cut": [
+    34.76,
+    43.62
+   ],
+   "marks": {
+    "en": 35.24,
+    "mensajes": 35.23,
+    "chateas": 36.22,
+    "con": 36.66,
+    "tu": 36.77,
+    "asesor": 36.83,
+    "envias": 37.65,
+    "archivos": 38.12,
+    "y": 38.82,
+    "notas": 38.92,
+    "de": 39.21,
+    "voz": 39.32,
+    "y_2": 40.11,
+    "con_2": 40.11,
+    "el": 40.11,
+    "resumen": 40.3,
+    "inteligente": 40.72,
+    "repasas": 41.98,
+    "lo": 42.52,
+    "acordado": 42.58
+   },
+   "words": [
+    [
+     "En",
+     35.24
+    ],
+    [
+     "Mensajes",
+     35.23
+    ],
+    [
+     "chateas",
+     36.22
+    ],
+    [
+     "con",
+     36.66
+    ],
+    [
+     "tu",
+     36.77
+    ],
+    [
+     "asesor,",
+     36.83
+    ],
+    [
+     "envías",
+     37.65
+    ],
+    [
+     "archivos",
+     38.12
+    ],
+    [
+     "y",
+     38.82
+    ],
+    [
+     "notas",
+     38.92
+    ],
+    [
+     "de",
+     39.21
+    ],
+    [
+     "voz,",
+     39.32
+    ],
+    [
+     "y",
+     40.11
+    ],
+    [
+     "con",
+     40.11
+    ],
+    [
+     "el",
+     40.11
+    ],
+    [
+     "Resumen",
+     40.3
+    ],
+    [
+     "Inteligente",
+     40.72
+    ],
+    [
+     "repasas",
+     41.98
+    ],
+    [
+     "lo",
+     42.52
+    ],
+    [
+     "acordado.",
+     42.58
+    ]
+   ]
+  },
+  {
+   "id": "s8_cuenta",
+   "text": "En Mi Cuenta cambias tu contraseña o vinculas tu cuenta de Google. Y con el buscador llegas a cualquier sección.",
+   "sub": "En Mi Cuenta cambias tu contraseña o vinculas tu cuenta de Google. Y con el buscador llegas a cualquier sección.",
+   "cut": [
+    43.62,
+    51.63
+   ],
+   "marks": {
+    "en": 44.14,
+    "mi": 44.14,
+    "cuenta": 44.46,
+    "cambias": 45.12,
+    "tu": 45.24,
+    "contrasena": 45.41,
+    "o": 45.92,
+    "vinculas": 46.05,
+    "tu_2": 46.75,
+    "cuenta_2": 46.99,
+    "de": 47.26,
+    "google": 47.36,
+    "y": 48.64,
+    "con": 48.73,
+    "el": 48.84,
+    "buscador": 48.99,
+    "llegas": 49.95,
+    "a": 50.27,
+    "cualquier": 50.6,
+    "seccion": 50.83
+   },
+   "words": [
+    [
+     "En",
+     44.14
+    ],
+    [
+     "Mi",
+     44.14
+    ],
+    [
+     "Cuenta",
+     44.46
+    ],
+    [
+     "cambias",
+     45.12
+    ],
+    [
+     "tu",
+     45.24
+    ],
+    [
+     "contraseña",
+     45.41
+    ],
+    [
+     "o",
+     45.92
+    ],
+    [
+     "vinculas",
+     46.05
+    ],
+    [
+     "tu",
+     46.75
+    ],
+    [
+     "cuenta",
+     46.99
+    ],
+    [
+     "de",
+     47.26
+    ],
+    [
+     "Google.",
+     47.36
+    ],
+    [
+     "Y",
+     48.64
+    ],
+    [
+     "con",
+     48.73
+    ],
+    [
+     "el",
+     48.84
+    ],
+    [
+     "buscador",
+     48.99
+    ],
+    [
+     "llegas",
+     49.95
+    ],
+    [
+     "a",
+     50.27
+    ],
+    [
+     "cualquier",
+     50.6
+    ],
+    [
+     "sección.",
+     50.83
+    ]
+   ]
+  },
+  {
+   "id": "s9_cierre",
+   "text": "¿Tienes dudas? Escríbenos al WhatsApp. Grupo Cea: tu asesor, siempre cerca.",
+   "sub": "¿Tienes dudas? Escríbenos al WhatsApp. GROUP CEA: tu asesor, siempre cerca.",
+   "cut": [
+    51.63,
+    99.0
+   ],
+   "marks": {
+    "tienes": 52.07,
+    "dudas": 52.34,
+    "escribenos": 53.09,
+    "al": 53.62,
+    "whatsapp": 53.8,
+    "grupo": 54.92,
+    "cea": 55.07,
+    "tu": 55.99,
+    "asesor": 56.03,
+    "siempre": 56.97,
+    "cerca": 57.29
+   },
+   "words": [
+    [
+     "¿Tienes",
+     52.07
+    ],
+    [
+     "dudas?",
+     52.34
+    ],
+    [
+     "Escríbenos",
+     53.09
+    ],
+    [
+     "al",
+     53.62
+    ],
+    [
+     "WhatsApp.",
+     53.8
+    ],
+    [
+     "GROUP",
+     54.92
+    ],
+    [
+     "CEA:",
+     55.07
+    ],
+    [
+     "tu",
+     55.99
+    ],
+    [
+     "asesor,",
+     56.03
+    ],
+    [
+     "siempre",
+     56.97
+    ],
+    [
+     "cerca.",
+     57.29
+    ]
+   ]
+  }
+ ]
+}
