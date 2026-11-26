@@ -270,6 +270,20 @@ JURADO2 = {
         ('s8_cta', 'Guarda este video y prepárate para defender tu tesis. Cea Explica.',
          'Guarda este video y prepárate para defender tu tesis. CEA EXPLICA.'),
     ],
+    2: [
+        ('s1_gancho', '¡No confundas tus hipótesis! El jurado puede preguntarte esto en plena sustentación.', None),
+        ('s2_intro', 'Quédate y aprende a diferenciarlas con un ejemplo sencillo.', None),
+        ('s3_info', 'La hipótesis general responde al problema general; las específicas corresponden a los '
+                    'problemas específicos.', None),
+        ('s4_pregunta', '¿Cómo explicarías la hipótesis general ante el jurado?', None),
+        ('s5_respuesta', 'Puedes decir: Mi hipótesis general plantea que existe una relación significativa entre '
+                         'la calidad del servicio y la satisfacción del cliente.', None),
+        ('s6_pregunta2', '¿Y qué diferencia a las hipótesis específicas?', None),
+        ('s7_respuesta2', 'Responde: Las específicas plantean relaciones más concretas, vinculadas con cada '
+                          'problema específico de mi investigación.', None),
+        ('s8_cta', 'Guarda este consejo y sigue aprendiendo con Cea Explica.',
+         'Guarda este consejo y sigue aprendiendo con CEA EXPLICA.'),
+    ],
 }
 for _n, _esc in JURADO2.items():
     EXPLICA[f'cea-jurado2-{_n:02d}'] = (f'jurado2_{_n:02d}.wav', _esc)

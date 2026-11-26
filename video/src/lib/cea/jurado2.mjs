@@ -485,7 +485,10 @@ function cierre(ctx, t, F) {
 /**
  * G: { salida, modulo (página 3D), claves { segId: [frases] }, respuestas { segId: nEntrada }, preguntas [segId],
  *      buho(m, sw, fin) → { claves, gestos }, sfx(m, sw, fin) → cues, tFin(m)?, destellos(sw)?, marcasMusica(m, sw)?,
- *      escala? }
+ *      escala?, lema(m, fin)? → [{ t, txt, oro }] (lema de la tarjeta de cierre; por defecto, las palabras de la última
+ *      frase desde tFin con las 3 últimas en dorado) }
+ * G.escenas() puede devolver además sobre(ctx, t) (efectos de pantalla encima de la escena y del búho, debajo de los
+ * textos) y encima(ctx, t) (efectos encima de todo, incluso de la tarjeta de cierre).
  */
 export function jurado2Storyboard(tl, G) {
   const S = tl.segments;
@@ -530,7 +533,7 @@ export function jurado2Storyboard(tl, G) {
   });
   // lema del cierre (palabras de la última frase desde tFin, sin «CEA EXPLICA»)
   const palsFin = palabras(ultimo).filter((p) => p.t >= tFin - 0.15 && !['cea', 'explica'].includes(p.n));
-  const lema = palsFin.filter((p) => p.n !== 'y').map((p, i, arr) => ({
+  const lema = G.lema ? G.lema(m, tFin) : palsFin.filter((p) => p.n !== 'y').map((p, i, arr) => ({
     t: p.t, txt: i === 0 ? p.w[0].toUpperCase() + p.w.slice(1) : p.w, oro: i >= arr.length - 3,
   }));
   const tCea = palabras(ultimo).find((p) => p.n === 'cea')?.t ?? END - 3;
@@ -680,6 +683,7 @@ export function jurado2Storyboard(tl, G) {
       const ob = r.capas.find((c) => c.id === 'buho');
       if (ob) ctx.drawImage(ob.img, ob.rect[0], ob.rect[1], ob.rect[2], ob.rect[3]);
     }
+    if (ESC.sobre) { ctx.save(); ESC.sobre(ctx, t); ctx.restore(); }
   }
   async function renderFrame(ctx, t, pista = {}) {
     if (!motor) motor = await abrirMotor3D(plan);
@@ -706,6 +710,7 @@ export function jurado2Storyboard(tl, G) {
     for (const s of subs) if (t >= s.tIn - 0.01 && t < s.tOut + 0.2) dibujarTrozo(ctx, t, s.tz, s.pos, s.tIn, s.tOut);
     for (const r of tarjetas) if (t >= r.tIn - 0.01 && t < r.tOut + 0.05) tarjetaRespuesta(ctx, t, r);
     cierre(ctx, t, F);
+    if (ESC?.encima) { ctx.save(); ESC.encima(ctx, t); ctx.restore(); }
   }
 
   return {

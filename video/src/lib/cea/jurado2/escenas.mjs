@@ -48,12 +48,15 @@ export function sombraSuelo(ctx, x, y, rx, ry, a = 0.45) {
 }
 
 // ------------------------------------------------------------------ cámara 2D
-/** cam: { x, y, z, rot } — punto de la escena que va al centro de la pantalla, zoom y giro (rad). */
+/**
+ * cam: { x, y, z, rot } — punto de la escena que va al centro de la pantalla, zoom y giro (rad); dx, dy: desplazamiento
+ * de pantalla de los barridos (cuenta para el desenfoque de movimiento); sx, sy: temblor de cámara (no lo cuenta).
+ */
 export function aplicarCamara(ctx, cam, prof = 1) {
   // prof < 1: capas lejanas (se mueven y agrandan menos: paralaje)
   const z = 1 + (cam.z - 1) * prof;
   const x = 540 + (cam.x - 540) * prof, y = 960 + (cam.y - 960) * prof;
-  ctx.translate(540 + (cam.dx || 0), 960 + (cam.dy || 0));
+  ctx.translate(540 + (cam.dx || 0) + (cam.sx || 0), 960 + (cam.dy || 0) + (cam.sy || 0));
   if (cam.rot) ctx.rotate(cam.rot);
   ctx.scale(z, z);
   ctx.translate(-x, -y);
@@ -62,7 +65,7 @@ export function aplicarCamara(ctx, cam, prof = 1) {
 export function aPantalla(cam, r, prof = 1) {
   const z = 1 + (cam.z - 1) * prof;
   const x = 540 + (cam.x - 540) * prof, y = 960 + (cam.y - 960) * prof;
-  return [(r[0] - x) * z + 540 + (cam.dx || 0), (r[1] - y) * z + 960 + (cam.dy || 0), r[2] * z, r[3] * z];
+  return [(r[0] - x) * z + 540 + (cam.dx || 0) + (cam.sx || 0), (r[1] - y) * z + 960 + (cam.dy || 0) + (cam.sy || 0), r[2] * z, r[3] * z];
 }
 
 // ------------------------------------------------------------------ sala de sustentación

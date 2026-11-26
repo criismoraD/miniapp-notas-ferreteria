@@ -27,7 +27,8 @@ mismo nivel y en menos tiempo, a partir de lo aprendido en el video 1.
 El PDF pide 25–30 s, pero sus guiones tienen 75–95 palabras. A un ritmo natural y sin apuro (como pide el mismo PDF),
 eso son **40–45 s**. Hay dos caminos y hay que elegir uno por video:
 
-- **Guion completo → 40–45 s** (dentro de la norma de GROUP CEA de 25–45 s). Es lo que se hizo en el video 1.
+- **Guion completo → 40–45 s** (dentro de la norma de GROUP CEA de 25–45 s). Es lo que se hizo en los videos 1
+  (45 s) y 2 (43 s).
 - **Corte a 25–30 s** → guion de 55–65 palabras: una sola frase de gancho, la información útil en una frase y las dos
   respuestas modelo resumidas (máximo 20 palabras cada una), sin tocar las preguntas del jurado.
 
@@ -55,6 +56,12 @@ Nunca se acelera la voz para «meter» el texto: las respuestas modelo van más 
   deriva, las personas respiran y parpadean, y las piezas 3D flotan.
 - Cada toma cambia de punto de vista (sala con el jurado → tesista → diapositiva → primer plano de quien pregunta).
 - Efectos con medida: anillos de pulso, brillo en el objeto clave, partículas lentas. Sin parpadeos ni sacudidas largas.
+- **Más jugo (desde el video 2, a pedido del cliente)**, con `src/lib/cea/jurado2/efectos.mjs`: cada impacto importante
+  (algo aparece, se cruza, se divide o se conecta) lleva un **golpe de zoom** corto y, si es fuerte, un **temblor** de
+  0,3–0,45 s; encima, una ráfaga de líneas, chispas u onda de choque. Las palabras clave del cierre **golpean la
+  pantalla** con resaltador; los vínculos se muestran con **eslabones que se cierran** y los aciertos con **vistos que
+  saltan**; las preguntas llevan **líneas de foco** sobre quien pregunta; el error del gancho, alarma roja y **sello**.
+  Confeti solo en el cierre. Cada efecto cae en una palabra y tiene su sonido (pop, impacto, swipe, brillo, visto).
 - Los objetos no se salen del cuadro ni quedan debajo de los textos (subtítulos arriba, tarjeta abajo). En los planos
   cortos del jurado se oculta el letrero de la pared para que no choque con la cabecera.
 
@@ -121,8 +128,11 @@ Nunca se acelera la voz para «meter» el texto: las respuestas modelo van más 
 1. Guion del PDF (o el corte de 25–30 s) en `tools/explica_seg.py` → `JURADO2[NN]` (bloques `s1_gancho` … `s8_cta`).
 2. Toma de voz con `voice-02` en `assets/audio/raw/jurado2_NN.wav` y `python tools/explica_seg.py cea-jurado2-NN`.
 3. Tempo en `tools/audio_prep.py` (`JURADO2_TEMPO[NN] = (general, respuestas)`) y `python tools/audio_prep.py --project cea-jurado2-NN`.
-4. Escenas 2D y tomas en `src/lib/cea/jurado2/vNN.mjs` (reutilizando `escenas.mjs`, `rodaje.mjs` y las personas de
-   `src/lib/cea/personas.mjs`), las pocas piezas 3D en `src/tres/jurado2/vNN.js` (reutilizando `src/tres/piezas.js`) y
-   el proyecto `src/projects/cea-jurado2-NN.mjs` (palabras clave, gestos del búho y efectos).
+4. Escenas 2D y tomas en `src/lib/cea/jurado2/vNN.mjs` (reutilizando `escenas.mjs`, `rodaje.mjs`, `comunes.mjs`,
+   `efectos.mjs` y las personas de `src/lib/cea/personas.mjs`; `v02.mjs` es la plantilla con más jugo: cámaras con
+   `conJugo`, efectos de pantalla en `sobre` y confeti del cierre en `encima`), las pocas piezas 3D en
+   `src/tres/jurado2/vNN.js` (reutilizando `src/tres/piezas.js`; exportar `ENCUADRE` si Node pone efectos sobre sus
+   nodos) y el proyecto `src/projects/cea-jurado2-NN.mjs` (palabras clave, `lema` del cierre si la última frase no se
+   lee sola, marcas de la música, gestos del búho y efectos de sonido).
 5. Script `build:cea-jurado2-NN` en `package.json` y `npm run build:cea-jurado2-NN` (con `PYTHON` apuntando al Python
    con numpy, scipy e imageio-ffmpeg).

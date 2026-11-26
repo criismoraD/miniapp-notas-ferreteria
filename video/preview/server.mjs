@@ -11,7 +11,7 @@
 //   /video.mp4, /poster.jpg   alias del anuncio de ferretería (enlaces compartidos antes)
 //   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
 //   /cea-isotipo.webp         isotipo de GROUP CEA (assets/cea/isotipo.webp)
-//   <video> = jurado2-01 | cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | tut-tesista-h | tut-tesista-v | tut-asesor-h | tut-asesor-v | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
+//   <video> = jurado2-01 | jurado2-02 | cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | tut-tesista-h | tut-tesista-v | tut-asesor-h | tut-asesor-v | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
 //
 // Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
 // ffmpeg (FFMPEG, imageio-ffmpeg vía PYTHON/python3, o ffmpeg del PATH), se genera al arrancar.
@@ -40,7 +40,7 @@ const PESTANAS = [
 
 const GRUPOS = [
   { id: 'jurado2', pestana: 'jurado-nivel-2', titulo: 'GROUP CEA · El jurado pregunta: ¿qué responderías? – Nivel 2', icono: '/cea-isotipo.webp',
-    nota: 'Serie nueva al estilo del video de ejemplo: escenas 2D con personas que interactúan (el jurado y el tesista), algunas piezas en 3D (three.js) y el búho de GROUP CEA de siempre como presentador, que también entra a la escena. Gancho, introducción, información útil, dos preguntas del jurado con su respuesta modelo en pantalla (orientativa) y cierre con el logo. Por ahora, el video 1.' },
+    nota: 'Serie nueva al estilo del video de ejemplo: escenas 2D con personas que interactúan (el jurado y el tesista), algunas piezas en 3D (three.js) y el búho de GROUP CEA de siempre como presentador, que también entra a la escena. Gancho, introducción, información útil, dos preguntas del jurado con su respuesta modelo en pantalla (orientativa) y cierre con el logo. Por ahora, los videos 1 y 2.' },
   { id: 'app', pestana: 'app-del-portal', titulo: 'GROUP CEA · App del Portal (APK y notificaciones)', icono: '/cea-isotipo.webp', nota: 'Dos tutoriales verticales de unos 45 s con las pantallas reales del portal V0.28 y las de Android: cómo instalar la APK (con el código QR o con el enlace que GROUP CEA le envía a cada cliente) y cómo funcionan las notificaciones para clientes y asesores.' },
   { id: 'jurado', pestana: 'videos-11-11-2026', titulo: 'GROUP CEA · El jurado pregunta: ¿qué responderías?', icono: '/cea-isotipo.webp',
     zip: { slug: 'jurado-11-11-2026', archivo: 'group-cea_el-jurado-pregunta_10-videos_11-11-2026.zip', carpeta: 'GROUP-CEA_El-jurado-pregunta_11-11-2026' },
@@ -60,6 +60,11 @@ const VIDEOS = [
     slug: 'jurado2-01', grupo: 'jurado2', tipo: 'Video 1', titulo: '¿En qué teorías se sustenta tu investigación?', portada: 17.6,
     archivo: 'group-cea_jurado2-01_teorias-de-tu-investigacion_45s_9x16.mp4',
     desc: 'En la sala de sustentación el jurado reacciona al «¡Cuidado!» y sube el libro 3D TEORÍAS; de noche, el búho salta a los libros del escritorio del tesista y le abre la tesis en el marco teórico; el tesista expone (teoría → variable); el presidente y luego el vocal preguntan por qué esa teoría y por qué ese autor; respuestas modelo con sus claves (fundamentos, respaldo conceptual, pertinencia, enfoque) mientras el jurado asiente, y «Guarda este video» con aplausos. Música nueva.',
+  },
+  {
+    slug: 'jurado2-02', grupo: 'jurado2', tipo: 'Video 2', titulo: '¿Cuál es la diferencia entre tu hipótesis general y las específicas?', portada: 14.2,
+    archivo: 'group-cea_jurado2-02_hipotesis-general-y-especificas_43s_9x16.mp4',
+    desc: 'Con más jugo: dos documentos 3D se cruzan los títulos (alarma roja y sello «¡ERROR!»), el jurado se enciende con los focos y aparece el «?»; de noche caen los recuadros GENERAL vs ESPECÍFICAS y se enciende la bombilla; en la pantalla, PROBLEMA GENERAL ⛓ HIPÓTESIS GENERAL, que se divide en HE1-HE3, cada una encadenada a su problema específico; el presidente pregunta y se ilumina la general; respuesta modelo: CALIDAD DEL SERVICIO ↔ SATISFACCIÓN DEL CLIENTE con un arco de luz; el vocal pregunta, la variable se divide en dos dimensiones (HE1, HE2) y cada una se vincula con su problema; el jurado aprueba, GENERAL y ESPECÍFICAS golpean la pantalla y llueve confeti.',
   },
   {
     slug: 'app-instalar', grupo: 'app', tipo: 'Instalar la app', titulo: 'Cómo instalar la app del Portal (APK)', portada: 7.8,

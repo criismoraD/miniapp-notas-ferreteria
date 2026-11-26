@@ -626,7 +626,7 @@ EXPLICA_OPTS["cea-app-notificaciones"] = {**_APP, "gaps": {"s3_cliente": 1.0, "s
 # las dos respuestas modelo (lo pide el cliente: «la respuesta modelo debe tener un ritmo más pausado»). Un respiro
 # antes de cada respuesta (la pregunta queda en el aire) y otro después (la tarjeta completa queda a la vista).
 # Tempo general y tempo de las respuestas por video (≈ 45 s: el guion completo no entra en 30 s sin apurar la voz).
-JURADO2_TEMPO = {1: (1.12, 1.04)}
+JURADO2_TEMPO = {1: (1.12, 1.04), 2: (1.12, 1.04)}
 for _n, (_tempo, _resp) in JURADO2_TEMPO.items():
     EXPLICA_TEMPO[f"cea-jurado2-{_n:02d}"] = _tempo
     EXPLICA_OPTS[f"cea-jurado2-{_n:02d}"] = dict(

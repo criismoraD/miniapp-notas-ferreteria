@@ -57,7 +57,8 @@
     "build:cea-jurado-10": "PROJECT=cea-jurado-10 npm run _build",
     "build:cea-app-instalar": "PROJECT=cea-app-instalar npm run _build",
     "build:cea-app-notificaciones": "PROJECT=cea-app-notificaciones npm run _build",
-    "build:cea-jurado2-01": "PROJECT=cea-jurado2-01 npm run _build"
+    "build:cea-jurado2-01": "PROJECT=cea-jurado2-01 npm run _build",
+    "build:cea-jurado2-02": "PROJECT=cea-jurado2-02 npm run _build"
   },
   "optionalDependencies": {
     "@sparticuz/chromium": "^158.0.0"
