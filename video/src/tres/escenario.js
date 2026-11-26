@@ -121,7 +121,7 @@ export function crearEscenario({ W: WS, H: HS, escala = 1 }) {
   return { renderer, escena, cam, escB, buho, podio, camB, luces, W, H, k: escala, env };
 }
 
-function luzEstudio(escena, k = 1) {
+export function luzEstudio(escena, k = 1) {
   const hemi = new THREE.HemisphereLight('#AFC6FF', '#0A1730', 0.65 * k);
   const key = new THREE.DirectionalLight('#FFE4BC', 2.3 * k);
   key.position.set(4, 8, 7);
@@ -211,45 +211,7 @@ export function crearMotor(E, sets, plan) {
   }
 
   // ---- búho: claves de expresión, rectángulo en pantalla y gestos
-  const B = plan.buho || {};
-  const claves = B.claves || [[0, 'neutral']];
-  function exprEn(t) {
-    let i = 0;
-    while (i + 1 < claves.length && claves[i + 1][0] <= t) i++;
-    return { expr: claves[i][1], t0: claves[i][0] };
-  }
-  const rects = B.rect || [[0, [340, 1420, 400, 480]]];
-  function rectEn(t) {
-    let i = 0;
-    while (i + 1 < rects.length && rects[i + 1][0] <= t) i++;
-    const r0 = rects[i][1];
-    if (i + 1 < rects.length) {
-      const [t1, r1] = rects[i + 1];
-      const d = rects[i + 1][2] ?? 0.5;
-      if (t > t1 - d) {
-        const k = eio((t - (t1 - d)) / d);
-        return r0.map((v, j) => lerp(v, r1[j], k));
-      }
-    }
-    return r0;
-  }
-  const gestos = B.gestos || [];
-  function gesto(t) {
-    const e = { alaI: 0.08, alaD: 0.08, alaIx: 0, alaDx: 0, salto: 0, birrete: 0, giro: 0, inclina: 0 };
-    for (const [a, b, tipo] of gestos) {
-      const k = clamp(Math.min((t - a) / 0.25, (b - t) / 0.3));
-      if (k <= 0 && tipo !== 'birrete') continue;
-      if (tipo === 'alas') { e.alaI = lerp(e.alaI, 1.15, k); e.alaD = lerp(e.alaD, 1.15, k); e.salto += Math.max(0, Math.sin((t - a) * 9)) * 0.05 * k; }
-      // (giro + = la cara hacia la derecha de la pantalla; alaI = ala del lado izquierdo de la pantalla)
-      if (tipo === 'senala') { e.alaD = lerp(e.alaD, 1.35, k); e.alaDx = lerp(0, 0.5, k); e.giro += 0.25 * k; }
-      if (tipo === 'senalaI') { e.alaI = lerp(e.alaI, 1.35, k); e.alaIx = lerp(0, 0.5, k); e.giro += -0.25 * k; }
-      if (tipo === 'piensa') { e.alaD = lerp(e.alaD, 0.95, k); e.alaDx = lerp(0, 0.95, k); e.inclina += 0.06 * k; }
-      if (tipo === 'salto') { const u = clamp((t - a) / 0.5); e.salto += Math.sin(u * Math.PI) * 0.18; }
-      if (tipo === 'birrete') { e.birrete = Math.max(e.birrete, t < a ? 0 : resorte(t - a, 2.2, 0.45)); }
-      if (tipo === 'mira') { e.giro += (b > 0 ? 0.3 : -0.3) * clamp((t - a) / 0.3); }
-    }
-    return e;
-  }
+  const { exprEn, rectEn, gesto } = animBuho(plan.buho || {});
 
   function cuadro({ t, fps = 30, boca = 0, habla = 0, calidad = 0.93, sinBuho = false, medir = false }) {
     // sets visibles: el actual y los que participan de una transición
@@ -295,4 +257,56 @@ export function crearMotor(E, sets, plan) {
   }
 
   return { cuadro, camaraEn };
+}
+
+// ------------------------------------------------------------------ animación del búho (compartida)
+/** B: { claves [[t, expr]], rect [[t, [x, y, w, h], d?]], gestos [[a, b, tipo]] } → { exprEn(t), rectEn(t), gesto(t) }. */
+export function animBuho(B = {}) {
+  const claves = B.claves || [[0, 'neutral']];
+  function exprEn(t) {
+    let i = 0;
+    while (i + 1 < claves.length && claves[i + 1][0] <= t) i++;
+    return { expr: claves[i][1], t0: claves[i][0] };
+  }
+  const rects = B.rect || [[0, [340, 1420, 400, 480]]];
+  function rectEn(t) {
+    let i = 0;
+    while (i + 1 < rects.length && rects[i + 1][0] <= t) i++;
+    const r0 = rects[i][1];
+    if (i + 1 < rects.length) {
+      const [t1, r1] = rects[i + 1];
+      const d = rects[i + 1][2] ?? 0.5;
+      if (t > t1 - d) {
+        const k = eio((t - (t1 - d)) / d);
+        return r0.map((v, j) => lerp(v, r1[j], k));
+      }
+    }
+    return r0;
+  }
+  const gestos = B.gestos || [];
+  function gesto(t) {
+    const e = { alaI: 0.08, alaD: 0.08, alaIx: 0, alaDx: 0, salto: 0, birrete: 0, giro: 0, inclina: 0 };
+    for (const [a, b, tipo] of gestos) {
+      const k = clamp(Math.min((t - a) / 0.25, (b - t) / 0.3));
+      if (k <= 0 && tipo !== 'birrete') continue;
+      if (tipo === 'alas') { e.alaI = lerp(e.alaI, 1.15, k); e.alaD = lerp(e.alaD, 1.15, k); e.salto += Math.max(0, Math.sin((t - a) * 9)) * 0.05 * k; }
+      // (giro + = la cara hacia la derecha de la pantalla; alaI = ala del lado izquierdo de la pantalla)
+      if (tipo === 'senala') { e.alaD = lerp(e.alaD, 1.35, k); e.alaDx = lerp(0, 0.5, k); e.giro += 0.25 * k; }
+      if (tipo === 'senalaI') { e.alaI = lerp(e.alaI, 1.35, k); e.alaIx = lerp(0, 0.5, k); e.giro += -0.25 * k; }
+      if (tipo === 'piensa') { e.alaD = lerp(e.alaD, 0.95, k); e.alaDx = lerp(0, 0.95, k); e.inclina += 0.06 * k; }
+      if (tipo === 'salto') { const u = clamp((t - a) / 0.5); e.salto += Math.sin(u * Math.PI) * 0.18; }
+      if (tipo === 'birrete') { e.birrete = Math.max(e.birrete, t < a ? 0 : resorte(t - a, 2.2, 0.45)); }
+      if (tipo === 'mira') { e.giro += (b > 0 ? 0.3 : -0.3) * clamp((t - a) / 0.3); }
+      // aleteo (vuelo corto): las dos alas baten rápido
+      if (tipo === 'vuela') { const w = Math.sin((t - a) * 26); e.alaI = lerp(e.alaI, 0.7 + 0.6 * w, k); e.alaD = lerp(e.alaD, 0.7 + 0.6 * w, k); }
+      // saluda con el ala derecha
+      if (tipo === 'saluda') { e.alaD = lerp(e.alaD, 1.5 + 0.25 * Math.sin((t - a) * 14), k); e.alaDx = lerp(0, 0.25, k); }
+      // aplaude: las alas se juntan adelante
+      if (tipo === 'aplaude') { const w = Math.abs(Math.sin((t - a) * 11)); e.alaI = lerp(e.alaI, 0.9, k); e.alaD = lerp(e.alaD, 0.9, k); e.alaIx = lerp(0, 0.9 + 0.35 * w, k); e.alaDx = lerp(0, 0.9 + 0.35 * w, k); }
+      // mirar a un punto: giro libre (b ≥ a; el valor va en el 4.º elemento)
+    }
+    for (const g of gestos) if (g[2] === 'giro') { const k = clamp(Math.min((t - g[0]) / 0.3, (g[1] - t) / 0.3)); e.giro += (g[3] ?? 0.3) * k; }
+    return e;
+  }
+  return { exprEn, rectEn, gesto };
 }

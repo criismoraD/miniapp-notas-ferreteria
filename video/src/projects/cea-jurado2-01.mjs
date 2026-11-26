@@ -1,11 +1,15 @@
 // GROUP CEA · «EL JURADO PREGUNTA – NIVEL 2» · 1 — ¿En qué teorías se sustenta tu investigación?
-// Sets 3D en src/tres/jurado2/v01.js; capa 2D, búho y cierre en src/lib/cea/jurado2.mjs.
+// Versión híbrida: escenas 2D con personas (jurado y tesista) en src/lib/cea/jurado2/v01.mjs, pocas piezas 3D en
+// src/tres/jurado2/v01.js, el búho 3D (presentador, que también entra a la escena) y la capa de textos y cierre en
+// src/lib/cea/jurado2.mjs. (La versión anterior, toda en 3D, quedó en src/tres/jurado2/v01_3d.js.)
 import { jurado2Storyboard } from '../lib/cea/jurado2.mjs';
+import { crearEscenas } from '../lib/cea/jurado2/v01.mjs';
 
 export function buildStoryboard(tl) {
   return jurado2Storyboard(tl, {
     salida: 'group-cea_jurado2-01_teorias-de-tu-investigacion',
     modulo: '/src/tres/jurado2/v01.js',
+    escenas: crearEscenas,
     preguntas: ['s4_pregunta', 's6_pregunta2'],
     respuestas: { s5_respuesta: 2, s7_respuesta2: 1 },   // n.º de palabras de entrada («Puedes decir:», «Responde:»)
     claves: {
@@ -20,7 +24,6 @@ export function buildStoryboard(tl) {
     },
     // la tarjeta de cierre entra con «y prepárate…»
     tFin: (m) => m('s8_cta', 'y') - 0.05,
-    destellos: (sw) => [sw[1]],   // corte «a través del libro» (gancho → tesis)
     marcasMusica: (m) => ({ cuidado: m('s1_gancho', 'cuidado'), brillo: m('s1_gancho', 'teorias') }),
     buho: (m, sw, fin) => ({
       claves: [

@@ -37,8 +37,10 @@ async function lanzar() {
 }
 
 /**
- * Abre el motor. plan: datos serializables que recibe la página (W, H, modulo, sw, seg, buho…).
- * Devuelve { cuadro(t, estado, siguiente?) → Promise<{ img (Image de @napi-rs/canvas), vel: [vx, vy] }>, cerrar() }.
+ * Abre el motor. plan: datos serializables que recibe la página (W, H, modulo, sw, seg, buho…; pagina: 'pagina.html'
+ * (escena 3D completa, por defecto) o 'capas.html' (capa transparente con el búho y unas pocas piezas 3D)).
+ * Devuelve { cuadro(t, estado, siguiente?) → Promise<{ img (Image de @napi-rs/canvas), vel: [vx, vy] }
+ *   | { capas: [{ id, rect, img }] }>, cerrar() }.
  */
 export async function abrirMotor3D(plan) {
   const { srv, port } = await servir();
@@ -48,7 +50,7 @@ export async function abrirMotor3D(plan) {
   const errores = [];
   page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warn') console.log('  [3D]', m.text()); });
   page.on('pageerror', (e) => { errores.push(e.message); console.log('  [3D error]', e.message); });
-  await page.goto(`http://127.0.0.1:${port}/src/tres/pagina.html`);
+  await page.goto(`http://127.0.0.1:${port}/src/tres/${plan.pagina || 'pagina.html'}`);
   await page.waitForFunction('window.listo === true', { timeout: 120000 }).catch((e) => {
     throw new Error(`La página 3D no cargó: ${errores.join(' · ') || e.message}`);
   });
@@ -62,8 +64,13 @@ export async function abrirMotor3D(plan) {
     if (pendiente && pendiente.clave === clave(t)) r = await pendiente.promesa;
     else { if (pendiente) await pendiente.promesa.catch(() => {}); r = await pedir(t, estado); }
     pendiente = siguiente ? { clave: clave(siguiente.t), promesa: pedir(siguiente.t, siguiente.estado) } : null;
-    const b64 = r.img.slice(r.img.indexOf(',') + 1);
-    return { img: await loadImage(Buffer.from(b64, 'base64')), vel: r.vel, perf: r.perf };
+    const decodificar = (u) => loadImage(Buffer.from(u.slice(u.indexOf(',') + 1), 'base64'));
+    // modo «capas» (src/tres/capas.js): varias imágenes con alfa, cada una con su rectángulo
+    if (r.capas) {
+      const capas = await Promise.all(r.capas.map(async (c) => ({ id: c.id, rect: c.rect, img: await decodificar(c.img) })));
+      return { capas, perf: r.perf };
+    }
+    return { img: await decodificar(r.img), vel: r.vel, perf: r.perf };
   }
   async function cerrar() {
     if (pendiente) await pendiente.promesa.catch(() => {});

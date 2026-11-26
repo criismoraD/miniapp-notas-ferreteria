@@ -20,6 +20,8 @@ import { registerCeaFonts, loadCeaLogos, LOGO } from './brand.mjs';
 import { waButton, webPill, logoBands } from './cierre.mjs';
 import { voiceCurves } from './buho.mjs';
 import { abrirMotor3D } from '../tres.mjs';
+import { componerDesenfoque } from './jurado2/rodaje.mjs';
+import { polvo, trazos, vineta, destello } from './jurado2/escenas.mjs';
 
 registerCeaFonts();
 await loadCeaLogos();
@@ -550,13 +552,19 @@ export function jurado2Storyboard(tl, G) {
   mover(tFin + 0.15, actual, RC);
   const B = G.buho(m, sw, tFin);
 
+  // modo híbrido (G.escenas): escenas 2D con personas + pocas piezas 3D + el búho 3D que entra a la escena
+  const ESC = G.escenas ? G.escenas({ m, sw, tFin, END }) : null;
+  const gestosBuho = ESC ? [...B.gestos, ...ESC.saltosBuho.map(([a, b]) => [a - 0.05, b + 0.1, 'vuela'])] : B.gestos;
   const plan = {
     W, H, escala: G.escala ?? 0.8, modulo: G.modulo, trans: 0.6, env: 'oro', sw,
     seg: S.map((s) => ({ id: s.id, marks: s.marks, speechStart: s.speechStart, speechEnd: s.speechEnd })),
-    buho: { claves: B.claves, gestos: B.gestos, rect },
+    buho: { claves: B.claves, gestos: gestosBuho, rect },
+    ...(ESC ? { pagina: 'capas.html' } : {}),
   };
   const VOICE = voiceCurves(tl.env.narradora, tl.envRate);
-  const estado = (t) => ({ boca: VOICE.mouth(t), habla: VOICE.act(t) });
+  const estado = ESC
+    ? (t) => { const e = ESC.estado3d(t); return { boca: VOICE.mouth(t), habla: VOICE.act(t), buho: e.buho, piezas: e.piezas }; }
+    : (t) => ({ boca: VOICE.mouth(t), habla: VOICE.act(t) });
 
   // marcas para la música (tools/audio_mix.py · build_music_jurado2)
   const T = { end: END, sw, fin: tFin, cea: tCea, preguntas: etiquetas.map((e) => e.tIn), respuestas: tarjetas.map((r) => r.tIn),
@@ -564,6 +572,26 @@ export function jurado2Storyboard(tl, G) {
   const cues = (G.sfx ? G.sfx(m, sw, tFin) : []).filter((c) => c.t >= 0 && c.t < END).sort((a, b) => a.t - b.t);
 
   let motor = null;
+  let LZ = null;
+  /** Escena 2D (con las piezas 3D en su capa) + desenfoque de los barridos + el búho encima. */
+  function componerHibrido(ctx, t, r) {
+    if (!LZ) LZ = createCanvas(W, H);
+    const g = LZ.getContext('2d');
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'source-over';
+    g.fillStyle = C2.navyN; g.fillRect(0, 0, W, H);
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    const { toma } = ESC.rodaje.dibujar(g, t, r.capas);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    polvo(g, t, { n: 40, semilla: 3, a: toma.polvo ?? 0.8 });
+    trazos(g, t, { n: 3, semilla: 5, a: 0.8 });
+    vineta(g, 0.5);
+    componerDesenfoque(ctx, LZ, ESC.rodaje.velocidad(t));
+    const ob = r.capas.find((c) => c.id === 'buho');
+    destello(ctx, ESC.rodaje.destelloEn(t), { x: 540, y: 900 });
+    if (ob) ctx.drawImage(ob.img, ob.rect[0], ob.rect[1], ob.rect[2], ob.rect[3]);
+  }
   async function renderFrame(ctx, t, pista = {}) {
     if (!motor) motor = await abrirMotor3D(plan);
     const sig = pista.next != null ? { t: pista.next, estado: estado(pista.next) } : null;
@@ -571,7 +599,8 @@ export function jurado2Storyboard(tl, G) {
     ctx.save();
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(r.img, 0, 0, W, H);
+    if (ESC) componerHibrido(ctx, t, r);
+    else ctx.drawImage(r.img, 0, 0, W, H);
     ctx.restore();
     // destello que tapa el corte «a través del libro» (cambios de tipo «corte»)
     for (const tc of G.destellos ? G.destellos(sw) : []) {
