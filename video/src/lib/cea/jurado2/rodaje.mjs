@@ -15,6 +15,9 @@ export const PIE_BUHO = 0.889;   // los pies del búho quedan a esta fracción d
 export function rectBuho(cx, pie, h) { return [cx - h / 2, pie - PIE_BUHO * h, h, h]; }
 /** Esquinas del presentador: abajo a la derecha · abajo a la izquierda (respuestas) · centro (cierre). */
 export const ESQUINA = { RD: { cx: 840, pie: 1837, h: 460 }, RI: { cx: 166, pie: 1878, h: 326 }, RC: { cx: 540, pie: 1817, h: 460 } };
+/** Las mismas esquinas para el búho de imágenes (PNG de src/lib/cea/buho.mjs): h = ancho del PNG; la base va sobre
+ *  su podio 2D (que ocupa ~0,23·h por debajo de la base). */
+export const ESQUINA_PNG = { RD: { cx: 850, pie: 1834, h: 330 }, RI: { cx: 152, pie: 1860, h: 250 }, RC: { cx: 540, pie: 1834, h: 340 } };
 
 const eIn = (k) => { k = clamp(k); return k * k * k; };
 const eOut = (k) => { k = clamp(k); return 1 - (1 - k) ** 3; };
@@ -109,11 +112,11 @@ export function crearRodaje(tomas) {
  * (anclado a la cámara de esa toma). Entre dos lugares salta en `dur` s (arco, aleteo y el podio que aparece o
  * desaparece). Devuelve { estado(t, rodaje) → { rect, podio }, saltos: [[a, b]] (para el gesto «vuela») }.
  */
-export function rutaBuho(lugares, { dur = 0.55, alto = 230 } = {}) {
+export function rutaBuho(lugares, { dur = 0.55, alto = 230, esquinas = ESQUINA } = {}) {
   const L = [...lugares].sort((a, b) => a[0] - b[0]);
   function ubicar(lugar, t, rodaje) {
     if (lugar.esquina) {
-      const e = ESQUINA[lugar.esquina];
+      const e = esquinas[lugar.esquina];
       return { cx: e.cx, pie: e.pie, h: e.h, podio: 1 };
     }
     const i = rodaje.tomas.findIndex((tm) => tm.id === lugar.toma);
@@ -129,15 +132,20 @@ export function rutaBuho(lugares, { dur = 0.55, alto = 230 } = {}) {
     const prev = i > 0 ? L[i - 1][1] : null;
     let u = prev ? clamp((t - t0) / dur) : 1;
     const B = ubicar(lug, t, rodaje);
-    if (u >= 1) return { rect: rectBuho(B.cx, B.pie, B.h), podio: B.podio, volando: false };
+    if (u >= 1) return { cx: B.cx, pie: B.pie, suelo: B.pie, h: B.h, podio: B.podio, podios: B.podio ? [{ ...B, k: 1 }] : [], volando: false, u: 1, sentido: 0, rect: rectBuho(B.cx, B.pie, B.h) };
     const A = ubicar(prev, t, rodaje);
     const k = eio(u);
     const cx = lerp(A.cx, B.cx, k);
-    const pie = lerp(A.pie, B.pie, k) - Math.sin(u * Math.PI) * alto;
+    const suelo = lerp(A.pie, B.pie, k);
+    const pie = suelo - Math.sin(u * Math.PI) * alto;
     const h = lerp(A.h, B.h, k);
-    // el podio se encoge al despegar o crece al aterrizar
+    // el podio se encoge al despegar o crece al aterrizar (se queda en su lugar, no vuela con el búho)
     const podio = A.podio && !B.podio ? 1 - clamp(u * 3) : !A.podio && B.podio ? clamp((u - 0.6) / 0.4) : A.podio;
-    return { rect: rectBuho(cx, pie, h), podio, volando: true };
+    // podios 2D: el de salida se encoge en su lugar y el de llegada crece antes del aterrizaje
+    const podios = [];
+    if (A.podio) podios.push({ ...A, k: 1 - clamp(u * 3) });
+    if (B.podio) podios.push({ ...B, k: clamp((u - 0.55) / 0.4) });
+    return { cx, pie, suelo, h, podio, podios, volando: true, u, sentido: Math.sign(B.cx - A.cx), rect: rectBuho(cx, pie, h) };
   }
   const saltos = L.slice(1).map(([t]) => [t, t + dur]);
   return { estado, saltos };

@@ -1,7 +1,8 @@
 // GROUP CEA · «EL JURADO PREGUNTA – NIVEL 2» · 1 — ¿En qué teorías se sustenta tu investigación?
 // Versión híbrida: escenas 2D con personas (jurado y tesista) en src/lib/cea/jurado2/v01.mjs, pocas piezas 3D en
-// src/tres/jurado2/v01.js, el búho 3D (presentador, que también entra a la escena) y la capa de textos y cierre en
-// src/lib/cea/jurado2.mjs. (La versión anterior, toda en 3D, quedó en src/tres/jurado2/v01_3d.js.)
+// src/tres/jurado2/v01.js, el búho de GROUP CEA de siempre (la serie de imágenes PNG con 13 expresiones, que narra
+// desde su podio y también entra a la escena) y la capa de textos y cierre en src/lib/cea/jurado2.mjs.
+// (La versión anterior, toda en 3D y con el búho 3D, quedó en src/tres/jurado2/v01_3d.js.)
 import { jurado2Storyboard } from '../lib/cea/jurado2.mjs';
 import { crearEscenas } from '../lib/cea/jurado2/v01.mjs';
 
@@ -35,7 +36,7 @@ export function buildStoryboard(tl) {
         [m('s5_respuesta', 'problematica') - 0.05, 'confiado'],
         [sw[5] + 0.08, 'curioso'],
         [sw[6] + 0.1, 'confiado'], [m('s7_respuesta2', 'pertinentes') - 0.05, 'feliz'],
-        [sw[7] + 0.08, 'guino'], [fin + 0.3, 'feliz'], [m('s8_cta', 'cea') + 0.9, 'guino'],
+        [sw[7] + 0.08, 'guino'], [fin + 0.3, 'feliz'], [fin + 0.55, 'birrete'],   // se pone el birrete en el cierre
       ],
       gestos: [
         [0.22, 1.0, 'alas'],

@@ -20,7 +20,7 @@ import {
   P, rr, lin, halo, sombraSuelo, paredSala, piso, focos, mesaJurado, placaNombre, microfono, vaso, papeles, pantallaProy,
   atril, paredCuarto, ventanaNoche, repisa, escritorio, laptop, lampara, pilaLibros, taza,
 } from './escenas.mjs';
-import { crearRodaje, rutaBuho } from './rodaje.mjs';
+import { crearRodaje, rutaBuho, ESQUINA, ESQUINA_PNG } from './rodaje.mjs';
 
 const eo = (k) => 1 - (1 - clamp(k)) ** 3;
 const eio = (k) => { k = clamp(k); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
@@ -122,7 +122,7 @@ function caja(ctx, cx, cy, w, h, texto, k, { fondo = P.navy, tinta = '#FFFFFF', 
 }
 
 // =================================================================== escenas
-export function crearEscenas({ m, sw, tFin, END }) {
+export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
   const g = 's1_gancho', i2 = 's2_intro', d3 = 's3_info', p4 = 's4_pregunta', r5 = 's5_respuesta', q6 = 's6_pregunta2', r7 = 's7_respuesta2', c8 = 's8_cta';
   const T = {
     cuidado: m(g, 'cuidado'), jurado: m(g, 'jurado'), descubrir: m(g, 'descubrir'), realmente: m(g, 'realmente'), dominas: m(g, 'dominas'),
@@ -552,23 +552,25 @@ export function crearEscenas({ m, sw, tFin, END }) {
   const rodaje = crearRodaje(tomas);
 
   // ---------------------------------------------------------------- búho
+  // El búho de imágenes (PNG, buhoPNG) mide su ancho en h; el 3D, la altura de su recorte.
   const ruta = rutaBuho([
     [0, { esquina: 'RD' }],
-    [sw[1] - 0.12, { toma: 'B', x: 898, pie: 1372, h: 380 }],
-    [sw[2] - 0.12, { toma: 'C', x: 830, pie: 1557, h: 400 }],
+    [sw[1] - 0.12, buhoPNG ? { toma: 'B', x: 898, pie: 1378, h: 300 } : { toma: 'B', x: 898, pie: 1372, h: 380 }],   // sobre la pila de libros
+    [sw[2] - 0.12, buhoPNG ? { toma: 'C', x: 830, pie: 1561, h: 300 } : { toma: 'C', x: 830, pie: 1557, h: 400 }],   // sobre el atril
     [sw[3] - 0.12, { esquina: 'RD' }],
     [sw[4] - 0.12, { esquina: 'RI' }],
     [sw[5] - 0.12, { esquina: 'RD' }],
     [sw[6] - 0.12, { esquina: 'RI' }],
     [sw[7] - 0.12, { esquina: 'RC' }],
-  ]);
+  ], { esquinas: buhoPNG ? ESQUINA_PNG : ESQUINA });
   // el búho anclado sigue a la cámara de su toma sin los barridos (salta entre tomas por encima del corte)
   const rodajeBuho = { tomas, camara: (i, t) => ({ dx: 0, dy: 0, rot: 0, ...tomas[i].camara(t) }) };
+  const buho = (t) => ruta.estado(t, rodajeBuho);
 
   function estado3d(t) {
-    const b = ruta.estado(t, rodajeBuho);
-    return { buho: { rect: b.rect, podio: b.podio }, piezas: rodaje.piezas(t) };
+    const b = buho(t);
+    return { buho: buhoPNG ? null : { rect: b.rect, podio: b.podio }, piezas: rodaje.piezas(t) };
   }
 
-  return { rodaje, estado3d, saltosBuho: ruta.saltos, tomas };
+  return { rodaje, estado3d, buho, saltosBuho: ruta.saltos, tomas };
 }

@@ -18,13 +18,14 @@ import { clamp, E, lerp, prog, spring, TAU } from '../core.mjs';
 import { rr } from '../draw.mjs';
 import { registerCeaFonts, loadCeaLogos, LOGO } from './brand.mjs';
 import { waButton, webPill, logoBands } from './cierre.mjs';
-import { voiceCurves } from './buho.mjs';
+import { voiceCurves, loadBuho, drawBuho, EXPRESIONES } from './buho.mjs';
 import { abrirMotor3D } from '../tres.mjs';
 import { componerDesenfoque } from './jurado2/rodaje.mjs';
-import { polvo, trazos, vineta, destello } from './jurado2/escenas.mjs';
+import { polvo, trazos, vineta, destello, halo, sombraSuelo } from './jurado2/escenas.mjs';
 
 registerCeaFonts();
 await loadCeaLogos();
+await loadBuho();
 
 export const W = 1080, H = 1920;
 export const C2 = { navy: '#0B2E59', navyD: '#061B3A', navyN: '#030E22', oro: '#C89B3C', oroL: '#F2C96A', oroD: '#8F6A22',
@@ -553,12 +554,18 @@ export function jurado2Storyboard(tl, G) {
   const B = G.buho(m, sw, tFin);
 
   // modo híbrido (G.escenas): escenas 2D con personas + pocas piezas 3D + el búho 3D que entra a la escena
-  const ESC = G.escenas ? G.escenas({ m, sw, tFin, END }) : null;
+  // El búho de las escenas híbridas es el de imágenes (13 expresiones en PNG, src/lib/cea/buho.mjs), salvo G.buho3d.
+  const usarPNG = G.buho3d !== true;
+  const ESC = G.escenas ? G.escenas({ m, sw, tFin, END, buhoPNG: usarPNG }) : null;
+  const BUHO_PNG = !!ESC && usarPNG;
   const gestosBuho = ESC ? [...B.gestos, ...ESC.saltosBuho.map(([a, b]) => [a - 0.05, b + 0.1, 'vuela'])] : B.gestos;
+  if (BUHO_PNG) for (const [, e] of B.claves) if (!EXPRESIONES.includes(e)) throw new Error(`El búho de imágenes no tiene la expresión «${e}»`);
+  // (el búho 3D no tiene «birrete» como expresión: allí es un gesto)
+  const clavesB3 = B.claves.map(([tt, e]) => [tt, e === 'birrete' ? 'feliz' : e]);
   const plan = {
     W, H, escala: G.escala ?? 0.8, modulo: G.modulo, trans: 0.6, env: 'oro', sw,
     seg: S.map((s) => ({ id: s.id, marks: s.marks, speechStart: s.speechStart, speechEnd: s.speechEnd })),
-    buho: { claves: B.claves, gestos: gestosBuho, rect },
+    buho: { claves: clavesB3, gestos: gestosBuho, rect },
     ...(ESC ? { pagina: 'capas.html' } : {}),
   };
   const VOICE = voiceCurves(tl.env.narradora, tl.envRate);
@@ -570,6 +577,85 @@ export function jurado2Storyboard(tl, G) {
   const T = { end: END, sw, fin: tFin, cea: tCea, preguntas: etiquetas.map((e) => e.tIn), respuestas: tarjetas.map((r) => r.tIn),
     ...(G.marcasMusica ? G.marcasMusica(m, sw) : {}) };
   const cues = (G.sfx ? G.sfx(m, sw, tFin) : []).filter((c) => c.t >= 0 && c.t < END).sort((a, b) => a.t - b.t);
+
+  // ---- búho de imágenes: podio 2D, gestos (se inclina hacia lo que señala, salta, rebota) y vuelo en arco
+  function podio2D(ctx, { cx, pie, h, k }) {
+    if (k <= 0.02) return;
+    const rx = 0.42 * h * k, ry = 0.095 * h * k, alto = 0.12 * h * k;
+    halo(ctx, cx, pie + alto, rx * 1.6, '242,201,106', 0.16 * k);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx - rx, pie);
+    ctx.lineTo(cx - rx, pie + alto);
+    ctx.ellipse(cx, pie + alto, rx, ry, 0, Math.PI, 0, true);
+    ctx.lineTo(cx + rx, pie);
+    ctx.closePath();
+    const g = ctx.createLinearGradient(cx - rx, 0, cx + rx, 0);
+    g.addColorStop(0, '#1C4F8E'); g.addColorStop(0.45, '#0E3366'); g.addColorStop(1, '#061B3A');
+    ctx.fillStyle = g; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx, pie + alto * 0.55, rx, ry, 0, 0, Math.PI);
+    ctx.lineWidth = Math.max(1.5, 0.008 * h * k); ctx.strokeStyle = 'rgba(242,201,106,0.65)'; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx, pie, rx, ry, 0, 0, TAU);
+    const g2 = ctx.createLinearGradient(0, pie - ry, 0, pie + ry);
+    g2.addColorStop(0, '#2A64A8'); g2.addColorStop(1, '#123E78');
+    ctx.fillStyle = g2; ctx.fill();
+    ctx.lineWidth = Math.max(2, 0.02 * h * k);
+    ctx.strokeStyle = oroGrad(ctx, cx - rx, 0, cx + rx, 0);
+    ctx.stroke();
+    ctx.restore();
+  }
+  function gesto2D(t) {
+    let lean = 0, hop = 0, squash = 0, dx = 0;
+    for (const [a, b, tipo, v] of gestosBuho) {
+      if (t < a - 0.01 || t > b + 0.4) continue;
+      const k = clamp(Math.min((t - a) / 0.25, (b - t) / 0.3));
+      if (tipo === 'senala') { lean += 0.1 * k; dx += 10 * k; }
+      else if (tipo === 'senalaI') { lean -= 0.1 * k; dx -= 10 * k; }
+      else if (tipo === 'piensa') lean += (0.07 + 0.025 * Math.sin((t - a) * 2.4)) * k;
+      else if (tipo === 'giro') lean += 0.3 * (v ?? 0.3) * k;
+      else if (tipo === 'salto') {
+        const u = (t - a) / 0.5;
+        if (u > 0 && u < 1) hop += Math.sin(u * Math.PI) * 48;
+        if (u > 0 && u < 0.14) squash += 0.07 * Math.sin((u / 0.14) * Math.PI);
+        if (u > 1 && u < 1.16) squash += 0.08 * Math.sin(((u - 1) / 0.16) * Math.PI);
+      } else if (tipo === 'alas' || tipo === 'aplaude' || tipo === 'saluda') {
+        hop += Math.abs(Math.sin((t - a) * Math.PI * 2.6)) * 18 * k;   // saltitos de entusiasmo
+      }
+    }
+    return { lean, hop, squash, dx };
+  }
+  function buhoImagenes(ctx, t) {
+    const b = ESC.buho(t);
+    for (const pd of b.podios) podio2D(ctx, pd);
+    const g = gesto2D(t);
+    let lean = g.lean, squash = g.squash;
+    if (b.volando) {
+      // se inclina hacia donde va, se estira al despegar y se aplasta al aterrizar
+      lean += b.sentido * 0.24 * Math.sin(b.u * Math.PI);
+      if (b.u < 0.18) squash -= 0.07 * Math.sin((b.u / 0.18) * Math.PI);
+      if (b.u > 0.82) squash += 0.09 * Math.sin(((b.u - 0.82) / 0.18) * Math.PI);
+    }
+    const w = b.h;
+    const altura = b.suelo - b.pie + g.hop;
+    // sombra en la superficie donde se apoya (no sube con el salto) y aro dorado al aterrizar
+    sombraSuelo(ctx, b.cx, b.suelo + 4, w * 0.3 * Math.max(0.4, 1 - altura / 500), w * 0.05, 0.42 * Math.max(0.3, 1 - altura / 400));
+    for (const [, tb] of ESC.saltosBuho) {
+      const k = (t - tb) / 0.45;
+      if (k > 0 && k < 1) {
+        ctx.save();
+        ctx.globalAlpha *= 1 - k;
+        ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(242,201,106,0.9)';
+        ctx.beginPath(); ctx.ellipse(b.cx, b.suelo + 4, w * (0.25 + 0.35 * k), w * (0.25 + 0.35 * k) * 0.22, 0, 0, TAU); ctx.stroke();
+        ctx.restore();
+      }
+    }
+    ctx.save();
+    ctx.translate(b.cx + g.dx, b.pie - g.hop);
+    ctx.rotate(lean);
+    ctx.scale(1 + squash, 1 - squash);
+    drawBuho(ctx, { x: 0, y: 0, w, t, keys: B.claves, voice: VOICE, enter: spring(t + 0.45, 2.4, 0.6), glow: 0.75, shadow: 0 });
+    ctx.restore();
+  }
 
   let motor = null;
   let LZ = null;
@@ -588,9 +674,12 @@ export function jurado2Storyboard(tl, G) {
     trazos(g, t, { n: 3, semilla: 5, a: 0.8 });
     vineta(g, 0.5);
     componerDesenfoque(ctx, LZ, ESC.rodaje.velocidad(t));
-    const ob = r.capas.find((c) => c.id === 'buho');
     destello(ctx, ESC.rodaje.destelloEn(t), { x: 540, y: 900 });
-    if (ob) ctx.drawImage(ob.img, ob.rect[0], ob.rect[1], ob.rect[2], ob.rect[3]);
+    if (BUHO_PNG) buhoImagenes(ctx, t);
+    else {
+      const ob = r.capas.find((c) => c.id === 'buho');
+      if (ob) ctx.drawImage(ob.img, ob.rect[0], ob.rect[1], ob.rect[2], ob.rect[3]);
+    }
   }
   async function renderFrame(ctx, t, pista = {}) {
     if (!motor) motor = await abrirMotor3D(plan);
