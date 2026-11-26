@@ -569,6 +569,52 @@ node tools/portal/capturas.mjs 'tut_n_*'                 # 12 pantallas del celu
 PYTHON=python3 npm run build:cea-app-instalar            # y build:cea-app-notificaciones
 ```
 
+## GROUP CEA · «EL JURADO PREGUNTA – NIVEL 2» (estética 3D con three.js · video 1 de 10, 45 s)
+
+Serie nueva con el estilo de `EJEMPLO_NUEVO.mp4` y las pautas de `INSTRUCIONES_NUEVAS.pdf` (mejoradas en
+`INSTRUCCIONES_NIVEL2_MEJORADAS.md`). Por ahora, el **video 1: «¿En qué teorías se sustenta tu investigación?»**
+(`export/group-cea_jurado2-01_teorias-de-tu-investigacion_45s_9x16.mp4`, 1080×1920, 30 fps).
+
+**Cómo se hace el 3D.** Cada fotograma se dibuja con **three.js** (r187) en un Chromium sin pantalla (WebGL 2 por
+software: `puppeteer-core` + `@sparticuz/chromium`, o el Chrome de la variable `CHROME`): `src/lib/tres.mjs` abre
+`src/tres/pagina.html` con un servidor estático local, pide cada fotograma y adelanta el siguiente mientras Node compone
+y codifica el actual. Sobre la imagen 3D, `src/lib/cea/jurado2.mjs` dibuja en 2D (nítido) la cabecera, los subtítulos,
+las tarjetas y el cierre.
+
+- `src/tres/piezas.js` — piezas 3D: libros con lomo rotulado, tesis abierta, fichas «(Autor, año)», tarjetas de autor sin
+  rostro, «?» y «!» extruidos, lupa, escudo, marcador, pedestales, píldoras y bloques con texto, arco de luz con punto
+  viajero, retícula de selección, brillos (sprites aditivos), sombras de contacto, polvo y trazos de luz.
+- `src/tres/escenario.js` — escenario (fondo azul con viñeta, piso con grilla dorada, luces de estudio, reflejos solo
+  en los metales) y cámara por set con entradas «barrido», «zoom», «subida» o «corte».
+- `src/tres/buho3d.js` — **el búho en 3D** (la mascota de GROUP CEA con lentes, plumón y birrete): 10 expresiones con
+  cambio seco, parpadeo, pico que habla con la voz, balanceo suave y gestos (alas, señalar, pensar, salto, birrete).
+  Va en su propio recorte de pantalla para no tapar nunca las tarjetas.
+- `src/tres/jurado2/v01.js` — los 7 sets del video 1, sincronizados con las marcas de cada palabra:
+  pila de libros (se ilumina TEORÍAS y los demás se desvanecen) → la tesis se abre en «Capítulo II · Marco teórico» →
+  fichas «(Autor, año)» y la tríada teoría–autor–variable → un «?» cae sobre la teoría → la teoría se conecta con la
+  variable (fundamentos, respaldo, problemática) → dos autores y un «?»; luego uno se destaca con pertinencia y
+  relevancia → marcador «Guarda este video».
+
+Capa 2D (`src/lib/cea/jurado2.mjs`, común a la serie): subtítulos karaoke arriba (la palabra que suena en blanco; las
+palabras clave en dorado dentro de un recuadro de selección con tiradores), etiqueta «PREGUNTA DEL JURADO · n» (sin
+adelantar la respuesta), tarjeta **RESPUESTA MODELO** con el texto completo en pantalla toda la respuesta (se ilumina con
+la voz y resalta sus claves) y el aviso «Respuesta orientativa: adáptala a tu investigación real», y el cierre (logo
+oficial por bandas, «Prepárate para defender tu tesis.», sello CEA EXPLICA, WhatsApp 997 489 442 y grupoceaperu.com).
+
+**Voz y duración.** Voz `voice-02` (es-MX) con el texto del PDF; la toma se ajusta con tempo por escena (gancho más
+ágil, respuestas más pausadas: `JURADO2_TEMPO` en `tools/audio_prep.py`) y las palabras que el alineador junta se
+reparten (`repartir()` en `tools/explica_seg.py`). El PDF pide 25–30 s, pero su guion completo no entra a ese ritmo sin
+apurar la voz; el video 1 dura 45 s (dentro de la norma de 25–45 s de GROUP CEA).
+
+**Música nueva** (`build_music_jurado2` en `tools/audio_mix.py`): Re menor (Dm–B♭–F–C) a 120 bpm con ostinato de
+pizzicato; golpe grave con «¡Cuidado!» y tic-tac en el gancho; suspenso con latido y reloj (Gm → A, sin resolver) en cada
+pregunta; e-piano luminoso (F–C–Dm–B♭) y poca percusión en las respuestas; subida en el llamado a la acción y resolución
+en Fa mayor con el logo.
+
+Requisitos extra: `npm install` instala `three`, `puppeteer-core` y (opcional) `@sparticuz/chromium`. Fuera de Linux
+x64, apunta `CHROME` a un Chrome o Chromium instalado (p. ej. `CHROME="C:/Program Files/Google/Chrome/Application/chrome.exe"`).
+El render tarda ~1 s por fotograma con WebGL por software (unos 20 min por video en 2 núcleos).
+
 ## Vista previa en el navegador
 
 ```bash
@@ -576,9 +622,9 @@ cd video
 npm run preview        # http://localhost:8080   (otro puerto: PORT=3000 npm run preview)
 ```
 
-Página con dos pestañas: **«Videos 11/11/2026»** (la serie «El jurado pregunta», abierta por defecto) y **«Videos anteriores»** (GROUP CEA: tesis, Portal del Cliente, tutoriales del portal, cursos y Tesis 2 · ferretería · cualquier negocio), cada una con sus videos por grupo (`/#videos-11-11-2026` y `/#anteriores` abren cada pestaña): reproductor con portada,
+Página con pestañas: **«El jurado pregunta · Nivel 2»** (la serie nueva en 3D, abierta por defecto), **«App del Portal»**, **«Videos 11/11/2026»** (la serie «El jurado pregunta») y **«Videos anteriores»** (GROUP CEA: tesis, Portal del Cliente, tutoriales del portal, cursos y Tesis 2 · ferretería · cualquier negocio), cada una con sus videos por grupo (`/#videos-11-11-2026` y `/#anteriores` abren cada pestaña): reproductor con portada,
 duración, peso y botón de descarga. Solo necesita Node, sin `npm install`: `preview/server.mjs` no usa
-dependencias y las portadas ya están en `preview/portadas/`. La pestaña «Videos 11/11/2026» tiene el botón **«Descargar los 10 videos (ZIP)»** (`/jurado-11-11-2026.zip` → `group-cea_el-jurado-pregunta_10-videos_11-11-2026.zip`, ~97 MB): el servidor lo arma sin dependencias (ZIP sin compresión, con CRC-32), lo guarda en `export/` junto a los videos (también está en la rama, para bajarlo desde GitHub) y lo rehace solo si falta o si ya no coincide con los videos (nombre o tamaño de cada MP4; después hay que confirmarlo de nuevo en git). Rutas directas: `/jurado-01.mp4` … `/jurado-10.mp4`, `/tut-tesista-h.mp4`, `/tut-tesista-v.mp4`, `/tut-asesor-h.mp4`, `/tut-asesor-v.mp4`, `/curso-ia.mp4`, `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/cea-problema.mp4`, `/cea2-problema.mp4` … `/cea2-jurado.mp4`, `/anuncio.mp4`,
+dependencias y las portadas ya están en `preview/portadas/`. La pestaña «Videos 11/11/2026» tiene el botón **«Descargar los 10 videos (ZIP)»** (`/jurado-11-11-2026.zip` → `group-cea_el-jurado-pregunta_10-videos_11-11-2026.zip`, ~97 MB): el servidor lo arma sin dependencias (ZIP sin compresión, con CRC-32), lo guarda en `export/` junto a los videos (también está en la rama, para bajarlo desde GitHub) y lo rehace solo si falta o si ya no coincide con los videos (nombre o tamaño de cada MP4; después hay que confirmarlo de nuevo en git). Rutas directas: `/jurado2-01.mp4`, `/jurado-01.mp4` … `/jurado-10.mp4`, `/tut-tesista-h.mp4`, `/tut-tesista-v.mp4`, `/tut-asesor-h.mp4`, `/tut-asesor-v.mp4`, `/curso-ia.mp4`, `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/cea-problema.mp4`, `/cea2-problema.mp4` … `/cea2-jurado.mp4`, `/anuncio.mp4`,
 `/tutorial.mp4`, `/anuncio-negocios.mp4` y `/tutorial-negocios.mp4` (`.jpg` para la portada;
 `?descargar=1` baja el archivo). Si se vuelve a renderizar un video, `npm run portadas` regenera las
 portadas (necesita ffmpeg, p. ej. `PYTHON=python3` con `imageio-ffmpeg`).
@@ -606,9 +652,10 @@ PYTHON=python3 npm run build:cea-tutorial-tesista-h   # GROUP CEA · tutorial de
 PYTHON=python3 npm run build:cea2-problema       # GROUP CEA · Tesis 2 (también cea2-objetivos, cea2-metodologia, cea2-encuesta, cea2-jurado)
 PYTHON=python3 npm run build:cea-jurado-01       # GROUP CEA · «El jurado pregunta» 1 (hasta cea-jurado-10)
 PYTHON=python3 npm run build:cea-app-instalar     # GROUP CEA · App del Portal (también cea-app-notificaciones)
+PYTHON=python3 npm run build:cea-jurado2-01      # GROUP CEA · «El jurado pregunta – Nivel 2» 1 (3D con three.js)
 ```
 
-Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion|cea-problema|cea2-problema|cea2-objetivos|cea2-metodologia|cea2-encuesta|cea2-jurado|cea-portal-motion|cea-portal-celular|cea-portal-celular-buho|cea-curso-ia|cea-tutorial-tesista-h|cea-tutorial-tesista-v|cea-tutorial-asesor-h|cea-tutorial-asesor-v|cea-jurado-01 … cea-jurado-10|cea-app-instalar|cea-app-notificaciones`, por defecto `anuncio`):
+Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion|cea-problema|cea2-problema|cea2-objetivos|cea2-metodologia|cea2-encuesta|cea2-jurado|cea-portal-motion|cea-portal-celular|cea-portal-celular-buho|cea-curso-ia|cea-tutorial-tesista-h|cea-tutorial-tesista-v|cea-tutorial-asesor-h|cea-tutorial-asesor-v|cea-jurado-01 … cea-jurado-10|cea-app-instalar|cea-app-notificaciones|cea-jurado2-01`, por defecto `anuncio`):
 
 | Comando | Qué hace |
 |---|---|
@@ -632,6 +679,7 @@ Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negoci
 - `tools/audio_prep.py`, `tools/audio_mix.py` — audio (configuración por proyecto). `tools/align_words.py` — marcas por palabra de una locución. `tools/analyze_audio.py`, `tools/sheet.py` — utilidades de revisión.
 - `src/projects/cea-marco-teorico.mjs`, `src/projects/cea-tema-tesis.mjs`, `src/projects/cea-metodologia.mjs`, `src/projects/cea-resultados.mjs`, `src/projects/cea-sustentacion.mjs`, `src/projects/cea-problema.mjs` — storyboards de los videos 1 a 6 de GROUP CEA · `src/projects/cea2-*.mjs` + `src/lib/cea/explica.mjs` — serie «CEA EXPLICA» (Tesis 2): diseño, subtítulos, transición y cierre comunes · `src/projects/cea-portal-motion.mjs`, `src/projects/cea-portal-celular.mjs`, `src/projects/cea-portal-celular-buho.mjs` + `src/lib/cea/portal.mjs` + `tools/portal/` — anuncio del Portal del Cliente (laptop, celular y celular con el búho) con capturas reales (`assets/portal/`) · `src/projects/cea-tutorial-{tesista,asesor}-{h,v}.mjs` + `src/lib/cea/tutorial.mjs` (motor de acciones, laptop/celular, cámara, cursor, menú ☰, pasos, cierre) + `src/lib/cea/tutorial-tesista.mjs`, `tutorial-asesor.mjs` (guiones) + `tools/portal/pantallas_tutorial.mjs`, `datos_tutorial.mjs` — tutoriales del portal · `src/projects/cea-curso-ia.mjs` + `src/lib/cea/curso.mjs` — promo del curso «Aumenta tus ventas con inteligencia artificial» (estilo del flyer: vidrio, íconos con brillo, tira de las 10 sesiones). `src/lib/cea/cierre.mjs` — cierre de marca común (logo por bandas, titular, botón de WhatsApp, web y globo del búho). `src/lib/cea/brand.mjs` — paleta, fuentes, logos (recorte y versión en negativo para fondos azules), fondos y encabezado «PASO n» (o una etiqueta propia, p. ej. «RUTA 1») · `src/lib/cea/buho.mjs` — el búho (carga los PNG por expresión y los parches del pico, flotación, balanceo suave, pico que habla con `voiceCurves()` y cambio de expresión con «pop») · `src/lib/cea/academic.mjs` — íconos académicos (libros, artículos, base de datos, maletín, edificio, personas, ubicación, calendario, candado, diana, micrófono, ojo, burbuja, universidad, tabla…), flechas animadas, hojas, píldoras y sellos. `tools/buho_matte.py` — recorte con transparencia de expresiones nuevas del búho · `tools/buho_boca.py` — parches del pico (boca abierta/cerrada).
 - `assets/cea/` — logos oficiales de GROUP CEA (isotipo y logo completo, WebP con transparencia) y `buho/` con el búho de la marca en 13 expresiones (PNG con transparencia) y `buho/boca/` con los parches del pico; `assets/audio/raw/cea_*.wav`, `cea2_*.wav`, `cea3_*.wav`, `cea4_*.wav`, `cea5_*.wav` y `cea6_*.wav` — locución por escena de los videos 1 a 6; `ce2_*.wav` — una toma por video de la serie «CEA EXPLICA» (`tools/explica_seg.py` → `tools/explica/*.json`); `curso_ia_ventas.wav` — toma única de la promo del curso de IA; `tutorial_tesista.wav` y `tutorial_asesor.wav` — tomas de los tutoriales del portal.
+- `src/projects/cea-jurado2-01.mjs` + `src/lib/cea/jurado2.mjs` + `src/tres/` (`piezas.js`, `escenario.js`, `buho3d.js`, `anim.js`, `pagina.html`, `jurado2/v01.js`) + `src/lib/tres.mjs` — serie «El jurado pregunta – Nivel 2» en 3D (three.js en Chromium sin pantalla); `assets/audio/raw/jurado2_01.wav` — toma del video 1.
 - `preview/server.mjs` — página de vista previa (Node sin dependencias, con Range para el streaming) · `preview/portadas/` — portada de cada video (720 px de ancho).
 - `assets/audio/raw/` — locuciones TTS (narradora y Don José), incluido `cierre_whatsapp.wav` con el número.
 - `assets/img/brocha_*.jpg` y `assets/img/negocios/` — fotos de producto generadas para las demos (brocha, polo, ropa y útiles escolares). Las de ferretería y cafetería son las de la app (`res/drawable-nodpi/`).
