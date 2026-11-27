@@ -28,11 +28,23 @@ import {
   paredCuarto, ventanaNoche, repisa, escritorio, laptop, lampara, pilaLibros, taza,
 } from './escenas.mjs';
 import { crearRodaje, rutaBuho, ESQUINA, ESQUINA_PNG } from './rodaje.mjs';
-import { eo, eio, golpe, sacudir, vida, chip } from './comunes.mjs';
+import { eo, eio, chip } from './comunes.mjs';
 import {
-  conJugo, rafaga, chispas, brillitos, confeti, onda, barridoLuz, rayos, lineasFoco, flash, pico, palabraGolpe, sello,
-  insigniaVS, eslabon, vistoPop, salta, escalaGolpe,
+  brillitos as brillitosFx, confeti, barridoLuz, rayos, palabraGolpe, sello, insigniaVS, eslabon, vistoPop, escalaGolpe,
 } from './efectos.mjs';
+import { aparece, realce, entra } from './calma.mjs';
+
+// Ritmo tranquilo (el cliente vio «muchos pulsos muy rápido»): todo entra con un deslizamiento suave, sin resortes ni
+// rebotes; los brillos suben y bajan despacio; sin golpes de zoom, temblores, anillos, ráfagas, chispas, destellos ni
+// líneas de foco que titilan. Se conservan los nombres de antes para no tocar cada toma.
+const vida = (t, tIn, tOut = Infinity) => aparece(t, tIn, tOut);
+const salta = (t, t0) => entra(t, t0, 0.45);
+const golpe = (t, t0, d = 0.4) => realce(t, t0, d);
+const sacudir = () => 0;
+const conJugo = (cam) => cam;
+const nada = () => {};
+const onda = nada, rafaga = nada, chispas = nada, lineasFoco = nada, flash = nada, brillitos = nada;
+const pico = () => 0;
 
 // Encuadres de las piezas 3D (los mismos de src/tres/jurado2/v02.js · ENCUADRE): permiten ubicar efectos 2D sobre
 // los nodos 3D. nodo(rect, enc, x, y) → punto de escena del punto (x, y, 0) de la pieza.
@@ -77,7 +89,7 @@ function recuadroHip(ctx, cx, cy, w, h, l1, l2, t, t0, { fondo, tinta, borde, su
   const s = escalaGolpe(tau, 1.3, 0.14);
   ctx.save();
   ctx.translate(cx, cy);
-  ctx.rotate(rot * (1 + 0.35 * Math.exp(-tau * 7)));
+  ctx.rotate(rot);
   ctx.scale(s, s);
   ctx.globalAlpha *= clamp(tau / 0.06);
   ctx.shadowColor = 'rgba(0,6,22,0.55)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 14;
@@ -114,7 +126,7 @@ function recuadroHip(ctx, cx, cy, w, h, l1, l2, t, t0, { fondo, tinta, borde, su
   ctx.fillStyle = tinta; ctx.fillText(l2, cxT, 22);
   ctx.letterSpacing = '0px';
   // destello al golpear
-  const kf = 1 - clamp(tau / 0.18);
+  const kf = 0;
   if (kf > 0) {
     ctx.globalCompositeOperation = 'lighter';
     ctx.globalAlpha *= kf * 0.28;
@@ -462,7 +474,7 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
       if (k <= 0.01) return;
       ctx.save();
       ctx.globalAlpha *= clamp(k);
-      ctx.beginPath(); ctx.arc(x, y + Math.sin(t * 3 + i) * 4, r * Math.min(1.15, k), 0, TAU);
+      ctx.beginPath(); ctx.arc(x, y, r * Math.min(1, k), 0, TAU);
       ctx.fillStyle = 'rgba(255,255,255,0.88)'; ctx.fill();
       ctx.restore();
     });
@@ -559,7 +571,7 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
         const al = alarmaEn(t);
         if (al > 0) {
           // viñeta roja suave que late despacio con la alarma
-          const a = al * (0.1 + 0.035 * Math.sin(t * 9));
+          const a = al * 0.1;
           const gr = ctx.createRadialGradient(540, 960, 380, 540, 960, 1150);
           gr.addColorStop(0, 'rgba(255,40,30,0)'); gr.addColorStop(1, `rgba(255,40,30,${a})`);
           ctx.fillStyle = gr; ctx.fillRect(0, 0, 1080, 1920);
@@ -735,8 +747,7 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
         palabraGolpe(ctx, 'ESPECÍFICAS', 540, 800, t, te, { tam: 76, fondo: '#E5B04F', borde: P.navy, tinta: P.navy, rot: 0.025, resalte: 'rgba(11,46,89,0.16)', tOut: tFin + 0.35, desde: 1.4 });
         chispas(ctx, 540, 650, t, tg + 0.12, { n: 8, semilla: 83, v: 440, a: 0.7 });
         chispas(ctx, 540, 800, t, te + 0.12, { n: 8, semilla: 84, v: 440, a: 0.7 });
-        confeti(ctx, t, te + 0.4, { desde: [70, 1900], fuerza: 1.0, n: 18, semilla: 5 });
-        confeti(ctx, t, te + 0.45, { desde: [1010, 1900], fuerza: 1.0, n: 18, semilla: 6 });
+
       },
     },
   ];
@@ -769,8 +780,8 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
   /** Encima de todo (también de la tarjeta de cierre): confeti y brillos del final. */
   function encima(ctx, t) {
     if (t < tFin) return;
-    confeti(ctx, t, tFin + 0.4, { n: 26, d: 3.0, semilla: 21, a: 0.85 });
-    brillitos(ctx, 540, 960, t, T.cea + 0.05, { n: 6, r: 300, d: 1.3, tam: 18, a: 0.85 });
+    confeti(ctx, t, tFin + 0.4, { n: 16, d: 3.4, semilla: 21, a: 0.8 });
+    brillitosFx(ctx, 540, 960, t, T.cea + 0.05, { n: 4, r: 300, d: 1.8, tam: 16, a: 0.7 });
   }
 
   return { rodaje, estado3d, buho, saltosBuho: ruta.saltos, tomas, sobre, encima };

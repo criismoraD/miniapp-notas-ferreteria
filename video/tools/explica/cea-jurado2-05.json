@@ -1,0 +1,600 @@
+{
+ "src": "jurado2_05.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡El jurado no solo evalúa tus resultados! También puede cuestionar tu ética.",
+   "sub": "¡El jurado no solo evalúa tus resultados! También puede cuestionar tu ética.",
+   "cut": [
+    0.0,
+    5.61
+   ],
+   "marks": {
+    "el": 0.26,
+    "jurado": 0.444,
+    "no": 0.921,
+    "solo": 1.105,
+    "evalua": 1.436,
+    "tus": 2.06,
+    "resultados": 2.244,
+    "tambien": 3.45,
+    "puede": 3.78,
+    "cuestionar": 4.111,
+    "tu": 4.588,
+    "etica": 4.771
+   },
+   "words": [
+    [
+     "¡El",
+     0.26
+    ],
+    [
+     "jurado",
+     0.444
+    ],
+    [
+     "no",
+     0.921
+    ],
+    [
+     "solo",
+     1.105
+    ],
+    [
+     "evalúa",
+     1.436
+    ],
+    [
+     "tus",
+     2.06
+    ],
+    [
+     "resultados!",
+     2.244
+    ],
+    [
+     "También",
+     3.45
+    ],
+    [
+     "puede",
+     3.78
+    ],
+    [
+     "cuestionar",
+     4.111
+    ],
+    [
+     "tu",
+     4.588
+    ],
+    [
+     "ética.",
+     4.771
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_intro",
+   "text": "Quédate y aprende cómo explicar las medidas éticas de tu estudio.",
+   "sub": "Quédate y aprende cómo explicar las medidas éticas de tu estudio.",
+   "cut": [
+    5.61,
+    10.095
+   ],
+   "marks": {
+    "quedate": 5.92,
+    "y": 6.378,
+    "aprende": 6.554,
+    "como": 7.012,
+    "explicar": 7.33,
+    "las": 7.788,
+    "medidas": 7.964,
+    "eticas": 8.422,
+    "de": 8.88,
+    "tu": 9.056,
+    "estudio": 9.233
+   },
+   "words": [
+    [
+     "Quédate",
+     5.92
+    ],
+    [
+     "y",
+     6.378
+    ],
+    [
+     "aprende",
+     6.554
+    ],
+    [
+     "cómo",
+     7.012
+    ],
+    [
+     "explicar",
+     7.33
+    ],
+    [
+     "las",
+     7.788
+    ],
+    [
+     "medidas",
+     7.964
+    ],
+    [
+     "éticas",
+     8.422
+    ],
+    [
+     "de",
+     8.88
+    ],
+    [
+     "tu",
+     9.056
+    ],
+    [
+     "estudio.",
+     9.233
+    ]
+   ]
+  },
+  {
+   "id": "s3_info",
+   "text": "Debes considerar la participación voluntaria, el consentimiento informado, y la protección de los datos.",
+   "sub": "Debes considerar la participación voluntaria, el consentimiento informado, y la protección de los datos.",
+   "cut": [
+    10.095,
+    16.915
+   ],
+   "marks": {
+    "debes": 10.45,
+    "considerar": 10.779,
+    "la": 11.399,
+    "participacion": 11.582,
+    "voluntaria": 12.348,
+    "el": 13.3,
+    "consentimiento": 13.471,
+    "informado": 14.19,
+    "y": 15.17,
+    "la_2": 15.322,
+    "proteccion": 15.474,
+    "de": 15.87,
+    "los": 16.022,
+    "datos": 16.174
+   },
+   "words": [
+    [
+     "Debes",
+     10.45
+    ],
+    [
+     "considerar",
+     10.779
+    ],
+    [
+     "la",
+     11.399
+    ],
+    [
+     "participación",
+     11.582
+    ],
+    [
+     "voluntaria,",
+     12.348
+    ],
+    [
+     "el",
+     13.3
+    ],
+    [
+     "consentimiento",
+     13.471
+    ],
+    [
+     "informado,",
+     14.19
+    ],
+    [
+     "y",
+     15.17
+    ],
+    [
+     "la",
+     15.322
+    ],
+    [
+     "protección",
+     15.474
+    ],
+    [
+     "de",
+     15.87
+    ],
+    [
+     "los",
+     16.022
+    ],
+    [
+     "datos.",
+     16.174
+    ]
+   ]
+  },
+  {
+   "id": "s4_pregunta",
+   "text": "¿Qué responderías si te preguntan cómo obtuviste el consentimiento?",
+   "sub": "¿Qué responderías si te preguntan cómo obtuviste el consentimiento?",
+   "cut": [
+    16.915,
+    21.435
+   ],
+   "marks": {
+    "que": 17.34,
+    "responderias": 17.521,
+    "si": 18.279,
+    "te": 18.46,
+    "preguntan": 18.641,
+    "como": 19.111,
+    "obtuviste": 19.436,
+    "el": 20.05,
+    "consentimiento": 20.231
+   },
+   "words": [
+    [
+     "¿Qué",
+     17.34
+    ],
+    [
+     "responderías",
+     17.521
+    ],
+    [
+     "si",
+     18.279
+    ],
+    [
+     "te",
+     18.46
+    ],
+    [
+     "preguntan",
+     18.641
+    ],
+    [
+     "cómo",
+     19.111
+    ],
+    [
+     "obtuviste",
+     19.436
+    ],
+    [
+     "el",
+     20.05
+    ],
+    [
+     "consentimiento?",
+     20.231
+    ]
+   ]
+  },
+  {
+   "id": "s5_respuesta",
+   "text": "Puedes decir: Informé a los participantes sobre el propósito del estudio, y solicité su consentimiento antes de recolectar la información.",
+   "sub": "Puedes decir: Informé a los participantes sobre el propósito del estudio, y solicité su consentimiento antes de recolectar la información.",
+   "cut": [
+    21.435,
+    30.465
+   ],
+   "marks": {
+    "puedes": 21.83,
+    "decir": 22.104,
+    "informe": 23.1,
+    "a": 23.538,
+    "los": 23.706,
+    "participantes": 23.875,
+    "sobre": 24.582,
+    "el": 24.885,
+    "proposito": 25.054,
+    "del": 25.626,
+    "estudio": 25.795,
+    "y": 26.61,
+    "solicite": 26.775,
+    "su": 27.336,
+    "consentimiento": 27.501,
+    "antes": 28.194,
+    "de": 28.491,
+    "recolectar": 28.656,
+    "la": 29.218,
+    "informacion": 29.383
+   },
+   "words": [
+    [
+     "Puedes",
+     21.83
+    ],
+    [
+     "decir:",
+     22.104
+    ],
+    [
+     "Informé",
+     23.1
+    ],
+    [
+     "a",
+     23.538
+    ],
+    [
+     "los",
+     23.706
+    ],
+    [
+     "participantes",
+     23.875
+    ],
+    [
+     "sobre",
+     24.582
+    ],
+    [
+     "el",
+     24.885
+    ],
+    [
+     "propósito",
+     25.054
+    ],
+    [
+     "del",
+     25.626
+    ],
+    [
+     "estudio,",
+     25.795
+    ],
+    [
+     "y",
+     26.61
+    ],
+    [
+     "solicité",
+     26.775
+    ],
+    [
+     "su",
+     27.336
+    ],
+    [
+     "consentimiento",
+     27.501
+    ],
+    [
+     "antes",
+     28.194
+    ],
+    [
+     "de",
+     28.491
+    ],
+    [
+     "recolectar",
+     28.656
+    ],
+    [
+     "la",
+     29.218
+    ],
+    [
+     "información.",
+     29.383
+    ]
+   ]
+  },
+  {
+   "id": "s6_pregunta2",
+   "text": "¿Y cómo protegiste la información que te proporcionaron?",
+   "sub": "¿Y cómo protegiste la información que te proporcionaron?",
+   "cut": [
+    30.465,
+    34.35
+   ],
+   "marks": {
+    "y": 30.94,
+    "como": 31.4,
+    "protegiste": 31.691,
+    "la": 32.241,
+    "informacion": 32.402,
+    "que": 32.952,
+    "te": 33.114,
+    "proporcionaron": 33.276
+   },
+   "words": [
+    [
+     "¿Y",
+     30.94
+    ],
+    [
+     "cómo",
+     31.4
+    ],
+    [
+     "protegiste",
+     31.691
+    ],
+    [
+     "la",
+     32.241
+    ],
+    [
+     "información",
+     32.402
+    ],
+    [
+     "que",
+     32.952
+    ],
+    [
+     "te",
+     33.114
+    ],
+    [
+     "proporcionaron?",
+     33.276
+    ]
+   ]
+  },
+  {
+   "id": "s7_respuesta2",
+   "text": "Responde: Protegí la información recopilada, y evité divulgar datos personales de los participantes.",
+   "sub": "Responde: Protegí la información recopilada, y evité divulgar datos personales de los participantes.",
+   "cut": [
+    34.35,
+    41.455
+   ],
+   "marks": {
+    "responde": 34.7,
+    "protegi": 35.95,
+    "la": 36.353,
+    "informacion": 36.508,
+    "recopilada": 37.035,
+    "y": 38.06,
+    "evite": 38.226,
+    "divulgar": 38.656,
+    "datos": 39.086,
+    "personales": 39.384,
+    "de": 39.947,
+    "los": 40.113,
+    "participantes": 40.278
+   },
+   "words": [
+    [
+     "Responde:",
+     34.7
+    ],
+    [
+     "Protegí",
+     35.95
+    ],
+    [
+     "la",
+     36.353
+    ],
+    [
+     "información",
+     36.508
+    ],
+    [
+     "recopilada,",
+     37.035
+    ],
+    [
+     "y",
+     38.06
+    ],
+    [
+     "evité",
+     38.226
+    ],
+    [
+     "divulgar",
+     38.656
+    ],
+    [
+     "datos",
+     39.086
+    ],
+    [
+     "personales",
+     39.384
+    ],
+    [
+     "de",
+     39.947
+    ],
+    [
+     "los",
+     40.113
+    ],
+    [
+     "participantes.",
+     40.278
+    ]
+   ]
+  },
+  {
+   "id": "s8_cta",
+   "text": "Una buena investigación también demuestra responsabilidad. Comparte este video. Cea Explica.",
+   "sub": "Una buena investigación también demuestra responsabilidad. Comparte este video. CEA EXPLICA.",
+   "cut": [
+    41.455,
+    99.0
+   ],
+   "marks": {
+    "una": 41.89,
+    "buena": 42.225,
+    "investigacion": 42.559,
+    "tambien": 43.34,
+    "demuestra": 43.675,
+    "responsabilidad": 44.158,
+    "comparte": 45.88,
+    "este": 46.251,
+    "video": 46.509,
+    "cea": 47.53,
+    "explica": 47.888
+   },
+   "words": [
+    [
+     "Una",
+     41.89
+    ],
+    [
+     "buena",
+     42.225
+    ],
+    [
+     "investigación",
+     42.559
+    ],
+    [
+     "también",
+     43.34
+    ],
+    [
+     "demuestra",
+     43.675
+    ],
+    [
+     "responsabilidad.",
+     44.158
+    ],
+    [
+     "Comparte",
+     45.88
+    ],
+    [
+     "este",
+     46.251
+    ],
+    [
+     "video.",
+     46.509
+    ],
+    [
+     "CEA",
+     47.53
+    ],
+    [
+     "EXPLICA.",
+     47.888
+    ]
+   ]
+  }
+ ]
+}

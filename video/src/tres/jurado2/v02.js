@@ -37,7 +37,7 @@ export const ENCUADRE = {
 };
 
 /** Losa con texto en la cara: cuerpo brillante, marco (dorado o de color) y la placa de texto nítida. */
-function losa(lineas, { w = 1.6, h = 0.6, d = 0.2, color = C.navy, tinta = '#FFFFFF', oro = false, tam = 130, peso = 900, ls = 6,
+export function losa(lineas, { w = 1.6, h = 0.6, d = 0.2, color = C.navy, tinta = '#FFFFFF', oro = false, tam = 130, peso = 900, ls = 6,
   interlinea = 1.0, marco = 'oro' } = {}) {
   const g = new THREE.Group();
   const mat = M.brillo(color, { roughness: 0.32 });
@@ -101,7 +101,7 @@ function tuboLuz(curva, { radio = 0.026, color = C.oroL, seg = 80 } = {}) {
     punta.position.copy(curva.getPoint(Math.max(0.001, q)));
     punta.visible = q > 0.001 && q < 0.999;
     pulso.position.copy(curva.getPoint((t * vel + fase) % 1));
-    pulso.visible = q >= 0.999;
+    pulso.visible = false;   // (sin el punto de luz que recorría el arco: se leía como pulsos)
     pulso.scale.setScalar(0.42 * (1 + brilla));
   }
   dibujar(0);
@@ -170,9 +170,9 @@ export function crearPiezas(E) {
       const al = clamp(p.alarma ?? 0), ok = clamp(p.ok ?? 0);
       docs.forEach((d, i) => {
         const s = i ? 1 : -1;
-        d.rotation.set(0, s * -0.1, s * -0.045 + (p.sacude || 0) * (i ? -1 : 1) + al * 0.035 * Math.sin(t * 38 + i * 2));
+        d.rotation.set(0, s * -0.1, s * -0.045 + (p.sacude || 0) * (i ? -1 : 1) + 0);
         d.position.y = Math.sin(t * 2.1 + i * 1.7) * 0.03 + (p.salto || 0) * 0.12;
-        d.userData.rojo.material.opacity = al * (0.6 + 0.25 * Math.sin(t * 16));
+        d.userData.rojo.material.opacity = al * 0.6;
         d.userData.oroB.material.opacity = ok * 0.8;
       });
       g.rotation.set(0.05 + (p.inclina || 0), Math.sin(t * 0.9) * 0.07, 0);
@@ -219,7 +219,7 @@ export function crearPiezas(E) {
     function actualizar(t, p) {
       escalar(g, p.k ?? 1);
       const on = clamp(p.on ?? 0);
-      const parpadeo = on > 0 && on < 1 ? 0.6 + 0.4 * Math.sin(t * 60) : 1;
+      const parpadeo = 1;
       filMat.color.copy(apagado).lerp(encendido, on * parpadeo);
       vidrioMat.emissiveIntensity = 1.7 * on * parpadeo;
       vidrioMat.opacity = 0.42 + 0.4 * on * parpadeo;
@@ -281,7 +281,7 @@ export function crearPiezas(E) {
           it.tubo.dibujar(e, t, { fase: i * 0.31, brilla: clamp(p.brilloE ?? 0) });
           const pt = it.tubo.curva.getPoint(Math.max(0.001, e));
           it.h.position.set(pt.x, pt.y - 0.26 * e, pt.z * (1 - e));
-          const s = q <= 0 ? 0 : q < 1 ? 0.35 + 0.65 * e + 0.25 * Math.sin(q * Math.PI) : 1 + 0.08 * Math.max(0, Math.sin((t - i * 0.4) * 2.2)) * clamp(p.pulso ?? 0);
+          const s = q <= 0 ? 0 : q < 1 ? 0.35 + 0.65 * e : 1;
           escalar(it.h, s);
           it.h.rotation.set(0.05, Math.sin(t * 0.9 + i) * 0.12 + (1 - e) * 1.4 * (i - (m - 1) / 2), (1 - e) * 0.5 * (i - (m - 1) / 2));
           const bE = clamp(p.brilloE ?? 0);
@@ -312,7 +312,7 @@ export function crearPiezas(E) {
       g.position.y = Math.sin(t * 2.2) * 0.02;
       HG.userData.mat.emissive.copy(emiG); HG.userData.mat.emissiveIntensity = 0.15 + 0.6 * luz;
       HG.userData.matM.emissive.copy(emiOro); HG.userData.matM.emissiveIntensity = 1.1 * luz;
-      glow.material.opacity = 0.2 + 0.7 * luz * (0.9 + 0.1 * Math.sin(t * 9));
+      glow.material.opacity = 0.2 + 0.6 * luz;
       nucleo.material.opacity = 0.45 * luz;
     }
     return { escena, camara, actualizar };
@@ -334,7 +334,7 @@ export function crearPiezas(E) {
       // oscila (un giro completo se lee como «!» de canto)
       g.rotation.set(0.05, Math.sin(t * 1.7) * 0.45 + (p.giro || 0), Math.sin(t * 2.3) * 0.06 + (p.inclina || 0));
       g.position.y = Math.sin(t * 2.1) * 0.04;
-      glow.material.opacity = 0.5 + 0.12 * Math.sin(t * 6) + (p.destello || 0) * 0.4;
+      glow.material.opacity = 0.5 + (p.destello || 0) * 0.3;
     }
     return { escena, camara, actualizar };
   }

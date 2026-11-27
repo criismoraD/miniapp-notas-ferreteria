@@ -284,6 +284,123 @@ JURADO2 = {
         ('s8_cta', 'Guarda este consejo y sigue aprendiendo con Cea Explica.',
          'Guarda este consejo y sigue aprendiendo con CEA EXPLICA.'),
     ],
+    3: [   # ¿Cómo operacionalizaste tus variables?
+        ('s1_gancho', '¡Esta pregunta puede revelar si realmente sabes cómo mediste tus variables!', None),
+        ('s2_intro', 'Quédate y aprende cómo explicar tu matriz de operacionalización.', None),
+        ('s3_info', 'Operacionalizar significa transformar conceptos en elementos que pueden medirse u observarse.', None),
+        ('s4_pregunta', '¿Qué responderías si te preguntan cómo identificaste sus dimensiones?', None),
+        ('s5_respuesta', 'Puedes decir: Identifiqué las dimensiones considerando la definición conceptual de la variable, '
+                         'y los fundamentos teóricos utilizados en mi investigación.', None),
+        ('s6_pregunta2', '¿Y cómo se relacionan los indicadores con tu instrumento?', None),
+        ('s7_respuesta2', 'Responde: Los indicadores permitieron establecer los aspectos que se medirían, mediante los '
+                          'ítems del instrumento.', None),
+        ('s8_cta', 'Guarda este video. Tu matriz también debe saber defenderse. Cea Explica.',
+         'Guarda este video. Tu matriz también debe saber defenderse. CEA EXPLICA.'),
+    ],
+    4: [   # ¿Qué criterios utilizaste para seleccionar a tus participantes?
+        ('s1_gancho', '¡No todos podían participar en tu investigación! ¿Sabes explicar por qué?', None),
+        ('s2_intro', 'Quédate y aprende a defender tus criterios de selección.', None),
+        ('s3_info', 'Los criterios de inclusión definen quiénes pueden participar; los de exclusión, quiénes no '
+                    'cumplen las condiciones establecidas.', None),
+        ('s4_pregunta', '¿Qué dirías si te preguntan por qué seleccionaste esos participantes?', None),
+        ('s5_respuesta', 'Puedes responder: Seleccioné a los participantes que cumplían las características necesarias, '
+                         'para proporcionar información relacionada con los objetivos de mi investigación.', None),
+        ('s6_pregunta2', '¿Y por qué excluiste a determinadas personas?', None),
+        ('s7_respuesta2', 'Responde: Porque no cumplían los criterios establecidos para participar, y su inclusión no '
+                          'correspondía a las condiciones del estudio.', None),
+        ('s8_cta', 'Guarda este video y domina cada decisión de tu metodología. Cea Explica.',
+         'Guarda este video y domina cada decisión de tu metodología. CEA EXPLICA.'),
+    ],
+    5: [   # ¿Cómo garantizaste la ética en tu investigación?
+        ('s1_gancho', '¡El jurado no solo evalúa tus resultados! También puede cuestionar tu ética.', None),
+        ('s2_intro', 'Quédate y aprende cómo explicar las medidas éticas de tu estudio.', None),
+        ('s3_info', 'Debes considerar la participación voluntaria, el consentimiento informado, y la protección de '
+                    'los datos.', None),
+        ('s4_pregunta', '¿Qué responderías si te preguntan cómo obtuviste el consentimiento?', None),
+        ('s5_respuesta', 'Puedes decir: Informé a los participantes sobre el propósito del estudio, y solicité su '
+                         'consentimiento antes de recolectar la información.', None),
+        ('s6_pregunta2', '¿Y cómo protegiste la información que te proporcionaron?', None),
+        ('s7_respuesta2', 'Responde: Protegí la información recopilada, y evité divulgar datos personales de los '
+                          'participantes.', None),
+        ('s8_cta', 'Una buena investigación también demuestra responsabilidad. Comparte este video. Cea Explica.',
+         'Una buena investigación también demuestra responsabilidad. Comparte este video. CEA EXPLICA.'),
+    ],
+    6: [   # ¿Por qué utilizaste esa prueba estadística? (la voz dice «Spírman» y «Pírson»)
+        ('s1_gancho', '¡No elijas una prueba estadística al azar! El jurado puede preguntarte por qué la utilizaste.', None),
+        ('s2_intro', 'Quédate y aprende cómo justificar tu elección estadística.', None),
+        ('s3_info', 'La prueba depende de tus objetivos, tipo de variables, y supuestos estadísticos.', None),
+        ('s4_pregunta', '¿Por qué podrías utilizar Spírman en lugar de Pírson?',
+         cifras('¿Por qué podrías utilizar Spírman en lugar de Pírson?', {'spírman': 'Spearman', 'pírson': 'Pearson'})),
+        ('s5_respuesta', 'Puedes decir: Utilicé Spírman porque mi análisis requería evaluar una asociación monotónica '
+                         'mediante rangos, de acuerdo con las características de mis datos.',
+         cifras('Puedes decir: Utilicé Spírman porque mi análisis requería evaluar una asociación monotónica '
+                'mediante rangos, de acuerdo con las características de mis datos.', {'spírman': 'Spearman'})),
+        ('s6_pregunta2', '¿Y qué debes revisar antes de elegir una prueba?', None),
+        ('s7_respuesta2', 'Responde: Debo considerar el nivel de medición, la distribución, y los supuestos que exige '
+                          'cada prueba.', None),
+        ('s8_cta', 'Guarda este video. La estadística también se defiende. Cea Explica.',
+         'Guarda este video. La estadística también se defiende. CEA EXPLICA.'),
+    ],
+    7: [   # ¿Qué significa el valor p en tus resultados? (la voz dice «valor pe» y «cero punto cero tres»)
+        ('s1_gancho', '¡Si el jurado te pregunta qué significa el valor pe, no respondas solamente que es significativo!',
+         cifras('¡Si el jurado te pregunta qué significa el valor pe, no respondas solamente que es significativo!',
+                {'pe': 'p'})),
+        ('s2_intro', 'Quédate y aprende a interpretar este resultado correctamente.', None),
+        ('s3_info', 'El valor pe ayuda a evaluar la evidencia estadística frente a la hipótesis nula.',
+         cifras('El valor pe ayuda a evaluar la evidencia estadística frente a la hipótesis nula.', {'pe': 'p'})),
+        ('s4_pregunta', '¿Qué significa si obtienes un valor pe de cero punto cero tres?',
+         cifras('¿Qué significa si obtienes un valor pe de cero punto cero tres?', {'pe': 'p', 'cero punto cero tres': '0.03'})),
+        ('s5_respuesta', 'Puedes responder: Como el valor pe es menor que cero punto cero cinco, existe evidencia '
+                         'estadística para rechazar la hipótesis nula, considerando ese nivel de significancia.',
+         cifras('Puedes responder: Como el valor pe es menor que cero punto cero cinco, existe evidencia '
+                'estadística para rechazar la hipótesis nula, considerando ese nivel de significancia.',
+                {'pe': 'p', 'cero punto cero cinco': '0.05'})),
+        ('s6_pregunta2', '¿Eso significa que tu hipótesis está demostrada al cien por ciento?', None),
+        ('s7_respuesta2', 'No. Responde: El resultado aporta evidencia estadística, pero no demuestra una certeza '
+                          'absoluta, ni mide por sí solo la importancia del efecto.', None),
+        ('s8_cta', 'Comparte este video con alguien que esté preparando su sustentación. Cea Explica.',
+         'Comparte este video con alguien que esté preparando su sustentación. CEA EXPLICA.'),
+    ],
+    8: [   # ¿Por qué tus resultados son diferentes a los de otros autores?
+        ('s1_gancho', '¡Tus resultados no coinciden con otros estudios! ¿Eso significa que investigaste mal?', None),
+        ('s2_intro', 'Quédate y aprende cómo defender las diferencias entre investigaciones.', None),
+        ('s3_info', 'Los resultados pueden variar por las características de la población, el contexto, o las '
+                    'decisiones metodológicas.', None),
+        ('s4_pregunta', '¿Qué dirías si el jurado encuentra resultados contradictorios?', None),
+        ('s5_respuesta', 'Puedes decir: Las diferencias pueden explicarse por las características de las muestras y '
+                         'los contextos analizados, por lo que deben interpretarse considerando esas condiciones.', None),
+        ('s6_pregunta2', '¿Y cómo demuestras que tu resultado es válido?', None),
+        ('s7_respuesta2', 'Responde: Sustento mis resultados en el procedimiento aplicado, la calidad de los datos, y '
+                          'el análisis realizado.', None),
+        ('s8_cta', 'Aprende a discutir tus resultados, no solo a presentarlos. Guarda este video. Cea Explica.',
+         'Aprende a discutir tus resultados, no solo a presentarlos. Guarda este video. CEA EXPLICA.'),
+    ],
+    9: [   # ¿Por qué tus conclusiones deben responder a tus objetivos?
+        ('s1_gancho', '¡Puedes tener buenos resultados, y aun así cometer un error en tus conclusiones!', None),
+        ('s2_intro', 'Quédate y aprende cómo defender la coherencia de tus conclusiones.', None),
+        ('s3_info', 'Cada conclusión debe responder a un objetivo, y estar respaldada por tus resultados.', None),
+        ('s4_pregunta', '¿Qué responderías si te preguntan cómo elaboraste tu conclusión general?', None),
+        ('s5_respuesta', 'Puedes decir: Elaboré mi conclusión general considerando el resultado principal obtenido, y '
+                         'su relación directa con el objetivo general.', None),
+        ('s6_pregunta2', '¿Y por qué no debes copiar tus resultados en las conclusiones?', None),
+        ('s7_respuesta2', 'Responde: Porque las conclusiones sintetizan e interpretan los hallazgos, destacando qué '
+                          'permiten responder respecto a los objetivos.', None),
+        ('s8_cta', 'Guarda este video y revisa la coherencia de tu tesis. Cea Explica.',
+         'Guarda este video y revisa la coherencia de tu tesis. CEA EXPLICA.'),
+    ],
+    10: [   # ¿Hasta dónde puedes generalizar los resultados de tu investigación?
+        ('s1_gancho', '¡Cuidado! No todos los resultados pueden generalizarse a cualquier población.', None),
+        ('s2_intro', 'Quédate y aprende cómo responder esta pregunta del jurado.', None),
+        ('s3_info', 'La generalización depende del diseño, el muestreo, y las características de los participantes.', None),
+        ('s4_pregunta', '¿Qué responderías si te preguntan si tus resultados sirven para otras poblaciones?', None),
+        ('s5_respuesta', 'Puedes decir: Mis resultados se interpretan dentro de la población y las condiciones '
+                         'estudiadas, considerando el alcance de mi diseño y muestreo.', None),
+        ('s6_pregunta2', '¿Y qué pasa si otra institución quiere aplicar tus hallazgos?', None),
+        ('s7_respuesta2', 'Responde: Puede tomar mis hallazgos como referencia, pero debe evaluar si las condiciones '
+                          'de su contexto son comparables.', None),
+        ('s8_cta', 'Defiende tus resultados con criterio. Síguenos para más consejos de sustentación. Cea Explica.',
+         'Defiende tus resultados con criterio. Síguenos para más consejos de sustentación. CEA EXPLICA.'),
+    ],
 }
 for _n, _esc in JURADO2.items():
     EXPLICA[f'cea-jurado2-{_n:02d}'] = (f'jurado2_{_n:02d}.wav', _esc)

@@ -11,7 +11,7 @@
 //   /video.mp4, /poster.jpg   alias del anuncio de ferretería (enlaces compartidos antes)
 //   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
 //   /cea-isotipo.webp         isotipo de GROUP CEA (assets/cea/isotipo.webp)
-//   <video> = jurado2-01 | jurado2-02 | cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | tut-tesista-h | tut-tesista-v | tut-asesor-h | tut-asesor-v | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
+//   <video> = jurado2-01 … jurado2-10 | cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | tut-tesista-h | tut-tesista-v | tut-asesor-h | tut-asesor-v | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
 //
 // Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
 // ffmpeg (FFMPEG, imageio-ffmpeg vía PYTHON/python3, o ffmpeg del PATH), se genera al arrancar.
@@ -40,7 +40,7 @@ const PESTANAS = [
 
 const GRUPOS = [
   { id: 'jurado2', pestana: 'jurado-nivel-2', titulo: 'GROUP CEA · El jurado pregunta: ¿qué responderías? – Nivel 2', icono: '/cea-isotipo.webp',
-    nota: 'Serie nueva al estilo del video de ejemplo: escenas 2D con personas que interactúan (el jurado y el tesista), algunas piezas en 3D (three.js) y el búho de GROUP CEA de siempre como presentador, que también entra a la escena. Gancho, introducción, información útil, dos preguntas del jurado con su respuesta modelo en pantalla (orientativa) y cierre con el logo. Por ahora, los videos 1 y 2.' },
+    nota: 'Serie nueva al estilo del video de ejemplo: escenas 2D con personas que interactúan (el jurado y el tesista), algunas piezas en 3D (three.js) y el búho de GROUP CEA de siempre como presentador, que también entra a la escena. Gancho, introducción, información útil, dos preguntas del jurado con su respuesta modelo en pantalla (orientativa) y cierre con el logo. Los 10 videos de la serie.' },
   { id: 'app', pestana: 'app-del-portal', titulo: 'GROUP CEA · App del Portal (APK y notificaciones)', icono: '/cea-isotipo.webp', nota: 'Dos tutoriales verticales de unos 45 s con las pantallas reales del portal V0.28 y las de Android: cómo instalar la APK (con el código QR o con el enlace que GROUP CEA le envía a cada cliente) y cómo funcionan las notificaciones para clientes y asesores.' },
   { id: 'jurado', pestana: 'videos-11-11-2026', titulo: 'GROUP CEA · El jurado pregunta: ¿qué responderías?', icono: '/cea-isotipo.webp',
     zip: { slug: 'jurado-11-11-2026', archivo: 'group-cea_el-jurado-pregunta_10-videos_11-11-2026.zip', carpeta: 'GROUP-CEA_El-jurado-pregunta_11-11-2026' },
@@ -64,7 +64,47 @@ const VIDEOS = [
   {
     slug: 'jurado2-02', grupo: 'jurado2', tipo: 'Video 2', titulo: '¿Cuál es la diferencia entre tu hipótesis general y las específicas?', portada: 14.2,
     archivo: 'group-cea_jurado2-02_hipotesis-general-y-especificas_43s_9x16.mp4',
-    desc: 'Con otras personas (la tesista de coleta, la presidenta, el secretario y el vocal) y algo más de jugo, medido: dos documentos 3D se cruzan los títulos (sello «¡ERROR!»), los focos de la sala se encienden y aparece el «?»; de noche caen los recuadros GENERAL vs ESPECÍFICAS y se enciende la bombilla; en la pantalla, PROBLEMA GENERAL ⛓ HIPÓTESIS GENERAL, que se divide en HE1-HE3, cada una encadenada a su problema específico; la presidenta pregunta y se ilumina la general; respuesta modelo: CALIDAD DEL SERVICIO ↔ SATISFACCIÓN DEL CLIENTE con un arco de luz; el vocal pregunta, la variable se divide en dos dimensiones (HE1, HE2) y cada una se vincula con su problema; el jurado aprueba y GENERAL y ESPECÍFICAS se resaltan en el cierre.',
+    desc: 'Con otras personas (la tesista de coleta, la presidenta, el secretario y el vocal) y ritmo tranquilo: dos documentos 3D se cruzan los títulos (sello «¡ERROR!»), los focos de la sala se encienden y aparece el «?»; de noche caen los recuadros GENERAL vs ESPECÍFICAS y se enciende la bombilla; en la pantalla, PROBLEMA GENERAL ⛓ HIPÓTESIS GENERAL, que se divide en HE1-HE3, cada una encadenada a su problema específico; la presidenta pregunta y se ilumina la general; respuesta modelo: CALIDAD DEL SERVICIO ↔ SATISFACCIÓN DEL CLIENTE con un arco de luz; el vocal pregunta, la variable se divide en dos dimensiones (HE1, HE2) y cada una se vincula con su problema; el jurado aprueba y GENERAL y ESPECÍFICAS se resaltan en el cierre.',
+  },
+  {
+    slug: 'jurado2-03', grupo: 'jurado2', tipo: 'Video 3', titulo: '¿Cómo operacionalizaste tus variables?', portada: 12.7,
+    archivo: 'group-cea_jurado2-03_operacionalizacion-de-variables_42s_9x16.mp4',
+    desc: 'Tesista de pelo rizado y lentes. La losa 3D VARIABLE se transforma en dimensiones, indicadores y preguntas; la matriz de operacionalización se arma de noche; en la pantalla, VARIABLE → DIMENSIÓN → INDICADOR (se mide u observa); el presidente pregunta cómo identificó las dimensiones; respuesta modelo: la variable se conecta con sus dimensiones desde la definición conceptual y los fundamentos teóricos; la secretaria pregunta por el instrumento: el indicador se vuelve un ítem del cuestionario.',
+  },
+  {
+    slug: 'jurado2-04', grupo: 'jurado2', tipo: 'Video 4', titulo: '¿Qué criterios utilizaste para seleccionar a tus participantes?', portada: 13.1,
+    archivo: 'group-cea_jurado2-04_criterios-de-seleccion_45s_9x16.mp4',
+    desc: 'Tesista de melena negra. Siluetas de participantes y algunas quedan fuera del círculo; listas de inclusión y exclusión; se iluminan CRITERIOS DE INCLUSIÓN y DE EXCLUSIÓN; la presidenta pregunta y la lupa 3D destaca a un participante; respuesta modelo: requisitos conectados con los objetivos; el vocal pregunta por los excluidos: un participante sale del grupo y la lista de condiciones no cumplidas.',
+  },
+  {
+    slug: 'jurado2-05', grupo: 'jurado2', tipo: 'Video 5', titulo: '¿Cómo garantizaste la ética en tu investigación?', portada: 13.5,
+    archivo: 'group-cea_jurado2-05_etica-en-la-investigacion_45s_9x16.mp4',
+    desc: 'Tesista de saco azul. El documento recibe el sello ÉTICA y aparece el candado 3D; consentimiento, privacidad y confidencialidad; el candado protege la base de datos y el consentimiento; respuesta modelo: el consentimiento se firma con la marca VOLUNTARIO; la base de datos se cierra con el candado y los datos quedan codificados y protegidos.',
+  },
+  {
+    slug: 'jurado2-06', grupo: 'jurado2', tipo: 'Video 6', titulo: '¿Por qué utilizaste esa prueba estadística?', portada: 12.1,
+    archivo: 'group-cea_jurado2-06_prueba-estadistica_41s_9x16.mp4',
+    desc: 'Tesista de moño y lentes. Varias pruebas estadísticas y SPEARMAN queda resaltada; la base de datos se vuelve un gráfico; la prueba depende de objetivos, variables y supuestos; Spearman o Pearson; respuesta modelo: dispersión por rangos con tendencia monotónica; la distribución de los datos; nivel de medición, distribución y supuestos, con las barras 3D.',
+  },
+  {
+    slug: 'jurado2-07', grupo: 'jurado2', tipo: 'Video 7', titulo: '¿Qué significa el valor p en tus resultados?', portada: 11.8,
+    archivo: 'group-cea_jurado2-07_valor-p_45s_9x16.mp4',
+    desc: 'Tesista de barba castaña. p = 0.03 en grande y dorado (3D); la tabla resalta el valor p; la línea de referencia en 0.05; p = 0.03 frente a 0.05; respuesta modelo: el valor queda debajo de 0.05 (evidencia para rechazar H0); ¿100 %?: la advertencia 3D junto a «aporta evidencia, no es certeza absoluta ni mide la importancia del efecto».',
+  },
+  {
+    slug: 'jurado2-08', grupo: 'jurado2', tipo: 'Video 8', titulo: '¿Por qué tus resultados son diferentes a los de otros autores?', portada: 13.7,
+    archivo: 'group-cea_jurado2-08_resultados-diferentes-a-otros-autores_45s_9x16.mp4',
+    desc: 'Tesista de coleta. Dos gráficos 3D con resultados distintos; dos estudios y una lupa; se comparan población, contexto y metodología; dos resultados contradictorios; respuesta modelo: cada resultado con su muestra y contexto; la lupa 3D sobre dos artículos; procedimiento, calidad de los datos y análisis, con el escudo 3D.',
+  },
+  {
+    slug: 'jurado2-09', grupo: 'jurado2', tipo: 'Video 9', titulo: '¿Por qué tus conclusiones deben responder a tus objetivos?', portada: 12.3,
+    archivo: 'group-cea_jurado2-09_conclusiones-y-objetivos_44s_9x16.mp4',
+    desc: 'Tesista de lentes marrones. OBJETIVO y CONCLUSIÓN desconectados con la advertencia 3D y alerta roja; objetivo → resultado → conclusión; cada objetivo con su resultado y conclusión; se ilumina el objetivo general; respuesta modelo: la conclusión general sustentada por el resultado principal y el objetivo general; copia = repetición; la tabla se vuelve una interpretación breve.',
+  },
+  {
+    slug: 'jurado2-10', grupo: 'jurado2', tipo: 'Video 10', titulo: '¿Hasta dónde puedes generalizar los resultados de tu investigación?', portada: 12.3,
+    archivo: 'group-cea_jurado2-10_generalizar-resultados_45s_9x16.mp4',
+    desc: 'Tesista de pelo rizado. Una muestra pequeña y una flecha hacia toda la población que se detiene con la advertencia 3D; muestra y población; diseño, muestreo y participantes; ¿otras poblaciones?; respuesta modelo: la población y las condiciones estudiadas; otra institución y el «?»; dos contextos que se comparan.',
   },
   {
     slug: 'app-instalar', grupo: 'app', tipo: 'Instalar la app', titulo: 'Cómo instalar la app del Portal (APK)', portada: 7.8,

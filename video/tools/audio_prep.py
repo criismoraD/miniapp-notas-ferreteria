@@ -626,7 +626,7 @@ EXPLICA_OPTS["cea-app-notificaciones"] = {**_APP, "gaps": {"s3_cliente": 1.0, "s
 # las dos respuestas modelo (lo pide el cliente: «la respuesta modelo debe tener un ritmo más pausado»). Un respiro
 # antes de cada respuesta (la pregunta queda en el aire) y otro después (la tarjeta completa queda a la vista).
 # Tempo general y tempo de las respuestas por video (≈ 45 s: el guion completo no entra en 30 s sin apurar la voz).
-JURADO2_TEMPO = {1: (1.12, 1.04), 2: (1.12, 1.04)}
+JURADO2_TEMPO = {1: (1.12, 1.04), 2: (1.12, 1.04), **{n: (1.12, 1.04) for n in range(3, 11)}}
 for _n, (_tempo, _resp) in JURADO2_TEMPO.items():
     EXPLICA_TEMPO[f"cea-jurado2-{_n:02d}"] = _tempo
     EXPLICA_OPTS[f"cea-jurado2-{_n:02d}"] = dict(
@@ -635,6 +635,16 @@ for _n, (_tempo, _resp) in JURADO2_TEMPO.items():
         tempos={"s5_respuesta": _resp, "s7_respuesta2": _resp},
         gaps={"s2_intro": 0.3, "s3_info": 0.32, "s4_pregunta": 0.34, "s5_respuesta": 0.58, "s6_pregunta2": 0.58,
               "s7_respuesta2": 0.5, "s8_cta": 0.62})
+# videos con guion más largo: tempo algo mayor y pausas más cortas para no pasar de 45 s (pedido del cliente)
+JURADO2_AJUSTE = {7: dict(tempo=1.16, resp=1.08, gaps=0.6, tail=2.2), 8: dict(tempo=1.17, resp=1.09, gaps=0.55, tail=2.2)}
+for _n, _a in JURADO2_AJUSTE.items():
+    _k = f"cea-jurado2-{_n:02d}"
+    EXPLICA_TEMPO[_k] = _a["tempo"]
+    _o = EXPLICA_OPTS[_k]
+    _o["tempos"] = {k: _a["resp"] for k in _o["tempos"]}
+    _o["gaps"] = {k: round(v * _a["gaps"], 3) for k, v in _o["gaps"].items()}
+    _o["outro_tail"] = _a["tail"]
+    _o["max_inner_pause"] = 0.16
 
 
 def explica_project(name):

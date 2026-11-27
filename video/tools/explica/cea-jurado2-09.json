@@ -1,0 +1,635 @@
+{
+ "src": "jurado2_09.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡Puedes tener buenos resultados, y aun así cometer un error en tus conclusiones!",
+   "sub": "¡Puedes tener buenos resultados, y aun así cometer un error en tus conclusiones!",
+   "cut": [
+    0.0,
+    5.525
+   ],
+   "marks": {
+    "puedes": 0.33,
+    "tener": 0.667,
+    "buenos": 1.004,
+    "resultados": 1.341,
+    "y": 2.25,
+    "aun": 2.45,
+    "asi": 2.651,
+    "cometer": 3.011,
+    "un": 3.532,
+    "error": 3.732,
+    "en": 4.092,
+    "tus": 4.293,
+    "conclusiones": 4.493
+   },
+   "words": [
+    [
+     "¡Puedes",
+     0.33
+    ],
+    [
+     "tener",
+     0.667
+    ],
+    [
+     "buenos",
+     1.004
+    ],
+    [
+     "resultados,",
+     1.341
+    ],
+    [
+     "y",
+     2.25
+    ],
+    [
+     "aun",
+     2.45
+    ],
+    [
+     "así",
+     2.651
+    ],
+    [
+     "cometer",
+     3.011
+    ],
+    [
+     "un",
+     3.532
+    ],
+    [
+     "error",
+     3.732
+    ],
+    [
+     "en",
+     4.092
+    ],
+    [
+     "tus",
+     4.293
+    ],
+    [
+     "conclusiones!",
+     4.493
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_intro",
+   "text": "Quédate y aprende cómo defender la coherencia de tus conclusiones.",
+   "sub": "Quédate y aprende cómo defender la coherencia de tus conclusiones.",
+   "cut": [
+    5.525,
+    9.745
+   ],
+   "marks": {
+    "quedate": 5.82,
+    "y": 6.263,
+    "aprende": 6.433,
+    "como": 6.875,
+    "defender": 7.182,
+    "la": 7.624,
+    "coherencia": 7.794,
+    "de": 8.373,
+    "tus": 8.543,
+    "conclusiones": 8.714
+   },
+   "words": [
+    [
+     "Quédate",
+     5.82
+    ],
+    [
+     "y",
+     6.263
+    ],
+    [
+     "aprende",
+     6.433
+    ],
+    [
+     "cómo",
+     6.875
+    ],
+    [
+     "defender",
+     7.182
+    ],
+    [
+     "la",
+     7.624
+    ],
+    [
+     "coherencia",
+     7.794
+    ],
+    [
+     "de",
+     8.373
+    ],
+    [
+     "tus",
+     8.543
+    ],
+    [
+     "conclusiones.",
+     8.714
+    ]
+   ]
+  },
+  {
+   "id": "s3_info",
+   "text": "Cada conclusión debe responder a un objetivo, y estar respaldada por tus resultados.",
+   "sub": "Cada conclusión debe responder a un objetivo, y estar respaldada por tus resultados.",
+   "cut": [
+    9.745,
+    15.475
+   ],
+   "marks": {
+    "cada": 10.15,
+    "conclusion": 10.46,
+    "debe": 10.907,
+    "responder": 11.216,
+    "a": 11.663,
+    "un": 11.835,
+    "objetivo": 12.007,
+    "y": 13.05,
+    "estar": 13.215,
+    "respaldada": 13.512,
+    "por": 14.073,
+    "tus": 14.238,
+    "resultados": 14.403
+   },
+   "words": [
+    [
+     "Cada",
+     10.15
+    ],
+    [
+     "conclusión",
+     10.46
+    ],
+    [
+     "debe",
+     10.907
+    ],
+    [
+     "responder",
+     11.216
+    ],
+    [
+     "a",
+     11.663
+    ],
+    [
+     "un",
+     11.835
+    ],
+    [
+     "objetivo,",
+     12.007
+    ],
+    [
+     "y",
+     13.05
+    ],
+    [
+     "estar",
+     13.215
+    ],
+    [
+     "respaldada",
+     13.512
+    ],
+    [
+     "por",
+     14.073
+    ],
+    [
+     "tus",
+     14.238
+    ],
+    [
+     "resultados.",
+     14.403
+    ]
+   ]
+  },
+  {
+   "id": "s4_pregunta",
+   "text": "¿Qué responderías si te preguntan cómo elaboraste tu conclusión general?",
+   "sub": "¿Qué responderías si te preguntan cómo elaboraste tu conclusión general?",
+   "cut": [
+    15.475,
+    20.235
+   ],
+   "marks": {
+    "que": 15.94,
+    "responderias": 16.115,
+    "si": 16.848,
+    "te": 17.022,
+    "preguntan": 17.197,
+    "como": 17.651,
+    "elaboraste": 17.965,
+    "tu": 18.699,
+    "conclusion": 18.873,
+    "general": 19.327
+   },
+   "words": [
+    [
+     "¿Qué",
+     15.94
+    ],
+    [
+     "responderías",
+     16.115
+    ],
+    [
+     "si",
+     16.848
+    ],
+    [
+     "te",
+     17.022
+    ],
+    [
+     "preguntan",
+     17.197
+    ],
+    [
+     "cómo",
+     17.651
+    ],
+    [
+     "elaboraste",
+     17.965
+    ],
+    [
+     "tu",
+     18.699
+    ],
+    [
+     "conclusión",
+     18.873
+    ],
+    [
+     "general?",
+     19.327
+    ]
+   ]
+  },
+  {
+   "id": "s5_respuesta",
+   "text": "Puedes decir: Elaboré mi conclusión general considerando el resultado principal obtenido, y su relación directa con el objetivo general.",
+   "sub": "Puedes decir: Elaboré mi conclusión general considerando el resultado principal obtenido, y su relación directa con el objetivo general.",
+   "cut": [
+    20.235,
+    29.415
+   ],
+   "marks": {
+    "puedes": 20.64,
+    "decir": 20.923,
+    "elabore": 21.95,
+    "mi": 22.535,
+    "conclusion": 22.707,
+    "general": 23.154,
+    "considerando": 23.601,
+    "el": 24.323,
+    "resultado": 24.495,
+    "principal": 25.08,
+    "obtenido": 25.527,
+    "y": 26.57,
+    "su": 26.726,
+    "relacion": 26.881,
+    "directa": 27.286,
+    "con": 27.691,
+    "el_2": 27.847,
+    "objetivo": 28.002,
+    "general_2": 28.532
+   },
+   "words": [
+    [
+     "Puedes",
+     20.64
+    ],
+    [
+     "decir:",
+     20.923
+    ],
+    [
+     "Elaboré",
+     21.95
+    ],
+    [
+     "mi",
+     22.535
+    ],
+    [
+     "conclusión",
+     22.707
+    ],
+    [
+     "general",
+     23.154
+    ],
+    [
+     "considerando",
+     23.601
+    ],
+    [
+     "el",
+     24.323
+    ],
+    [
+     "resultado",
+     24.495
+    ],
+    [
+     "principal",
+     25.08
+    ],
+    [
+     "obtenido,",
+     25.527
+    ],
+    [
+     "y",
+     26.57
+    ],
+    [
+     "su",
+     26.726
+    ],
+    [
+     "relación",
+     26.881
+    ],
+    [
+     "directa",
+     27.286
+    ],
+    [
+     "con",
+     27.691
+    ],
+    [
+     "el",
+     27.847
+    ],
+    [
+     "objetivo",
+     28.002
+    ],
+    [
+     "general.",
+     28.532
+    ]
+   ]
+  },
+  {
+   "id": "s6_pregunta2",
+   "text": "¿Y por qué no debes copiar tus resultados en las conclusiones?",
+   "sub": "¿Y por qué no debes copiar tus resultados en las conclusiones?",
+   "cut": [
+    29.415,
+    33.28
+   ],
+   "marks": {
+    "y": 29.85,
+    "por": 30.024,
+    "que": 30.198,
+    "no": 30.373,
+    "debes": 30.547,
+    "copiar": 30.86,
+    "tus": 31.174,
+    "resultados": 31.348,
+    "en": 31.94,
+    "las": 32.115,
+    "conclusiones": 32.289
+   },
+   "words": [
+    [
+     "¿Y",
+     29.85
+    ],
+    [
+     "por",
+     30.024
+    ],
+    [
+     "qué",
+     30.198
+    ],
+    [
+     "no",
+     30.373
+    ],
+    [
+     "debes",
+     30.547
+    ],
+    [
+     "copiar",
+     30.86
+    ],
+    [
+     "tus",
+     31.174
+    ],
+    [
+     "resultados",
+     31.348
+    ],
+    [
+     "en",
+     31.94
+    ],
+    [
+     "las",
+     32.115
+    ],
+    [
+     "conclusiones?",
+     32.289
+    ]
+   ]
+  },
+  {
+   "id": "s7_respuesta2",
+   "text": "Responde: Porque las conclusiones sintetizan e interpretan los hallazgos, destacando qué permiten responder respecto a los objetivos.",
+   "sub": "Responde: Porque las conclusiones sintetizan e interpretan los hallazgos, destacando qué permiten responder respecto a los objetivos.",
+   "cut": [
+    33.28,
+    42.345
+   ],
+   "marks": {
+    "responde": 33.63,
+    "porque": 34.87,
+    "las": 35.223,
+    "conclusiones": 35.42,
+    "sintetizan": 36.087,
+    "e": 36.755,
+    "interpretan": 36.951,
+    "los": 37.618,
+    "hallazgos": 37.815,
+    "destacando": 38.69,
+    "que": 39.323,
+    "permiten": 39.509,
+    "responder": 39.994,
+    "respecto": 40.478,
+    "a": 40.962,
+    "los_2": 41.148,
+    "objetivos": 41.335
+   },
+   "words": [
+    [
+     "Responde:",
+     33.63
+    ],
+    [
+     "Porque",
+     34.87
+    ],
+    [
+     "las",
+     35.223
+    ],
+    [
+     "conclusiones",
+     35.42
+    ],
+    [
+     "sintetizan",
+     36.087
+    ],
+    [
+     "e",
+     36.755
+    ],
+    [
+     "interpretan",
+     36.951
+    ],
+    [
+     "los",
+     37.618
+    ],
+    [
+     "hallazgos,",
+     37.815
+    ],
+    [
+     "destacando",
+     38.69
+    ],
+    [
+     "qué",
+     39.323
+    ],
+    [
+     "permiten",
+     39.509
+    ],
+    [
+     "responder",
+     39.994
+    ],
+    [
+     "respecto",
+     40.478
+    ],
+    [
+     "a",
+     40.962
+    ],
+    [
+     "los",
+     41.148
+    ],
+    [
+     "objetivos.",
+     41.335
+    ]
+   ]
+  },
+  {
+   "id": "s8_cta",
+   "text": "Guarda este video y revisa la coherencia de tu tesis. Cea Explica.",
+   "sub": "Guarda este video y revisa la coherencia de tu tesis. CEA EXPLICA.",
+   "cut": [
+    42.345,
+    99.0
+   ],
+   "marks": {
+    "guarda": 42.67,
+    "este": 42.963,
+    "video": 43.257,
+    "y": 43.681,
+    "revisa": 43.844,
+    "la": 44.268,
+    "coherencia": 44.431,
+    "de": 44.985,
+    "tu": 45.148,
+    "tesis": 45.311,
+    "cea": 46.38,
+    "explica": 46.672
+   },
+   "words": [
+    [
+     "Guarda",
+     42.67
+    ],
+    [
+     "este",
+     42.963
+    ],
+    [
+     "video",
+     43.257
+    ],
+    [
+     "y",
+     43.681
+    ],
+    [
+     "revisa",
+     43.844
+    ],
+    [
+     "la",
+     44.268
+    ],
+    [
+     "coherencia",
+     44.431
+    ],
+    [
+     "de",
+     44.985
+    ],
+    [
+     "tu",
+     45.148
+    ],
+    [
+     "tesis.",
+     45.311
+    ],
+    [
+     "CEA",
+     46.38
+    ],
+    [
+     "EXPLICA.",
+     46.672
+    ]
+   ]
+  }
+ ]
+}

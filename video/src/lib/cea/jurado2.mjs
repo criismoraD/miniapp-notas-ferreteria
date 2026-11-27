@@ -218,6 +218,13 @@ function maquetarTrozo(tz) {
       const m = Math.max(a, b);
       if (!mejor || m < mejor.m) mejor = { c, m };
     }
+    // (si todo el trozo es una sola frase clave que no cabe, se parte igual por su punto más parejo)
+    if (!mejor) {
+      for (let c = 1; c < tz.length; c++) {
+        const m = Math.max(ws.slice(0, c).reduce((x, y) => x + y, 0), ws.slice(c).reduce((x, y) => x + y, 0));
+        if (!mejor || m < mejor.m) mejor = { c, m };
+      }
+    }
     lineas = [[...Array(mejor.c).keys()], [...Array(tz.length - mejor.c).keys()].map((i) => i + mejor.c)];
   }
   const pos = [];

@@ -27,8 +27,9 @@ mismo nivel y en menos tiempo, a partir de lo aprendido en el video 1.
 El PDF pide 25–30 s, pero sus guiones tienen 75–95 palabras. A un ritmo natural y sin apuro (como pide el mismo PDF),
 eso son **40–45 s**. Hay dos caminos y hay que elegir uno por video:
 
-- **Guion completo → 40–45 s** (dentro de la norma de GROUP CEA de 25–45 s). Es lo que se hizo en los videos 1
-  (45 s) y 2 (43 s).
+- **Guion completo → 40–45 s**: es lo que decidió el cliente («dejémoslo en 45 s como máximo») y lo que se hizo en los
+  10 videos (41–45 s). Si una toma pasa de 45 s, primero se acortan las pausas entre bloques y se sube apenas el tempo
+  del gancho, las preguntas y el cierre (`JURADO2_AJUSTE` en `tools/audio_prep.py`); las respuestas modelo no se apuran.
 - **Corte a 25–30 s** → guion de 55–65 palabras: una sola frase de gancho, la información útil en una frase y las dos
   respuestas modelo resumidas (máximo 20 palabras cada una), sin tocar las preguntas del jurado.
 
@@ -55,12 +56,17 @@ Nunca se acelera la voz para «meter» el texto: las respuestas modelo van más 
   «zambulle» en un objeto con destello dorado, planos cortos de un jurado. Nada queda quieto: si no pasa nada, la cámara
   deriva, las personas respiran y parpadean, y las piezas 3D flotan.
 - Cada toma cambia de punto de vista (sala con el jurado → tesista → diapositiva → primer plano de quien pregunta).
+- El movimiento sale de la cámara que se acerca despacio y de los elementos que aparecen con la voz, no de pulsos.
 - **Personas distintas en cada video** (pedido del cliente): otra tesista o tesista (varía género, peinado, tono de piel
   y ropa) y otra combinación de jurado. Las fichas están en `src/lib/cea/personas.mjs` (`FICHAS`); para un video nuevo se
   agregan fichas nuevas en lugar de cambiar las existentes, así los videos anteriores no cambian.
 - Efectos con medida: anillos de pulso, brillo en el objeto clave, partículas lentas. Sin parpadeos ni sacudidas largas.
-- **Algo de jugo, medido** (desde el video 2, con `src/lib/cea/jurado2/efectos.mjs`). El cliente pidió más efectos y,
-  al verlos, los encontró exagerados; el punto justo quedó así: un **golpe de zoom** corto y leve (1,5–3 %) solo en los
+- **Ritmo tranquilo (decisión del cliente).** El cliente pidió más efectos en el video 2, los vio exagerados y luego
+  dijo «tiene muchos pulsos muy rápido». Desde entonces: **ningún golpe de zoom ni temblor**, ningún rebote o resorte al
+  entrar (todo entra con un deslizamiento suave de ~0,5 s: `src/lib/cea/jurado2/calma.mjs`), brillos que suben y bajan
+  despacio, nada que titile o parpadee, sin anillos que se expanden, ráfagas ni chispas, el búho casi sin saltos (una o
+  dos caras por bloque) y efectos de sonido suaves y espaciados (unos 30 por video, sin un «pop» por cada elemento).
+  Lo que sigue describe la etapa anterior y queda solo como referencia de lo que **no** hay que volver a hacer: un **golpe de zoom** corto y leve (1,5–3 %) solo en los
   impactos importantes (algo aparece, se cruza, se divide o se conecta), **casi sin temblores** (a lo sumo uno, pequeño,
   en el gancho), **sin parpadeos** de luz, chispas y ondas **pocas y tenues**, rayos de luz suaves, palabras clave del
   cierre que golpean con resaltador, **eslabones que se cierran** para los vínculos y **vistos** para los aciertos. Líneas
@@ -132,7 +138,10 @@ Nunca se acelera la voz para «meter» el texto: las respuestas modelo van más 
 1. Guion del PDF (o el corte de 25–30 s) en `tools/explica_seg.py` → `JURADO2[NN]` (bloques `s1_gancho` … `s8_cta`).
 2. Toma de voz con `voice-02` en `assets/audio/raw/jurado2_NN.wav` y `python tools/explica_seg.py cea-jurado2-NN`.
 3. Tempo en `tools/audio_prep.py` (`JURADO2_TEMPO[NN] = (general, respuestas)`) y `python tools/audio_prep.py --project cea-jurado2-NN`.
-4. Escenas 2D y tomas en `src/lib/cea/jurado2/vNN.mjs` (reutilizando `escenas.mjs`, `rodaje.mjs`, `comunes.mjs`,
+4. Desde el video 3: **ficha** `src/lib/cea/jurado2/vNN.mjs` para la plantilla `src/lib/cea/jurado2/plantilla.mjs`
+   (reparto distinto de los videos anteriores en `reparto.mjs`; visuales por tiempo como listas de elementos de
+   `elementos.mjs`, que aparecen con la palabra que los nombra; piezas 3D en `src/tres/jurado2/vNN.js` con
+   `crearPiezasDe` de `comun.js`) y proyecto `src/projects/cea-jurado2-NN.mjs` (tres líneas). Para los videos 1 y 2: escenas 2D y tomas en `src/lib/cea/jurado2/vNN.mjs` (reutilizando `escenas.mjs`, `rodaje.mjs`, `comunes.mjs`,
    `efectos.mjs` y las personas de `src/lib/cea/personas.mjs`; `v02.mjs` es la plantilla con más jugo: cámaras con
    `conJugo`, efectos de pantalla en `sobre` y confeti del cierre en `encima`), las pocas piezas 3D en
    `src/tres/jurado2/vNN.js` (reutilizando `src/tres/piezas.js`; exportar `ENCUADRE` si Node pone efectos sobre sus

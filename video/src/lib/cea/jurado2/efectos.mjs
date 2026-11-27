@@ -203,7 +203,7 @@ export function rayos(ctx, x, y, t, a = 1, { n = 14, r = 760, ancho = 0.11, vel 
 /** Líneas de foco (manga) desde los bordes hacia (cx, cy); cambian 12 veces por segundo. */
 export function lineasFoco(ctx, t, a = 1, { cx = 540, cy = 900, n = 72, r0 = 420, semilla = 4, color = '255,255,255' } = {}) {
   if (a <= 0.01) return;
-  const cuadro = Math.floor(t * 12);
+  const cuadro = 0;
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   ctx.fillStyle = `rgba(${color},${0.1 * a})`;
@@ -234,12 +234,11 @@ export function flash(ctx, a, color = '255,255,255') {
 export const pico = (t, t0, sube = 0.03, baja = 0.22) => (t < t0 - sube || t > t0 + baja ? 0 : t < t0 ? (t - (t0 - sube)) / sube : 1 - (t - t0) / baja);
 
 // ---------------------------------------------------------------- tipografía y sellos
-/** Escala de un «golpe»: entra grande (desde) y se asienta con un rebote. */
+/** Escala de entrada: de un poco más grande (desde, suavizado) a 1 en ~0,45 s, sin rebote (ritmo tranquilo). */
 export function escalaGolpe(tau, desde = 1.9, dur = 0.12) {
-  if (tau <= 0) return desde;
-  if (tau < dur) return lerp(desde, 0.93, (tau / dur) ** 2);   // cae acelerando hacia la pantalla
-  const v = tau - dur;
-  return 1 - 0.07 * Math.exp(-v * 9) * Math.cos(v * 26);
+  const ini = 1 + Math.min(0.12, (desde - 1) * 0.25);
+  if (tau <= 0) return ini;
+  return lerp(ini, 1, eo(clamp(tau / 0.45)));
 }
 
 /**
@@ -255,9 +254,9 @@ export function palabraGolpe(ctx, texto, x, y, t, t0, { tam = 88, fondo = null, 
   const s = escalaGolpe(tau, desde) * lerp(0.6, 1, kOut);
   ctx.save();
   ctx.translate(x, y);
-  ctx.rotate(rot * (1 + 0.6 * Math.exp(-tau * 7)));
+  ctx.rotate(rot);
   ctx.scale(s, s);
-  ctx.globalAlpha *= clamp(tau / 0.07) * kOut;
+  ctx.globalAlpha *= eo(clamp(tau / 0.3)) * kOut;
   ctx.font = `${peso} ${tam}px M${peso}`;
   ctx.letterSpacing = `${Math.round(tam * 0.05)}px`;
   const tw = ctx.measureText(texto).width;
@@ -273,7 +272,7 @@ export function palabraGolpe(ctx, texto, x, y, t, t0, { tam = 88, fondo = null, 
   }
   if (resalte) {
     // resaltador que barre de izquierda a derecha detrás del texto
-    const k = eo(clamp((tau - 0.12) / 0.28));
+    const k = eo(clamp((tau - 0.2) / 0.45));
     ctx.shadowColor = 'transparent';
     ctx.fillStyle = resalte;
     ctx.save();
@@ -285,13 +284,6 @@ export function palabraGolpe(ctx, texto, x, y, t, t0, { tam = 88, fondo = null, 
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = tinta;
   ctx.fillText(texto, tam * 0.03, tam * 0.04);
-  const kf = 1 - clamp(tau / 0.16);
-  if (kf > 0) {
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha *= kf;
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillText(texto, tam * 0.03, tam * 0.04);
-  }
   ctx.restore();
 }
 
@@ -301,13 +293,13 @@ export function sello(ctx, x, y, texto, t, t0, { rot = -0.13, color = P.oroL, ta
   if (tau <= 0) return;
   const kOut = 1 - clamp((t - tOut) / 0.25);
   if (kOut <= 0) return;
-  const caida = 0.13;
-  const s = tau < caida ? lerp(1.8, 1, (tau / caida) ** 2) : 1 + 0.03 * Math.exp(-(tau - caida) * 10) * Math.sin((tau - caida) * 32);
+  const k = eo(clamp(tau / 0.4));
+  const s = lerp(1.12, 1, k);
   ctx.save();
   ctx.translate(x, y);
-  ctx.rotate(rot + (tau < caida ? 0.18 * (1 - tau / caida) : 0));
+  ctx.rotate(rot);
   ctx.scale(s, s);
-  ctx.globalAlpha *= a * kOut * (tau < caida ? 0.3 + 0.7 * (tau / caida) : 0.95);
+  ctx.globalAlpha *= a * kOut * 0.95 * k;
   ctx.font = `900 ${tam}px M900`;
   ctx.letterSpacing = `${Math.round(tam * 0.14)}px`;
   const tw = ctx.measureText(texto).width;
@@ -320,10 +312,6 @@ export function sello(ctx, x, y, texto, t, t0, { rot = -0.13, color = P.oroL, ta
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(texto, tam * 0.07, tam * 0.05);
   ctx.restore();
-  if (tau > caida) {
-    onda(ctx, x, y, t, t0 + caida, { r0: 60, r1: 280, d: 0.45, ancho: 7, achata: 0.42, a: 0.6 });
-    chispas(ctx, x, y + 20, t, t0 + caida, { n: 8, v: 360, g: 900, d: 0.6, semilla: 17, tam: 4, a: 0.7, colores: ['255,255,255', '242,201,106'] });
-  }
 }
 
 /** Insignia «VS» que golpea girando, con ráfaga. */
@@ -332,13 +320,12 @@ export function insigniaVS(ctx, x, y, t, t0, { r = 66, tOut = Infinity } = {}) {
   if (tau <= 0) return;
   const kOut = 1 - clamp((t - tOut) / 0.2);
   if (kOut <= 0) return;
-  rafaga(ctx, x, y, t, t0 + 0.06, { n: 10, r0: r * 0.9, r1: r * 3.0, d: 0.42, ancho: 6, semilla: 23, a: 0.5 });
   const s = escalaGolpe(tau, 1.5, 0.12) * kOut;
   ctx.save();
   ctx.translate(x, y);
-  ctx.rotate(-0.35 * Math.exp(-tau * 9) - 0.06);
+  ctx.rotate(-0.06);
   ctx.scale(s, s);
-  ctx.globalAlpha *= clamp(tau / 0.06);
+  ctx.globalAlpha *= eo(clamp(tau / 0.35));
   halo(ctx, 0, 0, r * 2.4, '242,201,106', 0.35);
   ctx.shadowColor = 'rgba(0,6,22,0.55)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 8;
   ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU);
@@ -379,7 +366,7 @@ export function vistoPop(ctx, x, y, r, k, { color = '#3FC07E' } = {}) {
   if (k <= 0.01) return;
   ctx.save();
   ctx.translate(x, y);
-  const s = Math.min(1.2, k);
+  const s = Math.min(1, 0.6 + 0.4 * k);
   ctx.scale(s, s);
   ctx.globalAlpha *= clamp(k * 2.5);
   ctx.shadowColor = 'rgba(0,6,22,0.4)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4;
@@ -396,5 +383,5 @@ export function vistoPop(ctx, x, y, r, k, { color = '#3FC07E' } = {}) {
   ctx.restore();
 }
 
-/** Resorte con retardo (0 antes de t0). */
-export const salta = (t, t0, f = 2.6, z = 0.48) => (t < t0 ? 0 : spring(t - t0, f, z));
+/** Entrada con retardo (0 antes de t0): desde el video 2 sin resorte, sube suave a 1 en ~0,45 s. */
+export const salta = (t, t0, f = 2.6, z = 0.48) => (t < t0 ? 0 : eo(clamp((t - t0) / 0.45)));

@@ -1,7 +1,7 @@
 // GROUP CEA · «EL JURADO PREGUNTA – NIVEL 2» · 2 — ¿Cuál es la diferencia entre tu hipótesis general y las específicas?
 // Misma estética del video 1 (personas 2D que interactúan + piezas 3D + el búho de imágenes PNG) con otras personas
-// (la tesista de coleta, la presidenta, el secretario y el vocal) y algo más de jugo, medido: golpes de zoom cortos,
-// chispas, ondas, eslabones, vistos y palabras que golpean (src/lib/cea/jurado2/efectos.mjs). Escenas en src/lib/cea/jurado2/v02.mjs y piezas 3D en
+// (la tesista de coleta, la presidenta, el secretario y el vocal) y ritmo tranquilo: sin golpes de zoom, rebotes ni
+// pulsos; las cosas entran suave (src/lib/cea/jurado2/calma.mjs), con eslabones, vistos y palabras resaltadas. Escenas en src/lib/cea/jurado2/v02.mjs y piezas 3D en
 // src/tres/jurado2/v02.js (documentos que se cruzan los títulos, bombilla, árbol de hipótesis, hipótesis general,
 // «?» y la relación entre variables y dimensiones).
 import { jurado2Storyboard } from '../lib/cea/jurado2.mjs';
@@ -34,32 +34,26 @@ export function buildStoryboard(tl) {
     buho: (m, sw, fin) => {
       const g = 's1_gancho', i = 's2_intro', d = 's3_info', p = 's4_pregunta', r = 's5_respuesta', q = 's6_pregunta2', s = 's7_respuesta2', c = 's8_cta';
       return {
+        // (tranquilo: cambia de cara una o dos veces por bloque y casi no salta)
         claves: [
-          [0, 'sorprendido'], [m(g, 'confundas') + 0.5, 'preocupado'], [m(g, 'jurado') - 0.05, 'serio'], [m(g, 'sustentacion') - 0.05, 'confiado'],
-          [sw[1] + 0.1, 'feliz'], [m(i, 'diferenciarlas') - 0.05, 'pensativo'], [m(i, 'sencillo') - 0.1, 'idea'],
-          [sw[2] + 0.08, 'confiado'], [m(d, 'las') - 0.05, 'emocionado'], [m(d, 'problemas') - 0.05, 'feliz'],
+          [0, 'sorprendido'], [m(g, 'confundas') + 0.5, 'preocupado'], [m(g, 'jurado') - 0.05, 'serio'],
+          [sw[1] + 0.1, 'feliz'], [m(i, 'sencillo') - 0.1, 'idea'],
+          [sw[2] + 0.08, 'confiado'], [m(d, 'problemas') - 0.05, 'feliz'],
           [sw[3] + 0.08, 'curioso'], [m(p, 'general') - 0.05, 'pensativo'],
-          [sw[4] + 0.1, 'confiado'], [m(r, 'relacion') - 0.05, 'emocionado'], [m(r, 'satisfaccion') - 0.05, 'feliz'],
-          [sw[5] + 0.08, 'curioso'], [m(q, 'diferencia') - 0.05, 'confundido'],
-          [sw[6] + 0.1, 'confiado'], [m(s, 'relaciones') - 0.05, 'idea'], [m(s, 'vinculadas') - 0.05, 'feliz'], [m(s, 'investigacion') - 0.05, 'riendo'],
+          [sw[4] + 0.1, 'confiado'], [m(r, 'satisfaccion') - 0.05, 'feliz'],
+          [sw[5] + 0.08, 'curioso'],
+          [sw[6] + 0.1, 'confiado'], [m(s, 'vinculadas') - 0.05, 'feliz'],
           [sw[7] + 0.08, 'guino'], [fin + 0.3, 'feliz'], [fin + 0.55, 'birrete'],   // se pone el birrete en el cierre
         ],
         gestos: [
           [0.22, 1.0, 'alas'],
           [m(g, 'jurado') - 0.05, m(g, 'preguntarte') + 0.25, 'senalaI'],
-          [m(i, 'aprende') - 0.05, m(i, 'diferenciarlas') + 0.4, 'senalaI'],
-          [m(i, 'sencillo') - 0.12, m(i, 'sencillo') + 0.38, 'salto'],
-          [m(d, 'general') - 0.05, m(d, 'general') + 0.6, 'giro'],
           [m(d, 'especificas') + 0.15, m(d, 'especificos') + 0.3, 'senalaI'],
           [m(p, 'como') - 0.1, sw[4] - 0.18, 'piensa'],
           [m(r, 'relacion') - 0.1, m(r, 'significativa') + 0.35, 'senala'],
-          [m(r, 'satisfaccion') - 0.05, m(r, 'satisfaccion') + 0.45, 'salto'],
           [m(q, 'diferencia') - 0.1, sw[6] - 0.18, 'piensa'],
           [m(s, 'relaciones') - 0.1, m(s, 'concretas') + 0.35, 'senala'],
-          [m(s, 'especifico') - 0.05, m(s, 'especifico') + 0.45, 'salto'],
-          [m(c, 'guarda') - 0.05, fin - 0.1, 'alas'],
           [fin + 0.55, 999, 'birrete'],
-          [m(c, 'cea') - 0.05, m(c, 'cea') + 0.95, 'alas'],
         ],
       };
     },
@@ -69,80 +63,41 @@ export function buildStoryboard(tl) {
       const splitC = m(d, 'especificas') - 0.05, splitF = m(q, 'especificas') - 0.05;
       const llegC = [0, 1, 2].map((k) => splitC + (0.95 * (1 + 0.32 * k)) / 1.64), llegF = [0, 1].map((k) => splitF + (0.7 * (1 + 0.32 * k)) / 1.32);
       const tG2 = m(s, 'vinculadas') - 0.12, tG3 = m(s, 'de') - 0.05, tD2 = m(p, 'general') - 0.25, tF2 = m(q, 'las') - 0.1;
+      // (suaves y espaciados: solo los momentos clave; sin pops en cada elemento)
       return [
-        // 1 · gancho: los documentos se cruzan los títulos y cae el sello; el jurado
-        { type: 'impact', t: m(g, 'no') - 0.04, gain: 0.6 },
-        { type: 'pop', t: m(g, 'no') + 0.02, gain: 0.4 },
-        { type: 'swipe', t: m(g, 'confundas') + 0.05, gain: 0.35 },
-        { type: 'blip', t: tSwapFin + 0.02, gain: 0.25 },
-        { type: 'impact', t: tSello - 0.03, gain: 0.35 },
-        { type: 'paper', t: tSello, gain: 0.3 },
-        { type: 'whoosh', t: m(g, 'el') - 0.3, gain: 0.35, pan: 0.4 },
-        { type: 'focus', t: m(g, 'jurado') - 0.05, gain: 0.3 },
-        { type: 'pop', t: m(g, 'esto') - 0.05, gain: 0.35, pan: 0.3 },
-        { type: 'shimmer', t: m(g, 'sustentacion') - 0.08, gain: 0.35 },
-        // 2 · dos recuadros con «VS» y la bombilla
-        { type: 'whoosh', t: sw[1] - 0.12, gain: 0.35 },
-        { type: 'pop', t: m(i, 'quedate') + 0.1, gain: 0.35, pan: -0.35 },
-        { type: 'pop', t: m(i, 'aprende') + 0.1, gain: 0.35, pan: 0.35 },
-        { type: 'pop_big', t: m(i, 'diferenciarlas') + 0.02, gain: 0.35 },
-        { type: 'shimmer', t: m(i, 'sencillo') - 0.06, gain: 0.4, pan: 0.2 },
-        // 3 · problema general ⛓ hipótesis general → específicas ⛓ problemas específicos
-        { type: 'whoosh', t: sw[2] - 0.25, gain: 0.35, pan: -0.3 },
-        { type: 'pop', t: m(d, 'hipotesis') - 0.06, gain: 0.35 },
-        { type: 'pop', t: m(d, 'problema') - 0.03, gain: 0.3 },
-        { type: 'tap', t: m(d, 'general_2') + 0.12, gain: 0.3 },
-        { type: 'whoosh', t: m(d, 'las') - 0.2, gain: 0.3 },
-        { type: 'pop', t: llegC[0], gain: 0.28, pan: -0.45 },
-        { type: 'pop', t: llegC[1], gain: 0.28 },
-        { type: 'pop', t: llegC[2], gain: 0.3, pan: 0.45 },
-        { type: 'tap', t: m(d, 'problemas') + 0.05, gain: 0.28 },
-        { type: 'success_small', t: m(d, 'especificos') + 0.42, gain: 0.3 },
-        // 4 · pregunta 1: la presidenta; se ilumina la hipótesis general
-        { type: 'riser', t: sw[3] - 0.5, gain: 0.25 },
-        { type: 'mic_on', t: sw[3] + 0.06, gain: 0.35 },
-        { type: 'pop', t: m(p, 'explicarias') + 0.02, gain: 0.35, pan: -0.3 },
-        { type: 'whoosh', t: tD2 - 0.15, gain: 0.35, pan: -0.3 },
-        { type: 'shimmer', t: m(p, 'general') - 0.02, gain: 0.35 },
-        { type: 'ticks', t: m(p, 'jurado') - 0.05, gain: 0.22 },
-        // 5 · respuesta 1: la relación entre las dos variables
-        { type: 'whoosh', t: sw[4] - 0.25, gain: 0.35 },
-        { type: 'pop', t: m(r, 'mi') - 0.08, gain: 0.3, pan: 0.3 },
-        { type: 'whoosh', t: m(r, 'que') - 0.2, gain: 0.3 },
-        { type: 'pop', t: m(r, 'existe') - 0.03, gain: 0.3, pan: -0.45 },
-        { type: 'pop', t: m(r, 'existe') + 0.14, gain: 0.3, pan: 0.45 },
-        { type: 'scan', t: m(r, 'relacion') - 0.05, gain: 0.3 },
-        { type: 'pop', t: m(r, 'significativa') + 0.02, gain: 0.35 },
-        { type: 'swipe', t: m(r, 'calidad') - 0.06, gain: 0.3, pan: -0.45 },
-        { type: 'swipe', t: m(r, 'satisfaccion') - 0.06, gain: 0.3, pan: 0.45 },
-        { type: 'success_small', t: m(r, 'cliente') + 0.1, gain: 0.35 },
-        // 6 · pregunta 2: el vocal; la general se divide en dos ramas
-        { type: 'whoosh', t: sw[5] - 0.25, gain: 0.35, pan: 0.3 },
-        { type: 'mic_on', t: sw[5] + 0.06, gain: 0.3, pan: 0.3 },
-        { type: 'whoosh', t: tF2 - 0.15, gain: 0.35, pan: -0.3 },
-        { type: 'pop', t: tF2 + 0.14, gain: 0.3, pan: 0.35 },
-        { type: 'pop', t: llegF[0], gain: 0.28, pan: -0.4 },
-        { type: 'pop', t: llegF[1], gain: 0.28, pan: 0.4 },
-        // 7 · respuesta 2: dimensiones, relaciones concretas, cada una con su problema específico
-        { type: 'whoosh', t: sw[6] - 0.12, gain: 0.35 },
-        { type: 'swipe', t: m(s, 'especificas') + 0.05, gain: 0.3, pan: -0.4 },
-        { type: 'scan', t: m(s, 'relaciones') - 0.08, gain: 0.3 },
-        { type: 'pop', t: m(s, 'mas') - 0.03, gain: 0.28, pan: 0.1 },
-        { type: 'pop', t: m(s, 'concretas') - 0.03, gain: 0.28, pan: 0.1 },
-        { type: 'whoosh', t: tG2 - 0.15, gain: 0.35 },
-        { type: 'tap', t: m(s, 'vinculadas') + 0.25, gain: 0.3 },
-        { type: 'success_small', t: m(s, 'especifico') + 0.04, gain: 0.32 },
-        { type: 'whoosh', t: tG3 - 0.15, gain: 0.3, pan: -0.3 },
-        { type: 'success', t: tG3 + 0.22, gain: 0.35 },
-        // 8 · cierre
-        { type: 'whoosh', t: sw[7] - 0.25, gain: 0.35 },
-        { type: 'pop_big', t: m(c, 'guarda') - 0.01, gain: 0.35 },
-        { type: 'pop_big', t: m(c, 'este') - 0.01, gain: 0.35 },
-        { type: 'confetti', t: m(c, 'este') + 0.4, gain: 0.3 },
-        { type: 'swoosh_up', t: fin - 0.05, gain: 0.4 },
-        { type: 'logo', t: fin + 0.25, gain: 0.55 },
-        { type: 'pop', t: m(c, 'cea') + 0.55, gain: 0.32 },
-        { type: 'pop', t: m(c, 'cea') + 0.85, gain: 0.28 },
+        { type: 'impact', t: m(g, 'no') - 0.04, gain: 0.45 },
+        { type: 'swipe', t: m(g, 'confundas') + 0.05, gain: 0.28 },
+        { type: 'paper', t: tSello, gain: 0.25 },
+        { type: 'whoosh', t: m(g, 'el') - 0.3, gain: 0.28, pan: 0.4 },
+        { type: 'shimmer', t: m(g, 'sustentacion') - 0.08, gain: 0.25 },
+        { type: 'whoosh', t: sw[1] - 0.12, gain: 0.28 },
+        { type: 'pop', t: m(i, 'quedate') + 0.1, gain: 0.22, pan: -0.35 },
+        { type: 'pop', t: m(i, 'aprende') + 0.1, gain: 0.22, pan: 0.35 },
+        { type: 'shimmer', t: m(i, 'sencillo') - 0.06, gain: 0.3, pan: 0.2 },
+        { type: 'whoosh', t: sw[2] - 0.25, gain: 0.28, pan: -0.3 },
+        { type: 'pop', t: m(d, 'hipotesis') - 0.06, gain: 0.22 },
+        { type: 'swoosh_up', t: m(d, 'especificas') - 0.05, gain: 0.22 },
+        { type: 'success_small', t: m(d, 'especificos') + 0.42, gain: 0.22 },
+        { type: 'mic_on', t: sw[3] + 0.06, gain: 0.28 },
+        { type: 'whoosh', t: tD2 - 0.15, gain: 0.25, pan: -0.3 },
+        { type: 'shimmer', t: m(p, 'general') - 0.02, gain: 0.25 },
+        { type: 'whoosh', t: sw[4] - 0.25, gain: 0.28 },
+        { type: 'scan', t: m(r, 'relacion') - 0.05, gain: 0.22 },
+        { type: 'swipe', t: m(r, 'calidad') - 0.06, gain: 0.2, pan: -0.45 },
+        { type: 'swipe', t: m(r, 'satisfaccion') - 0.06, gain: 0.2, pan: 0.45 },
+        { type: 'success_small', t: m(r, 'cliente') + 0.1, gain: 0.25 },
+        { type: 'whoosh', t: sw[5] - 0.25, gain: 0.28, pan: 0.3 },
+        { type: 'mic_on', t: sw[5] + 0.06, gain: 0.22, pan: 0.3 },
+        { type: 'swoosh_up', t: splitF, gain: 0.22 },
+        { type: 'whoosh', t: sw[6] - 0.12, gain: 0.28 },
+        { type: 'scan', t: m(s, 'relaciones') - 0.08, gain: 0.22 },
+        { type: 'success_small', t: m(s, 'especifico') + 0.04, gain: 0.25 },
+        { type: 'success', t: tG3 + 0.22, gain: 0.28 },
+        { type: 'whoosh', t: sw[7] - 0.25, gain: 0.28 },
+        { type: 'pop', t: m(c, 'guarda') - 0.01, gain: 0.22 },
+        { type: 'pop', t: m(c, 'este') - 0.01, gain: 0.22 },
+        { type: 'swoosh_up', t: fin - 0.05, gain: 0.32 },
+        { type: 'logo', t: fin + 0.25, gain: 0.5 },
       ];
     },
   });
