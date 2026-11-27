@@ -2,7 +2,12 @@
 // movimiento, zoom que se «zambulle» con destello, corte), y la ruta del búho: en una esquina como presentador
 // (con su podio) o DENTRO de la escena (parado sobre un escritorio, un atril o la mesa), saltando de un lugar a otro.
 //
-// Una toma: { id, desde, hasta, entrada ('barrido' | 'zoom' | 'corte'), dir (±1, sentido del barrido), foco [x, y]
+// Modo tranquilo (crearRodaje(tomas, { calma: true }), desde el video 2): el barrido pasa a «desliza» (más lento, curva
+// suave y la mitad de desenfoque), el zoom con destello blanco pasa a «suave» (acercamiento leve y fundido a azul
+// marino) y los cortes quedan limpios (sin el fotograma barrido). El video 1 no lo usa y queda igual.
+//
+// Una toma: { id, desde, hasta, entrada ('barrido' | 'zoom' | 'corte' | 'desliza' | 'suave'), dir (±1, sentido del barrido), foco [x, y]
+//   (velo: opacidad máxima del fundido «suave», 0,94 por defecto; menos si la toma sigue en la misma escena),
 //   (punto de escena hacia donde se zambulle el zoom de salida), camara(t) → { x, y, z, rot },
 //   dibujar(ctx, t, cam, pintar), piezas(t) → [{ id, rect (escena), p }] }.
 // Dentro de dibujar(), pintar(id) compone la pieza 3D ya dibujada (la capa la decide la toma).
@@ -23,9 +28,21 @@ const eIn = (k) => { k = clamp(k); return k * k * k; };
 const eOut = (k) => { k = clamp(k); return 1 - (1 - k) ** 3; };
 const eio = (k) => { k = clamp(k); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
 
-const TR = { barrido: [0.2, 0.26], zoom: [0.36, 0.42], corte: [0, 0] };
+const e2In = (k) => { k = clamp(k); return k * k; };
+const e2Out = (k) => { k = clamp(k); return 1 - (1 - k) * (1 - k); };
 
-export function crearRodaje(tomas) {
+const TR = { barrido: [0.2, 0.26], zoom: [0.36, 0.42], corte: [0, 0], desliza: [0.4, 0.48], suave: [0.5, 0.6] };
+const DESLIZA = 920;        // recorrido del deslizamiento (px)
+const DESENFOQUE_CALMA = 0.55;   // fracción del desenfoque de movimiento en modo tranquilo
+
+export function crearRodaje(tomas, opciones = {}) {
+  const calma = !!opciones.calma;
+  if (calma) {
+    for (const tm of tomas) {
+      if (tm.entrada === 'barrido') tm.entrada = 'desliza';
+      else if (tm.entrada === 'zoom') tm.entrada = 'suave';
+    }
+  }
   tomas.forEach((tm, i) => { tm.hasta = tm.hasta ?? (tomas[i + 1] ? tomas[i + 1].desde : 1e9); });
   function tomaEn(t) {
     let i = 0;
@@ -42,6 +59,8 @@ export function crearRodaje(tomas) {
       const u = (t - tm.desde) / dIn;
       if (tm.entrada === 'barrido') c.dx += (tm.dir ?? 1) * 1000 * (1 - eOut(u));
       if (tm.entrada === 'zoom') c.z *= 1 + 0.35 * (1 - eOut(u));
+      if (tm.entrada === 'desliza') c.dx += (tm.dir ?? 1) * DESLIZA * (1 - e2Out(u));
+      if (tm.entrada === 'suave') c.z *= 1 + 0.06 * (1 - eOut(u));
     }
     // salida (la define la entrada de la toma siguiente)
     const sig = tomas[i + 1];
@@ -57,9 +76,28 @@ export function crearRodaje(tomas) {
           c.y = lerp(c.y, f[1], eio(u));
           c.z *= 1 + 2.4 * k;
         }
+        if (sig.entrada === 'desliza') c.dx -= (sig.dir ?? 1) * DESLIZA * e2In(u);
+        if (sig.entrada === 'suave') {
+          const f = tm.foco || [c.x, c.y];
+          const k = eio(u);
+          c.x = lerp(c.x, f[0], 0.5 * k);
+          c.y = lerp(c.y, f[1], 0.5 * k);
+          c.z *= 1 + 0.14 * k;
+        }
       }
     }
     return c;
+  }
+  /** Fundido a azul marino que cubre los cambios «suave» (0..1, con curva suave). */
+  function veloEn(t) {
+    let a = 0;
+    const [dOut, dIn] = TR.suave;
+    for (const tm of tomas) {
+      if (tm.entrada !== 'suave') continue;
+      const u = clamp(t < tm.desde ? 1 - (tm.desde - t) / (0.8 * dOut) : 1 - (t - tm.desde) / (0.8 * dIn));
+      a = Math.max(a, (tm.velo ?? 0.94) * u * u * (3 - 2 * u));
+    }
+    return a;
   }
   /** Destello que tapa los cortes de tipo «zoom» (0..1). */
   function destelloEn(t) {
@@ -70,8 +108,14 @@ export function crearRodaje(tomas) {
   /** Velocidad horizontal de la cámara en px por fotograma (para el desenfoque de movimiento). */
   function velocidad(t, fps = 30) {
     const i = tomaEn(t), j = tomaEn(t - 1 / fps);
-    if (i !== j) return 1000 / 3;   // fotograma del corte: desenfoque fuerte
-    return camara(i, t).dx - camara(i, t - 1 / fps).dx;
+    if (i !== j) {
+      if (!calma) return 1000 / 3;   // fotograma del corte: desenfoque fuerte
+      // modo tranquilo: solo el deslizamiento se desenfoca (con su velocidad real); los demás cortes quedan limpios
+      if (tomas[i].entrada !== 'desliza') return 0;
+      return DESENFOQUE_CALMA * (camara(i, t + 1 / fps).dx - camara(i, t).dx);
+    }
+    const v = camara(i, t).dx - camara(i, t - 1 / fps).dx;
+    return calma ? DESENFOQUE_CALMA * v : v;
   }
   /** Piezas 3D visibles en t con su rectángulo de pantalla. */
   function piezas(t) {
@@ -104,7 +148,7 @@ export function crearRodaje(tomas) {
     for (const c of capas || []) pintar(c.id);
     return { toma: tm, cam };
   }
-  return { tomas, tomaEn, camara, destelloEn, velocidad, piezas, dibujar };
+  return { tomas, tomaEn, camara, destelloEn, veloEn, velocidad, piezas, dibujar, calma };
 }
 
 /**

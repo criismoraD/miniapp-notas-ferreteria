@@ -66,6 +66,10 @@ Nunca se acelera la voz para «meter» el texto: las respuestas modelo van más 
   entrar (todo entra con un deslizamiento suave de ~0,5 s: `src/lib/cea/jurado2/calma.mjs`), brillos que suben y bajan
   despacio, nada que titile o parpadee, sin anillos que se expanden, ráfagas ni chispas, el búho casi sin saltos (una o
   dos caras por bloque) y efectos de sonido suaves y espaciados (unos 30 por video, sin un «pop» por cada elemento).
+  **Transiciones tranquilas** (`crearRodaje(tomas, { calma: true })`): deslizamientos de ~0,9 s (0,4 s de salida y 0,48 s
+  de entrada, curva suave, la mitad de desenfoque) en lugar de barridos de 0,46 s; para pasar a otra escena (p. ej. a la
+  noche del tesista), un fundido a azul marino con un acercamiento leve, **nunca un destello blanco**; cortes limpios sin
+  fotograma barrido; el búho aterriza sin aro. Whoosh largos y bajos (0,75 s, ganancia 0,2) con el pico en el corte.
   Lo que sigue describe la etapa anterior y queda solo como referencia de lo que **no** hay que volver a hacer: un **golpe de zoom** corto y leve (1,5–3 %) solo en los
   impactos importantes (algo aparece, se cruza, se divide o se conecta), **casi sin temblores** (a lo sumo uno, pequeño,
   en el gancho), **sin parpadeos** de luz, chispas y ondas **pocas y tenues**, rayos de luz suaves, palabras clave del

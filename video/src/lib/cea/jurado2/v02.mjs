@@ -612,7 +612,7 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
       piezas: (t) => [{ id: 'arbol', rect: RA, p: { k: 1, kG: vida(t, T.hipotesis3 - 0.08, Infinity, 2.4, 0.5), n: 3, split: 0, brilloG: golpe(t, T.general3, 0.7) } }],
     },
     { // C2 · la general se divide en las específicas, y cada una se encadena con su problema específico
-      id: 'C2', desde: tC2, entrada: 'zoom',
+      id: 'C2', desde: tC2, entrada: 'zoom', velo: 0.3,   // misma pantalla: apenas se oscurece
       camara: (t) => {
         const k = eio(prog(t, tC2, sw[3] - tC2));
         return conJugo({ x: 540, y: lerp(952, 940, k), z: lerp(1.16, 1.2, k) }, t,
@@ -751,7 +751,7 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
       },
     },
   ];
-  const rodaje = crearRodaje(tomas);
+  const rodaje = crearRodaje(tomas, { calma: true });
 
   // ---------------------------------------------------------------- búho
   const ruta = rutaBuho([
@@ -784,5 +784,5 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
     brillitosFx(ctx, 540, 960, t, T.cea + 0.05, { n: 4, r: 300, d: 1.8, tam: 16, a: 0.7 });
   }
 
-  return { rodaje, estado3d, buho, saltosBuho: ruta.saltos, tomas, sobre, encima };
+  return { rodaje, estado3d, buho, saltosBuho: ruta.saltos, tomas, sobre, encima, calma: true };
 }

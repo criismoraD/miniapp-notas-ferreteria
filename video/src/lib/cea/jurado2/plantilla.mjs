@@ -337,7 +337,7 @@ export function crearPlantilla(V) {
           dibujarLista(ctx, t, V.cierre.extra, Ri);
         } },
     ];
-    const rodaje = crearRodaje(tomas);
+    const rodaje = crearRodaje(tomas, { calma: true });
 
     // ---------------------------------------------------------------- búho
     const ruta = rutaBuho([
@@ -365,7 +365,7 @@ export function crearPlantilla(V) {
       confeti(ctx, t, tFin + 0.4, { n: 16, d: 3.4, semilla: 21 + V.num, a: 0.8 });
       brillitos(ctx, 540, 960, t, tFin + 1.0, { n: 4, r: 300, d: 1.8, tam: 16, a: 0.7 });
     }
-    return { rodaje, estado3d, buho, saltosBuho: ruta.saltos, tomas, sobre, encima };
+    return { rodaje, estado3d, buho, saltosBuho: ruta.saltos, tomas, sobre, encima, calma: true };
   };
 }
 
@@ -418,21 +418,20 @@ export function crearProyecto(V) {
       const R = T.R;
       const base = [
         { type: 'impact', t: sw[0] + 0.05, gain: 0.4 },
-        { type: 'whoosh', t: T.tA2 - 0.2, gain: 0.28, pan: 0.4 },
+        // deslizamientos (0,4 s + 0,48 s): whoosh largo y bajo, con el pico en el corte; el fundido «suave» casi no suena
+        { type: 'whoosh', t: T.tA2 - 0.42, dur: 0.75, gain: 0.2, pan: 0.4 },
         { type: 'shimmer', t: T.preguntaA2, gain: 0.22 },
-        { type: 'whoosh', t: sw[1] - 0.15, gain: 0.28 },
+        { type: 'whoosh', t: sw[1] - 0.5, dur: 0.9, gain: 0.12 },
         { type: 'shimmer', t: T.bombilla - 0.06, gain: 0.3, pan: -0.3 },
-        { type: 'whoosh', t: sw[2] - 0.25, gain: 0.28, pan: -0.3 },
+        { type: 'whoosh', t: sw[2] - 0.42, dur: 0.75, gain: 0.2, pan: -0.3 },
         { type: 'mic_on', t: sw[3] + 0.06, gain: 0.26 },
-        { type: 'whoosh', t: T.tD2 - 0.12, gain: 0.22, pan: -0.3 },
-        { type: 'whoosh', t: sw[4] - 0.25, gain: 0.28 },
+        { type: 'whoosh', t: sw[4] - 0.42, dur: 0.75, gain: 0.2 },
         { type: 'success_small', t: sw[5] - 0.45, gain: 0.22 },
-        { type: 'whoosh', t: sw[5] - 0.25, gain: 0.28, pan: 0.3 },
+        { type: 'whoosh', t: sw[5] - 0.42, dur: 0.75, gain: 0.2, pan: 0.3 },
         { type: 'mic_on', t: sw[5] + 0.06, gain: 0.22, pan: 0.3 },
-        { type: 'whoosh', t: T.tF2 - 0.12, gain: 0.22 },
-        { type: 'whoosh', t: sw[6] - 0.25, gain: 0.28 },
+        { type: 'whoosh', t: sw[6] - 0.42, dur: 0.75, gain: 0.2 },
         { type: 'success', t: T.tG2 + 0.3, gain: 0.28 },
-        { type: 'whoosh', t: sw[7] - 0.25, gain: 0.28 },
+        { type: 'whoosh', t: sw[7] - 0.42, dur: 0.75, gain: 0.2 },
         { type: 'swoosh_up', t: fin - 0.05, gain: 0.32 },
         { type: 'logo', t: fin + 0.25, gain: 0.5 },
       ];

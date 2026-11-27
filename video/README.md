@@ -649,7 +649,10 @@ narra desde su podio y además entra a la escena. Cada fotograma:
   exagerado («muchos pulsos muy rápido»), así que desde entonces todo va con **ritmo tranquilo**: sin golpes de zoom ni
   temblores, sin rebotes ni pulsos, sin anillos, ráfagas, chispas, destellos ni líneas que titilan; las entradas son
   deslizamientos suaves (`src/lib/cea/jurado2/calma.mjs`: `entra`, `aparece`, `realce`, `enciende`) y el confeti, poco y
-  solo en el cierre.
+  solo en el cierre. Las **transiciones** también van tranquilas (`crearRodaje(tomas, { calma: true })` en
+  `rodaje.mjs`): el barrido rápido pasa a un **deslizamiento** de ~0,9 s con curva suave y la mitad de desenfoque, el
+  zoom con destello blanco pasa a un **fundido a azul marino** con un acercamiento leve, los cortes quedan limpios y el
+  búho aterriza sin aro dorado. El video 1 conserva sus transiciones.
 - **Plantilla de los videos 3 a 10** (`src/lib/cea/jurado2/plantilla.mjs`): los 8 tiempos del PDF en 12 tomas (gancho en
   el escenario, el jurado en la sala, la intro de noche con la bombilla, la pantalla con la información, primer plano de
   quien pregunta, el tesista que piensa, la pantalla alta de la respuesta, la segunda pregunta, la segunda respuesta, el

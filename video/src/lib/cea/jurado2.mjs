@@ -649,7 +649,7 @@ export function jurado2Storyboard(tl, G) {
     const altura = b.suelo - b.pie + g.hop;
     // sombra en la superficie donde se apoya (no sube con el salto) y aro dorado al aterrizar
     sombraSuelo(ctx, b.cx, b.suelo + 4, w * 0.3 * Math.max(0.4, 1 - altura / 500), w * 0.05, 0.42 * Math.max(0.3, 1 - altura / 400));
-    for (const [, tb] of ESC.saltosBuho) {
+    for (const [, tb] of ESC.calma ? [] : ESC.saltosBuho) {   // sin aro al aterrizar en modo tranquilo
       const k = (t - tb) / 0.45;
       if (k > 0 && k < 1) {
         ctx.save();
@@ -685,6 +685,8 @@ export function jurado2Storyboard(tl, G) {
     vineta(g, 0.5);
     componerDesenfoque(ctx, LZ, ESC.rodaje.velocidad(t));
     destello(ctx, ESC.rodaje.destelloEn(t), { x: 540, y: 900 });
+    const velo = ESC.rodaje.veloEn ? ESC.rodaje.veloEn(t) : 0;   // fundido a azul marino de los cambios «suave»
+    if (velo > 0.001) { ctx.save(); ctx.globalAlpha = velo; ctx.fillStyle = C2.navyN; ctx.fillRect(0, 0, W, H); ctx.restore(); }
     if (BUHO_PNG) buhoImagenes(ctx, t);
     else {
       const ob = r.capas.find((c) => c.id === 'buho');
