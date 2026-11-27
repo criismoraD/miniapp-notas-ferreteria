@@ -55,13 +55,17 @@ Nunca se acelera la voz para «meter» el texto: las respuestas modelo van más 
   «zambulle» en un objeto con destello dorado, planos cortos de un jurado. Nada queda quieto: si no pasa nada, la cámara
   deriva, las personas respiran y parpadean, y las piezas 3D flotan.
 - Cada toma cambia de punto de vista (sala con el jurado → tesista → diapositiva → primer plano de quien pregunta).
+- **Personas distintas en cada video** (pedido del cliente): otra tesista o tesista (varía género, peinado, tono de piel
+  y ropa) y otra combinación de jurado. Las fichas están en `src/lib/cea/personas.mjs` (`FICHAS`); para un video nuevo se
+  agregan fichas nuevas en lugar de cambiar las existentes, así los videos anteriores no cambian.
 - Efectos con medida: anillos de pulso, brillo en el objeto clave, partículas lentas. Sin parpadeos ni sacudidas largas.
-- **Más jugo (desde el video 2, a pedido del cliente)**, con `src/lib/cea/jurado2/efectos.mjs`: cada impacto importante
-  (algo aparece, se cruza, se divide o se conecta) lleva un **golpe de zoom** corto y, si es fuerte, un **temblor** de
-  0,3–0,45 s; encima, una ráfaga de líneas, chispas u onda de choque. Las palabras clave del cierre **golpean la
-  pantalla** con resaltador; los vínculos se muestran con **eslabones que se cierran** y los aciertos con **vistos que
-  saltan**; las preguntas llevan **líneas de foco** sobre quien pregunta; el error del gancho, alarma roja y **sello**.
-  Confeti solo en el cierre. Cada efecto cae en una palabra y tiene su sonido (pop, impacto, swipe, brillo, visto).
+- **Algo de jugo, medido** (desde el video 2, con `src/lib/cea/jurado2/efectos.mjs`). El cliente pidió más efectos y,
+  al verlos, los encontró exagerados; el punto justo quedó así: un **golpe de zoom** corto y leve (1,5–3 %) solo en los
+  impactos importantes (algo aparece, se cruza, se divide o se conecta), **casi sin temblores** (a lo sumo uno, pequeño,
+  en el gancho), **sin parpadeos** de luz, chispas y ondas **pocas y tenues**, rayos de luz suaves, palabras clave del
+  cierre que golpean con resaltador, **eslabones que se cierran** para los vínculos y **vistos** para los aciertos. Líneas
+  de foco tenues sobre quien pregunta. Confeti, poco y solo en el cierre. Efectos de sonido suaves (pop, swipe, brillo,
+  visto) y como máximo dos o tres impactos graves en todo el video.
 - Los objetos no se salen del cuadro ni quedan debajo de los textos (subtítulos arriba, tarjeta abajo). En los planos
   cortos del jurado se oculta el letrero de la pared para que no choque con la cabecera.
 

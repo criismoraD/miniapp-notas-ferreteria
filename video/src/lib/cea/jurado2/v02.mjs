@@ -1,24 +1,25 @@
 // «EL JURADO PREGUNTA – NIVEL 2» · Video 2: «¿Cuál es la diferencia entre tu hipótesis general y las específicas?»
-// Escenas 2D con personas que interactúan (el jurado de tres miembros y el tesista) + piezas 3D (src/tres/jurado2/v02.js)
-// + el búho de imágenes (PNG), y MÁS JUGO que el video 1: golpes de zoom y temblores de cámara, ráfagas de impacto,
-// chispas, ondas de choque, rayos que giran, sellos que caen, palabras cinéticas, líneas de foco, eslabones que se
-// cierran, vistos que saltan, confeti (src/lib/cea/jurado2/efectos.mjs).
+// Escenas 2D con personas que interactúan + piezas 3D (src/tres/jurado2/v02.js) + el búho de imágenes (PNG).
+// Personas distintas de las del video 1: la tesista (coleta alta, saco camel; en casa, suéter lila), la presidenta
+// (melena canosa y lentes), el secretario (pelo rizado) y el vocal (calvo, bigote blanco).
+// Algo más de jugo que el video 1, pero medido: golpes de zoom cortos, chispas y ondas suaves, eslabones que se
+// cierran, vistos, palabras que golpean y un poco de confeti en el cierre (src/lib/cea/jurado2/efectos.mjs).
 //
-//  A1 0 – 2,3    Dos documentos 3D (HIPÓTESIS GENERAL / ESPECÍFICAS) aparecen y se intercambian los títulos: alarma roja,
-//                sello «¡ERROR!», el tesista se agarra la cara.
-//  A2 2,3 – 5,2  La sala: se encienden los focos con «jurado», el presidente se acomoda los lentes y levanta el índice
+//  A1 0 – 2,3    Dos documentos 3D (HIPÓTESIS GENERAL / ESPECÍFICAS) aparecen y se intercambian los títulos: alarma roja
+//                suave, sello «¡ERROR!», la tesista se agarra la cara.
+//  A2 2,3 – 5,2  La sala: se encienden los focos con «jurado», la presidenta se acomoda los lentes y levanta el índice
 //                (líneas de foco), «?» 3D, el vocal se cruza de brazos; barrido de luz en «SUSTENTACIÓN DE TESIS».
-//  B  5,2 – 8,3  De noche, el tesista estudia: caen dos recuadros (HIPÓTESIS GENERAL · HIPÓTESIS ESPECÍFICAS) con «VS»;
+//  B  5,2 – 8,3  De noche, la tesista estudia: caen dos recuadros (HIPÓTESIS GENERAL · HIPÓTESIS ESPECÍFICAS) con «VS»;
 //                el búho salta a la pila de libros y con «un ejemplo sencillo» se enciende la bombilla 3D.
-//  C1/C2         El tesista expone: PROBLEMA GENERAL ⛓ HIPÓTESIS GENERAL (3D); la general se divide en ramas de luz
+//  C1/C2         La tesista expone: PROBLEMA GENERAL ⛓ HIPÓTESIS GENERAL (3D); la general se divide en ramas de luz
 //                hasta HE1, HE2, HE3, y cada una se encadena con su problema específico (PE1, PE2, PE3).
-//  D1/D2         Pregunta 1: el presidente pregunta («?» 3D, líneas de foco); se ilumina la HIPÓTESIS GENERAL y el
+//  D1/D2         Pregunta 1: la presidenta pregunta («?» 3D, líneas de foco); se ilumina la HIPÓTESIS GENERAL y la
 //                tesista piensa.
-//  E1/E2         Respuesta 1: el tesista explica; dos fichas «?» se unen con un arco de luz («RELACIÓN SIGNIFICATIVA»)
+//  E1/E2         Respuesta 1: la tesista explica; dos fichas «?» se unen con un arco de luz («RELACIÓN SIGNIFICATIVA»)
 //                y se voltean: CALIDAD DEL SERVICIO ↔ SATISFACCIÓN DEL CLIENTE; el jurado (de espaldas) asiente.
 //  F1/F2         Pregunta 2: el vocal levanta la mano; la hipótesis general se divide en dos ramas con el «?».
 //  G1–G3         Respuesta 2: la variable se divide en DIMENSIÓN 1 y 2, cada una con su arco hacia la otra variable
-//                (HE1, HE2); cada HE se encadena con su PE (vistos); el presidente aprueba con el pulgar.
+//                (HE1, HE2); cada HE se encadena con su PE (vistos); la presidenta aprueba con el pulgar.
 //  H             Cierre: GENERAL y ESPECÍFICAS golpean la pantalla, el jurado aplaude, confeti y la tarjeta de marca.
 import { clamp, lerp, prog, TAU } from '../../core.mjs';
 import { persona, actor, FICHAS, BRAZOS } from '../personas.mjs';
@@ -27,7 +28,7 @@ import {
   paredCuarto, ventanaNoche, repisa, escritorio, laptop, lampara, pilaLibros, taza,
 } from './escenas.mjs';
 import { crearRodaje, rutaBuho, ESQUINA, ESQUINA_PNG } from './rodaje.mjs';
-import { eo, eio, golpe, sacudir, vida, TESISTA_CASA, chip } from './comunes.mjs';
+import { eo, eio, golpe, sacudir, vida, chip } from './comunes.mjs';
 import {
   conJugo, rafaga, chispas, brillitos, confeti, onda, barridoLuz, rayos, lineasFoco, flash, pico, palabraGolpe, sello,
   insigniaVS, eslabon, vistoPop, salta, escalaGolpe,
@@ -50,6 +51,11 @@ const ARBOL = { yG: 0.85, yH: -0.7, xs: { 2: [-0.86, 0.86], 3: [-1.12, 0, 1.12] 
 /** Momento en que cada específica termina de salir (split lineal de t0 a t0 + d). */
 const llegadas = (n, t0, d) => Array.from({ length: n }, (_, i) => t0 + (d * (1 + 0.32 * i)) / (1 + 0.32 * (n - 1)));
 
+// Reparto del video 2 (distinto del video 1): la tesista de coleta, la presidenta, el secretario y el vocal.
+const REPARTO = { tesista: FICHAS.tesista2, presidenta: FICHAS.presidenta, secretario: FICHAS.secretario, vocal: FICHAS.vocal2 };
+// la tesista en casa, de noche: suéter lila con cuello de blusa
+const TESISTA_CASA = { ...FICHAS.tesista2, sueter: true, saco: '#8A78B4', sacoS: '#685693', camisa: '#FBF8F2' };
+
 // manos en la cara (pánico): el antebrazo sube junto a la mejilla
 const MANOS_CARA = () => ({ c: [150, 128], m: [66, -66], mano: 'abierta', capa: 'delante', rm: -0.5 });
 
@@ -68,10 +74,10 @@ function ajustar(ctx, texto, maxW, tam, peso = 900, ls = 0) {
 function recuadroHip(ctx, cx, cy, w, h, l1, l2, t, t0, { fondo, tinta, borde, sub, icono = 'uno', rot = 0 } = {}) {
   const tau = t - t0;
   if (tau <= 0) return;
-  const s = escalaGolpe(tau, 1.8, 0.12);
+  const s = escalaGolpe(tau, 1.3, 0.14);
   ctx.save();
   ctx.translate(cx, cy);
-  ctx.rotate(rot * (1 + 0.8 * Math.exp(-tau * 7)));
+  ctx.rotate(rot * (1 + 0.35 * Math.exp(-tau * 7)));
   ctx.scale(s, s);
   ctx.globalAlpha *= clamp(tau / 0.06);
   ctx.shadowColor = 'rgba(0,6,22,0.55)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 14;
@@ -111,7 +117,7 @@ function recuadroHip(ctx, cx, cy, w, h, l1, l2, t, t0, { fondo, tinta, borde, su
   const kf = 1 - clamp(tau / 0.18);
   if (kf > 0) {
     ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha *= kf * 0.6;
+    ctx.globalAlpha *= kf * 0.28;
     rr(ctx, -w / 2, -h / 2, w, h, 26); ctx.fillStyle = '#FFFFFF'; ctx.fill();
   }
   ctx.restore();
@@ -177,7 +183,7 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
   const llegC = llegadas(3, ...SPLIT_C), llegF = llegadas(2, ...SPLIT_F);
 
   // ---------------------------------------------------------------- personas
-  const presidente = actor(FICHAS.presidente, {
+  const presidente = actor(REPARTO.presidenta, {
     semilla: 2,
     base: { brazoI: BRAZOS.mesa(), brazoD: BRAZOS.mesa(), boca: 'neutra', cejas: { y: 0, ang: 0 } },
     claves: [
@@ -202,7 +208,7 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
     asiente: [[T.calidad + 0.1, T.servicio + 0.5], [T.satisfaccion + 0.1, T.cliente + 0.6], [T.relaciones, T.concretas + 0.5], [tG3 + 0.35, sw[7] - 0.1]],
     aplaude: [[sw[7] + 0.1, END]],
   });
-  const secretaria = actor(FICHAS.secretaria, {
+  const secretaria = actor(REPARTO.secretario, {
     semilla: 5,
     base: { brazoI: BRAZOS.mesa(), brazoD: BRAZOS.mesaPluma(0), boca: 'neutra', ojos: { mira: [0.2, 0] } },
     claves: [
@@ -216,7 +222,7 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
     escribe: [[T.jurado1 + 0.3, T.preguntarte - 0.1], [T.esto + 0.2, sw[1]], [tG3 - 0.1, tG3 + 0.8]],
     aplaude: [[sw[7] + 0.2, END]],
   });
-  const vocal = actor(FICHAS.vocal, {
+  const vocal = actor(REPARTO.vocal, {
     semilla: 8,
     base: { brazoI: BRAZOS.mesa(), brazoD: BRAZOS.mesa(), boca: 'neutra', cejas: { y: 0, ang: 0 } },
     claves: [
@@ -233,7 +239,7 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
     asiente: [[T.satisfaccion, T.cliente + 0.6], [T.vinculadas, T.especifico7 + 0.4], [tG3 + 0.25, sw[7] - 0.1]],
     aplaude: [[sw[7] + 0.15, END]],
   });
-  const tesista = actor(FICHAS.tesista, {
+  const tesista = actor(REPARTO.tesista, {
     semilla: 11,
     base: { brazoI: BRAZOS.baja(), brazoD: BRAZOS.baja(), boca: 'neutra', ojos: { mira: [0.15, -0.85] }, cejas: { y: -2, ang: 0 } },
     claves: [
@@ -297,20 +303,19 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
     focos(ctx, [[540, -120, 1380, 50, 820, 1.1]]);
     const al = alarmaEn(t);
     if (al > 0) {
-      // luz de alarma (roja, girando como una sirena)
-      rayos(ctx, centroDocs[0], centroDocs[1], t, al * (0.5 + 0.15 * Math.sin(t * 22)), { color: '255,86,70', n: 7, r: 1100, ancho: 0.16, vel: 2.4 });
-      halo(ctx, centroDocs[0], centroDocs[1], 760, '255,70,60', 0.13 * al);
+      // luz de alarma (roja, suave)
+      halo(ctx, centroDocs[0], centroDocs[1], 760, '255,70,60', 0.09 * al);
     }
     halo(ctx, centroDocs[0], centroDocs[1], 640, '242,201,106', 0.14);
     pintar('documentos');
-    onda(ctx, bandaI[0], centroDocs[1], t, 0.06, { r1: 360, d: 0.55 });
-    onda(ctx, bandaD[0], centroDocs[1], t, 0.12, { r1: 360, d: 0.55 });
+    onda(ctx, bandaI[0], centroDocs[1], t, 0.06, { r1: 300, d: 0.5, a: 0.5 });
+    onda(ctx, bandaD[0], centroDocs[1], t, 0.12, { r1: 300, d: 0.5, a: 0.5 });
     // los títulos aterrizan cruzados
-    chispas(ctx, bandaI[0], bandaI[1], t, tSwapFin, { n: 18, semilla: 4, colores: ['255,140,120', '255,255,255', '242,201,106'] });
-    chispas(ctx, bandaD[0], bandaD[1], t, tSwapFin + 0.03, { n: 18, semilla: 7, colores: ['255,140,120', '255,255,255', '242,201,106'] });
-    rafaga(ctx, centroDocs[0], bandaI[1], t, tSwapFin, { r0: 120, r1: 520, n: 18, color: '255,150,130', semilla: 3 });
+    chispas(ctx, bandaI[0], bandaI[1], t, tSwapFin, { n: 7, v: 420, a: 0.7, semilla: 4, colores: ['255,140,120', '255,255,255', '242,201,106'] });
+    chispas(ctx, bandaD[0], bandaD[1], t, tSwapFin + 0.03, { n: 7, v: 420, a: 0.7, semilla: 7, colores: ['255,140,120', '255,255,255', '242,201,106'] });
+    rafaga(ctx, centroDocs[0], bandaI[1], t, tSwapFin, { r0: 120, r1: 380, n: 10, a: 0.45, color: '255,150,130', semilla: 3 });
     persona(ctx, tesista.P, tesista.pose(t), { x: 400, y: 1520, s: 1.45 });
-    sello(ctx, centroDocs[0], centroDocs[1] + 110, '¡ERROR!', t, tSello, { color: '#FF5B4F', tam: 78, rot: -0.12 });
+    sello(ctx, centroDocs[0], centroDocs[1] + 110, '¡ERROR!', t, tSello, { color: '#FF5B4F', tam: 62, rot: -0.1 });
   }
 
   // A2 / D1 / E2 (de espaldas) / F1 / G3 / H · la sala con el jurado
@@ -325,8 +330,8 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
       const w = ctx.measureText('SUSTENTACIÓN DE TESIS').width + 110;
       ctx.letterSpacing = '0px';
       ctx.restore();
-      barridoLuz(ctx, 540 - w / 2, 640 - 44, w, 88, t, barrido, { d: 0.75, r: 14, a: 0.75 });
-      brillitos(ctx, 540, 640, t, barrido + 0.1, { n: 9, r: w * 0.5, d: 1.3, tam: 18 });
+      barridoLuz(ctx, 540 - w / 2, 640 - 44, w, 88, t, barrido, { d: 0.8, r: 14, a: 0.45 });
+      brillitos(ctx, 540, 640, t, barrido + 0.1, { n: 5, r: w * 0.5, d: 1.2, tam: 15, a: 0.8 });
     }
     piso(ctx, { y0: 1250 });
     focos(ctx, [[XJ.secretaria, -120, 1250, 40, 360, 0.8], [XJ.presidente, -120, 1250, 40, 400, 1.1], [XJ.vocal, -120, 1250, 40, 360, 0.8]], focoA);
@@ -344,18 +349,14 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
     for (const [nombre, A] of [['secretaria', secretaria], ['presidente', presidente], ['vocal', vocal]]) {
       persona(ctx, A.P, A.pose(t), { x: XJ[nombre], y: CUELLO_J, s: SJ, partes: 'brazos' });
     }
-    placaNombre(ctx, XJ.secretaria, MESA_Y + 54, 'SECRETARIA');
-    placaNombre(ctx, XJ.presidente, MESA_Y + 54, 'PRESIDENTE');
+    placaNombre(ctx, XJ.secretaria, MESA_Y + 54, 'SECRETARIO');
+    placaNombre(ctx, XJ.presidente, MESA_Y + 54, 'PRESIDENTA');
     placaNombre(ctx, XJ.vocal, MESA_Y + 54, 'VOCAL');
     if (piezaFrente) pintar(piezaFrente);
     if (tesistaEspalda) persona(ctx, tesista.P, tesista.pose(t), { x: 290, y: 1730, s: 1.75, vista: 'espalda' });
   }
   // focos que se encienden (con parpadeo) cuando se nombra al jurado
-  const focosA2 = (t) => {
-    if (t < T.jurado1 - 0.14) return 0.3;
-    if (t < T.jurado1 + 0.1) return Math.sin(t * 95) > 0 ? 1.15 : 0.45;
-    return 1;
-  };
+  const focosA2 = (t) => 0.35 + 0.65 * eo((t - (T.jurado1 - 0.14)) / 0.35);
 
   // B · el cuarto del tesista (noche) con los dos recuadros
   const BOX = { y: 720, w: 440, h: 200, xI: 300, xD: 780 };
@@ -374,21 +375,19 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
     pilaLibros(ctx, 898, 1512, { s: 1 });
     // rayos y halo de la bombilla cuando se enciende (detrás de los recuadros)
     const on = clamp((t - (T.sencillo - 0.1)) / 0.25);
-    rayos(ctx, focoBombilla[0], focoBombilla[1], t, on * 0.9, { r: 560, n: 14, vel: 0.5 });
-    halo(ctx, focoBombilla[0], focoBombilla[1], 300, '255,214,140', 0.35 * on);
+    rayos(ctx, focoBombilla[0], focoBombilla[1], t, on * 0.4, { r: 480, n: 12, vel: 0.3 });
+    halo(ctx, focoBombilla[0], focoBombilla[1], 300, '255,214,140', 0.26 * on);
     // recuadros: HIPÓTESIS GENERAL (azul) e HIPÓTESIS ESPECÍFICAS (dorado)
     const tI = T.quedate + 0.02, tD = T.aprende + 0.02;
-    rafaga(ctx, BOX.xI, BOX.y, t, tI + 0.1, { r0: 160, r1: 420, n: 16, semilla: 8 });
-    rafaga(ctx, BOX.xD, BOX.y, t, tD + 0.1, { r0: 160, r1: 420, n: 16, semilla: 9 });
     recuadroHip(ctx, BOX.xI, BOX.y, BOX.w, BOX.h, 'HIPÓTESIS', 'GENERAL', t, tI, { fondo: P.navy, tinta: '#FFFFFF', borde: P.oroL, sub: P.oroL, icono: 'uno', rot: -0.04 });
     recuadroHip(ctx, BOX.xD, BOX.y, BOX.w, BOX.h, 'HIPÓTESIS', 'ESPECÍFICAS', t, tD, { fondo: '#E5B04F', tinta: P.navy, borde: P.navy, sub: P.navyM, icono: 'tres', rot: 0.04 });
-    chispas(ctx, BOX.xI, BOX.y + 90, t, tI + 0.1, { n: 14, semilla: 12, v: 480 });
-    chispas(ctx, BOX.xD, BOX.y + 90, t, tD + 0.1, { n: 14, semilla: 13, v: 480 });
+    chispas(ctx, BOX.xI, BOX.y + 90, t, tI + 0.08, { n: 6, semilla: 12, v: 380, a: 0.6 });
+    chispas(ctx, BOX.xD, BOX.y + 90, t, tD + 0.08, { n: 6, semilla: 13, v: 380, a: 0.6 });
     insigniaVS(ctx, 540, BOX.y, t, T.diferenciarlas + 0.02, { r: 60 });
     // bombilla (los rayos y el halo ya se pintaron detrás de los recuadros)
     pintar('bombilla');
-    brillitos(ctx, focoBombilla[0], focoBombilla[1], t, T.sencillo, { n: 9, r: 170, d: 1.1 });
-    onda(ctx, focoBombilla[0], focoBombilla[1], t, T.sencillo - 0.05, { r0: 60, r1: 300, d: 0.5, color: '255,226,150' });
+    brillitos(ctx, focoBombilla[0], focoBombilla[1], t, T.sencillo, { n: 5, r: 150, d: 1.1, a: 0.85 });
+    onda(ctx, focoBombilla[0], focoBombilla[1], t, T.sencillo - 0.05, { r0: 60, r1: 240, d: 0.5, color: '255,226,150', a: 0.5 });
   }
 
   // C / F2 · pantalla de proyección con el árbol de hipótesis
@@ -408,12 +407,12 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
       frente(ctx, t) {
         if (tPG != null) {
           pildora(ctx, xG, yPG, 'PROBLEMA GENERAL', t, tPG, { tam: 32 });
-          onda(ctx, xG, yPG, t, tPG + 0.05, { r0: 40, r1: 260, d: 0.45, achata: 0.35 });
+          onda(ctx, xG, yPG, t, tPG + 0.05, { r0: 40, r1: 220, d: 0.45, achata: 0.35, a: 0.5 });
         }
         if (tLinkPG != null) {
           const yE = (yPG + 27 + yGtop) / 2;
           eslabon(ctx, xG, yE + 6, eo(prog(t, tLinkPG, 0.3)), { s: 0.62 });
-          brillitos(ctx, xG, yE, t, tLinkPG + 0.2, { n: 5, r: 70, d: 0.8, tam: 12 });
+          brillitos(ctx, xG, yE, t, tLinkPG + 0.2, { n: 3, r: 60, d: 0.8, tam: 11, a: 0.8 });
         }
         if (tPE != null) {
           hs.forEach(([x], i) => {
@@ -455,7 +454,7 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
     focos(ctx, [[420, -100, 1500, 40, 640, 1.2]]);
     halo(ctx, 480, 1150, 520, '120,170,255', 0.12);
     const luz = clamp((t - (T.general4 - 0.05)) / 0.3);
-    rayos(ctx, focoG[0], focoG[1], t, luz, { r: 820, n: 16, vel: 0.35 });
+    rayos(ctx, focoG[0], focoG[1], t, 0.45 * luz, { r: 720, n: 14, vel: 0.25 });
     persona(ctx, tesista.P, tesista.pose(t), { x: 380, y: 1430, s: 2.0 });
     // burbujas de pensamiento hacia la hipótesis
     [[525, 990, 11], [575, 935, 16], [640, 880, 22]].forEach(([x, y, r], i) => {
@@ -468,8 +467,8 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
       ctx.restore();
     });
     pintar('general');
-    brillitos(ctx, focoG[0], focoG[1], t, T.general4, { n: 10, r: 260, d: 1.3 });
-    onda(ctx, focoG[0], focoG[1], t, T.general4, { r0: 120, r1: 520, d: 0.6 });
+    brillitos(ctx, focoG[0], focoG[1], t, T.general4, { n: 6, r: 240, d: 1.3, a: 0.85 });
+    onda(ctx, focoG[0], focoG[1], t, T.general4, { r0: 120, r1: 420, d: 0.6, a: 0.5 });
   }
 
   // E1 · el tesista responde, con su hipótesis general arriba a la derecha
@@ -480,11 +479,10 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
     piso(ctx, { y0: 1080 });
     focos(ctx, [[290, -100, 1080, 40, 460, 1.0]]);
     const luz = clamp((t - (T.hipotesis5 - 0.05)) / 0.3);
-    rayos(ctx, focoGE[0], focoGE[1], t, 0.35 + 0.65 * luz, { r: 640, n: 14, vel: 0.3 });
-    halo(ctx, focoGE[0], focoGE[1], 420, '242,201,106', 0.16 + 0.2 * luz);
+    rayos(ctx, focoGE[0], focoGE[1], t, 0.15 + 0.3 * luz, { r: 560, n: 12, vel: 0.22 });
+    halo(ctx, focoGE[0], focoGE[1], 420, '242,201,106', 0.12 + 0.14 * luz);
     pintar('general');
-    brillitos(ctx, focoGE[0], focoGE[1], t, T.hipotesis5, { n: 8, r: 230, d: 1.2 });
-    chispas(ctx, focoGE[0], focoGE[1], t, T.plantea, { n: 20, semilla: 31, v: 560 });
+    brillitos(ctx, focoGE[0], focoGE[1], t, T.hipotesis5, { n: 5, r: 210, d: 1.2, a: 0.85 });
     persona(ctx, tesista.P, tesista.pose(t), { x: 290, y: 880, s: 1.3 });
   }
 
@@ -499,33 +497,31 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
     focos(ctx, [[540, -120, 1120, 60, 1000, 1.0]]);
     halo(ctx, 540, 480, 640, '90,150,255', 0.16);
     const kR = fase === 1 ? clamp((t - T.cliente) / 0.3) : clamp((t - T.concretas) / 0.3);
-    rayos(ctx, 540, cX[1], t, 0.75 * kR, { r: 980, n: 16, vel: 0.3 });
+    rayos(ctx, 540, cX[1], t, 0.32 * kR, { r: 880, n: 14, vel: 0.2 });
     persona(ctx, tesista.P, tesista.pose(t), { x: 165, y: yT, s: 1.0 });
     pintar('relaciones');
     if (fase === 1) {
-      onda(ctx, cX[0], cX[1], t, T.existe, { r0: 80, r1: 330, d: 0.5 });
-      onda(ctx, cY[0], cY[1], t, T.existe + 0.17, { r0: 80, r1: 330, d: 0.5 });
-      palabraGolpe(ctx, 'RELACIÓN SIGNIFICATIVA', 540, 262, t, T.significativa - 0.02, { tam: 36, fondo: P.navy, borde: P.oroL, tinta: P.oroL, rot: -0.03, padX: 0.5, padY: 0.32 });
-      rafaga(ctx, 540, 262, t, T.significativa + 0.1, { r0: 200, r1: 470, n: 18, semilla: 14 });
+      onda(ctx, cX[0], cX[1], t, T.existe, { r0: 80, r1: 280, d: 0.5, a: 0.5 });
+      onda(ctx, cY[0], cY[1], t, T.existe + 0.17, { r0: 80, r1: 280, d: 0.5, a: 0.5 });
+      palabraGolpe(ctx, 'RELACIÓN SIGNIFICATIVA', 540, 262, t, T.significativa - 0.02, { tam: 36, fondo: P.navy, borde: P.oroL, tinta: P.oroL, rot: -0.02, padX: 0.5, padY: 0.32, desde: 1.3 });
+      rafaga(ctx, 540, 262, t, T.significativa + 0.1, { r0: 200, r1: 400, n: 10, a: 0.4, semilla: 14 });
       for (const [c, t0, s] of [[cX, T.calidad + 0.12, 41], [cY, T.satisfaccion + 0.12, 42]]) {
-        rafaga(ctx, c[0], c[1], t, t0, { r0: 170, r1: 400, n: 16, semilla: s });
-        chispas(ctx, c[0], c[1] - 60, t, t0, { n: 20, semilla: s, v: 560 });
+        chispas(ctx, c[0], c[1] - 60, t, t0, { n: 7, semilla: s, v: 400, a: 0.65 });
       }
-      brillitos(ctx, cimaArco[0], cimaArco[1], t, T.cliente + 0.05, { n: 10, r: 240, d: 1.3 });
+      brillitos(ctx, cimaArco[0], cimaArco[1], t, T.cliente + 0.05, { n: 6, r: 220, d: 1.3, a: 0.85 });
       vistoPop(ctx, cimaArco[0], cimaArco[1] - 4, 28, salta(t, T.cliente + 0.12, 2.8, 0.45));
     } else {
       // la variable se divide en sus dimensiones; cada dimensión se relaciona con la otra variable
-      chispas(ctx, cX[0], cX[1], t, T.especificas7 + 0.05, { n: 26, semilla: 51, v: 640 });
-      rafaga(ctx, cX[0], cX[1], t, T.especificas7 + 0.05, { r0: 140, r1: 420, n: 18, semilla: 52 });
+      chispas(ctx, cX[0], cX[1], t, T.especificas7 + 0.05, { n: 9, semilla: 51, v: 420, a: 0.65 });
       leyenda(ctx, 66, cD1[1] - 98, ['CALIDAD DEL SERVICIO'], eo(prog(t, T.especificas7 + 0.55, 0.4)), { tam: 22, align: 'left' });
       pildora(ctx, mA1[0], mA1[1] - 52, 'HE1', t, T.mas - 0.05, { tam: 30, fondo: '#E5B04F', borde: P.navy });
       pildora(ctx, mA2[0], mA2[1] + 56, 'HE2', t, T.concretas - 0.05, { tam: 30, fondo: '#E5B04F', borde: P.navy });
-      onda(ctx, mA1[0], mA1[1] - 52, t, T.mas, { r0: 30, r1: 170, d: 0.4 });
-      onda(ctx, mA2[0], mA2[1] + 56, t, T.concretas, { r0: 30, r1: 170, d: 0.4 });
-      brillitos(ctx, cY[0], cY[1], t, T.concretas + 0.2, { n: 9, r: 200, d: 1.2 });
+      onda(ctx, mA1[0], mA1[1] - 52, t, T.mas, { r0: 30, r1: 140, d: 0.4, a: 0.5 });
+      onda(ctx, mA2[0], mA2[1] + 56, t, T.concretas, { r0: 30, r1: 140, d: 0.4, a: 0.5 });
+      brillitos(ctx, cY[0], cY[1], t, T.concretas + 0.2, { n: 5, r: 190, d: 1.2, a: 0.85 });
     }
-    persona(ctx, FICHAS.presidente, presidente.pose(t), { x: 690, y: yJ, s: 1.25, vista: 'espalda' });
-    persona(ctx, FICHAS.vocal, vocal.pose(t), { x: 965, y: yJ + 20, s: 1.25, vista: 'espalda' });
+    persona(ctx, presidente.P, presidente.pose(t), { x: 690, y: yJ, s: 1.25, vista: 'espalda' });
+    persona(ctx, vocal.P, vocal.pose(t), { x: 965, y: yJ + 20, s: 1.25, vista: 'espalda' });
   }
 
   // G2 · cada específica se encadena con su problema específico
@@ -543,7 +539,7 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
     ctx.restore();
     pintar('arbol');
     diagG.frente(ctx, t);
-    diagG.hs.forEach(([x], i) => brillitos(ctx, x, diagG.yPE, t, T.especifico7 + i * 0.14, { n: 6, r: 90, d: 0.9, tam: 13 }));
+    diagG.hs.forEach(([x], i) => brillitos(ctx, x, diagG.yPE, t, T.especifico7 + i * 0.14, { n: 3, r: 80, d: 0.9, tam: 12, a: 0.85 }));
     focos(ctx, [[180, -100, 1120, 40, 460, 1.0]]);
     persona(ctx, tesista.P, tesista.pose(t), { x: 150, y: 1010, s: 0.95 });
   }
@@ -554,17 +550,16 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
     { // A1 · los documentos se intercambian los títulos
       id: 'A1', desde: 0, entrada: 'corte',
       camara: (t) => conJugo({ x: 540, y: lerp(975, 960, eio(prog(t, 0, tA2))), z: lerp(1.02, 1.1, eio(prog(t, 0.2, tA2))) }, t,
-        { golpes: [[T.no - 0.02, 0.07], [tSwapFin, 0.05], [tSello + 0.13, 0.08]], temblores: [[T.no, 12, 0.35], [tSwapFin, 10, 0.3], [tSello + 0.13, 18, 0.45]] }),
+        { golpes: [[T.no - 0.02, 0.03], [tSwapFin, 0.02], [tSello + 0.13, 0.03]], temblores: [[tSello + 0.13, 4, 0.28]] }),
       dibujar: (ctx, t, cam, pintar) => escenaDocumentos(ctx, t, pintar),
       piezas: (t) => [{ id: 'documentos', rect: RD, p: { k: vida(t, 0.02, Infinity, 2.6, 0.5), swap: eio(prog(t, T.confundas + 0.02, 0.55)),
-        alarma: alarmaEn(t), sacude: sacudir(t, tSello + 0.13, 0.45, 0.09), salto: golpe(t, T.no, 0.35) } }],
+        alarma: alarmaEn(t), sacude: sacudir(t, tSello + 0.13, 0.4, 0.035), salto: 0.6 * golpe(t, T.no, 0.35) } }],
       sobre: (ctx, t) => {
-        flash(ctx, 0.22 * pico(t, tSello + 0.13, 0.03, 0.3), '255,70,60');
-        flash(ctx, 0.35 * pico(t, T.no, 0.02, 0.18));
+        flash(ctx, 0.06 * pico(t, tSello + 0.13, 0.03, 0.3), '255,70,60');
         const al = alarmaEn(t);
         if (al > 0) {
-          // viñeta roja que late con la alarma
-          const a = al * (0.22 + 0.12 * Math.sin(t * 22));
+          // viñeta roja suave que late despacio con la alarma
+          const a = al * (0.1 + 0.035 * Math.sin(t * 9));
           const gr = ctx.createRadialGradient(540, 960, 380, 540, 960, 1150);
           gr.addColorStop(0, 'rgba(255,40,30,0)'); gr.addColorStop(1, `rgba(255,40,30,${a})`);
           ctx.fillStyle = gr; ctx.fillRect(0, 0, 1080, 1920);
@@ -576,13 +571,13 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
       camara: (t) => {
         const k = eio(prog(t, tA2 + 0.2, sw[1] - tA2));
         return conJugo({ x: 540, y: lerp(1000, 975, k), z: lerp(1.0, 1.12, k) }, t,
-          { golpes: [[T.jurado1, 0.05], [T.preguntarte, 0.06], [T.sustentacion, 0.05]], temblores: [[T.preguntarte, 8, 0.3]] });
+          { golpes: [[T.jurado1, 0.02], [T.preguntarte, 0.025]] });
       },
       dibujar: (ctx, t, cam, pintar) => salaJurado(ctx, t, { pintar, piezaFrente: 'pregunta', focoA: focosA2(t), barrido: T.sustentacion - 0.05 }),
       piezas: (t) => [t > T.esto - 0.2 ? { id: 'pregunta', rect: [645, 690, 150, 180], p: { k: vida(t, T.esto - 0.1, Infinity, 2.4, 0.5), destello: golpe(t, T.sustentacion, 0.6) } } : null],
       sobre: (ctx, t, cam) => {
         const k = Math.min(clamp((t - (T.preguntarte - 0.08)) / 0.1), 1 - clamp((t - (T.esto + 0.45)) / 0.25));
-        if (k > 0) { const [cx, cy] = pant(cam, 540, 900); lineasFoco(ctx, t, k, { cx, cy, r0: 300 }); }
+        if (k > 0) { const [cx, cy] = pant(cam, 540, 900); lineasFoco(ctx, t, 0.35 * k, { cx, cy, r0: 380, n: 48 }); }
       },
     },
     { // B · el cuarto: dos recuadros y la bombilla
@@ -590,18 +585,16 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
       camara: (t) => {
         const k = eio(prog(t, sw[1], sw[2] - sw[1]));
         return conJugo({ x: lerp(540, 556, k), y: lerp(1000, 980, k), z: lerp(1.0, 1.06, k) }, t,
-          { golpes: [[T.quedate + 0.14, 0.05], [T.aprende + 0.14, 0.05], [T.diferenciarlas + 0.12, 0.06], [T.sencillo, 0.04]],
-            temblores: [[T.quedate + 0.14, 10, 0.3], [T.aprende + 0.14, 10, 0.3], [T.diferenciarlas + 0.12, 12, 0.35]] });
+          { golpes: [[T.quedate + 0.14, 0.015], [T.aprende + 0.14, 0.015], [T.diferenciarlas + 0.12, 0.02]] });
       },
       dibujar: (ctx, t, cam, pintar) => cuarto(ctx, t, pintar),
       piezas: (t) => [t > T.con2 - 0.1 ? { id: 'bombilla', rect: RB, p: { k: vida(t, T.con2, Infinity, 2.4, 0.5), on: clamp((t - (T.sencillo - 0.1)) / 0.25) } } : null],
-      sobre: (ctx, t) => flash(ctx, 0.22 * pico(t, T.diferenciarlas + 0.08, 0.02, 0.2)),
     },
     { // C1 · expone: PROBLEMA GENERAL ⛓ HIPÓTESIS GENERAL
       id: 'C1', desde: sw[2], entrada: 'barrido', foco: [540, 960],
       camara: (t) => {
         const k = eio(prog(t, sw[2], tC2 - sw[2]));
-        return conJugo({ x: 540, y: lerp(985, 965, k), z: lerp(1.0, 1.04, k) }, t, { golpes: [[T.hipotesis3 + 0.05, 0.04], [T.problema3, 0.04]] });
+        return conJugo({ x: 540, y: lerp(985, 965, k), z: lerp(1.0, 1.04, k) }, t, { golpes: [[T.hipotesis3 + 0.05, 0.015]] });
       },
       dibujar: (ctx, t, cam, pintar) => salaPantalla(ctx, t, pintar, { diag: diagC, atrilVisible: true }),
       piezas: (t) => [{ id: 'arbol', rect: RA, p: { k: 1, kG: vida(t, T.hipotesis3 - 0.08, Infinity, 2.4, 0.5), n: 3, split: 0, brilloG: golpe(t, T.general3, 0.7) } }],
@@ -611,13 +604,13 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
       camara: (t) => {
         const k = eio(prog(t, tC2, sw[3] - tC2));
         return conJugo({ x: 540, y: lerp(952, 940, k), z: lerp(1.16, 1.2, k) }, t,
-          { golpes: [[llegC[2], 0.05], [T.problemas3, 0.04], [T.especificos3 + 0.1, 0.04]], temblores: [[llegC[2], 8, 0.3]] });
+          { golpes: [[llegC[2], 0.02]] });
       },
       dibujar: (ctx, t, cam, pintar) => salaPantalla(ctx, t, pintar, {
         diag: diagC,
         extra: (c, tt) => diagC.hs.forEach(([x, y], i) => {
-          onda(c, x, y, tt, llegC[i], { r0: 50, r1: 220, d: 0.45 });
-          chispas(c, x, y - 30, tt, llegC[i], { n: 14, semilla: 60 + i, v: 460 });
+          onda(c, x, y, tt, llegC[i], { r0: 50, r1: 190, d: 0.45, a: 0.55 });
+          chispas(c, x, y - 30, tt, llegC[i], { n: 5, semilla: 60 + i, v: 360, a: 0.6 });
         }),
       }),
       piezas: (t) => [{ id: 'arbol', rect: RA, p: { k: 1, kG: 1, n: 3, split: clamp((t - SPLIT_C[0]) / SPLIT_C[1]),
@@ -627,18 +620,18 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
       id: 'D1', desde: sw[3], entrada: 'barrido',
       camara: (t) => {
         const k = eio(prog(t, sw[3], tD2 - sw[3]));
-        return conJugo({ x: lerp(560, 540, k), y: 1005, z: lerp(2.2, 2.35, k) }, t, { golpes: [[T.como, 0.08]], temblores: [[T.como, 8, 0.3]] });
+        return conJugo({ x: lerp(560, 540, k), y: 1005, z: lerp(2.2, 2.35, k) }, t, { golpes: [[T.como, 0.03]] });
       },
       dibujar: (ctx, t, cam, pintar) => salaJurado(ctx, t, { pintar, tesistaEspalda: false, piezaFrente: 'pregunta', letrero: false, micP: true }),
       piezas: (t) => [{ id: 'pregunta', rect: [318, 838, 150, 180], p: { k: vida(t, T.explicarias - 0.05, Infinity, 2.3, 0.5) } }],
       sobre: (ctx, t, cam) => {
         const k = Math.min(clamp((t - (T.como - 0.1)) / 0.12), 1 - clamp((t - (tD2 - 0.25)) / 0.2));
-        if (k > 0) { const [cx, cy] = pant(cam, 540, 900); lineasFoco(ctx, t, k, { cx, cy, r0: 420 }); }
+        if (k > 0) { const [cx, cy] = pant(cam, 540, 900); lineasFoco(ctx, t, 0.35 * k, { cx, cy, r0: 480, n: 48 }); }
       },
     },
     { // D2 · se ilumina la hipótesis general; el tesista piensa
       id: 'D2', desde: tD2, entrada: 'barrido', dir: -1,
-      camara: (t) => { const k = eio(prog(t, tD2, sw[4] - tD2)); return conJugo({ x: 540, y: 960, z: lerp(1.0, 1.06, k) }, t, { golpes: [[T.general4 + 0.02, 0.06]] }); },
+      camara: (t) => { const k = eio(prog(t, tD2, sw[4] - tD2)); return conJugo({ x: 540, y: 960, z: lerp(1.0, 1.06, k) }, t, { golpes: [[T.general4 + 0.02, 0.02]] }); },
       dibujar: (ctx, t, cam, pintar) => piensa(ctx, t, pintar),
       piezas: (t) => [{ id: 'general', rect: RGD, p: { k: vida(t, tD2 + 0.06, Infinity, 2.3, 0.5), luz: clamp((t - (T.general4 - 0.05)) / 0.3) } }],
     },
@@ -646,7 +639,7 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
       id: 'E1', desde: sw[4], entrada: 'barrido', foco: focoGE,
       camara: (t) => {
         const k = eio(prog(t, sw[4], tE2 - sw[4]));
-        return conJugo({ x: 540, y: lerp(950, 935, k), z: lerp(1.0, 1.04, k) }, t, { golpes: [[T.hipotesis5, 0.04], [T.plantea, 0.05]] });
+        return conJugo({ x: 540, y: lerp(950, 935, k), z: lerp(1.0, 1.04, k) }, t, { golpes: [[T.hipotesis5, 0.015]] });
       },
       dibujar: (ctx, t, cam, pintar) => responde(ctx, t, pintar),
       piezas: (t) => [{ id: 'general', rect: RGE, p: { k: vida(t, T.mi5 - 0.12, Infinity, 2.3, 0.5), luz: 0.25 + 0.75 * clamp((t - (T.hipotesis5 - 0.05)) / 0.3) } }],
@@ -656,37 +649,36 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
       camara: (t) => {
         const k = eio(prog(t, tE2, sw[5] - tE2));
         return conJugo({ x: 540, y: lerp(960, 950, k), z: lerp(1.0, 1.05, k) }, t,
-          { golpes: [[T.significativa + 0.1, 0.05], [T.calidad + 0.12, 0.06], [T.satisfaccion + 0.12, 0.06], [T.cliente + 0.12, 0.04]],
-            temblores: [[T.calidad + 0.12, 8, 0.3], [T.satisfaccion + 0.12, 8, 0.3]] });
+          { golpes: [[T.significativa + 0.1, 0.02], [T.calidad + 0.12, 0.015], [T.satisfaccion + 0.12, 0.015]] });
       },
       dibujar: (ctx, t, cam, pintar) => relaciones(ctx, t, pintar, { fase: 1, yT: 930, yJ: 1090 }),
       piezas: (t) => [{ id: 'relaciones', rect: RR, p: { k: 1, kX: vida(t, T.existe - 0.06, Infinity, 2.6, 0.5), kY: vida(t, T.existe + 0.11, Infinity, 2.6, 0.5),
-        arco: eo(prog(t, T.relacion - 0.05, 0.6)), flipX: salta(t, T.calidad - 0.05, 2.2, 0.55), flipY: salta(t, T.satisfaccion - 0.05, 2.2, 0.55),
+        arco: eo(prog(t, T.relacion - 0.05, 0.6)), flipX: salta(t, T.calidad - 0.05, 2.0, 0.7), flipY: salta(t, T.satisfaccion - 0.05, 2.0, 0.7),
         pulso: clamp(golpe(t, T.cliente + 0.1, 1.0) + 0.6 * golpe(t, T.significativa, 0.6)) } }],
     },
     { // F1 · el vocal pregunta
       id: 'F1', desde: sw[5], entrada: 'barrido',
       camara: (t) => {
         const k = eio(prog(t, sw[5], tF2 - sw[5]));
-        return conJugo({ x: lerp(700, 720, k), y: 1060, z: lerp(1.3, 1.38, k) }, t, { golpes: [[T.y6 + 0.05, 0.06]], temblores: [[T.y6 + 0.05, 7, 0.3]] });
+        return conJugo({ x: lerp(700, 720, k), y: 1060, z: lerp(1.3, 1.38, k) }, t, { golpes: [[T.y6 + 0.05, 0.02]] });
       },
       dibujar: (ctx, t, cam, pintar) => salaJurado(ctx, t, { pintar, tesistaEspalda: false, letrero: false, micV: true }),
       sobre: (ctx, t, cam) => {
         const k = Math.min(clamp((t - T.y6) / 0.12), 1 - clamp((t - (tF2 - 0.25)) / 0.2));
-        if (k > 0) { const [cx, cy] = pant(cam, 850, 900); lineasFoco(ctx, t, k, { cx, cy, r0: 380 }); }
+        if (k > 0) { const [cx, cy] = pant(cam, 850, 900); lineasFoco(ctx, t, 0.35 * k, { cx, cy, r0: 440, n: 48 }); }
       },
     },
     { // F2 · la general se divide en dos ramas, con el «?»
       id: 'F2', desde: tF2, entrada: 'barrido', dir: -1,
       camara: (t) => {
         const k = eio(prog(t, tF2, sw[6] - tF2));
-        return conJugo({ x: 540, y: lerp(985, 965, k), z: lerp(1.04, 1.1, k) }, t, { golpes: [[llegF[1], 0.06]], temblores: [[llegF[1], 8, 0.3]] });
+        return conJugo({ x: 540, y: lerp(985, 965, k), z: lerp(1.04, 1.1, k) }, t, { golpes: [[llegF[1], 0.02]] });
       },
       dibujar: (ctx, t, cam, pintar) => salaPantalla(ctx, t, pintar, {
         diag: diagF, piezas: ['arbol', 'pregunta'],
         extra: (c, tt) => diagF.hs.forEach(([x, y], i) => {
-          onda(c, x, y, tt, llegF[i], { r0: 50, r1: 220, d: 0.45 });
-          chispas(c, x, y - 30, tt, llegF[i], { n: 14, semilla: 70 + i, v: 460 });
+          onda(c, x, y, tt, llegF[i], { r0: 50, r1: 190, d: 0.45, a: 0.55 });
+          chispas(c, x, y - 30, tt, llegF[i], { n: 5, semilla: 70 + i, v: 360, a: 0.6 });
         }),
       }),
       piezas: (t) => [
@@ -699,7 +691,7 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
       camara: (t) => {
         const k = eio(prog(t, sw[6], tG2 - sw[6]));
         return conJugo({ x: 540, y: lerp(960, 950, k), z: lerp(1.0, 1.05, k) }, t,
-          { golpes: [[T.especificas7 + 0.08, 0.06], [T.relaciones + 0.1, 0.04], [T.concretas, 0.05]], temblores: [[T.especificas7 + 0.08, 9, 0.32]] });
+          { golpes: [[T.especificas7 + 0.08, 0.02], [T.concretas, 0.012]] });
       },
       dibujar: (ctx, t, cam, pintar) => relaciones(ctx, t, pintar, { fase: 2, yT: 960, yJ: 1150 }),
       piezas: (t) => [{ id: 'relaciones', rect: RR, p: { k: 1, kX: 1, kY: 1, flipX: 1, flipY: 1, arco: 1,
@@ -710,7 +702,7 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
       id: 'G2', desde: tG2, entrada: 'barrido',
       camara: (t) => {
         const k = eio(prog(t, tG2, tG3 - tG2));
-        return conJugo({ x: 540, y: lerp(950, 940, k), z: lerp(1.0, 1.04, k) }, t, { golpes: [[T.vinculadas + 0.2, 0.04], [T.especifico7, 0.05]] });
+        return conJugo({ x: 540, y: lerp(950, 940, k), z: lerp(1.0, 1.04, k) }, t, { golpes: [[T.especifico7, 0.015]] });
       },
       dibujar: (ctx, t, cam, pintar) => vincula(ctx, t, pintar),
       piezas: (t) => [{ id: 'arbol', rect: RAG, p: { k: 1, kG: 1, n: 2, split: 1, brilloE: golpe(t, T.especifico7, 0.8), pulso: 1 } }],
@@ -719,12 +711,12 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
       id: 'G3', desde: tG3, entrada: 'barrido', dir: -1,
       camara: (t) => {
         const k = eio(prog(t, tG3, sw[7] - tG3));
-        return conJugo({ x: lerp(705, 690, k), y: 1300, z: lerp(1.55, 1.6, k) }, t, { golpes: [[tG3 + 0.15, 0.05]] });
+        return conJugo({ x: lerp(705, 690, k), y: 1300, z: lerp(1.55, 1.6, k) }, t, { golpes: [[tG3 + 0.15, 0.015]] });
       },
       dibujar: (ctx, t, cam, pintar) => {
         salaJurado(ctx, t, { pintar, tesistaEspalda: false, letrero: false });
         // pulgar arriba del presidente con brillos
-        brillitos(ctx, 640, 900, t, tG3 + 0.2, { n: 8, r: 120, d: 1.0, tam: 14 });
+        brillitos(ctx, 640, 900, t, tG3 + 0.2, { n: 4, r: 110, d: 1.0, tam: 13, a: 0.85 });
         vistoPop(ctx, 690, 820, 26, salta(t, tG3 + 0.25, 2.8, 0.45));
       },
     },
@@ -732,19 +724,19 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
       id: 'H', desde: sw[7], entrada: 'barrido',
       camara: (t) => {
         const k = eio(prog(t, sw[7], 2.5));
-        return conJugo({ x: 540, y: lerp(930, 900, k), z: lerp(1.06, 1.0, k) }, t, { golpes: [[T.guarda + 0.07, 0.05], [T.este8 + 0.07, 0.05]] });
+        return conJugo({ x: 540, y: lerp(930, 900, k), z: lerp(1.06, 1.0, k) }, t, { golpes: [[T.guarda + 0.07, 0.02], [T.este8 + 0.07, 0.02]] });
       },
       dibujar: (ctx, t, cam, pintar) => salaJurado(ctx, t, { pintar, focoA: 1.2 }),
       sobre: (ctx, t) => {
         const tg = T.guarda - 0.05, te = T.este8 - 0.05;
-        rafaga(ctx, 540, 650, t, tg + 0.12, { r0: 220, r1: 560, n: 20, semilla: 81 });
-        rafaga(ctx, 540, 800, t, te + 0.12, { r0: 240, r1: 600, n: 20, semilla: 82 });
-        palabraGolpe(ctx, 'GENERAL', 540, 650, t, tg, { tam: 84, fondo: P.navy, borde: P.oroL, tinta: '#FFFFFF', rot: -0.05, resalte: 'rgba(242,201,106,0.32)', tOut: tFin + 0.35 });
-        palabraGolpe(ctx, 'ESPECÍFICAS', 540, 800, t, te, { tam: 76, fondo: '#E5B04F', borde: P.navy, tinta: P.navy, rot: 0.04, resalte: 'rgba(11,46,89,0.16)', tOut: tFin + 0.35 });
-        chispas(ctx, 540, 650, t, tg + 0.12, { n: 20, semilla: 83, v: 640 });
-        chispas(ctx, 540, 800, t, te + 0.12, { n: 20, semilla: 84, v: 640 });
-        confeti(ctx, t, te + 0.4, { desde: [70, 1900], fuerza: 1.1, n: 46, semilla: 5 });
-        confeti(ctx, t, te + 0.45, { desde: [1010, 1900], fuerza: 1.1, n: 46, semilla: 6 });
+        rafaga(ctx, 540, 650, t, tg + 0.12, { r0: 220, r1: 460, n: 12, a: 0.4, semilla: 81 });
+        rafaga(ctx, 540, 800, t, te + 0.12, { r0: 240, r1: 480, n: 12, a: 0.4, semilla: 82 });
+        palabraGolpe(ctx, 'GENERAL', 540, 650, t, tg, { tam: 84, fondo: P.navy, borde: P.oroL, tinta: '#FFFFFF', rot: -0.03, resalte: 'rgba(242,201,106,0.32)', tOut: tFin + 0.35, desde: 1.4 });
+        palabraGolpe(ctx, 'ESPECÍFICAS', 540, 800, t, te, { tam: 76, fondo: '#E5B04F', borde: P.navy, tinta: P.navy, rot: 0.025, resalte: 'rgba(11,46,89,0.16)', tOut: tFin + 0.35, desde: 1.4 });
+        chispas(ctx, 540, 650, t, tg + 0.12, { n: 8, semilla: 83, v: 440, a: 0.7 });
+        chispas(ctx, 540, 800, t, te + 0.12, { n: 8, semilla: 84, v: 440, a: 0.7 });
+        confeti(ctx, t, te + 0.4, { desde: [70, 1900], fuerza: 1.0, n: 18, semilla: 5 });
+        confeti(ctx, t, te + 0.45, { desde: [1010, 1900], fuerza: 1.0, n: 18, semilla: 6 });
       },
     },
   ];
@@ -777,9 +769,8 @@ export function crearEscenas({ m, sw, tFin, END, buhoPNG = true }) {
   /** Encima de todo (también de la tarjeta de cierre): confeti y brillos del final. */
   function encima(ctx, t) {
     if (t < tFin) return;
-    confeti(ctx, t, tFin + 0.4, { n: 54, d: 3.0, semilla: 21, a: 0.9 });
-    confeti(ctx, t, T.cea + 0.02, { n: 36, d: 2.0, desde: [540, 1010], fuerza: 0.85, semilla: 33 });
-    brillitos(ctx, 540, 960, t, T.cea + 0.05, { n: 10, r: 300, d: 1.3, tam: 20 });
+    confeti(ctx, t, tFin + 0.4, { n: 26, d: 3.0, semilla: 21, a: 0.85 });
+    brillitos(ctx, 540, 960, t, T.cea + 0.05, { n: 6, r: 300, d: 1.3, tam: 18, a: 0.85 });
   }
 
   return { rodaje, estado3d, buho, saltosBuho: ruta.saltos, tomas, sobre, encima };

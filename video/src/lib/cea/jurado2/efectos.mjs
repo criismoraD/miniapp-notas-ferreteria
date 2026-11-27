@@ -247,7 +247,7 @@ export function escalaGolpe(tau, desde = 1.9, dur = 0.12) {
  * la subraya. fondo: color de la píldora (o null); borde: color del borde; tinta: color del texto.
  */
 export function palabraGolpe(ctx, texto, x, y, t, t0, { tam = 88, fondo = null, tinta = '#FFFFFF', borde = null, rot = -0.05, tOut = Infinity,
-  resalte = null, peso = 900, desde = 1.9, padX = 0.55, padY = 0.36 } = {}) {
+  resalte = null, peso = 900, desde = 1.5, padX = 0.55, padY = 0.36 } = {}) {
   const tau = t - t0;
   if (tau <= 0) return;
   const kOut = 1 - eio((t - tOut) / 0.22);
@@ -302,7 +302,7 @@ export function sello(ctx, x, y, texto, t, t0, { rot = -0.13, color = P.oroL, ta
   const kOut = 1 - clamp((t - tOut) / 0.25);
   if (kOut <= 0) return;
   const caida = 0.13;
-  const s = tau < caida ? lerp(2.7, 1, (tau / caida) ** 2) : 1 + 0.05 * Math.exp(-(tau - caida) * 10) * Math.sin((tau - caida) * 32);
+  const s = tau < caida ? lerp(1.8, 1, (tau / caida) ** 2) : 1 + 0.03 * Math.exp(-(tau - caida) * 10) * Math.sin((tau - caida) * 32);
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(rot + (tau < caida ? 0.18 * (1 - tau / caida) : 0));
@@ -321,8 +321,8 @@ export function sello(ctx, x, y, texto, t, t0, { rot = -0.13, color = P.oroL, ta
   ctx.fillText(texto, tam * 0.07, tam * 0.05);
   ctx.restore();
   if (tau > caida) {
-    onda(ctx, x, y, t, t0 + caida, { r0: 60, r1: 330, d: 0.45, ancho: 8, achata: 0.42 });
-    chispas(ctx, x, y + 20, t, t0 + caida, { n: 16, v: 420, g: 900, d: 0.6, semilla: 17, tam: 4, colores: ['255,255,255', '242,201,106'] });
+    onda(ctx, x, y, t, t0 + caida, { r0: 60, r1: 280, d: 0.45, ancho: 7, achata: 0.42, a: 0.6 });
+    chispas(ctx, x, y + 20, t, t0 + caida, { n: 8, v: 360, g: 900, d: 0.6, semilla: 17, tam: 4, a: 0.7, colores: ['255,255,255', '242,201,106'] });
   }
 }
 
@@ -332,11 +332,11 @@ export function insigniaVS(ctx, x, y, t, t0, { r = 66, tOut = Infinity } = {}) {
   if (tau <= 0) return;
   const kOut = 1 - clamp((t - tOut) / 0.2);
   if (kOut <= 0) return;
-  rafaga(ctx, x, y, t, t0 + 0.06, { n: 14, r0: r * 0.9, r1: r * 4.2, d: 0.42, ancho: 7, semilla: 23 });
-  const s = escalaGolpe(tau, 2.4, 0.1) * kOut;
+  rafaga(ctx, x, y, t, t0 + 0.06, { n: 10, r0: r * 0.9, r1: r * 3.0, d: 0.42, ancho: 6, semilla: 23, a: 0.5 });
+  const s = escalaGolpe(tau, 1.5, 0.12) * kOut;
   ctx.save();
   ctx.translate(x, y);
-  ctx.rotate(-0.9 * Math.exp(-tau * 9) - 0.08);
+  ctx.rotate(-0.35 * Math.exp(-tau * 9) - 0.06);
   ctx.scale(s, s);
   ctx.globalAlpha *= clamp(tau / 0.06);
   halo(ctx, 0, 0, r * 2.4, '242,201,106', 0.35);

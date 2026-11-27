@@ -576,8 +576,8 @@ Serie nueva con el estilo de `EJEMPLO_NUEVO.mp4` y las pautas de `INSTRUCIONES_N
 
 - **Video 1: «¿En qué teorías se sustenta tu investigación?»** — `export/group-cea_jurado2-01_teorias-de-tu-investigacion_45s_9x16.mp4` (45 s).
 - **Video 2: «¿Cuál es la diferencia entre tu hipótesis general y las específicas?»** —
-  `export/group-cea_jurado2-02_hipotesis-general-y-especificas_43s_9x16.mp4` (43 s), con la misma estética y **más
-  jugo** (efectos de `src/lib/cea/jurado2/efectos.mjs`).
+  `export/group-cea_jurado2-02_hipotesis-general-y-especificas_43s_9x16.mp4` (43 s), con la misma estética, **otras
+  personas** (otra tesista y otro jurado) y algo más de jugo, medido (efectos de `src/lib/cea/jurado2/efectos.mjs`).
 
 **Versión híbrida (la actual).** A pedido del cliente, las escenas son **2D con personas que interactúan** (el jurado
 de tres y el tesista, como en el video de referencia) y **solo algunos elementos van en 3D**. El búho es **el de
@@ -591,8 +591,11 @@ narra desde su podio y además entra a la escena. Cada fotograma:
    de movimiento de los barridos, pone el búho encima (con su podio 2D cuando está en una esquina) y, al final, los
    textos (`src/lib/cea/jurado2.mjs`).
 
-- `src/lib/cea/personas.mjs` — **personas vectoriales** (bustos con degradados suaves y cabeza grande): tesista,
-  presidente (canas, lentes, bigote), secretaria (moño, saco guinda) y vocal (barba, suéter gris). Ojos con brillo que
+- `src/lib/cea/personas.mjs` — **personas vectoriales** (bustos con degradados suaves y cabeza grande). Cada video
+  usa personas distintas: en el 1, tesista, presidente (canas, lentes, bigote), secretaria (moño, saco guinda) y vocal
+  (barba, suéter gris); en el 2, la tesista (coleta alta, saco camel; en casa, suéter lila), la presidenta (melena
+  canosa, lentes color vino), el secretario (pelo rizado, saco oliva) y el vocal (calvo con canas, bigote blanco). Peinados:
+  corto, canoso, moño, barba, coleta, melena, rizado y calvo, todos también de espaldas; pestañas y cejas por ficha. Ojos con brillo que
   miran a un punto, cejas, bocas (neutra, sonrisa, amplia, «o», preocupada) y boca que habla; brazos por codo y muñeca
   con 19 poses (manos en la mesa, escribir, levantar la mano, índice arriba, mano al mentón, acomodarse los lentes,
   señalar, pulgar arriba, aplaudir, brazos cruzados…), gota de sudor y vista **de espaldas**. `actor()` arma la
@@ -614,22 +617,24 @@ narra desde su podio y además entra a la escena. Cada fotograma:
   con el pulgar → el jurado aplaude, marcador 3D «Guarda este video» y cierre.
 - `src/tres/jurado2/v01.js` — las 6 piezas 3D del video (señal «!», libro TEORÍAS, tesis que se abre, «?», escudo,
   marcador), cada una con su cámara.
-- `src/lib/cea/jurado2/v02.mjs` — las 15 tomas del video 2: dos documentos 3D se cruzan los títulos (alarma roja, sello
-  «¡ERROR!», el tesista se agarra la cara) → el jurado se enciende con los focos, el presidente levanta el índice (líneas
-  de foco) y aparece el «?» 3D → de noche caen los recuadros HIPÓTESIS GENERAL vs HIPÓTESIS ESPECÍFICAS («VS») y se
-  enciende la bombilla 3D sobre el tesista, con el búho en los libros → en la pantalla, PROBLEMA GENERAL ⛓ HIPÓTESIS
-  GENERAL, que se divide en HE1–HE3 por ramas de luz, cada una encadenada a su problema específico (PE1–PE3) → el
-  presidente pregunta y se ilumina la general mientras el tesista piensa → respuesta 1: dos fichas «?» unidas por un arco
+- `src/lib/cea/jurado2/v02.mjs` — las 15 tomas del video 2: dos documentos 3D se cruzan los títulos (alarma roja suave,
+  sello «¡ERROR!», la tesista se agarra la cara) → los focos de la sala se encienden con «jurado», la presidenta levanta
+  el índice y aparece el «?» 3D → de noche caen los recuadros HIPÓTESIS GENERAL vs HIPÓTESIS ESPECÍFICAS («VS») y se
+  enciende la bombilla 3D sobre la tesista, con el búho en los libros → en la pantalla, PROBLEMA GENERAL ⛓ HIPÓTESIS
+  GENERAL, que se divide en HE1–HE3 por ramas de luz, cada una encadenada a su problema específico (PE1–PE3) → la
+  presidenta pregunta y se ilumina la general mientras la tesista piensa → respuesta 1: dos fichas «?» unidas por un arco
   («RELACIÓN SIGNIFICATIVA») que se voltean: CALIDAD DEL SERVICIO ↔ SATISFACCIÓN DEL CLIENTE → el vocal pregunta y la
   general se divide en dos ramas → respuesta 2: la variable se divide en DIMENSIÓN 1 y 2, cada una con su arco hacia la
-  otra variable (HE1, HE2) y su eslabón con el problema específico (vistos) → el presidente aprueba con el pulgar → el
-  jurado aplaude, GENERAL y ESPECÍFICAS golpean la pantalla, confeti y cierre («Sigue aprendiendo»).
+  otra variable (HE1, HE2) y su eslabón con el problema específico (vistos) → la presidenta aprueba con el pulgar → el
+  jurado aplaude, GENERAL y ESPECÍFICAS golpean la pantalla, un poco de confeti y cierre («Sigue aprendiendo»).
 - `src/tres/jurado2/v02.js` — las 6 piezas 3D del video 2 (documentos, bombilla, árbol de hipótesis, hipótesis general,
   «?», relaciones entre variables y dimensiones); exporta `ENCUADRE` para que Node ubique los efectos 2D sobre los nodos.
 - `src/lib/cea/jurado2/efectos.mjs` — el «jugo» (desde el video 2), todo determinista: golpes de zoom y temblores de
   cámara (`conJugo`; el temblor va en `sx`/`sy` y no dispara el desenfoque de los barridos), ráfagas de impacto,
   chispas, brillitos, confeti, ondas de choque, barridos de luz, rayos giratorios, líneas de foco, destello, palabras que
-  golpean con resaltador, sello que cae, insignia «VS», eslabones que se cierran y vistos que saltan.
+  golpean con resaltador, sello que cae, insignia «VS», eslabones que se cierran y vistos que saltan. Se usa **medido**
+  (el cliente pidió bajarlo en el video 2): golpes de zoom de 1,5–3 %, casi sin temblores, sin parpadeos, partículas
+  pocas y tenues, y confeti solo en el cierre.
 - `src/lib/cea/jurado2/comunes.mjs` — ayudas compartidas por los videos (curvas, golpes, «vida» de las piezas, chips,
   íconos, flechas, cajas y el tesista en casa).
 - `src/tres/piezas.js` (piezas 3D) y `src/tres/escenario.js` (luces de estudio).

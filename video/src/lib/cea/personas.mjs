@@ -1,5 +1,9 @@
 // Personas vectoriales (estilo «SVG» con degradados suaves, como el video de referencia) para la serie
 // «El jurado pregunta – Nivel 2»: bustos articulados de tesistas y jurados que interactúan en el fondo.
+// Cada video lleva personas distintas: las fichas del video 1 (tesista, presidente, secretaria, vocal) y las del
+// video 2 (tesista2, presidenta, secretario, vocal2). Para un video nuevo se agregan fichas, no se cambian las que hay.
+// Peinados: 'corto', 'canoso', 'mono', 'barba', 'coleta', 'melena', 'rizado', 'calvo' (todos con vista de espaldas);
+// opcionales por ficha: lentes, bigote, aretes, pestanas, cejasC (color), cejaW (grosor), sueter.
 //
 // persona(ctx, P, pose, { x, y, s, partes, recorteY }) dibuja el busto con el origen en la base del cuello (x, y) y
 // escala s (1 = cabeza de 140 px de alto). P es la ficha del personaje (colores, peinado, accesorios) y pose el
@@ -39,6 +43,32 @@ export const FICHAS = {
     pelo: 'barba', peloC: '#1A1513', peloL: '#3A302C', ojos: '#1E120C', barba: '#211A17',
     saco: '#566173', sacoS: '#3D4657', camisa: '#BFD6EE', corbata: null, sueter: true,
     hombros: 1.04,
+  },
+  // ---- video 2: otra tesista y otro jurado (cada video de la serie con personas distintas)
+  tesista2: {   // tesista: coleta alta castaña, aretes dorados, saco camel y blusa blanca
+    piel: '#E2AC88', pielS: '#C08765', pielL: '#F1C5A4', labio: '#B4515A',
+    pelo: 'coleta', peloC: '#2B1912', peloL: '#5A372A', ojos: '#3A2418', aretes: '#E2B65C', pestanas: true, cejaW: 3.8,
+    saco: '#B88B5B', sacoS: '#916740', camisa: '#FBF8F2', corbata: null,
+    hombros: 0.9,
+  },
+  presidenta: {   // presidenta: melena canosa a la mandíbula, lentes color vino, saco azul acero
+    piel: '#EBC0A1', pielS: '#CA987B', pielL: '#F7D6BD', labio: '#A8474C',
+    pelo: 'melena', peloC: '#A9AFBA', peloL: '#E6E9EE', ojos: '#3A2A20', cejasC: '#8C919B', pestanas: true, cejaW: 3.8,
+    lentes: '#6E2A34', aretes: '#F2EEE6',
+    saco: '#2E4A72', sacoS: '#1D3251', camisa: '#F4F6FA', corbata: null,
+    hombros: 0.96,
+  },
+  secretario: {   // secretario joven: pelo rizado, saco verde oliva, sin corbata
+    piel: '#8E5C3E', pielS: '#704329', pielL: '#AA7352', labio: '#6E3A2C',
+    pelo: 'rizado', peloC: '#151012', peloL: '#3A2F31', ojos: '#1E120C',
+    saco: '#4E6A49', sacoS: '#364F38', camisa: '#F4F6FA', corbata: null,
+    hombros: 1.02,
+  },
+  vocal2: {   // vocal mayor: calvo con canas a los costados, bigote blanco, saco marrón y corbata azul
+    piel: '#F0C4A2', pielS: '#D09C7C', pielL: '#FBDAC2', labio: '#B26F5E',
+    pelo: 'calvo', peloC: '#B6BBC4', peloL: '#E4E7EB', ojos: '#3A2A20', cejasC: '#9A9EA6', bigote: '#D2D5DB',
+    saco: '#6A4E3A', sacoS: '#4B3626', camisa: '#F4F6FA', corbata: '#2F5C8F', corbataS: '#1E3F66',
+    hombros: 1.06,
   },
 };
 
@@ -145,7 +175,67 @@ function peloAtras(ctx, P) {
     ctx.beginPath(); ctx.ellipse(4, -204, 34, 27, 0.1, 0, TAU); ctx.fill();
     ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(4, -204, 18, 0.4, 2.6); ctx.stroke();
+  } else if (P.pelo === 'coleta') {
+    // coleta alta: asoma por detrás de la cabeza a la derecha y cae hasta el hombro
+    ctx.fillStyle = lin(ctx, 30, -210, 90, -30, [[0, P.peloL], [0.45, P.peloC], [1, P.peloC]]);
+    ctx.beginPath();
+    ctx.moveTo(14, -206);
+    ctx.bezierCurveTo(64, -226, 104, -186, 94, -128);
+    ctx.bezierCurveTo(88, -88, 96, -54, 80, -18);
+    ctx.bezierCurveTo(70, -44, 62, -70, 58, -104);
+    ctx.bezierCurveTo(54, -146, 44, -178, 14, -190);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(60, -200); ctx.bezierCurveTo(88, -180, 84, -130, 80, -96); ctx.stroke();
+    // volumen detrás de la nuca
+    ctx.fillStyle = P.peloC;
+    ctx.beginPath(); ctx.ellipse(0, -150, 62, 56, 0, 0, TAU); ctx.fill();
+  } else if (P.pelo === 'melena') {
+    // melena a la altura de la mandíbula: la masa de atrás (se ve a los lados del cuello)
+    ctx.fillStyle = lin(ctx, -70, -210, 70, -40, [[0, P.peloL], [0.5, P.peloC], [1, P.peloC]]);
+    ctx.beginPath();
+    ctx.moveTo(-64, -150);
+    ctx.bezierCurveTo(-66, -196, -36, -214, 2, -214);
+    ctx.bezierCurveTo(40, -214, 70, -196, 64, -150);
+    ctx.bezierCurveTo(70, -112, 74, -74, 76, -48);
+    ctx.quadraticCurveTo(40, -40, 0, -46);
+    ctx.quadraticCurveTo(-40, -40, -76, -48);
+    ctx.bezierCurveTo(-74, -74, -70, -112, -64, -150);
+    ctx.closePath();
+    ctx.fill();
+  } else if (P.pelo === 'rizado') {
+    // rizos: volumen alrededor de la cabeza (atrás de las orejas)
+    ctx.fillStyle = P.peloC;
+    for (const [x, y, r] of [[-56, -150, 22], [56, -150, 22], [-60, -128, 16], [60, -128, 16]]) {
+      ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    }
   }
+}
+
+/** Rizos: cúmulo de círculos sobre la cabeza (frente). */
+function rizos(ctx, P) {
+  const c = P.peloC, l = P.peloL;
+  const bolas = [];
+  for (let i = 0; i <= 12; i++) {
+    const a = Math.PI * (1.02 + (i / 12) * 0.96);
+    bolas.push([Math.cos(a) * 60, -150 + Math.sin(a) * 62, 19 + (i % 3) * 2.5]);
+  }
+  for (const [x, y, r] of [[-30, -196, 20], [-6, -206, 22], [20, -202, 21], [38, -188, 18], [-44, -178, 17], [4, -184, 18]]) bolas.push([x, y, r]);
+  ctx.fillStyle = lin(ctx, -60, -220, 60, -130, [[0, l], [0.5, c], [1, c]]);
+  ctx.beginPath();
+  ctx.moveTo(-58, -124);
+  ctx.bezierCurveTo(-62, -168, -36, -200, 2, -200);
+  ctx.bezierCurveTo(40, -200, 64, -168, 58, -124);
+  ctx.bezierCurveTo(52, -140, 40, -156, 24, -160);
+  ctx.bezierCurveTo(6, -164, -18, -162, -34, -156);
+  ctx.bezierCurveTo(-48, -148, -54, -136, -58, -124);
+  ctx.closePath();
+  ctx.fill();
+  for (const [x, y, r] of bolas) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
+  // brillos en algunos rizos
+  ctx.strokeStyle = 'rgba(255,255,255,0.13)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+  bolas.forEach(([x, y, r], i) => { if (i % 2 === 0 && y < -150) { ctx.beginPath(); ctx.arc(x, y, r * 0.6, Math.PI * 1.1, Math.PI * 1.6); ctx.stroke(); } });
 }
 
 function peloDelante(ctx, P) {
@@ -214,6 +304,71 @@ function peloDelante(ctx, P) {
     ctx.bezierCurveTo(-50, -152, -55, -138, -58, -122);
     ctx.closePath();
     ctx.fill();
+  } else if (P.pelo === 'coleta') {
+    // recogido hacia atrás con raya al costado y un flequillo que barre la frente
+    ctx.fillStyle = lin(ctx, -60, -206, 60, -130, [[0, l], [0.45, c], [1, c]]);
+    ctx.beginPath();
+    ctx.moveTo(-58, -112);
+    ctx.bezierCurveTo(-66, -170, -38, -207, 2, -207);
+    ctx.bezierCurveTo(44, -207, 68, -172, 58, -112);
+    ctx.bezierCurveTo(56, -134, 52, -146, 44, -152);
+    ctx.bezierCurveTo(30, -150, 4, -160, -14, -180);
+    ctx.bezierCurveTo(-26, -162, -42, -150, -50, -138);
+    ctx.bezierCurveTo(-55, -128, -57, -120, -58, -112);
+    ctx.closePath();
+    ctx.fill();
+    // mechón del flequillo (de la raya hacia la sien derecha)
+    ctx.fillStyle = lin(ctx, -10, -190, 50, -140, [[0, l], [1, c]]);
+    ctx.beginPath();
+    ctx.moveTo(-16, -184);
+    ctx.bezierCurveTo(6, -170, 30, -160, 50, -138);
+    ctx.bezierCurveTo(54, -132, 56, -124, 57, -116);
+    ctx.bezierCurveTo(58, -150, 46, -180, 18, -192);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    for (const [a, b, cc, d] of [[-40, -186, -8, -200], [-4, -194, 30, -192], [10, -182, 44, -160]]) {
+      ctx.beginPath(); ctx.moveTo(a, b); ctx.quadraticCurveTo((a + cc) / 2, Math.min(b, d) - 8, cc, d); ctx.stroke();
+    }
+    // liga dorada de la coleta (asoma arriba a la derecha)
+    ctx.fillStyle = '#D9A944';
+    ctx.beginPath(); ctx.ellipse(46, -200, 9, 6, 0.7, 0, TAU); ctx.fill();
+  } else if (P.pelo === 'melena') {
+    // melena con raya al costado: enmarca la cara y tapa las orejas hasta la mandíbula
+    ctx.fillStyle = lin(ctx, -70, -214, 70, -60, [[0, l], [0.45, c], [1, c]]);
+    ctx.beginPath();
+    ctx.moveTo(-70, -60);
+    ctx.bezierCurveTo(-74, -110, -72, -176, -40, -200);
+    ctx.bezierCurveTo(-16, -216, 30, -216, 52, -196);
+    ctx.bezierCurveTo(74, -176, 74, -110, 70, -60);
+    ctx.quadraticCurveTo(62, -52, 52, -58);
+    ctx.bezierCurveTo(54, -96, 54, -128, 46, -150);
+    ctx.bezierCurveTo(30, -162, 0, -166, -20, -186);
+    ctx.bezierCurveTo(-34, -168, -46, -150, -50, -128);
+    ctx.bezierCurveTo(-54, -104, -54, -80, -52, -58);
+    ctx.quadraticCurveTo(-62, -52, -70, -60);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+    for (const [a, b, cc, d] of [[-56, -170, -62, -90], [40, -196, 62, -110], [-18, -200, 30, -176]]) {
+      ctx.beginPath(); ctx.moveTo(a, b); ctx.quadraticCurveTo((a + cc) / 2 - 6, (b + d) / 2, cc, d); ctx.stroke();
+    }
+  } else if (P.pelo === 'rizado') {
+    rizos(ctx, P);
+  } else if (P.pelo === 'calvo') {
+    // calvo: canas solo a los costados y brillo en la coronilla
+    ctx.fillStyle = lin(ctx, -60, -150, 60, -96, [[0, l], [1, c]]);
+    for (const sg of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(sg * 58, -96);
+      ctx.bezierCurveTo(sg * 64, -118, sg * 62, -140, sg * 50, -156);
+      ctx.bezierCurveTo(sg * 50, -140, sg * 50, -124, sg * 51, -110);
+      ctx.bezierCurveTo(sg * 51, -104, sg * 52, -100, sg * 52, -96);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    ctx.beginPath(); ctx.ellipse(-16, -176, 20, 8, -0.35, 0, TAU); ctx.fill();
   }
   ctx.restore();
 }
@@ -271,6 +426,14 @@ function ojos(ctx, P, o, giro) {
     // párpado superior
     ctx.strokeStyle = '#2B1D17'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.ellipse(0, 0.5, 10.4, Math.max(0.6, h + 0.5), 0, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+    if (P.pestanas && h > 2) {
+      // pestañas en la esquina exterior
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(s * 8.5, -h * 0.55); ctx.lineTo(s * 13, -h * 0.55 - 4);
+      ctx.moveTo(s * 5, -h * 0.9); ctx.lineTo(s * 8, -h * 0.9 - 4.5);
+      ctx.stroke();
+    }
     ctx.restore();
   }
 }
@@ -278,14 +441,14 @@ function ojos(ctx, P, o, giro) {
 function cejas(ctx, P, c, giro) {
   const y = c.y || 0, ang = c.ang || 0;
   ctx.save();
-  ctx.strokeStyle = P.pelo === 'canoso' ? '#8E929B' : P.peloC;
+  ctx.strokeStyle = P.cejasC || (P.pelo === 'canoso' ? '#8E929B' : P.peloC);
   ctx.lineCap = 'round';
   for (const s of [-1, 1]) {
     const cx = s * 21 + giro * 9, cy = -135 + y;
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(-s * ang);
-    ctx.lineWidth = 4.6;
+    ctx.lineWidth = P.cejaW || 4.6;
     ctx.beginPath(); ctx.moveTo(-s * -11, 1.5); ctx.quadraticCurveTo(0, -2.5, s * 12, 1); ctx.stroke();
     ctx.restore();
   }
@@ -570,29 +733,120 @@ function espalda(ctx, P, pose) {
     ctx.fillStyle = P.pielS;
     ctx.beginPath(); ctx.ellipse(s * 55 - (c.giro || 0) * 6, -116, 9, 15, 0, 0, TAU); ctx.fill();
   }
-  ctx.fillStyle = lin(ctx, -60, -200, 60, -80, [[0, P.peloL], [0.5, P.peloC], [1, P.peloC]]);
-  ctx.beginPath();
-  ctx.moveTo(-57, -112);
-  ctx.bezierCurveTo(-64, -172, -36, -206, 2, -206);
-  ctx.bezierCurveTo(40, -206, 66, -172, 57, -112);
-  ctx.bezierCurveTo(54, -86, 36, -72, 18, -70);
-  ctx.quadraticCurveTo(0, -66, -18, -70);
-  ctx.bezierCurveTo(-36, -72, -54, -86, -57, -112);
-  ctx.closePath();
-  ctx.fill();
-  ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
-  ctx.strokeStyle = 'rgba(140,185,255,0.28)'; ctx.lineWidth = 5;
-  ctx.beginPath(); ctx.moveTo(-57, -112); ctx.bezierCurveTo(-64, -172, -36, -206, 2, -206); ctx.bezierCurveTo(40, -206, 66, -172, 57, -112); ctx.stroke();
-  ctx.restore();
-  ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
-  for (const [a, b2] of [[-24, -186], [0, -194], [22, -186]]) { ctx.beginPath(); ctx.moveTo(a, b2); ctx.quadraticCurveTo(a + 6, b2 + 40, a - 4, b2 + 80); ctx.stroke(); }
+  if (P.pelo === 'calvo' || P.pelo === 'melena') espaldaPelo(ctx, P);
+  else {
+    ctx.fillStyle = lin(ctx, -60, -200, 60, -80, [[0, P.peloL], [0.5, P.peloC], [1, P.peloC]]);
+    ctx.beginPath();
+    ctx.moveTo(-57, -112);
+    ctx.bezierCurveTo(-64, -172, -36, -206, 2, -206);
+    ctx.bezierCurveTo(40, -206, 66, -172, 57, -112);
+    ctx.bezierCurveTo(54, -86, 36, -72, 18, -70);
+    ctx.quadraticCurveTo(0, -66, -18, -70);
+    ctx.bezierCurveTo(-36, -72, -54, -86, -57, -112);
+    ctx.closePath();
+    ctx.fill();
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = 'rgba(140,185,255,0.28)'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(-57, -112); ctx.bezierCurveTo(-64, -172, -36, -206, 2, -206); ctx.bezierCurveTo(40, -206, 66, -172, 57, -112); ctx.stroke();
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+    for (const [a, b2] of [[-24, -186], [0, -194], [22, -186]]) { ctx.beginPath(); ctx.moveTo(a, b2); ctx.quadraticCurveTo(a + 6, b2 + 40, a - 4, b2 + 80); ctx.stroke(); }
+    if (P.pelo === 'coleta' || P.pelo === 'rizado') espaldaPelo(ctx, P);
+  }
   const sd = clamp(pose.sudor || 0);
   if (sd > 0.01) {
     ctx.globalAlpha *= sd;
     ctx.translate(62, -140);
     ctx.fillStyle = 'rgba(170,215,255,0.95)';
     ctx.beginPath(); ctx.moveTo(0, -12); ctx.quadraticCurveTo(9, 2, 0, 8); ctx.quadraticCurveTo(-9, 2, 0, -12); ctx.fill();
+  }
+  ctx.restore();
+}
+/** Peinados nuevos vistos de espaldas: coleta que cae por la espalda, rizos, melena y calvicie con canas. */
+function espaldaPelo(ctx, P) {
+  const c = P.peloC, l = P.peloL;
+  ctx.save();
+  if (P.pelo === 'coleta') {
+    // liga dorada y coleta que cae por el centro de la espalda
+    ctx.fillStyle = lin(ctx, -20, -200, 20, -30, [[0, l], [0.4, c], [1, c]]);
+    ctx.beginPath();
+    ctx.moveTo(-14, -196);
+    ctx.bezierCurveTo(-30, -160, -26, -100, -8, -36);
+    ctx.quadraticCurveTo(2, -24, 10, -36);
+    ctx.bezierCurveTo(28, -100, 30, -160, 14, -196);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-6, -180); ctx.bezierCurveTo(-14, -140, -10, -90, 0, -46); ctx.stroke();
+    ctx.fillStyle = '#D9A944';
+    R(ctx, -17, -204, 34, 13, 6); ctx.fill();
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = 'rgba(140,185,255,0.22)'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-14, -190); ctx.bezierCurveTo(-30, -160, -26, -100, -8, -36); ctx.stroke();
+    ctx.restore();
+  } else if (P.pelo === 'rizado') {
+    ctx.fillStyle = c;
+    for (let i = 0; i <= 12; i++) {
+      const a = Math.PI * (1.02 + (i / 12) * 0.96);
+      ctx.beginPath(); ctx.arc(Math.cos(a) * 58, -146 + Math.sin(a) * 62, 18 + (i % 3) * 2.5, 0, TAU); ctx.fill();
+    }
+    for (const [x, y, r] of [[-30, -170, 20], [6, -178, 22], [34, -160, 19], [-12, -134, 19], [22, -120, 17], [-36, -112, 16]]) {
+      ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    }
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = 'rgba(140,185,255,0.24)'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(0, -146, 80, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+    ctx.restore();
+  } else if (P.pelo === 'melena') {
+    ctx.fillStyle = lin(ctx, -70, -214, 70, -40, [[0, l], [0.5, c], [1, c]]);
+    ctx.beginPath();
+    ctx.moveTo(-62, -150);
+    ctx.bezierCurveTo(-66, -196, -36, -214, 2, -214);
+    ctx.bezierCurveTo(40, -214, 70, -196, 62, -150);
+    ctx.bezierCurveTo(68, -112, 72, -74, 74, -50);
+    ctx.quadraticCurveTo(38, -38, 0, -44);
+    ctx.quadraticCurveTo(-38, -38, -74, -50);
+    ctx.bezierCurveTo(-72, -74, -68, -112, -62, -150);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+    for (const [a, b2] of [[-34, -196], [0, -204], [32, -196]]) { ctx.beginPath(); ctx.moveTo(a, b2); ctx.quadraticCurveTo(a + 8, b2 + 70, a - 4, b2 + 150); ctx.stroke(); }
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = 'rgba(140,185,255,0.26)'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(-74, -52); ctx.bezierCurveTo(-70, -110, -70, -196, 2, -214); ctx.bezierCurveTo(70, -196, 70, -110, 74, -52); ctx.stroke();
+    ctx.restore();
+  } else if (P.pelo === 'calvo') {
+    // cráneo (piel) con brillo y la herradura de canas
+    ctx.fillStyle = lin(ctx, -60, -200, 60, -80, [[0, P.pielL], [0.5, P.piel], [1, P.pielS]]);
+    ctx.beginPath();
+    ctx.moveTo(-56, -112);
+    ctx.bezierCurveTo(-62, -170, -34, -202, 2, -202);
+    ctx.bezierCurveTo(38, -202, 64, -170, 56, -112);
+    ctx.bezierCurveTo(52, -86, 34, -72, 18, -70);
+    ctx.quadraticCurveTo(0, -66, -18, -70);
+    ctx.bezierCurveTo(-34, -72, -52, -86, -56, -112);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.2)';
+    ctx.beginPath(); ctx.ellipse(-14, -178, 22, 10, -0.3, 0, TAU); ctx.fill();
+    ctx.fillStyle = lin(ctx, -60, -140, 60, -70, [[0, l], [1, c]]);
+    ctx.beginPath();
+    ctx.moveTo(-57, -126);
+    ctx.bezierCurveTo(-40, -112, 40, -112, 57, -126);
+    ctx.bezierCurveTo(56, -96, 40, -74, 18, -70);
+    ctx.quadraticCurveTo(0, -66, -18, -70);
+    ctx.bezierCurveTo(-40, -74, -56, -96, -57, -126);
+    ctx.closePath();
+    ctx.fill();
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = 'rgba(140,185,255,0.26)'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(-56, -112); ctx.bezierCurveTo(-62, -170, -34, -202, 2, -202); ctx.bezierCurveTo(38, -202, 64, -170, 56, -112); ctx.stroke();
+    ctx.restore();
   }
   ctx.restore();
 }
