@@ -1,12 +1,15 @@
 // «EL JURADO PREGUNTA – NIVEL 3» · control de una ficha contra su línea de tiempo, antes de renderizar:
 //   · que existan todos los momentos de la ficha (palabras de las tarjetas, ilustraciones, piezas 3D, zoom, lema…);
-//   · que ninguna frase clave de los subtítulos pase de 950 px (la capa de subtítulos no parte una clave);
+//   · que ningún renglón de los subtítulos pase de 950 px, con los trozos y renglones que arma la capa de subtítulos
+//     (no parte una frase clave salvo que sea todo el trozo: «sus características metodológicas,» se saldría);
+//     de 950 a 1040 px es un aviso (se ve entero, pero fuera de la franja segura) y desde 1040 px, un error;
 //   · que el lema del cierre deje margen en la tarjeta (dos líneas a partir de 840 px).
 // Uso (en video/, después de explica_seg y audio_prep):  node tools/validar_jurado3.mjs 03 04 …
 import fs from 'node:fs';
 import { createCanvas } from '@napi-rs/canvas';
 import { registerCeaFonts } from '../src/lib/cea/brand.mjs';
 import { tiempos3, crearProyecto3 } from '../src/lib/cea/jurado3/plantilla.mjs';
+import { norm as normSub, marcarClaves, trozos, maquetarTrozo, SUB } from '../src/lib/cea/jurado2.mjs';
 registerCeaFonts();
 const ctx = createCanvas(10, 10).getContext('2d');
 const CAMPOS = ['en', 'visto', 'brillo', 'cruz', 'tachar', 'sale', 'pregunta', 'distinto', 'firma', 'cierra', 'enciende', 'crece'];
@@ -49,9 +52,16 @@ for (const nn of process.argv.slice(2)) {
       const fn = f.split(/\s+/).map(norm);
       let txt = null;
       for (let i = 0; i + fn.length <= toks.length; i++) if (fn.every((x, j) => norm(toks[i + j]) === x)) { txt = toks.slice(i, i + fn.length).join(' '); break; }
-      if (!txt) { errs.push(`clave «${f}» no está en ${sid}`); continue; }
-      const w = txt.split(' ').reduce((a, p) => a + ctx.measureText(p).width, 0) + sp * (txt.split(' ').length - 1) + 28;
-      if (w > 950) errs.push(`clave «${txt}» mide ${Math.round(w)} px (máx. 950): se cortaría en los bordes`);
+      if (!txt) errs.push(`clave «${f}» no está en ${sid}`);
+    }
+    // los subtítulos tal como se dibujan: trozos de 2–5 palabras en 1 o 2 renglones de máx. 950 px
+    const pals = marcarClaves(toks.filter(Boolean).map((w) => ({ w, n: normSub(w) })), frases);
+    // (más de 950 px: aviso, sale de la franja segura pero se ve entero; más de 1040 px: error, toca o pasa el borde)
+    for (const z of trozos(pals)) {
+      const wMax = Math.max(...maquetarTrozo(z).anchos);
+      const txt = z.map((p) => p.w).join(' ');
+      if (wMax > 1040) errs.push(`subtítulo «${txt}» tiene un renglón de ${Math.round(wMax)} px: se cortaría en los bordes`);
+      else if (wMax > SUB.maxW + 1) avisos.push(`subtítulo «${txt}»: renglón de ${Math.round(wMax)} px, fuera de la franja segura de ${SUB.maxW} px (se ve entero)`);
     }
   }
   ctx.font = '50px M800';

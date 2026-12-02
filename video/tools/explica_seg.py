@@ -501,7 +501,8 @@ JURADO3 = {
         ('s6_cta', 'jurado3_01_buho.wav', 'buho', '¿Tu jurado también te preguntaría esto? Síguenos para prepararte.'),
     ],
     'cea-jurado3-02': [
-        ('s0_alerta', 'jurado3_02_alerta.wav', 'buho', '¡Cuidado!'),
+        # apertura rehecha (el cliente pidió que no se pareciera a la del 1): ya no «¡Cuidado!» con la cinta
+        ('s0_alerta', 'jurado3_02_alerta.wav', 'buho', '¿Tu problema existe… o es un fantasma?'),
         ('s1_pregunta', 'jurado3_02_secretaria.wav', 'secretaria',
          'Usted afirma que existe un problema en esta institución. ¿Qué evidencia tiene para demostrarlo?'),
         ('s2_reaccion', 'jurado3_02_tesista.wav', 'tesista',

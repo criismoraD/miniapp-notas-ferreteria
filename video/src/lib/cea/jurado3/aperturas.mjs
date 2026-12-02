@@ -7,7 +7,9 @@
 // cuando empieza la voz y salen con su propio remate justo antes de la pregunta. Son vectores con volumen simulado
 // (degradados, biseles, letras extruidas, sombras de contacto), todos deterministas (función de t):
 //
-//   cinta      cinta de precaución + sirena («¡ATENCIÓN!» / «¡CUIDADO!», videos 1 y 2)
+//   cinta      cinta de precaución + sirena («¡ATENCIÓN!», video 1)
+//   fantasma   fantasma de caricatura que flota entre niebla, «ALERTA PARANORMAL» y «¿TU PROBLEMA EXISTE… O ES UN
+//              FANTASMA?» (video 2: el cliente pidió que no se pareciera a la del 1); se esfuma girando al salir
 //   piso       letrero amarillo de «piso mojado» (A) con el muñeco que se resbala, sobre un charco; al salir se cae
 //   error      ventana de error tipo Windows que deja estela (la ventana «colgada»), más avisos; sale como TV que se apaga
 //   noticia    noticiero «ÚLTIMA HORA / EN VIVO» con globo terráqueo girando, titular largo y cintillo que corre
@@ -1014,7 +1016,167 @@ function estiloProhibido(ctx, t, o) {
 }
 
 // ==================================================================== registro
-const ESTILOS = { cinta: estiloCinta, piso: estiloPiso, error: estiloError, noticia: estiloNoticia, desaprobado: estiloDesaprobado,
+// ==================================================================== 10 · fantasma («¿tu problema existe… o es un fantasma?»)
+/** Fantasma de caricatura con volumen (sábana con degradado y sombreado, borde ondulado que se mece, bracitos, ojos
+ *  grandes con brillo, cejas traviesas y boca de «¡buu!»), centrado en (0, 0); R = radio de la cabeza. */
+function fantasmaDibujo(ctx, t, R, { boca = 1, mini = false } = {}) {
+  const top = -R * 0.35;                       // centro del domo
+  const base = R * 1.2;                        // donde empieza el borde ondulado
+  const cuerpo = () => {
+    ctx.beginPath();
+    ctx.moveTo(-R, top);
+    ctx.arc(0, top, R, Math.PI, TAU);
+    ctx.bezierCurveTo(R * 1.03, top + R * 0.7, R * 1.1, base - R * 0.45, R * 1.04, base);
+    const n = 4, x0 = R * 1.04, ancho = R * 2.08;
+    for (let i = 0; i < n; i++) {
+      const xa = x0 - ancho * (i / n), xb = x0 - ancho * ((i + 1) / n);
+      const prof = R * (0.3 + (mini ? 0 : 0.07 * Math.sin(t * 5.2 + i * 1.9)));
+      const yb = base + (i < n - 1 && !mini ? R * 0.04 * Math.sin(t * 5.2 + i * 1.9 + 1.2) : 0);
+      ctx.quadraticCurveTo((xa + xb) / 2, base + prof * 2, xb, yb);
+    }
+    ctx.bezierCurveTo(-R * 1.1, base - R * 0.45, -R * 1.03, top + R * 0.7, -R, top);
+    ctx.closePath();
+  };
+  const gr = ctx.createRadialGradient(-R * 0.4, top - R * 0.45, R * 0.08, 0, top + R * 0.4, R * 2.0);
+  gr.addColorStop(0, '#FFFFFF'); gr.addColorStop(0.5, '#F3F3FF'); gr.addColorStop(1, '#B9BBE8');
+  const trazo = '#0B1430';
+  ctx.save();
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  if (!mini) {
+    // bracitos (detrás del cuerpo), saludando
+    for (const lado of [-1, 1]) {
+      ctx.save();
+      ctx.translate(lado * R * 0.9, top + R * 0.8);
+      ctx.rotate(lado * (0.5 + 0.24 * Math.sin(t * 6.3 + (lado > 0 ? 0 : 1.6))));
+      ctx.beginPath(); ctx.ellipse(lado * R * 0.24, 0, R * 0.34, R * 0.17, 0, 0, TAU);
+      ctx.fillStyle = gr; ctx.fill();
+      ctx.lineWidth = R * 0.06; ctx.strokeStyle = trazo; ctx.stroke();
+      ctx.restore();
+    }
+    ctx.save();
+    ctx.shadowColor = 'rgba(120,255,225,0.7)'; ctx.shadowBlur = 70;
+    cuerpo(); ctx.fillStyle = gr; ctx.fill();
+    ctx.restore();
+    // volumen: lado derecho e inferior en sombra, brillo en el domo
+    ctx.save();
+    cuerpo(); ctx.clip();
+    ctx.beginPath(); ctx.ellipse(R * 0.62, base * 0.55, R * 0.9, R * 1.7, -0.2, 0, TAU);
+    ctx.fillStyle = 'rgba(88,80,170,0.17)'; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-R * 0.46, top - R * 0.52, R * 0.3, R * 0.15, -0.6, 0, TAU);
+    ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.fill();
+    ctx.restore();
+  } else {
+    cuerpo(); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+  }
+  cuerpo(); ctx.lineWidth = R * (mini ? 0.1 : 0.06); ctx.strokeStyle = trazo; ctx.stroke();
+  // ojos
+  for (const lado of [-1, 1]) {
+    const x = lado * R * 0.36, y = top + R * 0.02;
+    ctx.beginPath(); ctx.ellipse(x, y, R * 0.13, R * 0.19, 0, 0, TAU); ctx.fillStyle = trazo; ctx.fill();
+    if (mini) continue;
+    ctx.beginPath(); ctx.arc(x - R * 0.04, y - R * 0.07, R * 0.045, 0, TAU); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+    ctx.beginPath(); ctx.arc(x + R * 0.035, y + R * 0.06, R * 0.02, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x + lado * R * 0.16, y - R * 0.33); ctx.lineTo(x - lado * R * 0.1, y - R * 0.23);
+    ctx.lineWidth = R * 0.055; ctx.strokeStyle = trazo; ctx.stroke();
+  }
+  if (!mini) {
+    // boca de «¡buu!» con lengua y mejillas
+    const by = top + R * 0.5, rx = R * 0.15 * boca, ry = R * 0.21 * boca;
+    ctx.beginPath(); ctx.ellipse(0, by, rx, ry, 0, 0, TAU); ctx.fillStyle = trazo; ctx.fill();
+    ctx.save(); ctx.clip();
+    ctx.beginPath(); ctx.ellipse(0, by + ry * 0.75, rx * 0.8, ry * 0.5, 0, 0, TAU); ctx.fillStyle = '#FF6F91'; ctx.fill();
+    ctx.restore();
+    for (const lado of [-1, 1]) {
+      ctx.beginPath(); ctx.ellipse(lado * R * 0.6, top + R * 0.36, R * 0.12, R * 0.07, 0, 0, TAU);
+      ctx.fillStyle = 'rgba(255,120,160,0.35)'; ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+/** Niebla baja que se desplaza (manchas suaves en tres franjas). */
+function niebla(ctx, t, a) {
+  if (a <= 0.01) return;
+  for (let j = 0; j < 3; j++) {
+    const y0 = 1420 + j * 95, dir = j % 2 ? 1 : -1;
+    for (let i = 0; i < 6; i++) {
+      const x = ((((i * 290 + dir * t * (36 + j * 10) + j * 120) % 1740) + 1740) % 1740) - 330;
+      halo(ctx, x, y0 + Math.sin(t * 0.9 + i * 1.3 + j) * 12, 210, '205,195,255', 0.09 * a);
+    }
+  }
+}
+/** Motas que suben despacio (sin parpadeo). */
+function motas(ctx, t, a) {
+  if (a <= 0.01) return;
+  for (let i = 0; i < 26; i++) {
+    const y = 1720 - ((t * (26 + hash(i, 4) * 30) + hash(i, 5) * 1500) % 1500);
+    const x = hash(i, 6) * 1080 + Math.sin(t * 1.3 + i) * 14;
+    ctx.beginPath(); ctx.arc(x, y, 2 + hash(i, 7) * 4, 0, TAU);
+    ctx.fillStyle = `rgba(150,255,225,${(0.25 + 0.35 * hash(i, 8)) * a})`; ctx.fill();
+  }
+}
+function estiloFantasma(ctx, t, o) {
+  const kOut = clamp((t - o.t1) / 0.26);       // sale rápido: el fantasma se esfuma girando hacia arriba (¡puf!)
+  if (kOut >= 1) return;
+  const tg = o.tGolpe;
+  const vis = 1 - sstep(kOut / 0.8);
+  const e = D.eo(kOut);                        // arranca rápido: nada queda «flotando» sobre la pregunta
+  ctx.save();
+  velo(ctx, 0.84 * vis, '10,8,34');
+  D.vinetaColor(ctx, 0.55 * vis, '76,34,160');
+  ctx.globalAlpha = 1 - sstep((kOut - 0.3) / 0.7);
+  halo(ctx, 540, 520, 640, '150,90,255', 0.16 * vis);
+  halo(ctx, 540, 1080, 560, '110,255,220', 0.2 * vis);
+  niebla(ctx, t, vis);
+  motas(ctx, t, vis);
+  // el fantasma flota y se mece; con la voz se lanza hacia la cámara («¡buu!»)
+  const sube = Math.sin(t * 2.4);
+  const cy = 1100 + sube * 18;
+  ctx.beginPath(); ctx.ellipse(540, 1470, 150 * (1 - 0.12 * sube) * (1 - 0.8 * e), 22 * (1 - 0.8 * e), 0, 0, TAU);
+  ctx.fillStyle = `rgba(0,0,0,${0.35 * vis})`; ctx.fill();
+  const eo = clamp((t + 0.1) / 0.6);           // onda al aparecer (empieza justo antes del fotograma 0)
+  if (eo < 1) {
+    const r = 200 + 420 * D.eo(eo);
+    ctx.beginPath(); ctx.ellipse(540, cy + 40, r, r * 0.8, 0, 0, TAU);
+    ctx.lineWidth = 22 * (1 - eo) + 2; ctx.strokeStyle = `rgba(140,255,225,${0.5 * (1 - eo)})`; ctx.stroke();
+  }
+  ctx.save();
+  ctx.globalAlpha *= 1 - sstep(kOut / 0.55);  // se esfuma en ~0,14 s, tapado por el «¡puf!»
+  golpe(ctx, t, tg, 540, cy, { a: 0.1, amp: 10 });
+  ctx.translate(540, cy - 300 * e);
+  ctx.rotate(Math.sin(t * 1.7) * 0.05 + 1.2 * e);
+  const s = 1 - 0.9 * e;
+  ctx.scale(s, s);
+  fantasmaDibujo(ctx, t, 180, { boca: 1 + 0.4 * clamp(1 - Math.abs(t - tg - 0.12) / 0.3) });
+  ctx.restore();
+  if (kOut > 0) {                              // ¡puf!: humo que se abre donde estaba
+    for (let i = 0; i < 10; i++) {
+      const ang = (i / 10) * TAU + 0.3, d = 40 + 300 * D.eo(kOut);
+      halo(ctx, 540 + Math.cos(ang) * d, cy - 120 + Math.sin(ang) * d * 0.7, 90 + 60 * kOut, '235,235,255', 0.5 * (1 - kOut));
+    }
+  }
+  // «ALERTA PARANORMAL» + titular (las primeras líneas en blanco; la última, grande y en 3D); sale disparado hacia arriba
+  ctx.globalAlpha *= 1 - sstep(kOut / 0.6);
+  ctx.translate(0, -760 * e);
+  const etq = o.etiqueta ?? 'ALERTA PARANORMAL';
+  ctx.save();
+  ctx.font = '30px M800'; ctx.letterSpacing = '5px';
+  const wt = ctx.measureText(etq).width;
+  const ws = 24 + 40 + 16 + wt + 26;
+  const x0 = 540 - ws / 2;
+  rr(ctx, x0, 290, ws, 62, 31); ctx.fillStyle = '#25104F'; ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = '#7CFFD9'; ctx.stroke();
+  ctx.save(); ctx.translate(x0 + 24 + 20, 318); fantasmaDibujo(ctx, t, 13, { mini: true }); ctx.restore();
+  ctx.fillStyle = '#A6FFE9'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(etq, x0 + 24 + 40 + 16, 322);
+  ctx.restore();
+  const ls = o.lineas, memes = ls.slice(0, -1);
+  memes.forEach((l, i) => D.textoMeme(ctx, l, 540, 440 + i * 102, { tam: 86, maxW: 860, grosor: 16 }));
+  texto3D(ctx, ls[ls.length - 1], 540, 440 + memes.length * 102 + 46, { tam: 150, color: ['#FFFFFF', '#A8FFE6'], lado: '#4B1D8F',
+    prof: 14, rot: -0.03 + 0.02 * Math.sin(t * 3.6) });
+  ctx.restore();
+}
+
+const ESTILOS = { cinta: estiloCinta, piso: estiloPiso, error: estiloError, noticia: estiloNoticia, desaprobado: estiloDesaprobado, fantasma: estiloFantasma,
   bomba: estiloBomba, trampa: estiloTrampa, millon: estiloMillon, prohibido: estiloProhibido };
 export const ESTILOS_APERTURA = Object.keys(ESTILOS);
 
@@ -1052,6 +1214,12 @@ export function sfxApertura(estilo, { t1, tGolpe, tVoz1 }) {
       { type: 'impact', t: 0, gain: 0.5 },
       { type: 'paper', t: 0.02, gain: 0.3 },
       { type: 'whoosh', t: t1, dur: 0.4, gain: 0.18 },
+    ];
+    case 'fantasma': return [
+      { type: 'impact', t: 0, gain: 0.3 },
+      { type: 'fantasma', t: 0, gain: 0.4, dur: t1 + 0.12, duck: [tGolpe - 0.03, tVoz1], duck_g: 0.32 },
+      { type: 'shimmer', t: 0.02, gain: 0.14 },
+      { type: 'swoosh_up', t: t1 - 0.02, gain: 0.22 },
     ];
     case 'bomba': return [
       { type: 'mecha', t: 0, gain: 0.3, dur: t1, duck: [tGolpe - 0.03, tVoz1] },

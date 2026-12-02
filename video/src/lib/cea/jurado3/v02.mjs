@@ -6,6 +6,9 @@ export default {
   titulo: '¿Cómo sabe que su problema de investigación realmente existe?',
   quien: 'secretaria',
   documento: 'CAPÍTULO I',
+  // apertura (rehecha a pedido del cliente: «que no se parezca al del video 1»): fantasma entre niebla, «ALERTA
+  // PARANORMAL» y «¿TU PROBLEMA EXISTE… O ES UN FANTASMA?» (un problema que solo uno ve: sin evidencias)
+  intro: { estilo: 'fantasma', lineas: ['¿TU PROBLEMA EXISTE…', 'O ES UN', 'FANTASMA?'], etiqueta: 'ALERTA PARANORMAL' },
   zooms: ['evidencia', 'demostrarlo'],         // zoom dramático con «¿Qué evidencia tiene para demostrarlo?»
   panico: ['ERROR 404:', 'EVIDENCIA NO ENCONTRADA'],
   sub: 'FUENTE: CONFÍA EN MÍ',                 // el remate de la respuesta floja

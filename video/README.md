@@ -576,7 +576,8 @@ A partir del video viral del Nivel 2 (el 1, con más de 60 mil vistas) y de su r
 `guiones_tanda3/10_Guiones_El_Jurado_Pregunta_CEA_Group.pdf`. El cliente pidió exagerar el gancho «tipo meme», más drama
 y los mismos personajes; para los videos 3 a 10, además, **variar las aperturas** («CUIDADO TESIS», «… LA TESIS,
 PERO…», «CUIDADO CUANDO SUSTENTES»… muy juicy, con textos más largos) y **más elementos gráficos vectoriales o 3D**.
-Después pidió **no usar «jalar»**: en su lugar, «desaprobar» (videos 6 y 7). Instrucciones: `INSTRUCCIONES_NIVEL3.md`.
+Después pidió **no usar «jalar»**: en su lugar, «desaprobar» (videos 6 y 7), y **rehacer la apertura del 2** para que no
+se pareciera a la del 1 (ahora, el fantasma). Instrucciones: `INSTRUCCIONES_NIVEL3.md`.
 
 **Los 10 en ZIP** (en `export/`, también en la rama): `group-cea_el-jurado-pregunta_nivel-3_videos-01-a-05.zip` y
 `group-cea_el-jurado-pregunta_nivel-3_videos-06-a-10.zip` (~97 MB cada uno: GitHub no acepta archivos de más de 100 MB).
@@ -586,7 +587,7 @@ arma la vista previa (botones «Videos 1 a 5 (ZIP)» y «Videos 6 a 10 (ZIP)») 
 | # | Video | Apertura | Archivo (`export/`) | Duración |
 |---|---|---|---|---|
 | 1 | ¿Por qué delimitaste tu investigación en ese lugar y no en otro? | cinta «¡ATENCIÓN!» | `group-cea_jurado3-01_delimitacion-del-lugar_41s_9x16.mp4` | 41 s |
-| 2 | ¿Cómo sabe que su problema de investigación realmente existe? | cinta «¡CUIDADO!» | `group-cea_jurado3-02_realidad-problematica_40s_9x16.mp4` | 40 s |
+| 2 | ¿Cómo sabe que su problema de investigación realmente existe? | fantasma «ALERTA PARANORMAL: ¿TU PROBLEMA EXISTE… O ES UN FANTASMA?» | `group-cea_jurado3-02_realidad-problematica_42s_9x16.mp4` | 42 s |
 | 3 | ¿Por qué su investigación no tiene hipótesis? | letrero de piso mojado «¡CUIDADO! TESIS SIN HIPÓTESIS» | `group-cea_jurado3-03_hipotesis-segun-el-enfoque_44s_9x16.mp4` | 44 s |
 | 4 | ¿Cómo convirtió sus variables en algo que se puede medir? | ventanas de error «¡CUIDADO CUANDO SUSTENTES!» | `group-cea_jurado3-04_operacionalizacion-de-variables_37s_9x16.mp4` | 37 s |
 | 5 | ¿Cómo demuestra que su instrumento realmente mide lo que debe medir? | noticiero «SI EL JURADO TE PREGUNTA ESTO… NO RESPONDAS ASÍ» | `group-cea_jurado3-05_validez-del-instrumento_40s_9x16.mp4` | 40 s |
@@ -604,15 +605,15 @@ arma la vista previa (botones «Videos 1 a 5 (ZIP)» y «Videos 6 a 10 (ZIP)») 
   cada boca se mueve solo con su voz (el pico del búho con la suya, `G.vozBuho`).
 - **Los mismos personajes del video viral:** el tesista del video 1 y el jurado secretaria · presidente · vocal.
 - **Formato fijo** (`src/lib/cea/jurado3/plantilla.mjs`, 10 tomas): **apertura** (escena `s0_alerta`, completa en el primer
-  fotograma: la cinta de precaución en el 1 y el 2; del 3 al 10, una distinta por video, ver la tabla) → pregunta con zoom
+  fotograma: la cinta de precaución en el 1; del 2 al 10, una distinta por video, ver la tabla) → pregunta con zoom
   dramático en escalones → ¡DUUUN! y el tesista en pánico (manos a la cara, «!?», «?» 3D, texto de meme) → respuesta
   floja, chicharra y sello «ASÍ NO» frente al jurado (grillos o remate) → el búho congela el tiempo («PAUSA», «¡ALTO!»)
   y explica con tarjetas, ilustraciones y piezas 3D → rebobinado VHS → «ASÍ SÍ SE RESPONDE» con las claves en tarjetas
   y «Respuesta orientativa…» → el jurado aprueba («ASÍ SÍ») → lección en meme de dos filas («esto no / esto sí» con el
   búho) → llamado a la acción y tarjeta de marca. Efectos en `src/lib/cea/jurado3/drama.mjs`; fichas `v01.mjs` … `v10.mjs`;
   piezas 3D `src/tres/jurado3/`.
-- **Aperturas** (`src/lib/cea/jurado3/aperturas.mjs`, `V.intro = { estilo, lineas, … }`): cinta, piso, error, noticia,
-  desaprobado, bomba, trampa, millon y prohibido, con texto 3D extruido (`texto3D`), golpe con la voz y salida rápida antes de
+- **Aperturas** (`src/lib/cea/jurado3/aperturas.mjs`, `V.intro = { estilo, lineas, … }`): cinta, fantasma, piso, error,
+  noticia, desaprobado, bomba, trampa, millon y prohibido, con texto 3D extruido (`texto3D`), golpe con la voz y salida rápida antes de
   la pregunta; cada estilo trae sus efectos (`sfxApertura`). `node tools/banco_aperturas.mjs` dibuja una apertura sola
   para revisarla sin audio.
 - **Ilustraciones vectoriales** (`src/lib/cea/jurado3/graficos.mjs`, tarjetas de tipo `ilustracion`): documentos
@@ -621,10 +622,11 @@ arma la vista previa (botones «Videos 1 a 5 (ZIP)» y «Videos 6 a 10 (ZIP)») 
   y en la respuesta (`V.piezaAlto`, `V.piezaG`): barras que crecen, candado que se cierra, foco que se enciende, lupa y
   advertencia.
 - **Control antes de renderizar:** `node tools/validar_jurado3.mjs NN …` comprueba los momentos de la ficha, cuánto se ve
-  el «¡ALTO!», que las frases clave de los subtítulos quepan (máx. 950 px) y el ancho del lema del cierre.
+  el «¡ALTO!», los subtítulos tal como se dibujan (trozos y renglones: aviso si un renglón pasa de 950 px, error si pasa
+  de 1040 px) y el ancho del lema del cierre.
 - **Audio:** música `build_music_jurado3` (suspenso con «dun… dun… ¡DUUUN!», silencio en el remate, colchón congelado en la
   pausa, groove luminoso en Fa con la respuesta correcta, resolución con el logo) y efectos sintetizados: sirena de la
-  alerta, TV que se apaga, cortina de noticiero, mecha, ratonera, fanfarria de concurso, golpe grave, chicharra, grillos,
+  alerta, «uuuh» de fantasma, TV que se apaga, cortina de noticiero, mecha, ratonera, fanfarria de concurso, golpe grave, chicharra, grillos,
   rayón de disco, rebobinado, pausa, latidos, silbato, «¡ding!» y error.
 - Los golpes se concentran en esos momentos; entre ellos la imagen queda quieta y legible (el cliente rechazó antes los
   pulsos constantes).

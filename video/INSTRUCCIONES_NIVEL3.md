@@ -8,7 +8,9 @@ personajes** y **más dramático**. Se empezó por los videos 1 y 2 de los 10 gu
 además **variar las aperturas** («que diga CUIDADO TESIS, o … LA TESIS PERO, o CUIDADO CUANDO SUSTENTES; que sea muy
 juicy, añade otras opciones, textos extensos») y **usar más elementos gráficos, vectoriales o 3D** (secciones 3 y 4).
 Al verlos pidió **no usar «jalar»** («en lugar de jalar usa otra palabra, desaprobar, etc.»): ningún texto ni voz de la
-serie dice «jalar», «jalé» ni «jalado»; se usa «desaprobar» («Desaprobé la tesis, pero…», sello «DESAPROBADO»).
+serie dice «jalar», «jalé» ni «jalado»; se usa «desaprobar» («Desaprobé la tesis, pero…», sello «DESAPROBADO»). También
+pidió **rehacer la apertura del 2 para que no se pareciera a la del 1** (las dos usaban la cinta de precaución): ahora es
+el fantasma de «¿Tu problema existe… o es un fantasma?» (sección 3).
 
 ## 1. Qué se tomó de cada PDF
 
@@ -30,7 +32,7 @@ y corregirla) y el **CTA conversacional** (F).
 
 | Tiempo | Toma | Qué pasa |
 |---|---|---|
-| 0–3 s | 0 · apertura | **Gancho en el primer segundo** (pedidos del cliente: «falta una palabra al inicio, ¡ATENCIÓN! o ¡CUIDADO!, y luego lo demás» y «varía las intros»). En el 1 y el 2, la palabra de alerta en una cinta de precaución amarilla con sirena y velo rojo; del 3 al 10, una apertura distinta por video (sección 3). La dice el búho fuera de cuadro (en el 6, el tesista) y ya está completa en el primer fotograma (el que se ve al pasar el dedo y en la portada, a los 0,5 s); golpea con la voz y sale rápido justo antes de la pregunta. |
+| 0–3 s | 0 · apertura | **Gancho en el primer segundo** (pedidos del cliente: «falta una palabra al inicio, ¡ATENCIÓN! o ¡CUIDADO!, y luego lo demás» y «varía las intros»). En el 1, la palabra de alerta («¡ATENCIÓN!») en una cinta de precaución amarilla con sirena y velo rojo; del 2 al 10, una apertura distinta por video (sección 3), sin repetir ninguna. La dice el búho fuera de cuadro (en el 6, el tesista) y ya está completa en el primer fotograma (el que se ve al pasar el dedo y en la portada, a los 0,5 s); golpea con la voz y sale rápido justo antes de la pregunta. |
 | 1–6 s | A · gancho | Primer plano de quien pregunta: revisa la tesis (o el capítulo), levanta la mirada y pregunta. Con las últimas palabras, **zoom dramático en escalones** («dun… dun…»). |
 | ~5–10 s | B · pánico | «¡DUUUN!»: corte al tesista en pánico (manos a la cara, mira a los lados, sudor, «!?», líneas de foco, viñeta roja, el «?» 3D y un texto de meme: «MODO PÁNICO: ACTIVADO», «ERROR 404: EVIDENCIA NO ENCONTRADA»…). Luego da su respuesta floja. |
 | ~10–11 s | D · veredicto | Chicharra y corte al jurado: **sello «ASÍ NO»** con un remate («RESPUESTA DÉBIL», «FUENTE: CONFÍA EN MÍ»), cejas, brazos cruzados, lentes; «cri… cri…» si el guion lo pide. |
@@ -46,12 +48,13 @@ DEL JURADO con borde rojo, TESISTA, BÚHO CEA) y subtítulos karaoke con las cla
 
 ## 3. Aperturas (una distinta por video)
 
-Escena `s0_alerta` con una frase de gancho; en la ficha, `intro: { estilo, lineas, … }` (sin `intro`, la cinta de los
-videos 1 y 2). Código en `src/lib/cea/jurado3/aperturas.mjs`; cada estilo trae sus efectos (`sfxApertura`).
+Escena `s0_alerta` con una frase de gancho; en la ficha, `intro: { estilo, lineas, … }` (sin `intro`, la cinta del
+video 1). Código en `src/lib/cea/jurado3/aperturas.mjs`; cada estilo trae sus efectos (`sfxApertura`).
 
 | # | Frase (voz) | Estilo | Qué se ve | Salida |
 |---|---|---|---|---|
-| 1 · 2 | «¡Atención!» · «¡Cuidado!» | `cinta` | cinta de precaución, sirena «wiu-wiu» y velo rojo | barrido |
+| 1 | «¡Atención!» | `cinta` | cinta de precaución, sirena «wiu-wiu» y velo rojo | barrido |
+| 2 | «¿Tu problema existe… o es un fantasma?» | `fantasma` | fantasma de caricatura con volumen que flota entre niebla morada con motas, «ALERTA PARANORMAL» y «FANTASMA?» en 3D; con la voz se lanza a la cámara («¡buu!»), con un «uuuh» de fondo (rehecha: antes era la cinta con «¡Cuidado!», igual que el 1) | se esfuma girando (¡puf!) y el titular sale disparado |
 | 3 | «¡Cuidado! Tesis sin hipótesis.» | `piso` | letrero amarillo de piso mojado (con charco y pictograma del que se resbala sobre papeles), «ZONA DE SUSTENTACIÓN» | se resbala y cae |
 | 4 | «¡Cuidado cuando sustentes!» | `error` | ventanas de error que se cuelgan y dejan estela, «El jurado te puede preguntar esto.», botones ACEPTAR / ENTRAR EN PÁNICO, avisos «VARIABLES NO MEDIBLES» y «JURADO.EXE» | TV que se apaga |
 | 5 | «Si el jurado te pregunta esto… no respondas así.» | `noticia` | noticiero: globo terráqueo, «ÚLTIMA HORA», «● EN VIVO», titular de dos líneas, franja roja y cintillo que corre | se va de lado |
@@ -63,13 +66,13 @@ videos 1 y 2). Código en `src/lib/cea/jurado3/aperturas.mjs`; cada estilo trae 
 
 Opciones por estilo: `lineas` siempre (2–3 líneas, se ajustan a 860 px); `error`: `sub`, `botones`, `avisos` [{ x, y,
 rot, titulo, lineas }]; `noticia`: `etiqueta`, `cintillo`; `desaprobado`: `titulo` (de la tesis), `sello` (el sello se ensancha
-hasta 900 px para palabras largas como «DESAPROBADO»). Reglas:
+hasta 900 px para palabras largas como «DESAPROBADO»); `fantasma`: `etiqueta`. Reglas:
 
 - Completa en el fotograma 0 y legible en la portada; textos largos sí, pero en 2–3 líneas grandes.
 - La frase no repite una palabra que el búho dice después en el mismo video (el 10 no dice «cuidado» porque el búho
   detiene la escena con «¡Cuidado!»).
 - Nada de «jalar» (pedido del cliente): «desaprobar», «desaprobado», «te pueden desaprobar»…
-- La salida dura 0,2–0,4 s y termina cuando entra la pregunta (hacia el segundo 2–3,3; en el 5, el 7, el 8 y el 9 la
+- La salida dura 0,2–0,4 s y termina cuando entra la pregunta (hacia el segundo 2–3,3; en el 2, el 5, el 7, el 8 y el 9 la
   apertura va un poco más ágil para que la pregunta llegue antes). Nada de fundidos lentos que dejen el texto «fantasma».
 - Para revisarlas sin audio: `node tools/banco_aperturas.mjs <estilo> <t1> <tVoz1> <t,t,…> '<json de intro>' <prefijo>`.
 
@@ -139,7 +142,8 @@ gráfico de la distribución es ilustrativo.
    remate del sello, reacciones, tarjetas, ilustraciones y piezas 3D de la pausa y de la respuesta, filas de la lección,
    CTA, lema y claves) + piezas 3D en `src/tres/jurado3/vNN.js` + proyecto `src/projects/cea-jurado3-NN.mjs` (tres
    líneas) + `build:cea-jurado3-NN`.
-5. **Control:** `node tools/validar_jurado3.mjs NN` (momentos, «¡ALTO!», claves de máx. 950 px, lema) y fotogramas con
+5. **Control:** `node tools/validar_jurado3.mjs NN` (momentos, «¡ALTO!», renglones de subtítulo de máx. 950 px
+   —aviso— o 1040 px —error—, lema) y fotogramas con
    `node src/render.mjs --project cea-jurado3-NN --stills …` en cada toma (que nada tape caras ni subtítulos, que las
    tarjetas no se corten, que la apertura salga limpia).
 6. **Audio y video:** `--cues` → `python tools/audio_mix.py --project cea-jurado3-NN` (música `build_music_jurado3` y los

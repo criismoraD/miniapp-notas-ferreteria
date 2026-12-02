@@ -55,7 +55,7 @@ function palabras(sg) {
 }
 
 /** Marca las palabras clave (frases de una o más palabras); cada grupo recibe un id para dibujar un solo recuadro. */
-function marcarClaves(pals, frases = []) {
+export function marcarClaves(pals, frases = []) {
   let gid = 0;
   for (const f of frases) {
     const fn = f.split(/\s+/).map(norm);
@@ -74,7 +74,7 @@ const FUNCION = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'lo', 'tu', 'tus
   'con', 'para', 'por', 'a', 'al', 'en', 'se', 'te', 'un', 'una', 'si', 'esa', 'ese', 'esta', 'este']);
 
 /** Trozos de subtítulo de 2–5 palabras (corta en la puntuación y respeta las frases clave). */
-function trozos(pals, { maxCh = 22, maxPal = 5 } = {}) {
+export function trozos(pals, { maxCh = 22, maxPal = 5 } = {}) {
   const out = [];
   let cur = [];
   const cerrar = () => { if (cur.length) out.push(cur); cur = []; };
@@ -207,9 +207,10 @@ function etiqueta(ctx, t, { texto, tIn, tOut, y = 246, icono = 'mic', borde = nu
 }
 
 // ------------------------------------------------------------------ subtítulos karaoke
-const SUB = { size: 66, font: 'M800', maxW: 950, y: 362, lh: 86 };
+export const SUB = { size: 66, font: 'M800', maxW: 950, y: 362, lh: 86 };
 
-function maquetarTrozo(tz) {
+/** Posición de cada palabra de un trozo (1 o 2 renglones); pos.anchos = ancho de cada renglón (para validar). */
+export function maquetarTrozo(tz) {
   const sp = ancho(' ', SUB.size, SUB.font) + 6;
   const AIRE = 14;
   const antes = tz.map((p, i) => (p.kw != null && (i === 0 || tz[i - 1].kw !== p.kw) ? AIRE : 0));
@@ -238,8 +239,10 @@ function maquetarTrozo(tz) {
     lineas = [[...Array(mejor.c).keys()], [...Array(tz.length - mejor.c).keys()].map((i) => i + mejor.c)];
   }
   const pos = [];
+  pos.anchos = [];
   lineas.forEach((ix, li) => {
     const wl = ix.reduce((a, i) => a + ws[i], 0) + sp * (ix.length - 1);
+    pos.anchos.push(wl);
     let x = 540 - wl / 2;
     const y = SUB.y + (li - (lineas.length - 1) / 2) * SUB.lh;
     for (const i of ix) { pos[i] = { x: x + antes[i], y, w: wr[i] }; x += ws[i] + sp; }

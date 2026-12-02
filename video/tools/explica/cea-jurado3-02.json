@@ -5,19 +5,49 @@
    "id": "s0_alerta",
    "src": "jurado3_02_alerta.wav",
    "speaker": "buho",
-   "text": "¡Cuidado!",
-   "sub": "¡Cuidado!",
+   "text": "¿Tu problema existe… o es un fantasma?",
+   "sub": "¿Tu problema existe… o es un fantasma?",
    "cut": [
     0.0,
     99.0
    ],
    "marks": {
-    "cuidado": 0.26
+    "tu": 0.32,
+    "problema": 0.496,
+    "existe": 0.955,
+    "o": 1.414,
+    "es": 2.18,
+    "un": 2.399,
+    "fantasma": 2.619
    },
    "words": [
     [
-     "¡Cuidado!",
-     0.26
+     "¿Tu",
+     0.32
+    ],
+    [
+     "problema",
+     0.496
+    ],
+    [
+     "existe…",
+     0.955
+    ],
+    [
+     "o",
+     1.414
+    ],
+    [
+     "es",
+     2.18
+    ],
+    [
+     "un",
+     2.399
+    ],
+    [
+     "fantasma?",
+     2.619
     ]
    ]
   },

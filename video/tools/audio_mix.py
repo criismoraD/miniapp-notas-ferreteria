@@ -1360,8 +1360,8 @@ def sfx_error(c):
     return out * 0.32
 
 
-# Aperturas de los videos 3 a 10 (src/lib/cea/jurado3/aperturas.mjs): TV que se apaga, cortina de noticiero, mecha
-# encendida, ratonera que se dispara y fanfarria de concurso. Las que suenan bajo la voz se agachan con duck=[a, b].
+# Aperturas de los videos 2 a 10 (src/lib/cea/jurado3/aperturas.mjs): TV que se apaga, cortina de noticiero, mecha
+# encendida, ratonera que se dispara, fanfarria de concurso y fantasma. Las que suenan bajo la voz se agachan con duck=[a, b].
 def _agachar(y, c, n_rampa=(0.05, 0.08)):
     """Agacha una señal entre duck=[desde, hasta] (s desde el inicio de la señal) a duck_g de su nivel."""
     a, b = c.get('duck', (99.0, 99.0))
@@ -1451,6 +1451,25 @@ def sfx_millon(c):
     brillo = sum(np.sin(2 * np.pi * midi(k) * tt) * np.exp(-tt / 0.7) for k in (84, 88, 91)) * 0.05 * (1 + np.sin(2 * np.pi * 9 * tt)) / 2
     out[i:] += acorde + timbal + brillo
     return _agachar(np.tanh(out * 1.2) * 0.55 * np.clip((d - t) / 0.2, 0, 1), c)
+
+
+def sfx_fantasma(c):
+    """Fantasma de caricatura (apertura del video 2, «¿tu problema existe… o es un fantasma?»): «uuuuh» tipo theremin
+    que ondula y cae, con aire y eco; se agacha bajo la voz (duck)."""
+    d = max(0.8, c.get('dur', 2.2))
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    f = 330 + 190 * np.exp(-t / 0.9) + 26 * np.sin(2 * np.pi * 5.2 * t) * np.minimum(t / 0.3, 1)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = np.sin(ph) + 0.28 * np.sin(2 * ph + 0.4) + 0.1 * np.sin(3 * ph)
+    aire = sos_filter(noise(n), 'bandpass', [600, 2600]) * (0.35 + 0.25 * np.sin(2 * np.pi * 0.9 * t))
+    y = (y * 0.8 + aire * 0.22) * np.minimum(t / 0.12, 1) * np.clip((d - t) / 0.3, 0, 1)
+    out = y.copy()
+    for dt, g in ((0.11, 0.42), (0.23, 0.28), (0.37, 0.16)):     # eco
+        k = int(dt * SR)
+        out[k:] += y[:-k] * g
+    out = sos_filter(out, 'lowpass', 3200)
+    return _agachar(np.tanh(out * 0.9) * 0.4, c)
 
 
 def build_music_jurado3(dur, marks):
@@ -1667,6 +1686,7 @@ SFX = {
     'sirena': sfx_sirena,
     # aperturas de los videos 3 a 10
     'tv_off': sfx_tv_off, 'noticia': sfx_noticia, 'mecha': sfx_mecha, 'snap': sfx_snap, 'millon': sfx_millon,
+    'fantasma': sfx_fantasma,
 }
 
 

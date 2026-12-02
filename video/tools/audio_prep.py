@@ -664,10 +664,10 @@ for _n in range(1, 11):
 EXPLICA_TEMPO["cea-jurado3-01"] = 1.15
 EXPLICA_OPTS["cea-jurado3-01"]["tempos"].update({"s1_pregunta": 1.06, "s4_respuesta": 1.1})
 EXPLICA_OPTS["cea-jurado3-01"]["outro_tail"] = 2.4
-# 5, 7, 8 y 9: las aperturas más largas («Si el jurado te pregunta esto… no respondas así.», «¡Por esta respuesta te
-# pueden desaprobar!», «¡Cuidado, tesista! Esta pregunta tiene trampa.», «La pregunta del millón: ¿la sabrías
-# responder?») van un poco más ágiles y la pregunta entra antes, para que llegue hacia el segundo 3
-for _p in ("cea-jurado3-05", "cea-jurado3-07", "cea-jurado3-08", "cea-jurado3-09"):
+# 2, 5, 7, 8 y 9: las aperturas más largas («¿Tu problema existe… o es un fantasma?», «Si el jurado te pregunta esto…
+# no respondas así.», «¡Por esta respuesta te pueden desaprobar!», «¡Cuidado, tesista! Esta pregunta tiene trampa.»,
+# «La pregunta del millón: ¿la sabrías responder?») van un poco más ágiles y la pregunta entra antes, hacia el segundo 3
+for _p in ("cea-jurado3-02", "cea-jurado3-05", "cea-jurado3-07", "cea-jurado3-08", "cea-jurado3-09"):
     EXPLICA_OPTS[_p]["tempos"]["s0_alerta"] = 1.1
     EXPLICA_OPTS[_p]["gaps"]["s1_pregunta"] = 0.4
 
