@@ -56,7 +56,11 @@ DEL JURADO con borde rojo, TESISTA, BÚHO CEA) y subtítulos karaoke con las cla
 - **Tesista:** el del video 1 del Nivel 2 (pelo corto, saco azul, corbata dorada). Voz `voice-05`.
 - **Jurado:** secretaria (moño, saco guinda; sin lentes) · presidente (canas, lentes, bigote) · vocal (barba, suéter
   gris), con las placas SECRETARIA · PRESIDENTE · VOCAL. Voces: presidente `voice-03`, secretaria `voice-04`; el vocal
-  pregunta en los guiones 3 y 6, así que necesita su propia voz (elegirla antes de producirlos).
+  pregunta en los guiones 3, 6 y 8, así que necesita su propia voz (elegirla antes de producirlos).
+- Quién pregunta en cada guion: presidente 1, 4, 7 y 9 · secretaria 2, 5 y 10 · vocal 3, 6 y 8.
+- Carácter (indicaciones del PDF, p. 8): presidente serio, voz firme y preguntas directas; secretaria analítica, revisa
+  documentos y hace preguntas técnicas; vocal crítico, con preguntas que generan tensión; tesista inseguro al principio;
+  el búho interviene, corrige y explica.
 - **Búho:** el de imágenes de siempre (13 expresiones en PNG, pico que habla solo con su voz). Voz `voice-02`. No aparece
   hasta la pausa: entra volando a congelar el tiempo.
 - Una toma TTS **por personaje y por video** (sus líneas seguidas): `assets/audio/raw/jurado3_NN_<personaje>.wav`.
@@ -85,7 +89,17 @@ tarjetas muestran los criterios, no un resultado inventado.
 6. **Audio y video:** `--cues` → `python tools/audio_mix.py --project cea-jurado3-NN` (música `build_music_jurado3` y los
    efectos de meme) → render. Revisar duración (≤ 40 s), 1080×1920, AAC y −14 LUFS.
 
-## 7. Qué medir al publicar (del reporte)
+## 7. Publicación (PDF de guiones, p. 8)
+
+- Serie numerada, pero cada video se entiende solo (no exige haber visto los anteriores).
+- Reglas de edición que la plantilla ya cumple: mismos personajes y escenario, la pregunta en pantalla desde el inicio,
+  subtítulos grandes con las palabras metodológicas resaltadas, frases cortas en vez de párrafos, cambio de plano cuando
+  habla otro personaje, el logo en el cierre, tensión moderada en la pregunta y música más dinámica en la explicación.
+- CTA para alternar si el guion no trae uno: «Guarda este video porque el jurado podría preguntártelo» · «¿Qué otra
+  pregunta difícil te hicieron en tu sustentación?» · «Etiqueta a ese amigo que está por sustentar su tesis» ·
+  «Síguenos para aprender a responder como un investigador».
+
+## 8. Qué medir al publicar (del reporte)
 
 A las 24 h, 7 días y 14 días: visualizaciones, tiempo promedio y retención, % que vio el video completo, compartidos,
 guardados, comentarios, visitas al perfil, seguidores nuevos y consultas atribuibles. Comparar con el video viral y con
