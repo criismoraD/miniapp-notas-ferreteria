@@ -6,8 +6,9 @@ export default {
   titulo: '¿Por qué utilizó esa prueba estadística y no otra?',
   quien: 'vocal',
   documento: 'RESULTADOS',
-  // apertura: «JALÉ LA TESIS, PERO…» (en primera persona: la dice el tesista) con el sello rojo «JALADO» sobre su tesis
-  intro: { estilo: 'jalado', lineas: ['JALÉ LA TESIS,', 'PERO…'], sello: 'JALADO' },
+  // apertura: «DESAPROBÉ LA TESIS, PERO…» (en primera persona: la dice el tesista) con el sello rojo «DESAPROBADO» sobre
+  // su tesis (el cliente pidió cambiar esa palabra por «desaprobar»)
+  intro: { estilo: 'desaprobado', lineas: ['DESAPROBÉ', 'LA TESIS,', 'PERO…'], sello: 'DESAPROBADO' },
   zooms: ['spearman', 'pearson'],
   panico: ['¿SPEARMAN? ¿PEARSON?', '¿QUIÉNES SON?'],
   sub: 'FUENTE: EL PROGRAMA',

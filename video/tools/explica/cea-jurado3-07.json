@@ -1,53 +1,48 @@
 {
- "src": "jurado3_07_buho.wav",
+ "src": "jurado3_07_alerta.wav",
  "segments": [
   {
    "id": "s0_alerta",
-   "src": "jurado3_07_buho.wav",
+   "src": "jurado3_07_alerta.wav",
    "speaker": "buho",
-   "text": "Esta respuesta te puede jalar la tesis.",
-   "sub": "Esta respuesta te puede jalar la tesis.",
+   "text": "¡Por esta respuesta te pueden desaprobar!",
+   "sub": "¡Por esta respuesta te pueden desaprobar!",
    "cut": [
     0.0,
-    3.09
+    99.0
    ],
    "marks": {
-    "esta": 0.5,
-    "respuesta": 0.807,
-    "te": 1.25,
-    "puede": 1.421,
-    "jalar": 1.728,
-    "la": 2.035,
-    "tesis": 2.205
+    "por": 0.27,
+    "esta": 0.509,
+    "respuesta": 0.939,
+    "te": 1.561,
+    "pueden": 1.8,
+    "desaprobar": 2.23
    },
    "words": [
     [
-     "Esta",
-     0.5
+     "¡Por",
+     0.27
+    ],
+    [
+     "esta",
+     0.509
     ],
     [
      "respuesta",
-     0.807
+     0.939
     ],
     [
      "te",
-     1.25
+     1.561
     ],
     [
-     "puede",
-     1.421
+     "pueden",
+     1.8
     ],
     [
-     "jalar",
-     1.728
-    ],
-    [
-     "la",
-     2.035
-    ],
-    [
-     "tesis.",
-     2.205
+     "desaprobar!",
+     2.23
     ]
    ]
   },
@@ -178,56 +173,56 @@
    "text": "¡Debes explicar cómo protegiste sus derechos y su información!",
    "sub": "¡Debes explicar cómo protegiste sus derechos y su información!",
    "cut": [
-    3.09,
-    7.4
+    0.0,
+    4.31
    ],
    "marks": {
-    "debes": 3.62,
-    "explicar": 3.932,
-    "como": 4.382,
-    "protegiste": 4.694,
-    "sus": 5.283,
-    "derechos": 5.456,
-    "y": 5.906,
-    "su": 6.079,
-    "informacion": 6.253
+    "debes": 0.53,
+    "explicar": 0.842,
+    "como": 1.292,
+    "protegiste": 1.604,
+    "sus": 2.193,
+    "derechos": 2.366,
+    "y": 2.816,
+    "su": 2.989,
+    "informacion": 3.163
    },
    "words": [
     [
      "¡Debes",
-     3.62
+     0.53
     ],
     [
      "explicar",
-     3.932
+     0.842
     ],
     [
      "cómo",
-     4.382
+     1.292
     ],
     [
      "protegiste",
-     4.694
+     1.604
     ],
     [
      "sus",
-     5.283
+     2.193
     ],
     [
      "derechos",
-     5.456
+     2.366
     ],
     [
      "y",
-     5.906
+     2.816
     ],
     [
      "su",
-     6.079
+     2.989
     ],
     [
      "información!",
-     6.253
+     3.163
     ]
    ]
   },
@@ -408,76 +403,76 @@
    "text": "Investigar no significa solamente obtener datos. También significa respetar a quienes los proporcionan.",
    "sub": "Investigar no significa solamente obtener datos. También significa respetar a quienes los proporcionan.",
    "cut": [
-    7.4,
-    14.24
+    4.31,
+    11.15
    ],
    "marks": {
-    "investigar": 7.91,
-    "no": 8.497,
-    "significa": 8.669,
-    "solamente": 9.256,
-    "obtener": 9.842,
-    "datos": 10.291,
-    "tambien": 11.2,
-    "significa_2": 11.504,
-    "respetar": 12.078,
-    "a": 12.517,
-    "quienes": 12.686,
-    "los": 12.99,
-    "proporcionan": 13.159
+    "investigar": 4.82,
+    "no": 5.407,
+    "significa": 5.579,
+    "solamente": 6.166,
+    "obtener": 6.752,
+    "datos": 7.201,
+    "tambien": 8.11,
+    "significa_2": 8.414,
+    "respetar": 8.988,
+    "a": 9.427,
+    "quienes": 9.596,
+    "los": 9.9,
+    "proporcionan": 10.069
    },
    "words": [
     [
      "Investigar",
-     7.91
+     4.82
     ],
     [
      "no",
-     8.497
+     5.407
     ],
     [
      "significa",
-     8.669
+     5.579
     ],
     [
      "solamente",
-     9.256
+     6.166
     ],
     [
      "obtener",
-     9.842
+     6.752
     ],
     [
      "datos.",
-     10.291
+     7.201
     ],
     [
      "También",
-     11.2
+     8.11
     ],
     [
      "significa",
-     11.504
+     8.414
     ],
     [
      "respetar",
-     12.078
+     8.988
     ],
     [
      "a",
-     12.517
+     9.427
     ],
     [
      "quienes",
-     12.686
+     9.596
     ],
     [
      "los",
-     12.99
+     9.9
     ],
     [
      "proporcionan.",
-     13.159
+     10.069
     ]
    ]
   },
@@ -488,51 +483,51 @@
    "text": "La ética también forma parte de tu tesis.",
    "sub": "La ética también forma parte de tu tesis.",
    "cut": [
-    14.24,
+    11.15,
     99.0
    ],
    "marks": {
-    "la": 14.7,
-    "etica": 14.88,
-    "tambien": 15.347,
-    "forma": 15.67,
-    "parte": 15.994,
-    "de": 16.317,
-    "tu": 16.497,
-    "tesis": 16.676
+    "la": 11.61,
+    "etica": 11.79,
+    "tambien": 12.257,
+    "forma": 12.58,
+    "parte": 12.904,
+    "de": 13.227,
+    "tu": 13.407,
+    "tesis": 13.586
    },
    "words": [
     [
      "La",
-     14.7
+     11.61
     ],
     [
      "ética",
-     14.88
+     11.79
     ],
     [
      "también",
-     15.347
+     12.257
     ],
     [
      "forma",
-     15.67
+     12.58
     ],
     [
      "parte",
-     15.994
+     12.904
     ],
     [
      "de",
-     16.317
+     13.227
     ],
     [
      "tu",
-     16.497
+     13.407
     ],
     [
      "tesis.",
-     16.676
+     13.586
     ]
    ]
   }

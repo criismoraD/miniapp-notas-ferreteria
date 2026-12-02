@@ -1,38 +1,38 @@
 {
- "src": "jurado3_06_tesista.wav",
+ "src": "jurado3_06_alerta.wav",
  "segments": [
   {
    "id": "s0_alerta",
-   "src": "jurado3_06_tesista.wav",
+   "src": "jurado3_06_alerta.wav",
    "speaker": "tesista",
-   "text": "Jalé la tesis, pero…",
-   "sub": "Jalé la tesis, pero…",
+   "text": "Desaprobé la tesis, pero…",
+   "sub": "Desaprobé la tesis, pero…",
    "cut": [
     0.0,
-    2.36
+    99.0
    ],
    "marks": {
-    "jale": 0.0,
-    "la": 0.54,
-    "tesis": 0.856,
-    "pero": 1.424
+    "desaprobe": 0.38,
+    "la": 1.148,
+    "tesis": 1.374,
+    "pero": 1.78
    },
    "words": [
     [
-     "Jalé",
-     0.0
+     "Desaprobé",
+     0.38
     ],
     [
      "la",
-     0.54
+     1.148
     ],
     [
      "tesis,",
-     0.856
+     1.374
     ],
     [
      "pero…",
-     1.424
+     1.78
     ]
    ]
   },
@@ -128,51 +128,51 @@
    "text": "Porque el programa estadístico me dio ese resultado.",
    "sub": "Porque el programa estadístico me dio ese resultado.",
    "cut": [
-    2.36,
-    6.165
+    0.0,
+    3.805
    ],
    "marks": {
-    "porque": 2.64,
-    "el": 2.923,
-    "programa": 3.081,
-    "estadistico": 3.49,
-    "me": 4.152,
-    "dio": 4.309,
-    "ese": 4.467,
-    "resultado": 4.75
+    "porque": 0.28,
+    "el": 0.563,
+    "programa": 0.721,
+    "estadistico": 1.13,
+    "me": 1.792,
+    "dio": 1.949,
+    "ese": 2.107,
+    "resultado": 2.39
    },
    "words": [
     [
      "Porque",
-     2.64
+     0.28
     ],
     [
      "el",
-     2.923
+     0.563
     ],
     [
      "programa",
-     3.081
+     0.721
     ],
     [
      "estadístico",
-     3.49
+     1.13
     ],
     [
      "me",
-     4.152
+     1.792
     ],
     [
      "dio",
-     4.309
+     1.949
     ],
     [
      "ese",
-     4.467
+     2.107
     ],
     [
      "resultado.",
-     4.75
+     2.39
     ]
    ]
   },
@@ -243,156 +243,156 @@
    "text": "Seleccioné el coeficiente de Spearman considerando las características de los datos, su nivel de medición y los supuestos estadísticos evaluados, por lo que resultó adecuado para el análisis planteado.",
    "sub": "Seleccioné el coeficiente de Spearman considerando las características de los datos, su nivel de medición y los supuestos estadísticos evaluados, por lo que resultó adecuado para el análisis planteado.",
    "cut": [
-    6.165,
+    3.805,
     99.0
    ],
    "marks": {
-    "seleccione": 6.33,
-    "el": 6.908,
-    "coeficiente": 7.079,
-    "de": 7.793,
-    "spearman": 7.963,
-    "considerando": 8.406,
-    "las": 9.12,
-    "caracteristicas": 9.29,
-    "de_2": 10.141,
-    "los": 10.311,
-    "datos": 10.481,
-    "su": 10.788,
-    "nivel": 10.958,
-    "de_3": 11.264,
-    "medicion": 11.434,
-    "y": 11.877,
-    "los_2": 12.047,
-    "supuestos": 12.217,
-    "estadisticos": 12.659,
-    "evaluados": 13.374,
-    "por": 14.2,
-    "lo": 14.338,
-    "que": 14.475,
-    "resulto": 14.613,
-    "adecuado": 14.971,
-    "para": 15.439,
-    "el_2": 15.687,
-    "analisis": 15.825,
-    "planteado": 16.293
+    "seleccione": 3.97,
+    "el": 4.529,
+    "coeficiente": 4.693,
+    "de": 5.384,
+    "spearman": 5.548,
+    "considerando": 5.976,
+    "las": 6.666,
+    "caracteristicas": 6.831,
+    "de_2": 7.653,
+    "los": 7.817,
+    "datos": 7.982,
+    "su": 8.278,
+    "nivel": 8.442,
+    "de_3": 8.738,
+    "medicion": 8.902,
+    "y": 9.33,
+    "los_2": 9.494,
+    "supuestos": 9.659,
+    "estadisticos": 10.086,
+    "evaluados": 10.777,
+    "por": 11.336,
+    "lo": 11.5,
+    "que": 11.665,
+    "resulto": 11.829,
+    "adecuado": 12.257,
+    "para": 12.816,
+    "el_2": 13.112,
+    "analisis": 13.276,
+    "planteado": 13.835
    },
    "words": [
     [
      "Seleccioné",
-     6.33
+     3.97
     ],
     [
      "el",
-     6.908
+     4.529
     ],
     [
      "coeficiente",
-     7.079
+     4.693
     ],
     [
      "de",
-     7.793
+     5.384
     ],
     [
      "Spearman",
-     7.963
+     5.548
     ],
     [
      "considerando",
-     8.406
+     5.976
     ],
     [
      "las",
-     9.12
+     6.666
     ],
     [
      "características",
-     9.29
+     6.831
     ],
     [
      "de",
-     10.141
+     7.653
     ],
     [
      "los",
-     10.311
+     7.817
     ],
     [
      "datos,",
-     10.481
+     7.982
     ],
     [
      "su",
-     10.788
+     8.278
     ],
     [
      "nivel",
-     10.958
+     8.442
     ],
     [
      "de",
-     11.264
+     8.738
     ],
     [
      "medición",
-     11.434
+     8.902
     ],
     [
      "y",
-     11.877
+     9.33
     ],
     [
      "los",
-     12.047
+     9.494
     ],
     [
      "supuestos",
-     12.217
+     9.659
     ],
     [
      "estadísticos",
-     12.659
+     10.086
     ],
     [
      "evaluados,",
-     13.374
+     10.777
     ],
     [
      "por",
-     14.2
+     11.336
     ],
     [
      "lo",
-     14.338
+     11.5
     ],
     [
      "que",
-     14.475
+     11.665
     ],
     [
      "resultó",
-     14.613
+     11.829
     ],
     [
      "adecuado",
-     14.971
+     12.257
     ],
     [
      "para",
-     15.439
+     12.816
     ],
     [
      "el",
-     15.687
+     13.112
     ],
     [
      "análisis",
-     15.825
+     13.276
     ],
     [
      "planteado.",
-     16.293
+     13.835
     ]
    ]
   },

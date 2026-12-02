@@ -42,7 +42,13 @@ const PESTANAS = [
 
 const GRUPOS = [
   { id: 'jurado3', pestana: 'jurado-nivel-3', titulo: 'GROUP CEA · El jurado pregunta – Nivel 3 (tercera tanda)', icono: '/cea-isotipo.webp',
-    nota: 'Tercera tanda, a partir del video viral del Nivel 2 (más de 60 mil vistas) y de su reporte: diálogos con voces distintas para el jurado, el tesista y el búho, los mismos personajes del video viral y un gancho exagerado «tipo meme» (abre con «¡ATENCIÓN!» o «¡CUIDADO!», zoom dramático, pánico, «ASÍ NO», grillos, el búho que congela el tiempo, rebobinado y «ASÍ SÍ»). Los 10 guiones, de 37 a 44 s. Del 3 al 10 cada video abre con un gancho distinto (letrero de piso mojado, ventanas de error, noticiero, «JALÉ LA TESIS, PERO…», bomba, ratonera, «la pregunta del millón», señal de prohibido) y suma ilustraciones vectoriales y piezas 3D.' },
+    nota: 'Tercera tanda, a partir del video viral del Nivel 2 (más de 60 mil vistas) y de su reporte: diálogos con voces distintas para el jurado, el tesista y el búho, los mismos personajes del video viral y un gancho exagerado «tipo meme» (abre con «¡ATENCIÓN!» o «¡CUIDADO!», zoom dramático, pánico, «ASÍ NO», grillos, el búho que congela el tiempo, rebobinado y «ASÍ SÍ»). Los 10 guiones, de 37 a 44 s. Del 3 al 10 cada video abre con un gancho distinto (letrero de piso mojado, ventanas de error, noticiero, «DESAPROBÉ LA TESIS, PERO…», bomba, ratonera, «la pregunta del millón», señal de prohibido) y suma ilustraciones vectoriales y piezas 3D. Para bajarlos todos: 2 ZIP (videos 1 a 5 y 6 a 10; GitHub no acepta archivos de más de 100 MB), que al descomprimirlos quedan en la misma carpeta.',
+    zip: [
+      { slug: 'jurado-nivel-3-videos-01-05', etiqueta: 'Videos 1 a 5', archivo: 'group-cea_el-jurado-pregunta_nivel-3_videos-01-a-05.zip', carpeta: 'GROUP-CEA_El-jurado-pregunta_Nivel-3', fecha: [2026, 9, 21],
+        videos: ['jurado3-01', 'jurado3-02', 'jurado3-03', 'jurado3-04', 'jurado3-05'] },
+      { slug: 'jurado-nivel-3-videos-06-10', etiqueta: 'Videos 6 a 10', archivo: 'group-cea_el-jurado-pregunta_nivel-3_videos-06-a-10.zip', carpeta: 'GROUP-CEA_El-jurado-pregunta_Nivel-3', fecha: [2026, 9, 21],
+        videos: ['jurado3-06', 'jurado3-07', 'jurado3-08', 'jurado3-09', 'jurado3-10'] },
+    ] },
   { id: 'jurado2', pestana: 'jurado-nivel-2', titulo: 'GROUP CEA · El jurado pregunta: ¿qué responderías? – Nivel 2', icono: '/cea-isotipo.webp',
     nota: 'Serie nueva al estilo del video de ejemplo: escenas 2D con personas que interactúan (el jurado y el tesista), algunas piezas en 3D (three.js) y el búho de GROUP CEA de siempre como presentador, que también entra a la escena. Gancho, introducción, información útil, dos preguntas del jurado con su respuesta modelo en pantalla (orientativa) y cierre con el logo. Los 10 videos de la serie.' },
   { id: 'app', pestana: 'app-del-portal', titulo: 'GROUP CEA · App del Portal (APK y notificaciones)', icono: '/cea-isotipo.webp', nota: 'Dos tutoriales verticales de unos 45 s con las pantallas reales del portal V0.28 y las de Android: cómo instalar la APK (con el código QR o con el enlace que GROUP CEA le envía a cada cliente) y cómo funcionan las notificaciones para clientes y asesores.' },
@@ -87,13 +93,13 @@ const VIDEOS = [
   },
   {
     slug: 'jurado3-06', grupo: 'jurado3', tipo: 'Video 6', titulo: '¿Por qué utilizó esa prueba estadística y no otra?', portada: 0.5,
-    archivo: 'group-cea_jurado3-06_prueba-estadistica_38s_9x16.mp4',
-    desc: '«STORYTIME: JALÉ LA TESIS, PERO…» (lo dice el tesista) con el sello rojo JALADO estampado sobre su tesis. El vocal pregunta por qué Spearman y no Pearson; «¿SPEARMAN? ¿PEARSON? ¿QUIÉNES SON?», «el programa estadístico me dio ese resultado», «FUENTE: EL PROGRAMA». El búho: computadora con la salida del software y barras 3D que crecen, CALCULA → TÚ JUSTIFICAS LA DECISIÓN. «ASÍ SÍ»: coeficiente de Spearman, la distribución de los datos frente a la curva normal, nivel de medición y supuestos evaluados. Lección: «EL PROGRAMA ME LA DIO» ✗ / JUSTIFICAR LA PRUEBA ✓. «La estadística también se defiende.»',
+    archivo: 'group-cea_jurado3-06_prueba-estadistica_37s_9x16.mp4',
+    desc: '«STORYTIME: DESAPROBÉ LA TESIS, PERO…» (lo dice el tesista) con el sello rojo DESAPROBADO estampado sobre su tesis. El vocal pregunta por qué Spearman y no Pearson; «¿SPEARMAN? ¿PEARSON? ¿QUIÉNES SON?», «el programa estadístico me dio ese resultado», «FUENTE: EL PROGRAMA». El búho: computadora con la salida del software y barras 3D que crecen, CALCULA → TÚ JUSTIFICAS LA DECISIÓN. «ASÍ SÍ»: coeficiente de Spearman, la distribución de los datos frente a la curva normal, nivel de medición y supuestos evaluados. Lección: «EL PROGRAMA ME LA DIO» ✗ / JUSTIFICAR LA PRUEBA ✓. «La estadística también se defiende.»',
   },
   {
     slug: 'jurado3-07', grupo: 'jurado3', tipo: 'Video 7', titulo: '¿Qué hizo para proteger la información de sus participantes?', portada: 0.5,
-    archivo: 'group-cea_jurado3-07_etica-y-participantes_39s_9x16.mp4',
-    desc: 'Bomba con la mecha encendida: «ESTA RESPUESTA TE PUEDE JALAR LA TESIS»; explota justo en el corte. El presidente pregunta cómo garantizó que los participantes no fueran perjudicados; «¿ÉTICA? NO ESTABA EN EL TEMARIO», «solo les pedí que respondieran las encuestas», «PROTOCOLO: NINGUNO». El búho: consentimiento informado que se marca y se firma, candado 3D que se cierra, DERECHOS e INFORMACIÓN. «ASÍ SÍ»: propósito informado, participación voluntaria, confidencialidad y disposiciones éticas. Lección: SOLO OBTENER DATOS ✗ / RESPETAR A LOS PARTICIPANTES ✓. «La ética también forma parte de tu tesis.»',
+    archivo: 'group-cea_jurado3-07_etica-y-participantes_40s_9x16.mp4',
+    desc: 'Bomba con la mecha encendida: «¡POR ESTA RESPUESTA TE PUEDEN DESAPROBAR!»; explota justo en el corte. El presidente pregunta cómo garantizó que los participantes no fueran perjudicados; «¿ÉTICA? NO ESTABA EN EL TEMARIO», «solo les pedí que respondieran las encuestas», «PROTOCOLO: NINGUNO». El búho: consentimiento informado que se marca y se firma, candado 3D que se cierra, DERECHOS e INFORMACIÓN. «ASÍ SÍ»: propósito informado, participación voluntaria, confidencialidad y disposiciones éticas. Lección: SOLO OBTENER DATOS ✗ / RESPETAR A LOS PARTICIPANTES ✓. «La ética también forma parte de tu tesis.»',
   },
   {
     slug: 'jurado3-08', grupo: 'jurado3', tipo: 'Video 8', titulo: '¿Qué haría si otro investigador obtiene resultados diferentes a los suyos?', portada: 0.5,
@@ -460,6 +466,8 @@ function prepararPortadas(todas) {
 // UTF-8. Queda en export/, junto a los videos (también va en la rama para bajarlo desde GitHub). Se rehace solo si falta
 // o si su contenido ya no coincide con los videos (nombre o tamaño de cada MP4; no se miran las fechas, que cambian al
 // clonar), con fecha interna fija para que el mismo contenido dé siempre el mismo ZIP.
+// «zip» del grupo: un objeto { slug, archivo, carpeta } o, si los videos pasan de 100 MB (el límite de GitHub por
+// archivo), una lista de partes con { etiqueta, videos: [slugs], fecha: [año, mes 0-11, día] }.
 const ZIP_DIR = EXPORT_DIR;
 const CRC_TABLA = (() => {
   const t = new Uint32Array(256);
@@ -513,7 +521,7 @@ function entradasZip(f) {
   }
 }
 
-function armarZip(destino, archivos) {
+function armarZip(destino, archivos, fecha = FECHA_ZIP) {
   fs.mkdirSync(path.dirname(destino), { recursive: true });
   const tmp = `${destino}.tmp`;
   const fd = fs.openSync(tmp, 'w');
@@ -525,7 +533,7 @@ function armarZip(destino, archivos) {
     for (const a of archivos) {
       const st = fs.statSync(a.ruta);
       const nombre = Buffer.from(a.nombre, 'utf8');
-      const { time, date } = FECHA_ZIP;
+      const { time, date } = fecha;
       const offset = pos;
       const h = Buffer.alloc(30);
       h.writeUInt32LE(0x04034b50, 0);
@@ -586,32 +594,36 @@ function armarZip(destino, archivos) {
   fs.renameSync(tmp, destino);
 }
 
-const zipDe = (g) => path.join(ZIP_DIR, g.zip.archivo);
-const videosDelZip = (g) => VIDEOS.filter((v) => v.grupo === g.id);
+const zipsDe = (g) => (g.zip ? (Array.isArray(g.zip) ? g.zip : [g.zip]) : []);
+const zipDe = (z) => path.join(ZIP_DIR, z.archivo);
+const videosDelZip = (g, z) => VIDEOS.filter((v) => v.grupo === g.id && (!z.videos || z.videos.includes(v.slug)));
+const fechaZip = (z) => (z.fecha ? fechaDos(new Date(z.fecha[0], z.fecha[1], z.fecha[2], 12, 0, 0)) : FECHA_ZIP);
 /** El catálogo conserva los videos eliminados de la rama; la página solo muestra los que tienen su MP4 en export/. */
 const disponible = (v) => Boolean(statArchivo(archivoDe(v)));
 
-/** Devuelve la ruta del ZIP del grupo (lo arma si falta o quedó viejo), o null si falta algún video. */
-function asegurarZip(g) {
-  const vids = videosDelZip(g);
+/** Devuelve la ruta del ZIP (o de la parte) del grupo —lo arma si falta o quedó viejo—, o null si falta algún video. */
+function asegurarZip(g, z) {
+  const vids = videosDelZip(g, z);
   const sts = vids.map((v) => statArchivo(archivoDe(v)));
   if (!vids.length || sts.some((st) => !st)) return null;
-  const esperado = vids.map((v, i) => ({ nombre: `${g.zip.carpeta}/${v.archivo}`, size: sts[i].size }));
-  const actual = entradasZip(zipDe(g));
-  if (actual && actual.length === esperado.length && actual.every((e, i) => e.nombre === esperado[i].nombre && e.size === esperado[i].size)) return zipDe(g);
+  const esperado = vids.map((v, i) => ({ nombre: `${z.carpeta}/${v.archivo}`, size: sts[i].size }));
+  const actual = entradasZip(zipDe(z));
+  if (actual && actual.length === esperado.length && actual.every((e, i) => e.nombre === esperado[i].nombre && e.size === esperado[i].size)) return zipDe(z);
   const t0 = Date.now();
-  armarZip(zipDe(g), vids.map((v) => ({ ruta: archivoDe(v), nombre: `${g.zip.carpeta}/${v.archivo}` })));
-  console.log(`  zip ${g.zip.archivo} ← ${vids.length} videos · ${coma(statArchivo(zipDe(g)).size / 1048576)} MB (${Date.now() - t0} ms)`);
-  return zipDe(g);
+  armarZip(zipDe(z), vids.map((v) => ({ ruta: archivoDe(v), nombre: `${z.carpeta}/${v.archivo}` })), fechaZip(z));
+  console.log(`  zip ${z.archivo} ← ${vids.length} videos · ${coma(statArchivo(zipDe(z)).size / 1048576)} MB (${Date.now() - t0} ms)`);
+  return zipDe(z);
 }
 
 function prepararZips() {
-  for (const g of GRUPOS.filter((x) => x.zip)) {
-    if (!videosDelZip(g).every(disponible)) continue;
-    try {
-      if (!asegurarZip(g)) console.warn(`  ! zip ${g.zip.archivo}: falta algún video del grupo`);
-    } catch (e) {
-      console.warn(`  ! no se pudo armar ${g.zip.archivo}: ${e.message}`);
+  for (const g of GRUPOS) {
+    for (const z of zipsDe(g)) {
+      if (!videosDelZip(g, z).every(disponible)) continue;
+      try {
+        if (!asegurarZip(g, z)) console.warn(`  ! zip ${z.archivo}: falta algún video del grupo`);
+      } catch (e) {
+        console.warn(`  ! no se pudo armar ${z.archivo}: ${e.message}`);
+      }
     }
   }
 }
@@ -712,6 +724,7 @@ video{display:block;width:100%;aspect-ratio:9/16;background:#1d1714;border-radiu
 .btn:hover,.btn:focus-visible{background:var(--terra-osc)}
 .zip{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:11px 20px;border-radius:999px;background:#01255D;color:#F0CF7A;border:2px solid #C89B3C;font-weight:800;text-decoration:none;box-shadow:0 2px 10px rgba(1,37,93,.25)}
 .zip:hover,.zip:focus-visible{background:#0B3A80;color:#fff}
+.zips{display:flex;flex-wrap:wrap;gap:0 12px}
 .falta{aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;text-align:center;background:#f1e9e2;border-radius:12px;color:#7a6a62;padding:16px}
 video.h,.falta.h{aspect-ratio:16/9}
 @media (min-width:621px){.card.h{grid-column:span 2}}
@@ -743,15 +756,18 @@ function origen(req) {
   return `${proto}://${host}`;
 }
 
-/** Botón «Descargar los N videos (ZIP)» si el grupo tiene ZIP y están todos sus videos. */
+/** Botón «Descargar los N videos (ZIP)» (o uno por parte: «Videos 1 a 5 (ZIP)»…) si están todos sus videos. */
 function botonZip(g) {
-  if (!g.zip) return '';
-  const vids = videosDelZip(g);
-  const sts = vids.map((v) => statArchivo(archivoDe(v)));
-  if (!vids.length || sts.some((st) => !st)) return '';
-  const z = statArchivo(zipDe(g));
-  const mb = (z ? z.size : sts.reduce((a, st) => a + st.size, 0)) / 1048576;
-  return `<a class="zip" href="/${g.zip.slug}.zip" download="${esc(g.zip.archivo)}">⬇ Descargar los ${vids.length} videos (ZIP · ${coma(mb, 0)} MB)</a>`;
+  const botones = zipsDe(g).map((z) => {
+    const vids = videosDelZip(g, z);
+    const sts = vids.map((v) => statArchivo(archivoDe(v)));
+    if (!vids.length || sts.some((st) => !st)) return '';
+    const zst = statArchivo(zipDe(z));
+    const mb = (zst ? zst.size : sts.reduce((a, st) => a + st.size, 0)) / 1048576;
+    const texto = z.etiqueta ? `${z.etiqueta} (ZIP · ${coma(mb, 0)} MB)` : `Descargar los ${vids.length} videos (ZIP · ${coma(mb, 0)} MB)`;
+    return `<a class="zip" href="/${z.slug}.zip?v=${version(zipDe(z))}" download="${esc(z.archivo)}">⬇ ${esc(texto)}</a>`;
+  }).filter(Boolean);
+  return botones.length > 1 ? `<div class="zips">${botones.join('')}</div>` : botones.join('');
 }
 
 /** «?v=…» según tamaño y fecha del archivo: si el video o la portada cambian, cambia la dirección y ninguna caché
@@ -864,14 +880,15 @@ const server = http.createServer((req, res) => {
   if (nombre === 'cea-isotipo.webp') return enviarArchivo(req, res, CEA_ISO, { tipo: 'image/webp', cache: 'public, max-age=3600' });
   const mz = /^([a-z0-9-]+)\.zip$/.exec(nombre);
   if (mz) {
-    const g = GRUPOS.find((x) => x.zip && x.zip.slug === mz[1]);
+    const g = GRUPOS.find((x) => zipsDe(x).some((z) => z.slug === mz[1]));
+    const z = g && zipsDe(g).find((x) => x.slug === mz[1]);
     let f = null;
     try {
-      f = g && asegurarZip(g);
+      f = z && asegurarZip(g, z);
     } catch (e) {
       console.warn(`  ! ${nombre}: ${e.message}`);
     }
-    return f ? enviarArchivo(req, res, f, { tipo: 'application/zip', descarga: g.zip.archivo }) : noEncontrado(res);
+    return f ? enviarArchivo(req, res, f, { tipo: 'application/zip', descarga: z.archivo }) : noEncontrado(res);
   }
   const m = /^([a-z0-9-]+)\.(mp4|jpg)$/.exec(nombre);
   const v = m && POR_SLUG.get(m[1]);

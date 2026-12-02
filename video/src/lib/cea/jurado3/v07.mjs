@@ -6,8 +6,8 @@ export default {
   titulo: '¿Qué hizo para proteger la información de sus participantes?',
   quien: 'presidente',
   documento: 'ÉTICA',
-  // apertura: bomba con la mecha encendida («ESTA RESPUESTA TE PUEDE JALAR LA TESIS») que explota al salir
-  intro: { estilo: 'bomba', lineas: ['ESTA RESPUESTA', 'TE PUEDE JALAR', 'LA TESIS'] },
+  // apertura: bomba con la mecha encendida («¡POR ESTA RESPUESTA TE PUEDEN DESAPROBAR!») que explota al salir
+  intro: { estilo: 'bomba', lineas: ['POR ESTA RESPUESTA', 'TE PUEDEN', 'DESAPROBAR'] },
   destello: [557, 902, 0.62],
   zooms: ['garantizo', 'perjudicados'],
   panico: ['¿ÉTICA?', 'NO ESTABA EN EL TEMARIO'],

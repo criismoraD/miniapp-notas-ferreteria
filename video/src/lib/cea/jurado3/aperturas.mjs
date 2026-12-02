@@ -1,6 +1,7 @@
 // «EL JURADO PREGUNTA – NIVEL 3» · aperturas: el gancho de los primeros segundos, distinto en cada video.
-// Pedido del cliente (videos 3 a 10): «varía las intros, que diga CUIDADO TESIS, o JALÉ LA TESIS PERO, o CUIDADO CUANDO
+// Pedido del cliente (videos 3 a 10): «varía las intros, que diga CUIDADO TESIS, o … LA TESIS PERO, o CUIDADO CUANDO
 // SUSTENTES; que sea muy juicy; añade otras opciones, textos extensos, y usa más elementos gráficos (vectoriales o 3D)».
+// Después: «en lugar de jalar usa otra palabra, desaprobar, etc.» (ningún texto ni voz con esa palabra).
 //
 // Todas están completas en el primer fotograma (lo que se ve al pasar el dedo y en la portada), golpean (zoom + temblor)
 // cuando empieza la voz y salen con su propio remate justo antes de la pregunta. Son vectores con volumen simulado
@@ -10,7 +11,8 @@
 //   piso       letrero amarillo de «piso mojado» (A) con el muñeco que se resbala, sobre un charco; al salir se cae
 //   error      ventana de error tipo Windows que deja estela (la ventana «colgada»), más avisos; sale como TV que se apaga
 //   noticia    noticiero «ÚLTIMA HORA / EN VIVO» con globo terráqueo girando, titular largo y cintillo que corre
-//   jalado     la tesis (tapa con grosor de hojas) con el sello rojo «JALADO» recién estampado y «JALÉ LA TESIS, PERO…»
+//   desaprobado  la tesis (tapa con grosor de hojas) con el sello rojo «DESAPROBADO» recién estampado y «DESAPROBÉ LA
+//              TESIS, PERO…» (2 o 3 líneas: la última, en 3D)
 //   bomba      bomba de caricatura con la mecha encendida (chispas) que se consume con la voz y explota al salir
 //   trampa     ratonera de madera con una tesis de carnada que se dispara («¡CLAC!») al final de la frase
 //   millon     concurso de TV: recuadros hexagonales dorados, reflectores y monedas de sol (S/) cayendo
@@ -489,31 +491,43 @@ function estiloNoticia(ctx, t, o) {
   ctx.restore();
 }
 
-// ==================================================================== 5 · sello «JALADO» sobre la tesis
+// ==================================================================== 5 · sello «DESAPROBADO» sobre la tesis
 let SELLO = null;
-function selloJalado(txt) {
-  if (SELLO && SELLO.txt === txt) return SELLO.c;
-  const c = createCanvas(720, 300);
+// sello de goma: el ancho se adapta a la palabra (720 px para una corta; hasta 900 px para «DESAPROBADO», con la letra
+// algo menor y el sello más bajo para que conserve la proporción)
+function selloRojo(txt) {
+  if (SELLO && SELLO.txt === txt) return SELLO;
+  const m = createCanvas(10, 10).getContext('2d');
+  m.font = '150px M900'; m.letterSpacing = '8px';
+  const w150 = m.measureText(txt).width;
+  const CW = Math.round(clamp(w150 + 120, 720, 900));
+  let tam = 150, ls = 8;
+  if (w150 > CW - 120) {                       // palabra larga: menos espacio entre letras y letra más chica
+    ls = 4;
+    m.font = '150px M900'; m.letterSpacing = `${ls}px`;
+    tam = Math.floor(150 * (CW - 120) / m.measureText(txt).width);
+  }
+  const CH = Math.round(clamp(tam * 2 + 40, 220, 300));
+  const c = createCanvas(CW, CH);
   const g = c.getContext('2d');
   g.strokeStyle = '#D3201A'; g.fillStyle = '#D3201A';
-  g.lineWidth = 14; rr(g, 14, 14, 692, 272, 26); g.stroke();
-  g.lineWidth = 5; rr(g, 34, 34, 652, 232, 16); g.stroke();
-  g.textAlign = 'center'; g.textBaseline = 'middle'; g.letterSpacing = '8px';
-  g.font = '150px M900';
-  const w = g.measureText(txt).width;
-  if (w > 600) g.font = `${Math.floor(150 * 600 / w)}px M900`;
-  g.fillText(txt, 360, 158);
-  // tinta gastada: huecos deterministas
+  g.lineWidth = 14; rr(g, 14, 14, CW - 28, CH - 28, 26); g.stroke();
+  g.lineWidth = 5; rr(g, 34, 34, CW - 68, CH - 68, 16); g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.letterSpacing = `${ls}px`;
+  g.font = `${tam}px M900`;
+  g.fillText(txt, CW / 2, CH / 2 + 8);
+  // tinta gastada: huecos deterministas (tantos como en el sello de 720 × 300, por superficie)
   g.globalCompositeOperation = 'destination-out';
-  for (let i = 0; i < 520; i++) {
-    const x = hash(i, 3) * 720, y = hash(i, 5) * 300, r = 0.8 + hash(i, 7) ** 3 * 7;
+  const nHuecos = Math.round(520 * (CW * CH) / (720 * 300));
+  for (let i = 0; i < nHuecos; i++) {
+    const x = hash(i, 3) * CW, y = hash(i, 5) * CH, r = 0.8 + hash(i, 7) ** 3 * 7;
     g.globalAlpha = 0.35 + 0.65 * hash(i, 9);
     g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
   }
   g.globalAlpha = 1;
   g.globalCompositeOperation = 'source-over';
-  SELLO = { txt, c };
-  return c;
+  SELLO = { txt, c, w: CW, h: CH };
+  return SELLO;
 }
 function tapaTesis(ctx, cx, cy, w, h, rot, titulo = 'TESIS') {
   ctx.save();
@@ -541,43 +555,46 @@ function tapaTesis(ctx, cx, cy, w, h, rot, titulo = 'TESIS') {
   ctx.beginPath(); ctx.arc(12, h / 2 - 120, 34, 0, TAU); ctx.lineWidth = 2; ctx.stroke();
   ctx.restore();
 }
-function estiloJalado(ctx, t, o) {
+function estiloDesaprobado(ctx, t, o) {
   const kOut = clamp((t - o.t1) / 0.24);       // sale rápido: la tesis cae y el titular sube
   if (kOut >= 1) return;
   const tg = o.tGolpe;
   const vis = 1 - sstep(kOut / 0.8);
   const e = eIn(kOut);
+  const tres = o.lineas.length >= 3;            // 3 líneas («DESAPROBÉ / LA TESIS, / PERO…»): titular y tesis más abajo
+  const dy = tres ? 110 : 0;
   ctx.save();
   velo(ctx, 0.8 * vis, '22,6,12');
   D.vinetaColor(ctx, 0.55 * vis, '170,14,14');
   ctx.globalAlpha = 1 - sstep((kOut - 0.3) / 0.7);
-  halo(ctx, 540, 1060, 620, '255,90,70', 0.22 * vis);
+  halo(ctx, 540, 1060 + dy, 620, '255,90,70', 0.22 * vis);
   // la tesis y el sello recién estampado
   ctx.save();
-  ctx.translate(540, 1080 + 1000 * e); ctx.rotate(0.3 * e); ctx.translate(-540, -1080);
-  golpe(ctx, t, tg, 540, 1060, { a: 0.05, amp: 9 });
-  tapaTesis(ctx, 540, 1080, 560, 700, -0.06, o.titulo ?? 'TESIS');
+  ctx.translate(540, 1080 + dy + 1000 * e); ctx.rotate(0.3 * e); ctx.translate(-540, -1080 - dy);
+  golpe(ctx, t, tg, 540, 1060 + dy, { a: 0.05, amp: 9 });
+  tapaTesis(ctx, 540, 1080 + dy, 560, 700, -0.06, o.titulo ?? 'TESIS');
   // onda del golpe del sello (empieza justo antes del fotograma 0) y salpicaduras de tinta
   const eo = clamp((t + 0.08) / 0.5);
   if (eo < 1) {
-    ctx.beginPath(); ctx.ellipse(540, 1110, 220 + 520 * D.eo(eo), (220 + 520 * D.eo(eo)) * 0.55, -0.2, 0, TAU);
+    ctx.beginPath(); ctx.ellipse(540, 1110 + dy, 220 + 520 * D.eo(eo), (220 + 520 * D.eo(eo)) * 0.55, -0.2, 0, TAU);
     ctx.lineWidth = 26 * (1 - eo) + 2; ctx.strokeStyle = `rgba(255,120,100,${0.6 * (1 - eo)})`; ctx.stroke();
   }
   for (let i = 0; i < 14; i++) {
     const ang = hash(i, 2) * TAU, dist = 250 + hash(i, 4) * 120;
-    const x = 540 + Math.cos(ang) * dist * 1.25, y = 1110 + Math.sin(ang) * dist * 0.7;
+    const x = 540 + Math.cos(ang) * dist * 1.25, y = 1110 + dy + Math.sin(ang) * dist * 0.7;
     ctx.beginPath(); ctx.arc(x, y, 4 + hash(i, 6) * 9, 0, TAU);
     ctx.fillStyle = `rgba(211,32,26,${0.75 * (0.6 + 0.4 * hash(i, 8))})`; ctx.fill();
   }
   const ks = D.zoomPunch(t, -0.02, 0.18, 0.3) * D.zoomPunch(t, tg, 0.1, 0.3);
   ctx.save();
-  ctx.translate(540, 1110); ctx.rotate(-0.2); ctx.scale(ks, ks);
+  ctx.translate(540, 1110 + dy); ctx.rotate(-0.2); ctx.scale(ks, ks);
   ctx.globalAlpha *= 0.94;
-  ctx.drawImage(selloJalado(o.sello ?? 'JALADO'), -360, -150, 720, 300);
+  const se = selloRojo(o.sello ?? 'DESAPROBADO');
+  ctx.drawImage(se.c, -se.w / 2, -se.h / 2, se.w, se.h);
   ctx.restore();
   ctx.restore();
   // «STORYTIME» + titular
-  const [l1, l2] = o.lineas;
+  const l2 = o.lineas[o.lineas.length - 1];
   ctx.translate(0, -700 * e);
   ctx.save();
   ctx.font = '30px M800'; ctx.letterSpacing = '5px';
@@ -589,8 +606,13 @@ function estiloJalado(ctx, t, o) {
   ctx.fillStyle = '#0B1B33'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   ctx.fillText('STORYTIME', x0 + 64, 317);
   ctx.restore();
-  D.textoMeme(ctx, l1, 540, 448, { tam: 104, maxW: 860, grosor: 16 });
-  texto3D(ctx, l2, 540, 600, { tam: 168, color: ['#FFF3A0', '#FFC81F'], lado: '#8A4E00', prof: 14, rot: -0.04 + 0.025 * Math.sin(t * 4.2) });
+  if (tres) {
+    D.textoMeme(ctx, o.lineas[0], 540, 440, { tam: 104, maxW: 860, grosor: 16 });
+    D.textoMeme(ctx, o.lineas[1], 540, 548, { tam: 104, maxW: 860, grosor: 16 });
+  } else {
+    D.textoMeme(ctx, o.lineas[0], 540, 448, { tam: 104, maxW: 860, grosor: 16 });
+  }
+  texto3D(ctx, l2, 540, tres ? 716 : 600, { tam: 168, color: ['#FFF3A0', '#FFC81F'], lado: '#8A4E00', prof: 14, rot: -0.04 + 0.025 * Math.sin(t * 4.2) });
   ctx.restore();
 }
 
@@ -992,7 +1014,7 @@ function estiloProhibido(ctx, t, o) {
 }
 
 // ==================================================================== registro
-const ESTILOS = { cinta: estiloCinta, piso: estiloPiso, error: estiloError, noticia: estiloNoticia, jalado: estiloJalado,
+const ESTILOS = { cinta: estiloCinta, piso: estiloPiso, error: estiloError, noticia: estiloNoticia, desaprobado: estiloDesaprobado,
   bomba: estiloBomba, trampa: estiloTrampa, millon: estiloMillon, prohibido: estiloProhibido };
 export const ESTILOS_APERTURA = Object.keys(ESTILOS);
 
@@ -1026,7 +1048,7 @@ export function sfxApertura(estilo, { t1, tGolpe, tVoz1 }) {
       { type: 'typing', t: tGolpe + 0.1, gain: 0.07 },
       { type: 'whoosh', t: t1 + 0.02, dur: 0.45, gain: 0.2 },
     ];
-    case 'jalado': return [
+    case 'desaprobado': return [
       { type: 'impact', t: 0, gain: 0.5 },
       { type: 'paper', t: 0.02, gain: 0.3 },
       { type: 'whoosh', t: t1, dur: 0.4, gain: 0.18 },

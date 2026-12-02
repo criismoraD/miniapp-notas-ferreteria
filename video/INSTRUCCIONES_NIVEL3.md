@@ -5,8 +5,10 @@ Fuentes: `guiones_tanda3/10_Guiones_El_Jurado_Pregunta_CEA_Group.pdf` (los 10 gu
 Nivel 2 («¿En qué teorías se sustenta tu investigación?») superó las **60 mil vistas** y los demás no tanto; el cliente
 cree que fue por el gancho y pide **exagerarlo más, «tipo meme», para que sea más llamativo**, con **los mismos
 personajes** y **más dramático**. Se empezó por los videos 1 y 2 de los 10 guiones; para los videos 3 a 10 pidió
-además **variar las aperturas** («que diga CUIDADO TESIS, o JALÉ LA TESIS PERO, o CUIDADO CUANDO SUSTENTES; que sea muy
+además **variar las aperturas** («que diga CUIDADO TESIS, o … LA TESIS PERO, o CUIDADO CUANDO SUSTENTES; que sea muy
 juicy, añade otras opciones, textos extensos») y **usar más elementos gráficos, vectoriales o 3D** (secciones 3 y 4).
+Al verlos pidió **no usar «jalar»** («en lugar de jalar usa otra palabra, desaprobar, etc.»): ningún texto ni voz de la
+serie dice «jalar», «jalé» ni «jalado»; se usa «desaprobar» («Desaprobé la tesis, pero…», sello «DESAPROBADO»).
 
 ## 1. Qué se tomó de cada PDF
 
@@ -53,20 +55,22 @@ videos 1 y 2). Código en `src/lib/cea/jurado3/aperturas.mjs`; cada estilo trae 
 | 3 | «¡Cuidado! Tesis sin hipótesis.» | `piso` | letrero amarillo de piso mojado (con charco y pictograma del que se resbala sobre papeles), «ZONA DE SUSTENTACIÓN» | se resbala y cae |
 | 4 | «¡Cuidado cuando sustentes!» | `error` | ventanas de error que se cuelgan y dejan estela, «El jurado te puede preguntar esto.», botones ACEPTAR / ENTRAR EN PÁNICO, avisos «VARIABLES NO MEDIBLES» y «JURADO.EXE» | TV que se apaga |
 | 5 | «Si el jurado te pregunta esto… no respondas así.» | `noticia` | noticiero: globo terráqueo, «ÚLTIMA HORA», «● EN VIVO», titular de dos líneas, franja roja y cintillo que corre | se va de lado |
-| 6 | «Jalé la tesis, pero…» (el tesista) | `jalado` | «▶ STORYTIME», titular en 3D y el sello rojo JALADO que cae sobre la tesis | la tesis cae, el titular sube |
-| 7 | «Esta respuesta te puede jalar la tesis.» | `bomba` | bomba con la mecha que se consume (chispas) y rayos de fondo | explota en el corte |
+| 6 | «Desaprobé la tesis, pero…» (el tesista) | `desaprobado` | «▶ STORYTIME», titular en 3 líneas (la última en 3D) y el sello rojo DESAPROBADO estampado sobre la tesis | la tesis cae, el titular sube |
+| 7 | «¡Por esta respuesta te pueden desaprobar!» | `bomba` | bomba con la mecha que se consume (chispas) y rayos de fondo | explota en el corte |
 | 8 | «¡Cuidado, tesista! Esta pregunta tiene trampa.» | `trampa` | ratonera con una tesis de carnada | se dispara («¡CLAC!») y todo cae |
 | 9 | «La pregunta del millón: ¿la sabrías responder?» | `millon` | concurso de TV: focos cruzados, recuadros hexagonales y monedas de S/ | los recuadros se abren |
 | 10 | «Nunca digas esto en tu sustentación.» | `prohibido` | señal de prohibido sobre un globo de diálogo, con un «no-no» cada 0,9 s | vuela hacia la cámara |
 
 Opciones por estilo: `lineas` siempre (2–3 líneas, se ajustan a 860 px); `error`: `sub`, `botones`, `avisos` [{ x, y,
-rot, titulo, lineas }]; `noticia`: `etiqueta`, `cintillo`; `jalado`: `titulo` (de la tesis), `sello`. Reglas:
+rot, titulo, lineas }]; `noticia`: `etiqueta`, `cintillo`; `desaprobado`: `titulo` (de la tesis), `sello` (el sello se ensancha
+hasta 900 px para palabras largas como «DESAPROBADO»). Reglas:
 
 - Completa en el fotograma 0 y legible en la portada; textos largos sí, pero en 2–3 líneas grandes.
 - La frase no repite una palabra que el búho dice después en el mismo video (el 10 no dice «cuidado» porque el búho
   detiene la escena con «¡Cuidado!»).
-- La salida dura 0,2–0,4 s y termina cuando entra la pregunta (hacia el segundo 2–3,3; en el 5, el 8 y el 9 la apertura
-  va un poco más ágil para que la pregunta llegue antes). Nada de fundidos lentos que dejen el texto «fantasma».
+- Nada de «jalar» (pedido del cliente): «desaprobar», «desaprobado», «te pueden desaprobar»…
+- La salida dura 0,2–0,4 s y termina cuando entra la pregunta (hacia el segundo 2–3,3; en el 5, el 7, el 8 y el 9 la
+  apertura va un poco más ágil para que la pregunta llegue antes). Nada de fundidos lentos que dejen el texto «fantasma».
 - Para revisarlas sin audio: `node tools/banco_aperturas.mjs <estilo> <t1> <tVoz1> <t,t,…> '<json de intro>' <prefijo>`.
 
 ## 4. Ilustraciones vectoriales y piezas 3D
@@ -108,8 +112,8 @@ rot, titulo, lineas }]; `noticia`: `etiqueta`, `cintillo`; `jalado`: `titulo` (d
 - **Búho:** el de imágenes de siempre (13 expresiones en PNG, pico que habla solo con su voz). Voz `voice-02`. No aparece
   hasta la pausa: entra volando a congelar el tiempo.
 - Tomas TTS: en el 1 y el 2, una por personaje y video más la palabra de alerta aparte (`jurado3_NN_alerta.wav`). Del 3
-  al 10, una toma por personaje con las líneas de varios videos seguidas (la apertura va en la toma del búho; en el 6, en
-  la del tesista), cortada por video con `tools/cortar_tomas.py <toma> <personaje> N…` en la pausa más larga antes de
+  al 10, una toma por personaje con las líneas de varios videos seguidas (la apertura va en la toma del búho; en el 6 y el
+  7 va aparte, en `jurado3_NN_alerta.wav`, desde que se cambió «jalar» por «desaprobar»: la del 6 con la voz del tesista), cortada por video con `tools/cortar_tomas.py <toma> <personaje> N…` en la pausa más larga antes de
   la primera palabra de cada video → `assets/audio/raw/jurado3_NN_<personaje>.wav`. La voz dice lo mismo que el guion;
   los subtítulos lo muestran igual (las siglas como «SPSS» se cuentan por letras al alinear).
 

@@ -574,9 +574,14 @@ PYTHON=python3 npm run build:cea-app-instalar            # y build:cea-app-notif
 A partir del video viral del Nivel 2 (el 1, con más de 60 mil vistas) y de su reporte
 (`guiones_tanda3/Reporte_analisis_video_viral_CEA_Group.pdf`), con los guiones de
 `guiones_tanda3/10_Guiones_El_Jurado_Pregunta_CEA_Group.pdf`. El cliente pidió exagerar el gancho «tipo meme», más drama
-y los mismos personajes; para los videos 3 a 10, además, **variar las aperturas** («CUIDADO TESIS», «JALÉ LA TESIS,
+y los mismos personajes; para los videos 3 a 10, además, **variar las aperturas** («CUIDADO TESIS», «… LA TESIS,
 PERO…», «CUIDADO CUANDO SUSTENTES»… muy juicy, con textos más largos) y **más elementos gráficos vectoriales o 3D**.
-Instrucciones: `INSTRUCCIONES_NIVEL3.md`.
+Después pidió **no usar «jalar»**: en su lugar, «desaprobar» (videos 6 y 7). Instrucciones: `INSTRUCCIONES_NIVEL3.md`.
+
+**Los 10 en ZIP** (en `export/`, también en la rama): `group-cea_el-jurado-pregunta_nivel-3_videos-01-a-05.zip` y
+`group-cea_el-jurado-pregunta_nivel-3_videos-06-a-10.zip` (~97 MB cada uno: GitHub no acepta archivos de más de 100 MB).
+Los dos traen la carpeta `GROUP-CEA_El-jurado-pregunta_Nivel-3/`, así que al descomprimirlos quedan los 10 juntos. Los
+arma la vista previa (botones «Videos 1 a 5 (ZIP)» y «Videos 6 a 10 (ZIP)») y se rehacen solos si cambia algún video.
 
 | # | Video | Apertura | Archivo (`export/`) | Duración |
 |---|---|---|---|---|
@@ -585,8 +590,8 @@ Instrucciones: `INSTRUCCIONES_NIVEL3.md`.
 | 3 | ¿Por qué su investigación no tiene hipótesis? | letrero de piso mojado «¡CUIDADO! TESIS SIN HIPÓTESIS» | `group-cea_jurado3-03_hipotesis-segun-el-enfoque_44s_9x16.mp4` | 44 s |
 | 4 | ¿Cómo convirtió sus variables en algo que se puede medir? | ventanas de error «¡CUIDADO CUANDO SUSTENTES!» | `group-cea_jurado3-04_operacionalizacion-de-variables_37s_9x16.mp4` | 37 s |
 | 5 | ¿Cómo demuestra que su instrumento realmente mide lo que debe medir? | noticiero «SI EL JURADO TE PREGUNTA ESTO… NO RESPONDAS ASÍ» | `group-cea_jurado3-05_validez-del-instrumento_40s_9x16.mp4` | 40 s |
-| 6 | ¿Por qué utilizó esa prueba estadística y no otra? | «STORYTIME: JALÉ LA TESIS, PERO…» con sello JALADO | `group-cea_jurado3-06_prueba-estadistica_38s_9x16.mp4` | 38 s |
-| 7 | ¿Qué hizo para proteger la información de sus participantes? | bomba «ESTA RESPUESTA TE PUEDE JALAR LA TESIS» | `group-cea_jurado3-07_etica-y-participantes_39s_9x16.mp4` | 39 s |
+| 6 | ¿Por qué utilizó esa prueba estadística y no otra? | «STORYTIME: DESAPROBÉ LA TESIS, PERO…» con sello DESAPROBADO | `group-cea_jurado3-06_prueba-estadistica_37s_9x16.mp4` | 37 s |
+| 7 | ¿Qué hizo para proteger la información de sus participantes? | bomba «¡POR ESTA RESPUESTA TE PUEDEN DESAPROBAR!» | `group-cea_jurado3-07_etica-y-participantes_40s_9x16.mp4` | 40 s |
 | 8 | ¿Qué haría si otro investigador obtiene resultados diferentes a los suyos? | ratonera «¡CUIDADO, TESISTA! ESTA PREGUNTA TIENE TRAMPA» | `group-cea_jurado3-08_resultados-diferentes_44s_9x16.mp4` | 44 s |
 | 9 | ¿Cuál es el verdadero aporte de su investigación? | concurso «LA PREGUNTA DEL MILLÓN» | `group-cea_jurado3-09_aporte-de-la-investigacion_43s_9x16.mp4` | 43 s |
 | 10 | ¿Cuál es la mayor limitación de su investigación? | señal de prohibido «NUNCA DIGAS ESTO EN TU SUSTENTACIÓN» | `group-cea_jurado3-10_limitaciones-del-estudio_44s_9x16.mp4` | 44 s |
@@ -607,7 +612,7 @@ Instrucciones: `INSTRUCCIONES_NIVEL3.md`.
   búho) → llamado a la acción y tarjeta de marca. Efectos en `src/lib/cea/jurado3/drama.mjs`; fichas `v01.mjs` … `v10.mjs`;
   piezas 3D `src/tres/jurado3/`.
 - **Aperturas** (`src/lib/cea/jurado3/aperturas.mjs`, `V.intro = { estilo, lineas, … }`): cinta, piso, error, noticia,
-  jalado, bomba, trampa, millon y prohibido, con texto 3D extruido (`texto3D`), golpe con la voz y salida rápida antes de
+  desaprobado, bomba, trampa, millon y prohibido, con texto 3D extruido (`texto3D`), golpe con la voz y salida rápida antes de
   la pregunta; cada estilo trae sus efectos (`sfxApertura`). `node tools/banco_aperturas.mjs` dibuja una apertura sola
   para revisarla sin audio.
 - **Ilustraciones vectoriales** (`src/lib/cea/jurado3/graficos.mjs`, tarjetas de tipo `ilustracion`): documentos
@@ -761,7 +766,7 @@ npm run preview        # http://localhost:8080   (otro puerto: PORT=3000 npm run
 
 Página con pestañas: **«El jurado pregunta · Nivel 3»** (la tercera tanda, abierta por defecto), **«El jurado pregunta · Nivel 2»** (la serie con personas y piezas 3D), **«App del Portal»**, **«Videos 11/11/2026»** (la serie «El jurado pregunta») y **«Videos anteriores»** (GROUP CEA: tesis, Portal del Cliente, tutoriales del portal, cursos y Tesis 2 · ferretería · cualquier negocio), cada una con sus videos por grupo (`/#videos-11-11-2026` y `/#anteriores` abren cada pestaña): reproductor con portada,
 duración, peso y botón de descarga. Solo necesita Node, sin `npm install`: `preview/server.mjs` no usa
-dependencias y las portadas ya están en `preview/portadas/`. La pestaña «Videos 11/11/2026» tiene el botón **«Descargar los 10 videos (ZIP)»** (`/jurado-11-11-2026.zip` → `group-cea_el-jurado-pregunta_10-videos_11-11-2026.zip`, ~97 MB): el servidor lo arma sin dependencias (ZIP sin compresión, con CRC-32), lo guarda en `export/` junto a los videos (también está en la rama, para bajarlo desde GitHub) y lo rehace solo si falta o si ya no coincide con los videos (nombre o tamaño de cada MP4; después hay que confirmarlo de nuevo en git). En la página, cada video, portada y botón de descarga lleva `?v=<tamaño+fecha>` del archivo: al regenerar un video el navegador baja el nuevo y no la copia que tenía en caché. Rutas directas: `/jurado3-01.mp4` … `/jurado3-10.mp4`, `/jurado2-01.mp4` … `/jurado2-10.mp4`, `/jurado-01.mp4` … `/jurado-10.mp4`, `/tut-tesista-h.mp4`, `/tut-tesista-v.mp4`, `/tut-asesor-h.mp4`, `/tut-asesor-v.mp4`, `/curso-ia.mp4`, `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/cea-problema.mp4`, `/cea2-problema.mp4` … `/cea2-jurado.mp4`, `/anuncio.mp4`,
+dependencias y las portadas ya están en `preview/portadas/`. La pestaña «Videos 11/11/2026» tiene el botón **«Descargar los 10 videos (ZIP)»** (`/jurado-11-11-2026.zip` → `group-cea_el-jurado-pregunta_10-videos_11-11-2026.zip`, ~97 MB): el servidor lo arma sin dependencias (ZIP sin compresión, con CRC-32), lo guarda en `export/` junto a los videos (también está en la rama, para bajarlo desde GitHub) y lo rehace solo si falta o si ya no coincide con los videos (nombre o tamaño de cada MP4; después hay que confirmarlo de nuevo en git). La pestaña «El jurado pregunta · Nivel 3» tiene dos botones, **«Videos 1 a 5 (ZIP)»** y **«Videos 6 a 10 (ZIP)»** (`/jurado-nivel-3-videos-01-05.zip` → `group-cea_el-jurado-pregunta_nivel-3_videos-01-a-05.zip` y `/jurado-nivel-3-videos-06-10.zip` → `…_videos-06-a-10.zip`, ~97 MB cada uno), armados igual: en dos partes porque GitHub no acepta archivos de más de 100 MB (en `preview/server.mjs`, `zip` puede ser una lista de partes con sus videos). En la página, cada video, portada y botón de descarga lleva `?v=<tamaño+fecha>` del archivo: al regenerar un video el navegador baja el nuevo y no la copia que tenía en caché. Rutas directas: `/jurado3-01.mp4` … `/jurado3-10.mp4`, `/jurado2-01.mp4` … `/jurado2-10.mp4`, `/jurado-01.mp4` … `/jurado-10.mp4`, `/tut-tesista-h.mp4`, `/tut-tesista-v.mp4`, `/tut-asesor-h.mp4`, `/tut-asesor-v.mp4`, `/curso-ia.mp4`, `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/cea-problema.mp4`, `/cea2-problema.mp4` … `/cea2-jurado.mp4`, `/anuncio.mp4`,
 `/tutorial.mp4`, `/anuncio-negocios.mp4` y `/tutorial-negocios.mp4` (`.jpg` para la portada;
 `?descargar=1` baja el archivo). Si se vuelve a renderizar un video, `npm run portadas` regenera las
 portadas (necesita ffmpeg, p. ej. `PYTHON=python3` con `imageio-ffmpeg`).

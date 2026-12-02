@@ -515,9 +515,11 @@ JURADO3 = {
         ('s6_cta', 'jurado3_02_buho.wav', 'buho', 'Guarda este video para tu sustentación.'),
     ],
 
-    # Videos 3–10: cada uno con otra apertura (pedido del cliente: «varía las intros, que diga CUIDADO TESIS, o JALÉ LA
-    # TESIS PERO, o CUIDADO CUANDO SUSTENTES … y añade otras opciones, textos extensos»). La dice el búho, salvo en el 6
-    # («Jalé la tesis, pero…», en primera persona: la dice el tesista). Nunca con una palabra que el búho repite después.
+    # Videos 3–10: cada uno con otra apertura (pedido del cliente: «varía las intros, que diga CUIDADO TESIS, o … PERO, o
+    # CUIDADO CUANDO SUSTENTES … y añade otras opciones, textos extensos»; después: «en lugar de jalar usa otra palabra,
+    # desaprobar, etc.»). La dice el búho, salvo en el 6 («Desaprobé la tesis, pero…», en primera persona: la dice el
+    # tesista). Nunca con una palabra que el búho repite después. En el 6 y el 7 la apertura va en su propia toma
+    # (jurado3_NN_alerta.wav): la frase anterior se recortó del inicio de la toma del tesista (6) y del búho (7).
     'cea-jurado3-03': [
         ('s0_alerta', 'jurado3_03_buho.wav', 'buho', '¡Cuidado! Tesis sin hipótesis.'),
         ('s1_pregunta', 'jurado3_03_vocal.wav', 'vocal', 'He revisado su tesis y no encuentro hipótesis. ¿Por qué no las formuló?'),
@@ -560,7 +562,7 @@ JURADO3 = {
         ('s6_cta', 'jurado3_05_buho.wav', 'buho', '¿Ya validaste tu instrumento?'),
     ],
     'cea-jurado3-06': [
-        ('s0_alerta', 'jurado3_06_tesista.wav', 'tesista', 'Jalé la tesis, pero…'),
+        ('s0_alerta', 'jurado3_06_alerta.wav', 'tesista', 'Desaprobé la tesis, pero…'),
         ('s1_pregunta', 'jurado3_06_vocal.wav', 'vocal',
          '¿Por qué utilizó Spearman y no Pearson para analizar la relación entre sus variables?'),
         ('s2_reaccion', 'jurado3_06_tesista.wav', 'tesista', 'Porque el programa estadístico me dio ese resultado.'),
@@ -573,7 +575,7 @@ JURADO3 = {
         ('s6_cta', 'jurado3_06_buho.wav', 'buho', 'La estadística también se defiende.'),
     ],
     'cea-jurado3-07': [
-        ('s0_alerta', 'jurado3_07_buho.wav', 'buho', 'Esta respuesta te puede jalar la tesis.'),
+        ('s0_alerta', 'jurado3_07_alerta.wav', 'buho', '¡Por esta respuesta te pueden desaprobar!'),
         ('s1_pregunta', 'jurado3_07_presidente.wav', 'presidente',
          '¿Cómo garantizó que los participantes de su investigación no fueran perjudicados?'),
         ('s2_reaccion', 'jurado3_07_tesista.wav', 'tesista', 'Solamente les pedí que respondieran las encuestas.'),
