@@ -441,20 +441,20 @@ function sello(ctx, cx, cy, k) {
   ctx.restore();
 }
 
-function lemaCierre(ctx, t, pals, y) {
+function lemaCierre(ctx, t, pals, y, maxW = 950) {
   // «Prepárate para defender tu tesis.» palabra por palabra con la voz; «defender tu tesis» en dorado
   const sp = ancho(' ', 50, 'M800');
   const ws = pals.map((p) => ancho(p.txt, 50, 'M800'));
   const total = ws.reduce((a, b) => a + b, 0) + sp * (pals.length - 1);
-  if (total > 950 && pals.length > 1) {      // no cabe en la tarjeta (948 px): dos líneas lo más parejas posible
+  if (total > maxW && pals.length > 1) {     // no cabe en la tarjeta (948 px): dos líneas lo más parejas posible
     let mejor = 1, dif = Infinity;
     for (let c = 1; c < pals.length; c++) {
       const a = ws.slice(0, c).reduce((x, v) => x + v, 0) + sp * (c - 1);
       const b = ws.slice(c).reduce((x, v) => x + v, 0) + sp * (pals.length - c - 1);
       if (Math.max(a, b) < dif) { dif = Math.max(a, b); mejor = c; }
     }
-    lemaCierre(ctx, t, pals.slice(0, mejor), y - 32);
-    lemaCierre(ctx, t, pals.slice(mejor), y + 34);
+    lemaCierre(ctx, t, pals.slice(0, mejor), y - 32, maxW);
+    lemaCierre(ctx, t, pals.slice(mejor), y + 34, maxW);
     return;
   }
   let x = 540 - total / 2;
@@ -502,7 +502,7 @@ function cierre(ctx, t, F) {
   rr(ctx, x0 + 14, y0 + 14, x1 - x0 - 28, y1 - y0 - 28, 36);
   ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(200,155,60,0.55)'; ctx.stroke();
   logoBands(ctx, t, tIn + 0.25, { cx: 540, cy: 548, w: 470 });
-  lemaCierre(ctx, t, F.lema, 822);
+  lemaCierre(ctx, t, F.lema, 822, F.lemaMaxW);
   sello(ctx, 540, 960, t > F.tSello ? spring(t - F.tSello, 2.6, 0.5) : 0);
   waButton(ctx, 540, 1132, t > F.tWa ? spring(t - F.tWa, 3, 0.5) * 0.94 : 0, t, F.tWa);
   webPill(ctx, 540, 1290, t > F.tWeb ? spring(t - F.tWeb, 3, 0.5) : 0);
@@ -513,7 +513,8 @@ function cierre(ctx, t, F) {
 /**
  * G: { salida, modulo (página 3D), claves { segId: [frases] }, respuestas { segId: nEntrada }, preguntas [segId],
  *      buho(m, sw, fin) → { claves, gestos }, sfx(m, sw, fin) → cues, tFin(m)?, destellos(sw)?, marcasMusica(m, sw)?,
- *      escala?, lema(m, fin)? → [{ t, txt, oro }] (lema de la tarjeta de cierre; por defecto, las palabras de la última
+ *      escala?, lemaMaxW? (ancho para partir el lema en dos líneas), lema(m, fin)? → [{ t, txt, oro }] (lema de la
+ *      tarjeta de cierre; por defecto, las palabras de la última
  *      frase desde tFin con las 3 últimas en dorado) }
  * G.escenas() puede devolver además sobre(ctx, t) (efectos de pantalla encima de la escena y del búho, debajo de los
  * textos) y encima(ctx, t) (efectos encima de todo, incluso de la tarjeta de cierre).
@@ -566,7 +567,9 @@ export function jurado2Storyboard(tl, G) {
     t: p.t, txt: i === 0 ? p.w[0].toUpperCase() + p.w.slice(1) : p.w, oro: i >= arr.length - 3,
   }));
   const tCea = G.tCea ? G.tCea(m, tFin, END) : palabras(ultimo).find((p) => p.n === 'cea')?.t ?? END - 3;
-  const F = { tIn: tFin, lema, tSello: tCea - 0.05, tWa: tCea + 0.55, tWeb: tCea + 0.85 };
+  // lemaMaxW (opcional): ancho a partir del cual el lema va en dos líneas (950 por defecto; el Nivel 3 usa 840 para
+  // dejar margen dentro de la tarjeta)
+  const F = { tIn: tFin, lema, tSello: tCea - 0.05, tWa: tCea + 0.55, tWeb: tCea + 0.85, lemaMaxW: G.lemaMaxW ?? 950 };
 
   // ---- búho: rectángulos en pantalla (abajo a la derecha · abajo a la izquierda en las respuestas · centro al cierre)
   const RD = [668, 1428, 384, 460], RI = [26, 1588, 272, 326], RC = [348, 1408, 384, 460];

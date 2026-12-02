@@ -1,0 +1,495 @@
+{
+ "src": "jurado3_04_buho.wav",
+ "segments": [
+  {
+   "id": "s0_alerta",
+   "src": "jurado3_04_buho.wav",
+   "speaker": "buho",
+   "text": "¡Cuidado cuando sustentes!",
+   "sub": "¡Cuidado cuando sustentes!",
+   "cut": [
+    0.0,
+    2.435
+   ],
+   "marks": {
+    "cuidado": 0.57,
+    "cuando": 1.052,
+    "sustentes": 1.386
+   },
+   "words": [
+    [
+     "¡Cuidado",
+     0.57
+    ],
+    [
+     "cuando",
+     1.052
+    ],
+    [
+     "sustentes!",
+     1.386
+    ]
+   ]
+  },
+  {
+   "id": "s1_pregunta",
+   "src": "jurado3_04_presidente.wav",
+   "speaker": "presidente",
+   "text": "Usted habla de variables muy generales. ¿Cómo logró convertirlas en indicadores medibles?",
+   "sub": "Usted habla de variables muy generales. ¿Cómo logró convertirlas en indicadores medibles?",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "usted": 0.34,
+    "habla": 0.681,
+    "de": 1.022,
+    "variables": 1.211,
+    "muy": 1.704,
+    "generales": 1.893,
+    "como": 3.19,
+    "logro": 3.481,
+    "convertirlas": 3.772,
+    "en": 4.323,
+    "indicadores": 4.484,
+    "medibles": 5.164
+   },
+   "words": [
+    [
+     "Usted",
+     0.34
+    ],
+    [
+     "habla",
+     0.681
+    ],
+    [
+     "de",
+     1.022
+    ],
+    [
+     "variables",
+     1.211
+    ],
+    [
+     "muy",
+     1.704
+    ],
+    [
+     "generales.",
+     1.893
+    ],
+    [
+     "¿Cómo",
+     3.19
+    ],
+    [
+     "logró",
+     3.481
+    ],
+    [
+     "convertirlas",
+     3.772
+    ],
+    [
+     "en",
+     4.323
+    ],
+    [
+     "indicadores",
+     4.484
+    ],
+    [
+     "medibles?",
+     5.164
+    ]
+   ]
+  },
+  {
+   "id": "s2_reaccion",
+   "src": "jurado3_04_tesista.wav",
+   "speaker": "tesista",
+   "text": "Simplemente elaboré algunas preguntas para mi cuestionario.",
+   "sub": "Simplemente elaboré algunas preguntas para mi cuestionario.",
+   "cut": [
+    0.0,
+    3.67
+   ],
+   "marks": {
+    "simplemente": 0.0,
+    "elabore": 0.48,
+    "algunas": 1.107,
+    "preguntas": 1.586,
+    "para": 2.065,
+    "mi": 2.397,
+    "cuestionario": 2.582
+   },
+   "words": [
+    [
+     "Simplemente",
+     0.0
+    ],
+    [
+     "elaboré",
+     0.48
+    ],
+    [
+     "algunas",
+     1.107
+    ],
+    [
+     "preguntas",
+     1.586
+    ],
+    [
+     "para",
+     2.065
+    ],
+    [
+     "mi",
+     2.397
+    ],
+    [
+     "cuestionario.",
+     2.582
+    ]
+   ]
+  },
+  {
+   "id": "s3_alto",
+   "src": "jurado3_04_buho.wav",
+   "speaker": "buho",
+   "text": "¡Te faltó explicar el proceso!",
+   "sub": "¡Te faltó explicar el proceso!",
+   "cut": [
+    2.435,
+    5.055
+   ],
+   "marks": {
+    "te": 2.95,
+    "falto": 3.119,
+    "explicar": 3.424,
+    "el": 3.864,
+    "proceso": 4.033
+   },
+   "words": [
+    [
+     "¡Te",
+     2.95
+    ],
+    [
+     "faltó",
+     3.119
+    ],
+    [
+     "explicar",
+     3.424
+    ],
+    [
+     "el",
+     3.864
+    ],
+    [
+     "proceso!",
+     4.033
+    ]
+   ]
+  },
+  {
+   "id": "s4_respuesta",
+   "src": "jurado3_04_tesista.wav",
+   "speaker": "tesista",
+   "text": "Primero identifiqué las dimensiones de cada variable, después establecí los indicadores correspondientes y finalmente los traduje en ítems que permiten recoger información de acuerdo con la definición operacional.",
+   "sub": "Primero identifiqué las dimensiones de cada variable, después establecí los indicadores correspondientes y finalmente los traduje en ítems que permiten recoger información de acuerdo con la definición operacional.",
+   "cut": [
+    3.67,
+    99.0
+   ],
+   "marks": {
+    "primero": 4.08,
+    "identifique": 4.514,
+    "las": 5.216,
+    "dimensiones": 5.383,
+    "de": 5.951,
+    "cada": 6.118,
+    "variable": 6.419,
+    "despues": 7.11,
+    "estableci": 7.417,
+    "los": 7.997,
+    "indicadores": 8.168,
+    "correspondientes": 8.885,
+    "y": 9.602,
+    "finalmente": 10.04,
+    "los_2": 10.68,
+    "traduje": 10.868,
+    "en": 11.358,
+    "items": 11.546,
+    "que": 11.885,
+    "permiten": 12.073,
+    "recoger": 12.563,
+    "informacion": 13.052,
+    "de_2": 13.692,
+    "acuerdo": 13.881,
+    "con": 14.37,
+    "la": 14.558,
+    "definicion": 14.747,
+    "operacional": 15.387
+   },
+   "words": [
+    [
+     "Primero",
+     4.08
+    ],
+    [
+     "identifiqué",
+     4.514
+    ],
+    [
+     "las",
+     5.216
+    ],
+    [
+     "dimensiones",
+     5.383
+    ],
+    [
+     "de",
+     5.951
+    ],
+    [
+     "cada",
+     6.118
+    ],
+    [
+     "variable,",
+     6.419
+    ],
+    [
+     "después",
+     7.11
+    ],
+    [
+     "establecí",
+     7.417
+    ],
+    [
+     "los",
+     7.997
+    ],
+    [
+     "indicadores",
+     8.168
+    ],
+    [
+     "correspondientes",
+     8.885
+    ],
+    [
+     "y",
+     9.602
+    ],
+    [
+     "finalmente",
+     10.04
+    ],
+    [
+     "los",
+     10.68
+    ],
+    [
+     "traduje",
+     10.868
+    ],
+    [
+     "en",
+     11.358
+    ],
+    [
+     "ítems",
+     11.546
+    ],
+    [
+     "que",
+     11.885
+    ],
+    [
+     "permiten",
+     12.073
+    ],
+    [
+     "recoger",
+     12.563
+    ],
+    [
+     "información",
+     13.052
+    ],
+    [
+     "de",
+     13.692
+    ],
+    [
+     "acuerdo",
+     13.881
+    ],
+    [
+     "con",
+     14.37
+    ],
+    [
+     "la",
+     14.558
+    ],
+    [
+     "definición",
+     14.747
+    ],
+    [
+     "operacional.",
+     15.387
+    ]
+   ]
+  },
+  {
+   "id": "s5_leccion",
+   "src": "jurado3_04_buho.wav",
+   "speaker": "buho",
+   "text": "¡Así demuestras que tus variables no están solamente escritas, sino que tienen una forma de medición!",
+   "sub": "¡Así demuestras que tus variables no están solamente escritas, sino que tienen una forma de medición!",
+   "cut": [
+    5.055,
+    11.625
+   ],
+   "marks": {
+    "asi": 5.59,
+    "demuestras": 5.916,
+    "que": 6.386,
+    "tus": 6.567,
+    "variables": 6.748,
+    "no": 7.218,
+    "estan": 7.399,
+    "solamente": 7.724,
+    "escritas": 8.339,
+    "sino": 9.15,
+    "que_2": 9.429,
+    "tienen": 9.583,
+    "una": 9.862,
+    "forma": 10.141,
+    "de": 10.419,
+    "medicion": 10.574
+   },
+   "words": [
+    [
+     "¡Así",
+     5.59
+    ],
+    [
+     "demuestras",
+     5.916
+    ],
+    [
+     "que",
+     6.386
+    ],
+    [
+     "tus",
+     6.567
+    ],
+    [
+     "variables",
+     6.748
+    ],
+    [
+     "no",
+     7.218
+    ],
+    [
+     "están",
+     7.399
+    ],
+    [
+     "solamente",
+     7.724
+    ],
+    [
+     "escritas,",
+     8.339
+    ],
+    [
+     "sino",
+     9.15
+    ],
+    [
+     "que",
+     9.429
+    ],
+    [
+     "tienen",
+     9.583
+    ],
+    [
+     "una",
+     9.862
+    ],
+    [
+     "forma",
+     10.141
+    ],
+    [
+     "de",
+     10.419
+    ],
+    [
+     "medición!",
+     10.574
+    ]
+   ]
+  },
+  {
+   "id": "s6_cta",
+   "src": "jurado3_04_buho.wav",
+   "speaker": "buho",
+   "text": "Síguenos para aprender metodología de investigación.",
+   "sub": "Síguenos para aprender metodología de investigación.",
+   "cut": [
+    11.625,
+    99.0
+   ],
+   "marks": {
+    "siguenos": 12.23,
+    "para": 12.596,
+    "aprender": 12.849,
+    "metodologia": 13.215,
+    "de": 13.919,
+    "investigacion": 14.06
+   },
+   "words": [
+    [
+     "Síguenos",
+     12.23
+    ],
+    [
+     "para",
+     12.596
+    ],
+    [
+     "aprender",
+     12.849
+    ],
+    [
+     "metodología",
+     13.215
+    ],
+    [
+     "de",
+     13.919
+    ],
+    [
+     "investigación.",
+     14.06
+    ]
+   ]
+  }
+ ]
+}

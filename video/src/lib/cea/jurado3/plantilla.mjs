@@ -25,6 +25,8 @@ import { crearRodaje, rutaBuho, ESQUINA_PNG } from '../jurado2/rodaje.mjs';
 import { confeti, brillitos } from '../jurado2/efectos.mjs';
 import { drawBuho } from '../buho.mjs';
 import * as D from './drama.mjs';
+import { apertura, finApertura, sfxApertura } from './aperturas.mjs';
+import { ILUSTRACIONES } from './graficos.mjs';
 
 export const SEG3 = ['s0_alerta', 's1_pregunta', 's2_reaccion', 's3_alto', 's4_respuesta', 's5_leccion', 's6_cta'];
 const JURADO = [FICHAS.secretaria, FICHAS.presidente, FICHAS.vocal];
@@ -81,6 +83,12 @@ export function tiempos3(V, tl) {
   const tFin = R('s6_cta')(V.tFin);
   return { S, m, R, a0, tA, tAl1, p1, r2, a3, c4, l5, k6, tZ, tPanic, tBuzz, tReac, tReac2, tFreeze, tRew0, tRew1, tAprueba, tLec, tCta, tFin,
     END: tl.duration };
+}
+
+/** Apertura de la ficha: V.intro = { estilo, lineas, … } (videos 3 a 10) o la cinta con la palabra de alerta (1 y 2). */
+export function introDe(V, a0, tAl1) {
+  const base = V.intro ?? { estilo: 'cinta', lineas: [(V.alerta ?? a0.text).toUpperCase()] };
+  return { ...base, t1: tAl1, tGolpe: a0.speechStart, tVoz1: a0.speechEnd };
 }
 
 // ==================================================================== escenas
@@ -246,6 +254,8 @@ export function crearEscenas3(V, T) {
           D.iconoCruz(ctx, e.x, e.y, e.r ?? 34, k);
         } else if (e.tipo === 'texto') {
           D.textoMeme(ctx, e.texto, e.x, e.y, { tam: e.tam ?? 50, color: e.color ?? '#FFFFFF', k, grosor: e.grosor ?? 12, fondo: e.fondo ?? null, fuente: e.fuente ?? 'M900' });
+        } else if (e.tipo === 'ilustracion') {
+          ILUSTRACIONES[e.dibujo](ctx, t, k, e, Rb);
         } else if (e.tipo === 'documentos') {
           // varias hojas que caen en abanico (evidencias)
           (e.titulos || []).forEach((tt, i) => {
@@ -277,6 +287,17 @@ export function crearEscenas3(V, T) {
     const tFz = tFreeze;     // instante congelado
     const rev = (t) => lerp(tFreeze - 0.04, tPanic + 0.25, D.eio(clamp((t - tRew0) / (tRew1 - tRew0))));
     const yCaraT = 1330 - 177 * 1.5;   // centro de la cara del tesista (de frente, cuello en 1330, escala 1,5)
+    /** Piezas 3D de una escena (objeto o lista): { id, rect, en, sale?, cierra? (candado), enciende? (bombilla), crece? }. */
+    function piezasDe(lista, t, Rb, tSale, base = {}) {
+      return [].concat(lista || []).map((pz) => {
+        const p = { ...base, k: D.ventana(t, Rb(pz.en ?? 'ini'), pz.sale != null ? Rb(pz.sale) : tSale, 0.25, 0.2) };
+        if (pz.cierra != null) p.cierra = clamp((t - Rb(pz.cierra)) / 0.35);
+        if (pz.enciende != null) p.on = clamp((t - Rb(pz.enciende)) / 0.3);
+        if (pz.crece != null) p.crece = sstep((t - Rb(pz.crece)) / 0.6);
+        if (pz.roja === false) p.roja = 0;
+        return p.k > 0.003 ? { id: pz.id, rect: pz.rect, p } : null;
+      }).filter(Boolean);
+    }
     const tomas = [
       { id: 'A', desde: 0, entrada: 'corte',
         camara: (t) => {
@@ -293,9 +314,9 @@ export function crearEscenas3(V, T) {
           }
           D.vinetaColor(ctx, 0.5 * sstep((t - tZ[0]) / 0.3), '160,16,16');
           D.lineasVelocidad(ctx, { cx: 540, cy: 760, k: D.ventana(t, tZ[1], tPanic - 0.05, 0.05, 0.08), a: 0.4, semilla: 5 });
-          // 0 · alerta del inicio («¡ATENCIÓN!» / «¡CUIDADO!»)
-          if (a0 && t < tAl1 + 0.3) D.alertaInicio(ctx, t, { txt: (V.alerta ?? a0.text).toUpperCase(), t1: tAl1, tGolpe: a0.speechStart,
-            periodo: (a0.speechEnd + 0.12) / 2 });   // (la sirena suena dos veces: «wiu-wiu»)
+          // 0 · apertura (gancho de los primeros segundos): la cinta «¡ATENCIÓN!» / «¡CUIDADO!» de los videos 1 y 2 o el
+          //     estilo de la ficha (V.intro: letrero, ventanas de error, noticiero, sello, bomba, ratonera, concurso…)
+          if (a0 && t < finApertura({ t1: tAl1 })) apertura(ctx, t, introDe(V, a0, tAl1));
         } },
       { id: 'B', desde: tPanic, entrada: 'corte',
         camara: (t) => {
@@ -333,7 +354,7 @@ export function crearEscenas3(V, T) {
           salaJurado(ctx, t, { tp: tFz, letrero: false });
           D.congelar(ctx, sstep((t - tFreeze) / 0.22));
         },
-        piezas: (t) => (V.piezaAlto ? [{ id: V.piezaAlto.id, rect: V.piezaAlto.rect, p: { k: D.ventana(t, B1(V.piezaAlto.en ?? 'ini'), tRew0, 0.25, 0.2), luz: 0.6, roja: 1 } }] : []),
+        piezas: (t) => piezasDe(V.piezaAlto, t, B1, tRew0, { luz: 0.6, roja: 1 }),
         sobre: (ctx, t) => {
           // onda de «tiempo detenido»
           const u = (t - tFreeze) / 0.42;
@@ -363,6 +384,7 @@ export function crearEscenas3(V, T) {
         } },
       { id: 'G', desde: tRew1, entrada: 'corte',
         camara: (t) => cam(540, 960, lerp(1.0, 1.04, k01(t, tRew1, tAprueba))),
+        piezas: (t) => piezasDe(V.piezaG, t, B4, tAprueba, { luz: 0.5 }),
         dibujar: (ctx, t, c, pintar) => frenteTesista(ctx, t, { pintar, calido: sstep((t - tRew1) / 0.6), xT: 430, yT: V.yTesistaG ?? 1440, sT: 1.3, sA: 0.92 }),
         sobre: (ctx, t) => {
           D.flash(ctx, 0.3 * D.pulso(t, tRew1, 0.16), '255,240,200');
@@ -460,6 +482,7 @@ export function crearProyecto3(V, tl) {
     claves: V.claves,
     tFin: () => tFin,
     tCea: () => tFin + (V.tSello ?? 1.25),
+    lemaMaxW: 840,                        // el lema pasa a dos líneas antes de tocar los bordes de la tarjeta
     lema: (m) => V.lema.map(([w, txt, oro]) => ({ t: m('s6_cta', w), txt, oro: !!oro })),
     marcasMusica: () => ({
       inicio: tA,                          // el suspenso empieza con la pregunta (en la alerta: sirena y voz)
@@ -485,11 +508,7 @@ export function crearProyecto3(V, tl) {
     sfx: () => {
       const B4 = R('s4_respuesta');
       const base = [
-        ...(a0 ? [
-          { type: 'impact', t: 0, gain: 0.45 },
-          { type: 'sirena', t: 0, gain: 0.3, dur: a0.speechEnd + 0.12, n: 2, duck: [a0.speechStart - 0.03, a0.speechEnd] },
-          { type: 'whoosh', t: tAl1 - 0.06, dur: 0.42, gain: 0.2 },
-        ] : []),
+        ...(a0 ? sfxApertura(introDe(V, a0, tAl1).estilo, { t1: tAl1, tGolpe: a0.speechStart, tVoz1: a0.speechEnd }) : []),
         ...(V.destello ? [{ type: 'shimmer', t: tA + V.destello[2] - 0.04, gain: 0.3, pan: 0.15 }] : []),
         { type: 'swipe', t: tZ[0] - 0.06, gain: 0.3 },
         { type: 'swipe', t: tZ[1] - 0.06, gain: 0.34 },

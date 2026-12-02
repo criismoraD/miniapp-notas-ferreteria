@@ -1,0 +1,560 @@
+{
+ "src": "jurado3_09_buho.wav",
+ "segments": [
+  {
+   "id": "s0_alerta",
+   "src": "jurado3_09_buho.wav",
+   "speaker": "buho",
+   "text": "La pregunta del millón: ¿la sabrías responder?",
+   "sub": "La pregunta del millón: ¿la sabrías responder?",
+   "cut": [
+    0.0,
+    3.84
+   ],
+   "marks": {
+    "la": 0.0,
+    "pregunta": 0.49,
+    "del": 1.003,
+    "millon": 1.2,
+    "la_2": 2.04,
+    "sabrias": 2.217,
+    "responder": 2.679
+   },
+   "words": [
+    [
+     "La",
+     0.0
+    ],
+    [
+     "pregunta",
+     0.49
+    ],
+    [
+     "del",
+     1.003
+    ],
+    [
+     "millón:",
+     1.2
+    ],
+    [
+     "¿la",
+     2.04
+    ],
+    [
+     "sabrías",
+     2.217
+    ],
+    [
+     "responder?",
+     2.679
+    ]
+   ]
+  },
+  {
+   "id": "s1_pregunta",
+   "src": "jurado3_09_presidente.wav",
+   "speaker": "presidente",
+   "text": "Explíqueme algo: ¿qué aporta realmente su investigación? ¿Qué cambia después de realizarla?",
+   "sub": "Explíqueme algo: ¿qué aporta realmente su investigación? ¿Qué cambia después de realizarla?",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "expliqueme": 0.31,
+    "algo": 0.862,
+    "que": 1.76,
+    "aporta": 1.932,
+    "realmente": 2.38,
+    "su": 2.966,
+    "investigacion": 3.138,
+    "que_2": 4.28,
+    "cambia": 4.491,
+    "despues": 4.872,
+    "de": 5.252,
+    "realizarla": 5.463
+   },
+   "words": [
+    [
+     "Explíqueme",
+     0.31
+    ],
+    [
+     "algo:",
+     0.862
+    ],
+    [
+     "¿qué",
+     1.76
+    ],
+    [
+     "aporta",
+     1.932
+    ],
+    [
+     "realmente",
+     2.38
+    ],
+    [
+     "su",
+     2.966
+    ],
+    [
+     "investigación?",
+     3.138
+    ],
+    [
+     "¿Qué",
+     4.28
+    ],
+    [
+     "cambia",
+     4.491
+    ],
+    [
+     "después",
+     4.872
+    ],
+    [
+     "de",
+     5.252
+    ],
+    [
+     "realizarla?",
+     5.463
+    ]
+   ]
+  },
+  {
+   "id": "s2_reaccion",
+   "src": "jurado3_09_tesista.wav",
+   "speaker": "tesista",
+   "text": "Bueno, aporta más conocimiento sobre el tema.",
+   "sub": "Bueno, aporta más conocimiento sobre el tema.",
+   "cut": [
+    0.0,
+    3.455
+   ],
+   "marks": {
+    "bueno": 0.42,
+    "aporta": 1.18,
+    "mas": 1.541,
+    "conocimiento": 1.68,
+    "sobre": 2.263,
+    "el": 2.512,
+    "tema": 2.651
+   },
+   "words": [
+    [
+     "Bueno,",
+     0.42
+    ],
+    [
+     "aporta",
+     1.18
+    ],
+    [
+     "más",
+     1.541
+    ],
+    [
+     "conocimiento",
+     1.68
+    ],
+    [
+     "sobre",
+     2.263
+    ],
+    [
+     "el",
+     2.512
+    ],
+    [
+     "tema.",
+     2.651
+    ]
+   ]
+  },
+  {
+   "id": "s3_alto",
+   "src": "jurado3_09_buho.wav",
+   "speaker": "buho",
+   "text": "¡Debes explicar qué conocimiento, utilidad o contribución concreta ofrece tu estudio!",
+   "sub": "¡Debes explicar qué conocimiento, utilidad o contribución concreta ofrece tu estudio!",
+   "cut": [
+    3.84,
+    10.17
+   ],
+   "marks": {
+    "debes": 4.0,
+    "explicar": 4.366,
+    "que": 4.895,
+    "conocimiento": 5.099,
+    "utilidad": 6.21,
+    "o": 6.905,
+    "contribucion": 7.109,
+    "concreta": 7.804,
+    "ofrece": 8.336,
+    "tu": 8.867,
+    "estudio": 9.071
+   },
+   "words": [
+    [
+     "¡Debes",
+     4.0
+    ],
+    [
+     "explicar",
+     4.366
+    ],
+    [
+     "qué",
+     4.895
+    ],
+    [
+     "conocimiento,",
+     5.099
+    ],
+    [
+     "utilidad",
+     6.21
+    ],
+    [
+     "o",
+     6.905
+    ],
+    [
+     "contribución",
+     7.109
+    ],
+    [
+     "concreta",
+     7.804
+    ],
+    [
+     "ofrece",
+     8.336
+    ],
+    [
+     "tu",
+     8.867
+    ],
+    [
+     "estudio!",
+     9.071
+    ]
+   ]
+  },
+  {
+   "id": "s4_respuesta",
+   "src": "jurado3_09_tesista.wav",
+   "speaker": "tesista",
+   "text": "Mi investigación aporta evidencia sobre la problemática estudiada, permite comprender mejor el comportamiento de las variables y puede servir como referencia para orientar futuras decisiones o investigaciones en este contexto.",
+   "sub": "Mi investigación aporta evidencia sobre la problemática estudiada, permite comprender mejor el comportamiento de las variables y puede servir como referencia para orientar futuras decisiones o investigaciones en este contexto.",
+   "cut": [
+    3.455,
+    99.0
+   ],
+   "marks": {
+    "mi": 3.97,
+    "investigacion": 4.124,
+    "aporta": 4.769,
+    "evidencia": 5.168,
+    "sobre": 5.69,
+    "la": 5.966,
+    "problematica": 6.12,
+    "estudiada": 6.765,
+    "permite": 7.91,
+    "comprender": 8.33,
+    "mejor": 8.75,
+    "el": 9.041,
+    "comportamiento": 9.202,
+    "de": 9.88,
+    "las": 10.042,
+    "variables": 10.203,
+    "y": 10.623,
+    "puede": 11.17,
+    "servir": 11.482,
+    "como": 11.795,
+    "referencia": 12.107,
+    "para": 12.697,
+    "orientar": 13.01,
+    "futuras": 13.461,
+    "decisiones": 13.912,
+    "o": 14.503,
+    "investigaciones": 14.676,
+    "en": 15.544,
+    "este": 15.718,
+    "contexto": 16.03
+   },
+   "words": [
+    [
+     "Mi",
+     3.97
+    ],
+    [
+     "investigación",
+     4.124
+    ],
+    [
+     "aporta",
+     4.769
+    ],
+    [
+     "evidencia",
+     5.168
+    ],
+    [
+     "sobre",
+     5.69
+    ],
+    [
+     "la",
+     5.966
+    ],
+    [
+     "problemática",
+     6.12
+    ],
+    [
+     "estudiada,",
+     6.765
+    ],
+    [
+     "permite",
+     7.91
+    ],
+    [
+     "comprender",
+     8.33
+    ],
+    [
+     "mejor",
+     8.75
+    ],
+    [
+     "el",
+     9.041
+    ],
+    [
+     "comportamiento",
+     9.202
+    ],
+    [
+     "de",
+     9.88
+    ],
+    [
+     "las",
+     10.042
+    ],
+    [
+     "variables",
+     10.203
+    ],
+    [
+     "y",
+     10.623
+    ],
+    [
+     "puede",
+     11.17
+    ],
+    [
+     "servir",
+     11.482
+    ],
+    [
+     "como",
+     11.795
+    ],
+    [
+     "referencia",
+     12.107
+    ],
+    [
+     "para",
+     12.697
+    ],
+    [
+     "orientar",
+     13.01
+    ],
+    [
+     "futuras",
+     13.461
+    ],
+    [
+     "decisiones",
+     13.912
+    ],
+    [
+     "o",
+     14.503
+    ],
+    [
+     "investigaciones",
+     14.676
+    ],
+    [
+     "en",
+     15.544
+    ],
+    [
+     "este",
+     15.718
+    ],
+    [
+     "contexto.",
+     16.03
+    ]
+   ]
+  },
+  {
+   "id": "s5_leccion",
+   "src": "jurado3_09_buho.wav",
+   "speaker": "buho",
+   "text": "No confundas investigar un tema con generar un aporte. ¡Debes explicar para qué sirve tu investigación!",
+   "sub": "No confundas investigar un tema con generar un aporte. ¡Debes explicar para qué sirve tu investigación!",
+   "cut": [
+    10.17,
+    17.12
+   ],
+   "marks": {
+    "no": 10.32,
+    "confundas": 10.505,
+    "investigar": 10.987,
+    "un": 11.616,
+    "tema": 11.801,
+    "con": 12.135,
+    "generar": 12.32,
+    "un_2": 12.801,
+    "aporte": 12.987,
+    "debes": 14.09,
+    "explicar": 14.418,
+    "para": 14.892,
+    "que": 15.22,
+    "sirve": 15.403,
+    "tu": 15.731,
+    "investigacion": 15.913
+   },
+   "words": [
+    [
+     "No",
+     10.32
+    ],
+    [
+     "confundas",
+     10.505
+    ],
+    [
+     "investigar",
+     10.987
+    ],
+    [
+     "un",
+     11.616
+    ],
+    [
+     "tema",
+     11.801
+    ],
+    [
+     "con",
+     12.135
+    ],
+    [
+     "generar",
+     12.32
+    ],
+    [
+     "un",
+     12.801
+    ],
+    [
+     "aporte.",
+     12.987
+    ],
+    [
+     "¡Debes",
+     14.09
+    ],
+    [
+     "explicar",
+     14.418
+    ],
+    [
+     "para",
+     14.892
+    ],
+    [
+     "qué",
+     15.22
+    ],
+    [
+     "sirve",
+     15.403
+    ],
+    [
+     "tu",
+     15.731
+    ],
+    [
+     "investigación!",
+     15.913
+    ]
+   ]
+  },
+  {
+   "id": "s6_cta",
+   "src": "jurado3_09_buho.wav",
+   "speaker": "buho",
+   "text": "¿Cuál es el aporte de tu tesis?",
+   "sub": "¿Cuál es el aporte de tu tesis?",
+   "cut": [
+    17.12,
+    99.0
+   ],
+   "marks": {
+    "cual": 17.51,
+    "es": 17.663,
+    "el": 17.816,
+    "aporte": 17.969,
+    "de": 18.366,
+    "tu": 18.519,
+    "tesis": 18.672
+   },
+   "words": [
+    [
+     "¿Cuál",
+     17.51
+    ],
+    [
+     "es",
+     17.663
+    ],
+    [
+     "el",
+     17.816
+    ],
+    [
+     "aporte",
+     17.969
+    ],
+    [
+     "de",
+     18.366
+    ],
+    [
+     "tu",
+     18.519
+    ],
+    [
+     "tesis?",
+     18.672
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,545 @@
+{
+ "src": "jurado3_05_buho.wav",
+ "segments": [
+  {
+   "id": "s0_alerta",
+   "src": "jurado3_05_buho.wav",
+   "speaker": "buho",
+   "text": "Si el jurado te pregunta esto… no respondas así.",
+   "sub": "Si el jurado te pregunta esto… no respondas así.",
+   "cut": [
+    0.0,
+    4.145
+   ],
+   "marks": {
+    "si": 0.59,
+    "el": 0.772,
+    "jurado": 0.953,
+    "te": 1.425,
+    "pregunta": 1.607,
+    "esto": 2.52,
+    "no": 2.787,
+    "respondas": 2.936,
+    "asi": 3.321
+   },
+   "words": [
+    [
+     "Si",
+     0.59
+    ],
+    [
+     "el",
+     0.772
+    ],
+    [
+     "jurado",
+     0.953
+    ],
+    [
+     "te",
+     1.425
+    ],
+    [
+     "pregunta",
+     1.607
+    ],
+    [
+     "esto…",
+     2.52
+    ],
+    [
+     "no",
+     2.787
+    ],
+    [
+     "respondas",
+     2.936
+    ],
+    [
+     "así.",
+     3.321
+    ]
+   ]
+  },
+  {
+   "id": "s1_pregunta",
+   "src": "jurado3_05_secretaria.wav",
+   "speaker": "secretaria",
+   "text": "¿Cómo demuestra que su cuestionario realmente mide las variables que pretende investigar?",
+   "sub": "¿Cómo demuestra que su cuestionario realmente mide las variables que pretende investigar?",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "como": 0.28,
+    "demuestra": 0.632,
+    "que": 1.14,
+    "su": 1.336,
+    "cuestionario": 1.531,
+    "realmente": 2.196,
+    "mide": 2.861,
+    "las": 3.213,
+    "variables": 3.408,
+    "que_2": 3.917,
+    "pretende": 4.112,
+    "investigar": 4.62
+   },
+   "words": [
+    [
+     "¿Cómo",
+     0.28
+    ],
+    [
+     "demuestra",
+     0.632
+    ],
+    [
+     "que",
+     1.14
+    ],
+    [
+     "su",
+     1.336
+    ],
+    [
+     "cuestionario",
+     1.531
+    ],
+    [
+     "realmente",
+     2.196
+    ],
+    [
+     "mide",
+     2.861
+    ],
+    [
+     "las",
+     3.213
+    ],
+    [
+     "variables",
+     3.408
+    ],
+    [
+     "que",
+     3.917
+    ],
+    [
+     "pretende",
+     4.112
+    ],
+    [
+     "investigar?",
+     4.62
+    ]
+   ]
+  },
+  {
+   "id": "s2_reaccion",
+   "src": "jurado3_05_tesista.wav",
+   "speaker": "tesista",
+   "text": "Porque elaboré las preguntas de acuerdo con mi tema.",
+   "sub": "Porque elaboré las preguntas de acuerdo con mi tema.",
+   "cut": [
+    0.0,
+    3.97
+   ],
+   "marks": {
+    "porque": 0.0,
+    "elabore": 0.53,
+    "las": 1.151,
+    "preguntas": 1.333,
+    "de": 1.808,
+    "acuerdo": 1.99,
+    "con": 2.465,
+    "mi": 2.648,
+    "tema": 2.83
+   },
+   "words": [
+    [
+     "Porque",
+     0.0
+    ],
+    [
+     "elaboré",
+     0.53
+    ],
+    [
+     "las",
+     1.151
+    ],
+    [
+     "preguntas",
+     1.333
+    ],
+    [
+     "de",
+     1.808
+    ],
+    [
+     "acuerdo",
+     1.99
+    ],
+    [
+     "con",
+     2.465
+    ],
+    [
+     "mi",
+     2.648
+    ],
+    [
+     "tema.",
+     2.83
+    ]
+   ]
+  },
+  {
+   "id": "s3_alto",
+   "src": "jurado3_05_buho.wav",
+   "speaker": "buho",
+   "text": "¡Eso no es suficiente! Debes explicar cómo verificaste la validez del instrumento.",
+   "sub": "¡Eso no es suficiente! Debes explicar cómo verificaste la validez del instrumento.",
+   "cut": [
+    4.145,
+    9.945
+   ],
+   "marks": {
+    "eso": 4.66,
+    "no": 4.961,
+    "es": 5.128,
+    "suficiente": 5.295,
+    "debes": 6.26,
+    "explicar": 6.569,
+    "como": 7.016,
+    "verificaste": 7.325,
+    "la": 8.047,
+    "validez": 8.219,
+    "del": 8.666,
+    "instrumento": 8.838
+   },
+   "words": [
+    [
+     "¡Eso",
+     4.66
+    ],
+    [
+     "no",
+     4.961
+    ],
+    [
+     "es",
+     5.128
+    ],
+    [
+     "suficiente!",
+     5.295
+    ],
+    [
+     "Debes",
+     6.26
+    ],
+    [
+     "explicar",
+     6.569
+    ],
+    [
+     "cómo",
+     7.016
+    ],
+    [
+     "verificaste",
+     7.325
+    ],
+    [
+     "la",
+     8.047
+    ],
+    [
+     "validez",
+     8.219
+    ],
+    [
+     "del",
+     8.666
+    ],
+    [
+     "instrumento.",
+     8.838
+    ]
+   ]
+  },
+  {
+   "id": "s4_respuesta",
+   "src": "jurado3_05_tesista.wav",
+   "speaker": "tesista",
+   "text": "El instrumento fue sometido a un proceso de validación mediante juicio de expertos, quienes evaluaron la pertinencia, claridad y coherencia de los ítems, conforme al procedimiento establecido en mi investigación.",
+   "sub": "El instrumento fue sometido a un proceso de validación mediante juicio de expertos, quienes evaluaron la pertinencia, claridad y coherencia de los ítems, conforme al procedimiento establecido en mi investigación.",
+   "cut": [
+    3.97,
+    99.0
+   ],
+   "marks": {
+    "el": 4.12,
+    "instrumento": 4.285,
+    "fue": 4.845,
+    "sometido": 5.01,
+    "a": 5.571,
+    "un": 5.736,
+    "proceso": 5.901,
+    "de": 6.329,
+    "validacion": 6.494,
+    "mediante": 7.055,
+    "juicio": 7.483,
+    "de_2": 7.78,
+    "expertos": 7.945,
+    "quienes": 8.63,
+    "evaluaron": 8.967,
+    "la": 9.602,
+    "pertinencia": 9.789,
+    "claridad": 10.425,
+    "y": 10.911,
+    "coherencia": 11.098,
+    "de_3": 11.734,
+    "los": 11.921,
+    "items": 12.108,
+    "conforme": 12.445,
+    "al": 12.931,
+    "procedimiento": 13.118,
+    "establecido": 13.903,
+    "en": 14.688,
+    "mi": 14.875,
+    "investigacion": 15.062
+   },
+   "words": [
+    [
+     "El",
+     4.12
+    ],
+    [
+     "instrumento",
+     4.285
+    ],
+    [
+     "fue",
+     4.845
+    ],
+    [
+     "sometido",
+     5.01
+    ],
+    [
+     "a",
+     5.571
+    ],
+    [
+     "un",
+     5.736
+    ],
+    [
+     "proceso",
+     5.901
+    ],
+    [
+     "de",
+     6.329
+    ],
+    [
+     "validación",
+     6.494
+    ],
+    [
+     "mediante",
+     7.055
+    ],
+    [
+     "juicio",
+     7.483
+    ],
+    [
+     "de",
+     7.78
+    ],
+    [
+     "expertos,",
+     7.945
+    ],
+    [
+     "quienes",
+     8.63
+    ],
+    [
+     "evaluaron",
+     8.967
+    ],
+    [
+     "la",
+     9.602
+    ],
+    [
+     "pertinencia,",
+     9.789
+    ],
+    [
+     "claridad",
+     10.425
+    ],
+    [
+     "y",
+     10.911
+    ],
+    [
+     "coherencia",
+     11.098
+    ],
+    [
+     "de",
+     11.734
+    ],
+    [
+     "los",
+     11.921
+    ],
+    [
+     "ítems,",
+     12.108
+    ],
+    [
+     "conforme",
+     12.445
+    ],
+    [
+     "al",
+     12.931
+    ],
+    [
+     "procedimiento",
+     13.118
+    ],
+    [
+     "establecido",
+     13.903
+    ],
+    [
+     "en",
+     14.688
+    ],
+    [
+     "mi",
+     14.875
+    ],
+    [
+     "investigación.",
+     15.062
+    ]
+   ]
+  },
+  {
+   "id": "s5_leccion",
+   "src": "jurado3_05_buho.wav",
+   "speaker": "buho",
+   "text": "Recuerda: validez no significa simplemente que tu cuestionario esté bien redactado.",
+   "sub": "Recuerda: validez no significa simplemente que tu cuestionario esté bien redactado.",
+   "cut": [
+    9.945,
+    15.975
+   ],
+   "marks": {
+    "recuerda": 10.42,
+    "validez": 11.33,
+    "no": 11.813,
+    "significa": 11.999,
+    "simplemente": 12.631,
+    "que": 13.262,
+    "tu": 13.448,
+    "cuestionario": 13.634,
+    "este": 14.266,
+    "bien": 14.6,
+    "redactado": 14.786
+   },
+   "words": [
+    [
+     "Recuerda:",
+     10.42
+    ],
+    [
+     "validez",
+     11.33
+    ],
+    [
+     "no",
+     11.813
+    ],
+    [
+     "significa",
+     11.999
+    ],
+    [
+     "simplemente",
+     12.631
+    ],
+    [
+     "que",
+     13.262
+    ],
+    [
+     "tu",
+     13.448
+    ],
+    [
+     "cuestionario",
+     13.634
+    ],
+    [
+     "esté",
+     14.266
+    ],
+    [
+     "bien",
+     14.6
+    ],
+    [
+     "redactado.",
+     14.786
+    ]
+   ]
+  },
+  {
+   "id": "s6_cta",
+   "src": "jurado3_05_buho.wav",
+   "speaker": "buho",
+   "text": "¿Ya validaste tu instrumento?",
+   "sub": "¿Ya validaste tu instrumento?",
+   "cut": [
+    15.975,
+    99.0
+   ],
+   "marks": {
+    "ya": 16.48,
+    "validaste": 16.626,
+    "tu": 17.124,
+    "instrumento": 17.271
+   },
+   "words": [
+    [
+     "¿Ya",
+     16.48
+    ],
+    [
+     "validaste",
+     16.626
+    ],
+    [
+     "tu",
+     17.124
+    ],
+    [
+     "instrumento?",
+     17.271
+    ]
+   ]
+  }
+ ]
+}

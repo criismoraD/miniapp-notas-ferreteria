@@ -1360,6 +1360,99 @@ def sfx_error(c):
     return out * 0.32
 
 
+# Aperturas de los videos 3 a 10 (src/lib/cea/jurado3/aperturas.mjs): TV que se apaga, cortina de noticiero, mecha
+# encendida, ratonera que se dispara y fanfarria de concurso. Las que suenan bajo la voz se agachan con duck=[a, b].
+def _agachar(y, c, n_rampa=(0.05, 0.08)):
+    """Agacha una señal entre duck=[desde, hasta] (s desde el inicio de la señal) a duck_g de su nivel."""
+    a, b = c.get('duck', (99.0, 99.0))
+    g = c.get('duck_g', 0.4)
+    t = np.arange(len(y)) / SR
+    r_in, r_out = np.clip((t - a) / n_rampa[0], 0, 1), np.clip((t - b) / n_rampa[1], 0, 1)
+    return y * (1 - (1 - g) * r_in * (1 - r_out))
+
+
+def sfx_tv_off(c):
+    """Televisor de tubo que se apaga: zumbido agudo que cae, ráfaga de estática y un «tuc» final."""
+    d = 0.5
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    f = 3800 * np.exp(-t / 0.09) + 180
+    zum = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.16)
+    est = sos_filter(noise(n), 'bandpass', [1200, 7000]) * np.exp(-t / 0.05) * 0.7
+    tuc = np.sin(2 * np.pi * np.cumsum(90 + 120 * np.exp(-t / 0.02)) / SR) * np.exp(-np.maximum(t - 0.22, 0) / 0.05) * (t > 0.22)
+    y = zum * 0.45 + est + tuc * 0.6
+    return np.tanh(y * 1.3) * np.clip((d - t) / 0.04, 0, 1) * 0.42
+
+
+def sfx_noticia(c):
+    """Cortina de «ÚLTIMA HORA»: dos golpes de metales sintéticos (ta-TAAN) con timbal, cortos para no tapar la voz."""
+    d = 1.3
+    n = int(d * SR)
+    out = np.zeros(n)
+    for t0, notas, g, dec in [(0.0, [50, 57, 62, 66], 0.7, 0.12), (0.16, [53, 60, 65, 69], 1.0, 0.32)]:
+        i = int(t0 * SR)
+        m = n - i
+        tt = np.arange(m) / SR
+        acorde = sum(saw_blep(midi(k), m, 0.17 * j) for j, k in enumerate(notas))
+        acorde = sos_filter(acorde, 'lowpass', 2600) * np.minimum(tt / 0.008, 1) * np.exp(-tt / dec)
+        timbal = np.sin(2 * np.pi * np.cumsum(70 + 60 * np.exp(-tt / 0.03)) / SR) * np.exp(-tt / (dec + 0.08))
+        out[i:] += (acorde * 0.22 + timbal * 0.8) * g
+    t = np.arange(n) / SR
+    out += sos_filter(noise(n), 'highpass', 5000) * np.exp(-np.abs(t - 0.16) / 0.02) * 0.3     # platillo corto
+    return _agachar(np.tanh(out * 1.2) * 0.5, c)
+
+
+def sfx_mecha(c):
+    """Mecha encendida: siseo continuo con chispazos al azar durante dur s; se agacha bajo la voz."""
+    d = max(0.5, c.get('dur', 2.0))
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(11)
+    sis = sos_filter(noise(n), 'bandpass', [2500, 9000]) * (0.55 + 0.25 * np.sin(2 * np.pi * 6.3 * t + 1) * np.sin(2 * np.pi * 2.1 * t))
+    chis = np.zeros(n)
+    for _ in range(int(d * 22)):
+        i = int(r.random() * (n - 400))
+        m = int((0.002 + r.random() * 0.006) * SR)
+        chis[i:i + m] += noise(m) * (0.6 + r.random()) * np.exp(-np.arange(m) / (0.0015 * SR))
+    chis = sos_filter(chis, 'highpass', 1500)
+    y = np.tanh((sis * 0.5 + chis) * 1.2) * np.minimum(t / 0.03, 1) * np.clip((d - t) / 0.06, 0, 1)
+    return _agachar(y * 0.45, c)
+
+
+def sfx_snap(c):
+    """Ratonera que se dispara: chasquido metálico seco, resorte que vibra y golpe de madera."""
+    d = 0.42
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    clic = sos_filter(noise(n), 'highpass', 2500) * np.exp(-t / 0.004)
+    metal = sum(np.sin(2 * np.pi * f * t) * np.exp(-t / dd) for f, dd in [(2210, 0.05), (3470, 0.035), (5130, 0.02)])
+    resorte = np.sin(2 * np.pi * np.cumsum(420 + 60 * np.sin(2 * np.pi * 31 * t)) / SR) * np.exp(-t / 0.09) * 0.4
+    madera = np.sin(2 * np.pi * np.cumsum(160 + 90 * np.exp(-t / 0.01)) / SR) * np.exp(-t / 0.035)
+    y = clic * 1.1 + metal * 0.35 + resorte + madera * 0.9
+    return np.tanh(y * 1.6) * 0.5
+
+
+def sfx_millon(c):
+    """Fanfarria de concurso («la pregunta del millón»): barrido brillante hacia arriba, acorde mayor con brillo y timbal;
+    la cola queda suave bajo la voz."""
+    d = 1.6
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    out = np.zeros(n)
+    m = int(0.22 * SR)
+    tt = np.arange(m) / SR
+    glis = np.sin(2 * np.pi * np.cumsum(500 * 2 ** (tt / 0.22 * 2)) / SR) * np.minimum(tt / 0.01, 1) * 0.35
+    out[:m] += glis
+    i = int(0.2 * SR)
+    tt = np.arange(n - i) / SR
+    acorde = sum(saw_blep(midi(k), n - i, 0.13 * j) for j, k in enumerate([60, 64, 67, 72, 76]))
+    acorde = sos_filter(acorde, 'lowpass', 3200) * np.minimum(tt / 0.01, 1) * np.exp(-tt / 0.5) * 0.16
+    timbal = np.sin(2 * np.pi * np.cumsum(62 + 50 * np.exp(-tt / 0.03)) / SR) * np.exp(-tt / 0.35) * 0.8
+    brillo = sum(np.sin(2 * np.pi * midi(k) * tt) * np.exp(-tt / 0.7) for k in (84, 88, 91)) * 0.05 * (1 + np.sin(2 * np.pi * 9 * tt)) / 2
+    out[i:] += acorde + timbal + brillo
+    return _agachar(np.tanh(out * 1.2) * 0.55 * np.clip((d - t) / 0.2, 0, 1), c)
+
+
 def build_music_jurado3(dur, marks):
     """Música de «EL JURADO PREGUNTA – NIVEL 3» (tercera tanda: dramática, con remates de meme), Re menor → Fa mayor.
       · pregunta del jurado: dron grave, reloj y latido suave; «dun… dun… ¡DUUUN!» con el zoom dramático y el corte;
@@ -1572,6 +1665,8 @@ SFX = {
     'boom': sfx_boom, 'buzzer': sfx_buzzer, 'crickets': sfx_crickets, 'scratch': sfx_scratch, 'rewind': sfx_rewind,
     'freeze': sfx_freeze, 'heartbeat': sfx_heartbeat, 'whistle': sfx_whistle, 'ding': sfx_ding, 'error': sfx_error,
     'sirena': sfx_sirena,
+    # aperturas de los videos 3 a 10
+    'tv_off': sfx_tv_off, 'noticia': sfx_noticia, 'mecha': sfx_mecha, 'snap': sfx_snap, 'millon': sfx_millon,
 }
 
 

@@ -657,13 +657,19 @@ JURADO3_OPTS = dict(at=0.14, max_inner_pause=0.24, outro_tail=2.5,
                     tempos={"s0_alerta": 1.0, "s1_pregunta": 1.04, "s2_reaccion": 1.04, "s4_respuesta": 1.07},
                     gaps={"s1_pregunta": 0.5, "s2_reaccion": 1.05, "s3_alto": 1.45, "s4_respuesta": 1.0, "s5_leccion": 0.75,
                           "s6_cta": 0.45})
-for _n in (1, 2):
+for _n in range(1, 11):
     EXPLICA_TEMPO[f"cea-jurado3-{_n:02d}"] = 1.12
     EXPLICA_OPTS[f"cea-jurado3-{_n:02d}"] = json.loads(json.dumps(JURADO3_OPTS))
 # el 1 tiene el guion más largo: búho y respuesta apenas más ágiles para quedar en ~40 s
 EXPLICA_TEMPO["cea-jurado3-01"] = 1.15
 EXPLICA_OPTS["cea-jurado3-01"]["tempos"].update({"s1_pregunta": 1.06, "s4_respuesta": 1.1})
 EXPLICA_OPTS["cea-jurado3-01"]["outro_tail"] = 2.4
+# 5, 8 y 9: las aperturas más largas («Si el jurado te pregunta esto… no respondas así.», «¡Cuidado, tesista! Esta
+# pregunta tiene trampa.», «La pregunta del millón: ¿la sabrías responder?») van un poco más ágiles y la pregunta
+# entra antes, para que llegue hacia el segundo 3
+for _p in ("cea-jurado3-05", "cea-jurado3-08", "cea-jurado3-09"):
+    EXPLICA_OPTS[_p]["tempos"]["s0_alerta"] = 1.1
+    EXPLICA_OPTS[_p]["gaps"]["s1_pregunta"] = 0.4
 
 
 def explica_project(name):

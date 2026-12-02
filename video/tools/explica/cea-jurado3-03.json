@@ -1,0 +1,530 @@
+{
+ "src": "jurado3_03_buho.wav",
+ "segments": [
+  {
+   "id": "s0_alerta",
+   "src": "jurado3_03_buho.wav",
+   "speaker": "buho",
+   "text": "¡Cuidado! Tesis sin hipótesis.",
+   "sub": "¡Cuidado! Tesis sin hipótesis.",
+   "cut": [
+    0.0,
+    3.12
+   ],
+   "marks": {
+    "cuidado": 0.3,
+    "tesis": 1.3,
+    "sin": 1.692,
+    "hipotesis": 1.909
+   },
+   "words": [
+    [
+     "¡Cuidado!",
+     0.3
+    ],
+    [
+     "Tesis",
+     1.3
+    ],
+    [
+     "sin",
+     1.692
+    ],
+    [
+     "hipótesis.",
+     1.909
+    ]
+   ]
+  },
+  {
+   "id": "s1_pregunta",
+   "src": "jurado3_03_vocal.wav",
+   "speaker": "vocal",
+   "text": "He revisado su tesis y no encuentro hipótesis. ¿Por qué no las formuló?",
+   "sub": "He revisado su tesis y no encuentro hipótesis. ¿Por qué no las formuló?",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "he": 0.0,
+    "revisado": 0.165,
+    "su": 0.728,
+    "tesis": 0.893,
+    "y": 1.191,
+    "no": 1.356,
+    "encuentro": 1.521,
+    "hipotesis": 1.951,
+    "por": 3.23,
+    "que": 3.383,
+    "no_2": 3.535,
+    "las": 3.688,
+    "formulo": 3.84
+   },
+   "words": [
+    [
+     "He",
+     0.0
+    ],
+    [
+     "revisado",
+     0.165
+    ],
+    [
+     "su",
+     0.728
+    ],
+    [
+     "tesis",
+     0.893
+    ],
+    [
+     "y",
+     1.191
+    ],
+    [
+     "no",
+     1.356
+    ],
+    [
+     "encuentro",
+     1.521
+    ],
+    [
+     "hipótesis.",
+     1.951
+    ],
+    [
+     "¿Por",
+     3.23
+    ],
+    [
+     "qué",
+     3.383
+    ],
+    [
+     "no",
+     3.535
+    ],
+    [
+     "las",
+     3.688
+    ],
+    [
+     "formuló?",
+     3.84
+    ]
+   ]
+  },
+  {
+   "id": "s2_reaccion",
+   "src": "jurado3_03_tesista.wav",
+   "speaker": "tesista",
+   "text": "Pensé que todas las investigaciones debían tener hipótesis.",
+   "sub": "Pensé que todas las investigaciones debían tener hipótesis.",
+   "cut": [
+    0.0,
+    4.17
+   ],
+   "marks": {
+    "pense": 0.36,
+    "que": 0.685,
+    "todas": 0.865,
+    "las": 1.19,
+    "investigaciones": 1.37,
+    "debian": 2.272,
+    "tener": 2.741,
+    "hipotesis": 3.066
+   },
+   "words": [
+    [
+     "Pensé",
+     0.36
+    ],
+    [
+     "que",
+     0.685
+    ],
+    [
+     "todas",
+     0.865
+    ],
+    [
+     "las",
+     1.19
+    ],
+    [
+     "investigaciones",
+     1.37
+    ],
+    [
+     "debían",
+     2.272
+    ],
+    [
+     "tener",
+     2.741
+    ],
+    [
+     "hipótesis.",
+     3.066
+    ]
+   ]
+  },
+  {
+   "id": "s3_alto",
+   "src": "jurado3_03_buho.wav",
+   "speaker": "buho",
+   "text": "¡No necesariamente! La formulación de hipótesis depende del enfoque, alcance, diseño y criterios metodológicos de tu estudio.",
+   "sub": "¡No necesariamente! La formulación de hipótesis depende del enfoque, alcance, diseño y criterios metodológicos de tu estudio.",
+   "cut": [
+    3.12,
+    12.65
+   ],
+   "marks": {
+    "no": 3.53,
+    "necesariamente": 3.729,
+    "la": 5.3,
+    "formulacion": 5.475,
+    "de": 6.072,
+    "hipotesis": 6.247,
+    "depende": 6.843,
+    "del": 7.299,
+    "enfoque": 7.475,
+    "alcance": 8.25,
+    "diseno": 9.12,
+    "y": 9.605,
+    "criterios": 9.792,
+    "metodologicos": 10.277,
+    "de_2": 11.21,
+    "tu": 11.396,
+    "estudio": 11.583
+   },
+   "words": [
+    [
+     "¡No",
+     3.53
+    ],
+    [
+     "necesariamente!",
+     3.729
+    ],
+    [
+     "La",
+     5.3
+    ],
+    [
+     "formulación",
+     5.475
+    ],
+    [
+     "de",
+     6.072
+    ],
+    [
+     "hipótesis",
+     6.247
+    ],
+    [
+     "depende",
+     6.843
+    ],
+    [
+     "del",
+     7.299
+    ],
+    [
+     "enfoque,",
+     7.475
+    ],
+    [
+     "alcance,",
+     8.25
+    ],
+    [
+     "diseño",
+     9.12
+    ],
+    [
+     "y",
+     9.605
+    ],
+    [
+     "criterios",
+     9.792
+    ],
+    [
+     "metodológicos",
+     10.277
+    ],
+    [
+     "de",
+     11.21
+    ],
+    [
+     "tu",
+     11.396
+    ],
+    [
+     "estudio.",
+     11.583
+    ]
+   ]
+  },
+  {
+   "id": "s4_respuesta",
+   "src": "jurado3_03_tesista.wav",
+   "speaker": "tesista",
+   "text": "En mi investigación, por sus características metodológicas, no corresponde formular hipótesis. Por ello, desarrollé los objetivos y las preguntas de investigación conforme al diseño seleccionado.",
+   "sub": "En mi investigación, por sus características metodológicas, no corresponde formular hipótesis. Por ello, desarrollé los objetivos y las preguntas de investigación conforme al diseño seleccionado.",
+   "cut": [
+    4.17,
+    99.0
+   ],
+   "marks": {
+    "en": 4.61,
+    "mi": 4.767,
+    "investigacion": 4.925,
+    "por": 5.85,
+    "sus": 6.027,
+    "caracteristicas": 6.204,
+    "metodologicas": 7.091,
+    "no": 7.977,
+    "corresponde": 8.154,
+    "formular": 8.757,
+    "hipotesis": 9.218,
+    "por_2": 10.54,
+    "ello": 10.708,
+    "desarrolle": 11.01,
+    "los": 11.58,
+    "objetivos": 11.748,
+    "y": 12.319,
+    "las": 12.486,
+    "preguntas": 12.654,
+    "de": 13.09,
+    "investigacion_2": 13.258,
+    "conforme": 14.32,
+    "al": 14.705,
+    "diseno": 14.853,
+    "seleccionado": 15.237
+   },
+   "words": [
+    [
+     "En",
+     4.61
+    ],
+    [
+     "mi",
+     4.767
+    ],
+    [
+     "investigación,",
+     4.925
+    ],
+    [
+     "por",
+     5.85
+    ],
+    [
+     "sus",
+     6.027
+    ],
+    [
+     "características",
+     6.204
+    ],
+    [
+     "metodológicas,",
+     7.091
+    ],
+    [
+     "no",
+     7.977
+    ],
+    [
+     "corresponde",
+     8.154
+    ],
+    [
+     "formular",
+     8.757
+    ],
+    [
+     "hipótesis.",
+     9.218
+    ],
+    [
+     "Por",
+     10.54
+    ],
+    [
+     "ello,",
+     10.708
+    ],
+    [
+     "desarrollé",
+     11.01
+    ],
+    [
+     "los",
+     11.58
+    ],
+    [
+     "objetivos",
+     11.748
+    ],
+    [
+     "y",
+     12.319
+    ],
+    [
+     "las",
+     12.486
+    ],
+    [
+     "preguntas",
+     12.654
+    ],
+    [
+     "de",
+     13.09
+    ],
+    [
+     "investigación",
+     13.258
+    ],
+    [
+     "conforme",
+     14.32
+    ],
+    [
+     "al",
+     14.705
+    ],
+    [
+     "diseño",
+     14.853
+    ],
+    [
+     "seleccionado.",
+     15.237
+    ]
+   ]
+  },
+  {
+   "id": "s5_leccion",
+   "src": "jurado3_03_buho.wav",
+   "speaker": "buho",
+   "text": "No inventes hipótesis solamente para completar un capítulo. Justifica metodológicamente tu decisión.",
+   "sub": "No inventes hipótesis solamente para completar un capítulo. Justifica metodológicamente tu decisión.",
+   "cut": [
+    12.65,
+    20.125
+   ],
+   "marks": {
+    "no": 13.18,
+    "inventes": 13.355,
+    "hipotesis": 13.81,
+    "solamente": 14.405,
+    "para": 15.001,
+    "completar": 15.316,
+    "un": 15.771,
+    "capitulo": 15.946,
+    "justifica": 17.14,
+    "metodologicamente": 17.743,
+    "tu": 18.912,
+    "decision": 19.09
+   },
+   "words": [
+    [
+     "No",
+     13.18
+    ],
+    [
+     "inventes",
+     13.355
+    ],
+    [
+     "hipótesis",
+     13.81
+    ],
+    [
+     "solamente",
+     14.405
+    ],
+    [
+     "para",
+     15.001
+    ],
+    [
+     "completar",
+     15.316
+    ],
+    [
+     "un",
+     15.771
+    ],
+    [
+     "capítulo.",
+     15.946
+    ],
+    [
+     "Justifica",
+     17.14
+    ],
+    [
+     "metodológicamente",
+     17.743
+    ],
+    [
+     "tu",
+     18.912
+    ],
+    [
+     "decisión.",
+     19.09
+    ]
+   ]
+  },
+  {
+   "id": "s6_cta",
+   "src": "jurado3_03_buho.wav",
+   "speaker": "buho",
+   "text": "¿Tu tesis necesita hipótesis? Coméntanos.",
+   "sub": "¿Tu tesis necesita hipótesis? Coméntanos.",
+   "cut": [
+    20.125,
+    99.0
+   ],
+   "marks": {
+    "tu": 20.65,
+    "tesis": 20.81,
+    "necesita": 21.098,
+    "hipotesis": 21.641,
+    "comentanos": 22.81
+   },
+   "words": [
+    [
+     "¿Tu",
+     20.65
+    ],
+    [
+     "tesis",
+     20.81
+    ],
+    [
+     "necesita",
+     21.098
+    ],
+    [
+     "hipótesis?",
+     21.641
+    ],
+    [
+     "Coméntanos.",
+     22.81
+    ]
+   ]
+  }
+ ]
+}

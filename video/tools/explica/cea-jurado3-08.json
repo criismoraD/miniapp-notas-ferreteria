@@ -1,0 +1,560 @@
+{
+ "src": "jurado3_08_buho.wav",
+ "segments": [
+  {
+   "id": "s0_alerta",
+   "src": "jurado3_08_buho.wav",
+   "speaker": "buho",
+   "text": "¡Cuidado, tesista! Esta pregunta tiene trampa.",
+   "sub": "¡Cuidado, tesista! Esta pregunta tiene trampa.",
+   "cut": [
+    0.0,
+    3.84
+   ],
+   "marks": {
+    "cuidado": 0.0,
+    "tesista": 0.45,
+    "esta": 1.92,
+    "pregunta": 2.253,
+    "tiene": 2.733,
+    "trampa": 3.066
+   },
+   "words": [
+    [
+     "¡Cuidado,",
+     0.0
+    ],
+    [
+     "tesista!",
+     0.45
+    ],
+    [
+     "Esta",
+     1.92
+    ],
+    [
+     "pregunta",
+     2.253
+    ],
+    [
+     "tiene",
+     2.733
+    ],
+    [
+     "trampa.",
+     3.066
+    ]
+   ]
+  },
+  {
+   "id": "s1_pregunta",
+   "src": "jurado3_08_vocal.wav",
+   "speaker": "vocal",
+   "text": "Si otro investigador realiza un estudio similar y obtiene resultados distintos, ¿significa que su investigación está equivocada?",
+   "sub": "Si otro investigador realiza un estudio similar y obtiene resultados distintos, ¿significa que su investigación está equivocada?",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "si": 0.0,
+    "otro": 0.34,
+    "investigador": 0.628,
+    "realiza": 1.301,
+    "un": 1.845,
+    "estudio": 2.005,
+    "similar": 2.422,
+    "y": 2.838,
+    "obtiene": 2.998,
+    "resultados": 3.414,
+    "distintos": 3.959,
+    "significa": 4.85,
+    "que": 5.332,
+    "su": 5.473,
+    "investigacion": 5.615,
+    "esta": 6.21,
+    "equivocada": 6.465
+   },
+   "words": [
+    [
+     "Si",
+     0.0
+    ],
+    [
+     "otro",
+     0.34
+    ],
+    [
+     "investigador",
+     0.628
+    ],
+    [
+     "realiza",
+     1.301
+    ],
+    [
+     "un",
+     1.845
+    ],
+    [
+     "estudio",
+     2.005
+    ],
+    [
+     "similar",
+     2.422
+    ],
+    [
+     "y",
+     2.838
+    ],
+    [
+     "obtiene",
+     2.998
+    ],
+    [
+     "resultados",
+     3.414
+    ],
+    [
+     "distintos,",
+     3.959
+    ],
+    [
+     "¿significa",
+     4.85
+    ],
+    [
+     "que",
+     5.332
+    ],
+    [
+     "su",
+     5.473
+    ],
+    [
+     "investigación",
+     5.615
+    ],
+    [
+     "está",
+     6.21
+    ],
+    [
+     "equivocada?",
+     6.465
+    ]
+   ]
+  },
+  {
+   "id": "s2_reaccion",
+   "src": "jurado3_08_tesista.wav",
+   "speaker": "tesista",
+   "text": "Creo que sí, porque los resultados deberían ser iguales.",
+   "sub": "Creo que sí, porque los resultados deberían ser iguales.",
+   "cut": [
+    0.0,
+    3.875
+   ],
+   "marks": {
+    "creo": 0.45,
+    "que": 0.75,
+    "si": 0.917,
+    "porque": 1.56,
+    "los": 1.81,
+    "resultados": 1.948,
+    "deberian": 2.42,
+    "ser": 2.892,
+    "iguales": 3.03
+   },
+   "words": [
+    [
+     "Creo",
+     0.45
+    ],
+    [
+     "que",
+     0.75
+    ],
+    [
+     "sí,",
+     0.917
+    ],
+    [
+     "porque",
+     1.56
+    ],
+    [
+     "los",
+     1.81
+    ],
+    [
+     "resultados",
+     1.948
+    ],
+    [
+     "deberían",
+     2.42
+    ],
+    [
+     "ser",
+     2.892
+    ],
+    [
+     "iguales.",
+     3.03
+    ]
+   ]
+  },
+  {
+   "id": "s3_alto",
+   "src": "jurado3_08_buho.wav",
+   "speaker": "buho",
+   "text": "¡No necesariamente! Los resultados pueden variar por diferencias en las muestras, contextos, procedimientos o condiciones estudiadas.",
+   "sub": "¡No necesariamente! Los resultados pueden variar por diferencias en las muestras, contextos, procedimientos o condiciones estudiadas.",
+   "cut": [
+    3.84,
+    12.775
+   ],
+   "marks": {
+    "no": 4.23,
+    "necesariamente": 4.415,
+    "los": 5.68,
+    "resultados": 5.882,
+    "pueden": 6.569,
+    "variar": 6.933,
+    "por": 7.297,
+    "diferencias": 7.499,
+    "en": 8.186,
+    "las": 8.388,
+    "muestras": 8.59,
+    "contextos": 9.25,
+    "procedimientos": 10.25,
+    "o": 11.054,
+    "condiciones": 11.245,
+    "estudiadas": 11.896
+   },
+   "words": [
+    [
+     "¡No",
+     4.23
+    ],
+    [
+     "necesariamente!",
+     4.415
+    ],
+    [
+     "Los",
+     5.68
+    ],
+    [
+     "resultados",
+     5.882
+    ],
+    [
+     "pueden",
+     6.569
+    ],
+    [
+     "variar",
+     6.933
+    ],
+    [
+     "por",
+     7.297
+    ],
+    [
+     "diferencias",
+     7.499
+    ],
+    [
+     "en",
+     8.186
+    ],
+    [
+     "las",
+     8.388
+    ],
+    [
+     "muestras,",
+     8.59
+    ],
+    [
+     "contextos,",
+     9.25
+    ],
+    [
+     "procedimientos",
+     10.25
+    ],
+    [
+     "o",
+     11.054
+    ],
+    [
+     "condiciones",
+     11.245
+    ],
+    [
+     "estudiadas.",
+     11.896
+    ]
+   ]
+  },
+  {
+   "id": "s4_respuesta",
+   "src": "jurado3_08_tesista.wav",
+   "speaker": "tesista",
+   "text": "Las diferencias deben analizarse considerando las características metodológicas y contextuales de cada investigación, sin asumir automáticamente que una de ellas es incorrecta.",
+   "sub": "Las diferencias deben analizarse considerando las características metodológicas y contextuales de cada investigación, sin asumir automáticamente que una de ellas es incorrecta.",
+   "cut": [
+    3.875,
+    99.0
+   ],
+   "marks": {
+    "las": 4.32,
+    "diferencias": 4.481,
+    "deben": 5.029,
+    "analizarse": 5.32,
+    "considerando": 5.997,
+    "las_2": 6.674,
+    "caracteristicas": 6.835,
+    "metodologicas": 7.641,
+    "y": 8.447,
+    "contextuales": 8.608,
+    "de": 9.156,
+    "cada": 9.318,
+    "investigacion": 9.608,
+    "sin": 10.8,
+    "asumir": 10.956,
+    "automaticamente": 11.362,
+    "que": 12.266,
+    "una": 12.422,
+    "de_2": 12.703,
+    "ellas": 12.859,
+    "es": 13.14,
+    "incorrecta": 13.296
+   },
+   "words": [
+    [
+     "Las",
+     4.32
+    ],
+    [
+     "diferencias",
+     4.481
+    ],
+    [
+     "deben",
+     5.029
+    ],
+    [
+     "analizarse",
+     5.32
+    ],
+    [
+     "considerando",
+     5.997
+    ],
+    [
+     "las",
+     6.674
+    ],
+    [
+     "características",
+     6.835
+    ],
+    [
+     "metodológicas",
+     7.641
+    ],
+    [
+     "y",
+     8.447
+    ],
+    [
+     "contextuales",
+     8.608
+    ],
+    [
+     "de",
+     9.156
+    ],
+    [
+     "cada",
+     9.318
+    ],
+    [
+     "investigación,",
+     9.608
+    ],
+    [
+     "sin",
+     10.8
+    ],
+    [
+     "asumir",
+     10.956
+    ],
+    [
+     "automáticamente",
+     11.362
+    ],
+    [
+     "que",
+     12.266
+    ],
+    [
+     "una",
+     12.422
+    ],
+    [
+     "de",
+     12.703
+    ],
+    [
+     "ellas",
+     12.859
+    ],
+    [
+     "es",
+     13.14
+    ],
+    [
+     "incorrecta.",
+     13.296
+    ]
+   ]
+  },
+  {
+   "id": "s5_leccion",
+   "src": "jurado3_08_buho.wav",
+   "speaker": "buho",
+   "text": "La ciencia no consiste en conseguir siempre los mismos resultados, sino en interpretarlos con rigor.",
+   "sub": "La ciencia no consiste en conseguir siempre los mismos resultados, sino en interpretarlos con rigor.",
+   "cut": [
+    12.775,
+    19.82
+   ],
+   "marks": {
+    "la": 12.95,
+    "ciencia": 13.31,
+    "no": 13.69,
+    "consiste": 13.901,
+    "en": 14.451,
+    "conseguir": 14.662,
+    "siempre": 15.211,
+    "los": 15.591,
+    "mismos": 15.802,
+    "resultados": 16.183,
+    "sino": 17.46,
+    "en_2": 17.81,
+    "interpretarlos": 18.004,
+    "con": 18.821,
+    "rigor": 19.016
+   },
+   "words": [
+    [
+     "La",
+     12.95
+    ],
+    [
+     "ciencia",
+     13.31
+    ],
+    [
+     "no",
+     13.69
+    ],
+    [
+     "consiste",
+     13.901
+    ],
+    [
+     "en",
+     14.451
+    ],
+    [
+     "conseguir",
+     14.662
+    ],
+    [
+     "siempre",
+     15.211
+    ],
+    [
+     "los",
+     15.591
+    ],
+    [
+     "mismos",
+     15.802
+    ],
+    [
+     "resultados,",
+     16.183
+    ],
+    [
+     "sino",
+     17.46
+    ],
+    [
+     "en",
+     17.81
+    ],
+    [
+     "interpretarlos",
+     18.004
+    ],
+    [
+     "con",
+     18.821
+    ],
+    [
+     "rigor.",
+     19.016
+    ]
+   ]
+  },
+  {
+   "id": "s6_cta",
+   "src": "jurado3_08_buho.wav",
+   "speaker": "buho",
+   "text": "¿Te han preguntado algo parecido?",
+   "sub": "¿Te han preguntado algo parecido?",
+   "cut": [
+    19.82,
+    99.0
+   ],
+   "marks": {
+    "te": 20.22,
+    "han": 20.36,
+    "preguntado": 20.499,
+    "algo": 20.974,
+    "parecido": 21.226
+   },
+   "words": [
+    [
+     "¿Te",
+     20.22
+    ],
+    [
+     "han",
+     20.36
+    ],
+    [
+     "preguntado",
+     20.499
+    ],
+    [
+     "algo",
+     20.974
+    ],
+    [
+     "parecido?",
+     21.226
+    ]
+   ]
+  }
+ ]
+}

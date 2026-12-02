@@ -514,6 +514,125 @@ JURADO3 = {
          'Una investigación no debe partir únicamente de una percepción personal. Debe tener un problema fundamentado.'),
         ('s6_cta', 'jurado3_02_buho.wav', 'buho', 'Guarda este video para tu sustentación.'),
     ],
+
+    # Videos 3–10: cada uno con otra apertura (pedido del cliente: «varía las intros, que diga CUIDADO TESIS, o JALÉ LA
+    # TESIS PERO, o CUIDADO CUANDO SUSTENTES … y añade otras opciones, textos extensos»). La dice el búho, salvo en el 6
+    # («Jalé la tesis, pero…», en primera persona: la dice el tesista). Nunca con una palabra que el búho repite después.
+    'cea-jurado3-03': [
+        ('s0_alerta', 'jurado3_03_buho.wav', 'buho', '¡Cuidado! Tesis sin hipótesis.'),
+        ('s1_pregunta', 'jurado3_03_vocal.wav', 'vocal', 'He revisado su tesis y no encuentro hipótesis. ¿Por qué no las formuló?'),
+        ('s2_reaccion', 'jurado3_03_tesista.wav', 'tesista', 'Pensé que todas las investigaciones debían tener hipótesis.'),
+        ('s3_alto', 'jurado3_03_buho.wav', 'buho',
+         '¡No necesariamente! La formulación de hipótesis depende del enfoque, alcance, diseño y criterios metodológicos '
+         'de tu estudio.'),
+        ('s4_respuesta', 'jurado3_03_tesista.wav', 'tesista',
+         'En mi investigación, por sus características metodológicas, no corresponde formular hipótesis. Por ello, '
+         'desarrollé los objetivos y las preguntas de investigación conforme al diseño seleccionado.'),
+        ('s5_leccion', 'jurado3_03_buho.wav', 'buho',
+         'No inventes hipótesis solamente para completar un capítulo. Justifica metodológicamente tu decisión.'),
+        ('s6_cta', 'jurado3_03_buho.wav', 'buho', '¿Tu tesis necesita hipótesis? Coméntanos.'),
+    ],
+    'cea-jurado3-04': [
+        ('s0_alerta', 'jurado3_04_buho.wav', 'buho', '¡Cuidado cuando sustentes!'),
+        ('s1_pregunta', 'jurado3_04_presidente.wav', 'presidente',
+         'Usted habla de variables muy generales. ¿Cómo logró convertirlas en indicadores medibles?'),
+        ('s2_reaccion', 'jurado3_04_tesista.wav', 'tesista', 'Simplemente elaboré algunas preguntas para mi cuestionario.'),
+        ('s3_alto', 'jurado3_04_buho.wav', 'buho', '¡Te faltó explicar el proceso!'),
+        ('s4_respuesta', 'jurado3_04_tesista.wav', 'tesista',
+         'Primero identifiqué las dimensiones de cada variable, después establecí los indicadores correspondientes y '
+         'finalmente los traduje en ítems que permiten recoger información de acuerdo con la definición operacional.'),
+        ('s5_leccion', 'jurado3_04_buho.wav', 'buho',
+         '¡Así demuestras que tus variables no están solamente escritas, sino que tienen una forma de medición!'),
+        ('s6_cta', 'jurado3_04_buho.wav', 'buho', 'Síguenos para aprender metodología de investigación.'),
+    ],
+    'cea-jurado3-05': [
+        ('s0_alerta', 'jurado3_05_buho.wav', 'buho', 'Si el jurado te pregunta esto… no respondas así.'),
+        ('s1_pregunta', 'jurado3_05_secretaria.wav', 'secretaria',
+         '¿Cómo demuestra que su cuestionario realmente mide las variables que pretende investigar?'),
+        ('s2_reaccion', 'jurado3_05_tesista.wav', 'tesista', 'Porque elaboré las preguntas de acuerdo con mi tema.'),
+        ('s3_alto', 'jurado3_05_buho.wav', 'buho',
+         '¡Eso no es suficiente! Debes explicar cómo verificaste la validez del instrumento.'),
+        ('s4_respuesta', 'jurado3_05_tesista.wav', 'tesista',
+         'El instrumento fue sometido a un proceso de validación mediante juicio de expertos, quienes evaluaron la '
+         'pertinencia, claridad y coherencia de los ítems, conforme al procedimiento establecido en mi investigación.'),
+        ('s5_leccion', 'jurado3_05_buho.wav', 'buho',
+         'Recuerda: validez no significa simplemente que tu cuestionario esté bien redactado.'),
+        ('s6_cta', 'jurado3_05_buho.wav', 'buho', '¿Ya validaste tu instrumento?'),
+    ],
+    'cea-jurado3-06': [
+        ('s0_alerta', 'jurado3_06_tesista.wav', 'tesista', 'Jalé la tesis, pero…'),
+        ('s1_pregunta', 'jurado3_06_vocal.wav', 'vocal',
+         '¿Por qué utilizó Spearman y no Pearson para analizar la relación entre sus variables?'),
+        ('s2_reaccion', 'jurado3_06_tesista.wav', 'tesista', 'Porque el programa estadístico me dio ese resultado.'),
+        ('s3_alto', 'jurado3_06_buho.wav', 'buho', '¡El software calcula, pero tú debes justificar la decisión!'),
+        ('s4_respuesta', 'jurado3_06_tesista.wav', 'tesista',
+         'Seleccioné el coeficiente de Spearman considerando las características de los datos, su nivel de medición y '
+         'los supuestos estadísticos evaluados, por lo que resultó adecuado para el análisis planteado.'),
+        ('s5_leccion', 'jurado3_06_buho.wav', 'buho',
+         'Nunca respondas que utilizaste una prueba solamente porque SPSS te la mostró.'),
+        ('s6_cta', 'jurado3_06_buho.wav', 'buho', 'La estadística también se defiende.'),
+    ],
+    'cea-jurado3-07': [
+        ('s0_alerta', 'jurado3_07_buho.wav', 'buho', 'Esta respuesta te puede jalar la tesis.'),
+        ('s1_pregunta', 'jurado3_07_presidente.wav', 'presidente',
+         '¿Cómo garantizó que los participantes de su investigación no fueran perjudicados?'),
+        ('s2_reaccion', 'jurado3_07_tesista.wav', 'tesista', 'Solamente les pedí que respondieran las encuestas.'),
+        ('s3_alto', 'jurado3_07_buho.wav', 'buho', '¡Debes explicar cómo protegiste sus derechos y su información!'),
+        ('s4_respuesta', 'jurado3_07_tesista.wav', 'tesista',
+         'Se informó a los participantes sobre el propósito del estudio, se respetó su participación voluntaria y se '
+         'protegió la confidencialidad de la información recopilada, de acuerdo con las disposiciones éticas aplicables.'),
+        ('s5_leccion', 'jurado3_07_buho.wav', 'buho',
+         'Investigar no significa solamente obtener datos. También significa respetar a quienes los proporcionan.'),
+        ('s6_cta', 'jurado3_07_buho.wav', 'buho', 'La ética también forma parte de tu tesis.'),
+    ],
+    'cea-jurado3-08': [
+        ('s0_alerta', 'jurado3_08_buho.wav', 'buho', '¡Cuidado, tesista! Esta pregunta tiene trampa.'),
+        ('s1_pregunta', 'jurado3_08_vocal.wav', 'vocal',
+         'Si otro investigador realiza un estudio similar y obtiene resultados distintos, ¿significa que su '
+         'investigación está equivocada?'),
+        ('s2_reaccion', 'jurado3_08_tesista.wav', 'tesista', 'Creo que sí, porque los resultados deberían ser iguales.'),
+        ('s3_alto', 'jurado3_08_buho.wav', 'buho',
+         '¡No necesariamente! Los resultados pueden variar por diferencias en las muestras, contextos, procedimientos o '
+         'condiciones estudiadas.'),
+        ('s4_respuesta', 'jurado3_08_tesista.wav', 'tesista',
+         'Las diferencias deben analizarse considerando las características metodológicas y contextuales de cada '
+         'investigación, sin asumir automáticamente que una de ellas es incorrecta.'),
+        ('s5_leccion', 'jurado3_08_buho.wav', 'buho',
+         'La ciencia no consiste en conseguir siempre los mismos resultados, sino en interpretarlos con rigor.'),
+        ('s6_cta', 'jurado3_08_buho.wav', 'buho', '¿Te han preguntado algo parecido?'),
+    ],
+    'cea-jurado3-09': [
+        ('s0_alerta', 'jurado3_09_buho.wav', 'buho', 'La pregunta del millón: ¿la sabrías responder?'),
+        ('s1_pregunta', 'jurado3_09_presidente.wav', 'presidente',
+         'Explíqueme algo: ¿qué aporta realmente su investigación? ¿Qué cambia después de realizarla?'),
+        ('s2_reaccion', 'jurado3_09_tesista.wav', 'tesista', 'Bueno, aporta más conocimiento sobre el tema.'),
+        ('s3_alto', 'jurado3_09_buho.wav', 'buho',
+         '¡Debes explicar qué conocimiento, utilidad o contribución concreta ofrece tu estudio!'),
+        ('s4_respuesta', 'jurado3_09_tesista.wav', 'tesista',
+         'Mi investigación aporta evidencia sobre la problemática estudiada, permite comprender mejor el comportamiento '
+         'de las variables y puede servir como referencia para orientar futuras decisiones o investigaciones en este '
+         'contexto.'),
+        ('s5_leccion', 'jurado3_09_buho.wav', 'buho',
+         'No confundas investigar un tema con generar un aporte. ¡Debes explicar para qué sirve tu investigación!'),
+        ('s6_cta', 'jurado3_09_buho.wav', 'buho', '¿Cuál es el aporte de tu tesis?'),
+    ],
+    'cea-jurado3-10': [
+        ('s0_alerta', 'jurado3_10_buho.wav', 'buho', 'Nunca digas esto en tu sustentación.'),
+        ('s1_pregunta', 'jurado3_10_secretaria.wav', 'secretaria',
+         'Toda investigación tiene limitaciones. ¿Cuál considera que fue la principal limitación de su estudio?'),
+        ('s2_reaccion', 'jurado3_10_tesista.wav', 'tesista', 'Ninguna, profesora. Mi investigación se desarrolló correctamente.'),
+        ('s3_alto', 'jurado3_10_buho.wav', 'buho',
+         '¡Cuidado! Reconocer una limitación no significa que tu investigación sea deficiente.'),
+        ('s4_respuesta', 'jurado3_10_tesista.wav', 'tesista',
+         'Una de las limitaciones fue el acceso restringido a determinados participantes, lo que exigió ajustar el '
+         'proceso de recolección de información. Sin embargo, se respetaron los criterios metodológicos establecidos y '
+         'se consideró esta condición al interpretar los resultados.'),
+        ('s5_leccion', 'jurado3_10_buho.wav', 'buho',
+         'Un buen investigador reconoce hasta dónde llegan sus resultados y evita afirmar más de lo que sus datos '
+         'permiten.'),
+        ('s6_cta', 'jurado3_10_buho.wav', 'buho', 'Prepárate para las preguntas difíciles. Grupo Cea.',
+         'Prepárate para las preguntas difíciles. GROUP CEA.'),
+    ],
 }
 
 
@@ -578,15 +697,15 @@ def build3(project):
     """Nivel 3: varias tomas (una por personaje) → escenas en el orden del guion, cada una con src y speaker."""
     lineas = JURADO3[project]
     por_src = {}
-    for sid, src, quien, text in lineas:
-        por_src.setdefault(src, []).append((sid, quien, text))
+    for sid, src, quien, text, *resto in lineas:          # 5.º campo opcional: subtítulo (mismas palabras)
+        por_src.setdefault(src, []).append((sid, quien, text, resto[0] if resto else text))
     hechas = {}
     for src, escenas in por_src.items():
         r = alinear(str(RAW / src), ' '.join(e[2] for e in escenas))
         r['inicios'] = repartir(r)
         words, starts, pauses = r['palabras'], r['inicios'], r['pausas']
         lst, i = [], 0
-        for sid, quien, text in escenas:
+        for sid, quien, text, sub in escenas:
             toks = TOKEN.findall(text)
             n = len(toks)
             w, t = words[i:i + n], starts[i:i + n]
@@ -598,7 +717,7 @@ def build3(project):
                 marks[kk] = tt
                 claves.append(kk)
             marks.update(FIX.get(project, {}).get(sid, {}))
-            lst.append(dict(id=sid, src=src, speaker=quien, text=text, sub=text, first=t[0], marks=marks,
+            lst.append(dict(id=sid, src=src, speaker=quien, text=text, sub=sub, first=t[0], marks=marks,
                             words=[[v, marks[k]] for v, k in zip(toks, claves)]))
             i += n
         if i != len(words):
