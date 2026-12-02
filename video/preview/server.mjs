@@ -6,7 +6,8 @@
 //
 // Rutas:
 //   /                         página con los grupos (GROUP CEA · Tesis · Portal del Cliente · Tutoriales del Portal · Cursos · Tesis 2 · ferretería · cualquier negocio)
-//   /<video>.mp4              video con soporte de Range (206); ?descargar=1 lo baja como archivo
+//   /<video>.mp4              video con soporte de Range (206); ?descargar=1 lo baja como archivo (la página agrega
+//                             ?v=<tamaño+fecha> para que ninguna caché muestre una versión anterior)
 //   /<video>.jpg              portada (fotograma fijo, 720 px de ancho: 720×1280 o, en los horizontales, 720×405)
 //   /video.mp4, /poster.jpg   alias del anuncio de ferretería (enlaces compartidos antes)
 //   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
@@ -60,12 +61,12 @@ const GRUPOS = [
 // portada = segundo del fotograma que se usa como portada
 const VIDEOS = [
   {
-    slug: 'jurado3-01', grupo: 'jurado3', tipo: 'Video 1', titulo: '¿Por qué delimitaste tu investigación en ese lugar y no en otro?', portada: 7.39,
+    slug: 'jurado3-01', grupo: 'jurado3', tipo: 'Video 1', titulo: '¿Por qué delimitaste tu investigación en ese lugar y no en otro?', portada: 0.5,
     archivo: 'group-cea_jurado3-01_delimitacion-del-lugar_41s_9x16.mp4',
     desc: '«¡ATENCIÓN!» desde el primer instante (sirena, velo rojo y cinta de precaución). El presidente revisa la tesis, levanta la mirada (brillo en los lentes) y pregunta; zoom dramático en escalones y ¡DUUUN!: el tesista en pánico (manos a la cara, «!?», «MODO PÁNICO: ACTIVADO») responde «porque allí me permitieron realizar las encuestas»; chicharra, sello «ASÍ NO» y grillos. El búho congela el tiempo («¡ALTO!»): ACCESO ≠ JUSTIFICACIÓN, CONTEXTO PERTINENTE → TU PROBLEMA DE INVESTIGACIÓN. Rebobinado y «ASÍ SÍ SE RESPONDE»: características del problema, contexto pertinente y objetivos; el jurado aprueba. Lección en formato meme: FACILIDAD DE ACCESO ✗ / JUSTIFICACIÓN CIENTÍFICA ✓. «¿Tu jurado también te preguntaría esto? Síguenos para prepararte.»',
   },
   {
-    slug: 'jurado3-02', grupo: 'jurado3', tipo: 'Video 2', titulo: '¿Cómo sabe que su problema de investigación realmente existe?', portada: 7.7,
+    slug: 'jurado3-02', grupo: 'jurado3', tipo: 'Video 2', titulo: '¿Cómo sabe que su problema de investigación realmente existe?', portada: 0.5,
     archivo: 'group-cea_jurado3-02_realidad-problematica_40s_9x16.mp4',
     desc: '«¡CUIDADO!» desde el primer instante (sirena, velo rojo y cinta de precaución). La secretaria revisa el capítulo I y pregunta qué evidencia tiene; zoom dramático y el tesista en pánico («ERROR 404: EVIDENCIA NO ENCONTRADA») responde que lo observó; rayón de disco, sello «ASÍ NO» con «FUENTE: CONFÍA EN MÍ». El búho congela el tiempo con su lupa: AFIRMACIÓN → EVIDENCIAS (datos, antecedentes, fuentes). Rebobinado y «ASÍ SÍ SE RESPONDE»: antecedentes documentales, información del contexto y evidencias de la situación → PROBLEMA FUNDAMENTADO. Lección: PERCEPCIÓN PERSONAL ✗ / PROBLEMA FUNDAMENTADO ✓. «Guarda este video para tu sustentación.»',
   },
@@ -713,14 +714,21 @@ function botonZip(g) {
   return `<a class="zip" href="/${g.zip.slug}.zip" download="${esc(g.zip.archivo)}">⬇ Descargar los ${vids.length} videos (ZIP · ${coma(mb, 0)} MB)</a>`;
 }
 
+/** «?v=…» según tamaño y fecha del archivo: si el video o la portada cambian, cambia la dirección y ninguna caché
+ *  (navegador, proxy de la vista previa) puede seguir mostrando la versión anterior. */
+function version(file) {
+  const st = statArchivo(file);
+  return st ? `${st.size.toString(36)}${Math.floor(st.mtimeMs).toString(36)}` : '0';
+}
+
 function tarjeta(v) {
   const d = datos(v);
   const info = d ? [d.dur != null ? `${coma(d.dur)} s` : null, `${coma(d.mb)} MB`].filter(Boolean).join(' · ') : 'no disponible';
   const h = v.horizontal ? ' class="h"' : '';
   const medio = d
-    ? `<video${h} controls playsinline preload="metadata"${d.portada ? ` poster="/${v.slug}.jpg"` : ''} src="/${v.slug}.mp4"></video>`
+    ? `<video${h} controls playsinline preload="metadata"${d.portada ? ` poster="/${v.slug}.jpg?v=${version(portadaDe(v))}"` : ''} src="/${v.slug}.mp4?v=${version(archivoDe(v))}"></video>`
     : `<div class="falta${v.horizontal ? ' h' : ''}">Falta el archivo<br><code>export/${esc(v.archivo)}</code></div>`;
-  const boton = d ? `\n    <a class="btn" href="/${v.slug}.mp4?descargar=1" download="${esc(v.archivo)}">Descargar MP4</a>` : '';
+  const boton = d ? `\n    <a class="btn" href="/${v.slug}.mp4?descargar=1&amp;v=${version(archivoDe(v))}" download="${esc(v.archivo)}">Descargar MP4</a>` : '';
   return `
   <article class="card${v.horizontal ? ' h' : ''}">
     <div class="top"><span class="chip${v.tipo === 'Tutorial' ? ' tut' : v.grupo === 'cea' || v.grupo === 'jurado' || v.grupo === 'app' ? ' cea' : ''}">${esc(v.tipo)}</span><span class="info">${info}</span></div>
