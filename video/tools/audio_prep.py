@@ -646,6 +646,23 @@ for _n, _a in JURADO2_AJUSTE.items():
     _o["outro_tail"] = _a["tail"]
     _o["max_inner_pause"] = 0.16
 
+# «EL JURADO PREGUNTA – NIVEL 3» (tercera tanda): diálogo con varias voces (tools/explica_seg.py · JURADO3, una toma por
+# personaje). Pausas «dramáticas» entre réplicas, que son el remate de cada momento: el golpe tras la pregunta del
+# jurado, el silencio incómodo tras la respuesta floja (grillos), la pausa del búho que congela la escena y el rebobinado
+# antes de la respuesta correcta. Voz del búho algo ágil (como en el Nivel 2); el jurado pregunta sin apuro y la
+# respuesta correcta del tesista va clara y segura. 35–40 s, como pide el PDF.
+JURADO3_OPTS = dict(at=0.5, max_inner_pause=0.24, outro_tail=2.5,
+                    max_pause={"s1_pregunta": 0.36, "s2_reaccion": 0.45},
+                    tempos={"s1_pregunta": 1.04, "s2_reaccion": 1.04, "s4_respuesta": 1.07},
+                    gaps={"s2_reaccion": 1.05, "s3_alto": 1.45, "s4_respuesta": 1.0, "s5_leccion": 0.75, "s6_cta": 0.45})
+for _n in (1, 2):
+    EXPLICA_TEMPO[f"cea-jurado3-{_n:02d}"] = 1.12
+    EXPLICA_OPTS[f"cea-jurado3-{_n:02d}"] = json.loads(json.dumps(JURADO3_OPTS))
+# el 1 tiene el guion más largo: búho y respuesta apenas más ágiles para quedar en ~40 s
+EXPLICA_TEMPO["cea-jurado3-01"] = 1.15
+EXPLICA_OPTS["cea-jurado3-01"]["tempos"].update({"s1_pregunta": 1.06, "s4_respuesta": 1.1})
+EXPLICA_OPTS["cea-jurado3-01"]["outro_tail"] = 2.4
+
 
 def explica_project(name):
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explica", f"{EXPLICA_ALIAS.get(name, name)}.json")
@@ -655,7 +672,9 @@ def explica_project(name):
     gaps, max_pause = opts.get("gaps", {}), opts.get("max_pause", {})
     segs = []
     for s in d["segments"]:
-        seg = dict(id=s["id"], src=d["src"], speaker="narradora", text=s["text"], sub=s.get("sub", s["text"]),
+        # (Nivel 3: cada escena trae su archivo y su hablante)
+        seg = dict(id=s["id"], src=s.get("src", d["src"]), speaker=s.get("speaker", "narradora"), text=s["text"],
+                   sub=s.get("sub", s["text"]),
                    cut=tuple(s["cut"]), marks=s["marks"], words=s["words"])
         if s["id"] in max_pause:
             seg["max_pause"] = max_pause[s["id"]]
@@ -671,7 +690,7 @@ def explica_project(name):
     sched[segs[-1]["id"]] = dict(gap=gaps.get(segs[-1]["id"], gap or 0.40), grid=GRID / 4)
     return dict(narr_tempo=EXPLICA_TEMPO[name], max_inner_pause=opts.get("max_inner_pause", 0.2),
                 outro_tail=opts.get("outro_tail", 1.9),
-                sources={d["src"]: "narr"}, segments=segs, schedule=sched)
+                sources={src: "narr" for src in dict.fromkeys(s["src"] for s in segs)}, segments=segs, schedule=sched)
 
 
 PROJECT = "anuncio"
@@ -924,6 +943,8 @@ def main():
         i0 = int(round(p["start"] * SR))
         a = p["audio"][: max(0, n - i0)]
         voice[i0: i0 + len(a)] += a
+        if p["speaker"] not in tracks:          # otros hablantes (Nivel 3: jurado, tesista, búho)
+            tracks[p["speaker"]] = np.zeros(n, dtype=np.float32)
         tracks[p["speaker"]][i0: i0 + len(a)] += a
     wavfile.write(os.path.join(BUILD, "voice.wav"), SR, voice)
 

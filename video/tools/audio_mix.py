@@ -1205,14 +1205,340 @@ def build_music_jurado2(dur, marks):
     return mix[: int(dur * SR)]
 
 
+# ------------------------------------------------------------ Nivel 3 (meme)
+# Efectos de la tercera tanda de «EL JURADO PREGUNTA» (gancho tipo meme y más drama): golpe grave tipo «vine boom»,
+# chicharra de respuesta incorrecta, grillos del silencio incómodo, rayón de disco, rebobinado de cinta, pausa del búho
+# (tiempo detenido), latidos, silbato del «¡ALTO!», «¡ding!» de respuesta correcta y error suave. Todo sintetizado.
+def sfx_boom(c):
+    d = c.get('dur', 1.3)
+    t = tvec(d)
+    f = 42 + 70 * np.exp(-t / 0.09)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.42)
+    sub = np.sin(2 * np.pi * np.cumsum(f * 0.5) / SR) * np.exp(-t / 0.6) * 0.5
+    click = sos_filter(noise(len(t)), 'lowpass', 2500) * np.exp(-t / 0.012) * 0.6
+    y = np.tanh((body + sub + click) * 1.6)
+    return sos_filter(y, 'lowpass', 1800) * 0.85
+
+
+def sfx_buzzer(c):
+    d = c.get('dur', 0.62)
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    y = saw_blep(116, n) + saw_blep(123.5, n, 0.3) + 0.5 * saw_blep(58, n, 0.6)
+    y *= 1 + 0.18 * np.sin(2 * np.pi * 21 * t)
+    y = sos_filter(y, 'bandpass', [150, 2600])
+    env = np.minimum(t / 0.01, 1) * np.clip((d - t) / 0.06, 0, 1)
+    return np.tanh(y * env * 1.4) * 0.42
+
+
+def sfx_crickets(c):
+    d = c.get('dur', 1.4)
+    n = int(d * SR)
+    out = np.zeros(n)
+    t = np.arange(n) / SR
+    for f, off, per in [(4400, 0.0, 0.52), (4720, 0.26, 0.61)]:
+        k = off
+        while k < d - 0.2:
+            i0 = int(k * SR)
+            for p in range(3):        # tres pulsos por chirrido
+                j0 = i0 + int(p * 0.034 * SR)
+                m = int(0.022 * SR)
+                if j0 + m >= n:
+                    break
+                tt = np.arange(m) / SR
+                out[j0:j0 + m] += np.sin(2 * np.pi * f * tt) * np.sin(np.pi * tt / 0.022) ** 2
+            k += per
+    out = sos_filter(out, 'highpass', 2500)
+    out += sos_filter(noise(n), 'bandpass', [300, 1500]) * 0.01
+    fade = np.minimum(t / 0.05, 1) * np.clip((d - t) / 0.2, 0, 1)
+    return out * fade * 0.25
+
+
+def sfx_scratch(c):
+    d = 0.42
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    v = np.interp(t, [0, 0.08, 0.16, 0.26, 0.42], [0.2, 1.6, -1.2, 1.0, 0.1])    # velocidad del plato
+    ph = np.cumsum(np.abs(v)) / SR
+    tono = np.sin(2 * np.pi * 1080 * ph) + 0.5 * np.sign(np.sin(2 * np.pi * 720 * ph))
+    nz = sos_filter(noise(n), 'bandpass', [800, 4000])
+    y = (tono * 0.5 + nz * 0.6) * np.abs(v) / 1.6
+    return np.tanh(y * 1.5) * 0.35 * np.clip((d - t) / 0.05, 0, 1)
+
+
+def sfx_rewind(c):
+    d = max(0.3, c.get('dur', 0.9))
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    rate = 9 + 26 * (t / d) ** 1.4
+    ph = np.cumsum(rate) / SR
+    gate = 0.5 + 0.5 * np.sin(2 * np.pi * ph)
+    f = 600 + 2600 * (t / d) ** 1.2
+    tono = np.sin(2 * np.pi * np.cumsum(f * (1 + 0.25 * np.sin(2 * np.pi * ph * 0.5))) / SR)
+    nz = sos_filter(noise(n), 'bandpass', [1500, 7000]) * 0.5
+    y = (tono * 0.5 + nz) * gate * np.minimum(t / 0.03, 1)
+    m = int(0.012 * SR)
+    clic = np.zeros(n)
+    clic[n - m - 1:n - 1] = noise(m) * np.exp(-np.arange(m) / (0.002 * SR))
+    return y * 0.6 + clic * 0.3      # el chirrido de la cinta se oye claro; el clic final, suave
+
+
+def sfx_freeze(c):
+    pre = 0.3                          # el «ting» cae 0,3 s después de la señal
+    n = int(1.6 * SR)
+    out = np.zeros(n)
+    tr = np.arange(int(pre * SR)) / SR
+    out[:len(tr)] += sos_filter(noise(len(tr)), 'highpass', 1800) * (tr / pre) ** 3 * 0.6
+    i = len(tr)
+    b = bell(96, 1.3, 2.6, 3.5, 3.0)
+    out[i:i + len(b)] += b[:n - i] * 0.9
+    tt = np.arange(n - i) / SR
+    out[i:] += np.sin(2 * np.pi * np.cumsum(40 + 50 * np.exp(-tt / 0.06)) / SR) * np.exp(-tt / 0.35) * 0.7
+    return np.tanh(out * 1.2) * 0.6
+
+
+def sfx_heartbeat(c):
+    nb, per = int(c.get('n', 2)), c.get('per', 0.62)
+    n = int((nb * per + 0.6) * SR)
+    out = np.zeros(n)
+    tt = np.arange(int(0.25 * SR)) / SR
+    for k in range(nb):
+        for dt, g in [(0.0, 1.0), (0.16, 0.7)]:
+            i = int((k * per + dt) * SR)
+            th = np.sin(2 * np.pi * np.cumsum(48 + 30 * np.exp(-tt / 0.03)) / SR) * np.exp(-tt / 0.07) * g
+            out[i:i + len(th)] += th[:n - i]
+    return np.tanh(out * 1.5) * 0.7
+
+
+def sfx_whistle(c):
+    d = c.get('dur', 0.42)
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    y = np.sin(2 * np.pi * np.cumsum(2950 * (1 + 0.035 * np.sin(2 * np.pi * 38 * t))) / SR)
+    y *= 0.75 + 0.25 * np.sin(2 * np.pi * 38 * t + 1)
+    y += sos_filter(noise(n), 'bandpass', [2000, 6000]) * 0.25
+    return y * np.minimum(t / 0.02, 1) * np.clip((d - t) / 0.05, 0, 1) * 0.32
+
+
+def sfx_ding(c):
+    out = np.zeros(int(1.8 * SR))
+    for j, nn in enumerate([88, 95]):
+        b = bell(nn, 1.6, 1.8, 2.0, 2.6)
+        i = int(j * 0.09 * SR)
+        out[i:i + len(b)] += b[:len(out) - i] * (1.0 if j == 0 else 0.8)
+    return out * 0.6
+
+
+def sfx_error(c):
+    out = np.zeros(int(0.6 * SR))
+    for j, nn in enumerate([64, 59]):
+        n = int(0.18 * SR)
+        t = np.arange(n) / SR
+        f = midi(nn)
+        y = np.sign(np.sin(2 * np.pi * f * t)) * 0.6 + np.sin(2 * np.pi * f * t) * 0.4
+        y = sos_filter(y, 'lowpass', 1800) * np.minimum(t / 0.005, 1) * np.exp(-t / 0.12)
+        i = int(j * 0.16 * SR)
+        out[i:i + n] += y[:len(out) - i]
+    return out * 0.32
+
+
+def build_music_jurado3(dur, marks):
+    """Música de «EL JURADO PREGUNTA – NIVEL 3» (tercera tanda: dramática, con remates de meme), Re menor → Fa mayor.
+      · pregunta del jurado: dron grave, reloj y latido suave; «dun… dun… ¡DUUUN!» con el zoom dramático y el corte;
+      · pánico: cuerdas tensas que se apagan bajo la respuesta floja; con la chicharra, silencio (suenan los grillos);
+      · pausa del búho: colchón «congelado» (agudo, sin ritmo) con campanitas; rebobinado: silencio (la cinta);
+      · «así sí se responde»: groove luminoso en Fa (e-piano, bombo suave, palmas) que sigue con la lección;
+      · llamado a la acción: subida B♭ → C y resolución en Fa mayor con el logo.
+    Marcas: dun [3], panico, habla2, buzz, freeze, rew [2], resp, aprueba, lec, cta, fin, cea."""
+    n = int(dur * SR) + SR
+    drums, bass, harm, lead = Bus(n), Bus(n), Bus(n), Bus(n)
+    B = 0.5
+    S = B / 4
+    dun = list(marks.get('dun') or [])
+    panico = marks.get('panico', 5.0)
+    habla2 = marks.get('habla2', panico + 1.0)
+    buzz = marks.get('buzz', habla2 + 3.0)
+    freeze = marks.get('freeze', buzz + 1.2)
+    rew0, rew1 = (marks.get('rew') or [freeze + 7.0, freeze + 8.0])
+    resp = marks.get('resp', rew1)
+    aprueba = marks.get('aprueba', resp + 9.0)
+    lec = marks.get('lec', aprueba + 0.8)
+    cta = marks.get('cta', lec + 4.5)
+    fin = marks['fin']
+    final = marks.get('cea', fin + 1.2) - 0.02
+    K = {'Dm': ([57, 62, 65, 69], 38), 'Bb': ([58, 62, 65, 70], 34), 'F': ([57, 60, 65, 69], 41),
+         'C': ([55, 60, 64, 67], 36), 'Gm': ([55, 58, 62, 67], 43), 'A': ([57, 61, 64, 69], 45)}
+    pumps = []
+
+    def tick(f=2600):
+        t = tvec(0.04)
+        return np.sin(2 * np.pi * f * t) * np.exp(-t / 0.005) * 0.3
+
+    def epiano(nn, d=1.4):
+        f = midi(nn)
+        t = tvec(d)
+        y = np.sin(2 * np.pi * f * t + 1.4 * np.exp(-t * 4.5) * np.sin(2 * np.pi * f * t)) * np.exp(-t * 1.9)
+        y += 0.18 * np.sin(2 * np.pi * f * 4.0 * t) * np.exp(-t * 12)
+        return y * np.minimum(t / 0.003, 1) * 0.22
+
+    def acorde(name, a, b, cutoff=1500, g=0.4):
+        notes, root = K[name]
+        if b - a > 0.05:
+            harm.add(pad_chord(notes, b - a + 0.35, cutoff), a, g)
+        return notes, root
+
+    def stab(t0, notes, d, g, timbal=True, largo=False):
+        m = int(d * SR)
+        t = np.arange(m) / SR
+        y = sum(saw_blep(midi(nn), m, 0.17 * j) for j, nn in enumerate(notes))
+        env = np.minimum(t / 0.008, 1) * (np.exp(-t / (0.9 if largo else 0.16)))
+        y = sos_filter(y * env, 'lowpass', 2400 if largo else 1900)
+        harm.add(np.tanh(y * 0.7), t0, g)
+        if timbal:
+            tt = tvec(1.6 if largo else 0.7)
+            tb = np.sin(2 * np.pi * np.cumsum(73.4 + 25 * np.exp(-tt / 0.05)) / SR) * np.exp(-tt / (0.6 if largo else 0.25))
+            drums.add(tb, t0, 0.9 if largo else 0.7)
+            drums.add(kick(1.0), t0, 0.6)
+
+    # 1 · suspenso con la pregunta (hasta el corte al pánico)
+    acorde('Dm', 0.0, panico, 650, 0.36)
+    bass.add(bass_note(26, panico + 0.2, 0.35), 0.0, 0.6)
+    tt, k = 0.25, 0
+    while tt < panico - 0.3:
+        drums.add(tick(2600 if k % 2 == 0 else 2050), tt, 0.1 if k % 2 == 0 else 0.07, pan=0.15)
+        if k % 2 == 0:
+            drums.add(kick(0.4), tt, 0.25)
+        tt += B
+        k += 1
+    if len(dun) >= 3:
+        stab(dun[0], [50, 57, 62, 65], 0.32, 0.5)
+        stab(dun[1], [50, 57, 62, 65], 0.32, 0.55)
+        stab(dun[2], [50, 51, 57, 62, 63], 1.6, 0.62, largo=True)      # ¡DUUUN! (disonante)
+        drums.add(crash(2.4), dun[2], 0.5)
+    # 2 · pánico: cuerdas tensas (trémolo lento) que se apagan bajo la respuesta floja
+    a, b = panico + 0.05, min(buzz, habla2 + 1.2)
+    if b - a > 0.2:
+        notes, _ = K['A']
+        p = pad_chord([nn + 12 for nn in notes], b - a + 0.4, 2600)
+        tm = np.arange(len(p)) / SR
+        trem = (0.78 + 0.22 * np.sin(2 * np.pi * 6.5 * tm)) * np.clip(1 - (tm - (habla2 - a)) / 1.0, 0.25, 1)
+        harm.add(p * (trem[:, None] if p.ndim > 1 else trem), a, 0.32)
+        bass.add(bass_note(33, b - a, 0.4), a, 0.42)
+    if buzz - habla2 > 0.5:   # bajo la respuesta floja: apenas un dron
+        bass.add(bass_note(33, buzz - habla2, 0.3), habla2, 0.25)
+    # 3 · con la chicharra: silencio (grillos) · 4 · pausa del búho: colchón congelado y campanitas
+    if rew0 - freeze > 0.5:
+        harm.add(pad_chord([62, 69, 72, 76, 81], rew0 - freeze + 0.3, 3000), freeze, 0.3)
+        seq = [86, 89, 93, 88, 84, 89]
+        tt, k = freeze + 0.4, 0
+        while tt < rew0 - 0.3:
+            lead.add(bell(seq[k % len(seq)], 1.4, 1.2, 3.5, 3.0), tt, 0.09, pan=(-0.3, 0.3)[k % 2])
+            tt += 0.75
+            k += 1
+    # 5 · «así sí se responde» + lección: groove luminoso en Fa
+    def groove(a, b, extra=False):
+        cyc = ['F', 'C', 'Dm', 'Bb']
+        tt, i = a, 0
+        while tt < b - 1e-6:
+            y = min(tt + 2.0, b)
+            notes, root = acorde(cyc[i % 4], tt, y, 1700, 0.3)
+            bass.add(bass_note(root, (y - tt) * 0.92, 0.55), tt, 0.7)
+            if tt + 12 * S < y:
+                bass.add(bass_note(root + 7, S * 2, 0.5), tt + 12 * S, 0.5)
+            for j, nn in enumerate(notes[:3]):
+                harm.add(epiano(nn + 12, 1.7), tt, 0.16, pan=(-0.25, 0.0, 0.25)[j])
+            for st in range(0, 16, 2):
+                x = tt + st * S
+                if x >= y - 1e-6:
+                    break
+                if st in (0, 8):
+                    drums.add(kick(0.75), x, 0.55)
+                    pumps.append(x)
+                if st in (4, 12):
+                    drums.add(clap(), x, 0.2 if extra else 0.14)
+                drums.add(hat(False), x, 0.1, pan=-0.25)
+                if extra:
+                    drums.add(shaker(), x + S, 0.06, pan=0.35)
+            for st in range(8):       # pizzicato
+                x = tt + st * B / 2
+                if x >= y - 1e-6:
+                    break
+                lead.add(pizz([notes[1], notes[2], notes[3], notes[2]][st % 4] + 12), x, 0.11, pan=(-0.3, 0.3)[st % 2])
+            tt += 2.0
+            i += 1
+    drums.add(crash(1.8), resp, 0.35)
+    for j, nn in enumerate([77, 81, 84]):
+        lead.add(bell(nn, 1.6, 1.4), resp + j * 0.06, 0.12, pan=(-0.2, 0.0, 0.2)[j])
+    groove(resp, lec)
+    drums.add(crash(1.6), aprueba, 0.3)
+    groove(lec, cta, extra=True)
+    # 6 · llamado a la acción: subida B♭ → C con redoble
+    mid = cta + (fin - cta) / 2
+    for name, x, y in [('Bb', cta, mid), ('C', mid, fin)]:
+        notes, root = acorde(name, x, y, 2000, 0.4)
+        tt = x
+        while tt < y - 1e-6:
+            bass.add(bass_note(root, B * 0.45, 0.8), tt, 0.66)
+            tt += B / 2
+    tt = cta
+    while tt < fin - 1e-6:
+        drums.add(kick(0.8), tt, 0.6)
+        drums.add(snare(), tt, 0.1 + 0.35 * (tt - cta) / max(0.1, fin - cta))
+        tt += B if tt < fin - 0.6 else S
+    # 7 · logo: groove completo y resolución en Fa mayor
+    tt = fin
+    while tt < final - 1e-6:
+        drums.add(kick(0.9), tt, 0.75)
+        drums.add(clap(), tt + B, 0.3)
+        drums.add(hat(False), tt + B / 2, 0.16)
+        pumps.append(tt)
+        tt += 2 * B
+    acorde('F', fin, final, 1900, 0.34)
+    harm.add(pad_chord([60, 65, 69, 72, 79], dur - final + 0.6, 2100), final, 0.55)
+    bass.add(bass_note(29, 1.6, 0.7), final, 1.0)
+    drums.add(kick(1.0), final, 0.9)
+    drums.add(crash(2.6), final, 0.55)
+    for j, nn in enumerate([77, 81, 84, 89]):
+        lead.add(bell(nn, 2.2, 1.6), final + j * 0.07, 0.3, pan=(-0.3, -0.1, 0.1, 0.3)[j])
+
+    pump = np.ones(n)
+    for bt in pumps:
+        i0 = int(bt * SR)
+        if i0 >= n:
+            continue
+        k = int(0.3 * SR)
+        seg = 1 - 0.3 * np.exp(-np.arange(min(k, n - i0)) / (0.07 * SR))
+        pump[i0:i0 + len(seg)] = np.minimum(pump[i0:i0 + len(seg)], seg)
+    bass.x *= pump[:, None]
+    harm.x *= pump[:, None] ** 0.8
+    mix = drums.x * 0.76 + bass.x * 0.88 + harm.x * 0.82 + lead.x * 0.9
+    mix = mix + reverb(mix, 1.6, 0.22)
+    # silencio total con la chicharra (el remate del meme) y durante el rebobinado
+    for a, b in [(buzz + 0.05, freeze), (rew0, rew1)]:
+        i0, i1 = int(a * SR), int(b * SR)
+        if i1 > i0:
+            r = np.ones(i1 - i0)
+            f = min(int(0.04 * SR), len(r))
+            r[:] = 0.0
+            mix[i0:i1] *= r[:, None]
+            mix[i0 - f:i0] *= np.linspace(1, 0, f)[:, None]
+            mix[i1:i1 + f] *= np.linspace(0, 1, f)[:, None]
+    fade_n = int(1.3 * SR)
+    end_i = int(dur * SR)
+    mix[end_i - fade_n:end_i] *= np.linspace(1, 0, fade_n)[:, None] ** 1.5
+    mix[end_i:] = 0
+    return mix[: int(dur * SR)]
+
+
 # Música por tipo de video: los proyectos *-negocios usan la misma que su par; cea-jurado2-* la de «El jurado pregunta – Nivel 2»;
 # el resto de cea-* la de GROUP CEA.
-KIND = ('cea-jurado2' if PROJECT.startswith('cea-jurado2') else 'cea' if PROJECT.startswith('cea')
+KIND = ('cea-jurado3' if PROJECT.startswith('cea-jurado3') else 'cea-jurado2' if PROJECT.startswith('cea-jurado2') else 'cea' if PROJECT.startswith('cea')
         else 'tutorial' if PROJECT.startswith('tutorial') else 'anuncio')
 MUSIC = {'anuncio': lambda dur, marks: build_music(dur, marks),
          'tutorial': lambda dur, marks: build_music_tutorial(dur, marks),
          'cea': lambda dur, marks: build_music_cea(dur, marks),
-         'cea-jurado2': lambda dur, marks: build_music_jurado2(dur, marks)}
+         'cea-jurado2': lambda dur, marks: build_music_jurado2(dur, marks),
+         'cea-jurado3': lambda dur, marks: build_music_jurado3(dur, marks)}
 
 SFX = {
     'whoosh': sfx_whoosh, 'swoosh_up': sfx_swoosh_up, 'swipe': sfx_swipe, 'pop': sfx_pop,
@@ -1222,6 +1548,9 @@ SFX = {
     'ticks': sfx_ticks, 'paper': sfx_paper, 'focus': sfx_focus, 'shutter': sfx_shutter, 'scan': sfx_scan,
     'typing': sfx_typing, 'coins': sfx_coins, 'blip': sfx_blip, 'logo': sfx_logo,
     'step': lambda c: sfx_step(c),
+    # Nivel 3 (meme)
+    'boom': sfx_boom, 'buzzer': sfx_buzzer, 'crickets': sfx_crickets, 'scratch': sfx_scratch, 'rewind': sfx_rewind,
+    'freeze': sfx_freeze, 'heartbeat': sfx_heartbeat, 'whistle': sfx_whistle, 'ding': sfx_ding, 'error': sfx_error,
 }
 
 
@@ -1336,7 +1665,7 @@ def main():
     duck_m = 10 ** (-9.5 * act / 20)
     duck_s = 10 ** (-4 * act / 20)
 
-    music_gain = {'anuncio': 0.42, 'tutorial': 0.70, 'cea': 0.60, 'cea-jurado2': 0.62}[KIND]
+    music_gain = {'anuncio': 0.42, 'tutorial': 0.70, 'cea': 0.60, 'cea-jurado2': 0.62, 'cea-jurado3': 0.62}[KIND]
     if marks.get('soft'):
         music_gain *= 0.85          # música aún más por debajo de la voz
     music_gain *= float(marks.get('musicGain', 1.0))   # ajuste por proyecto (p. ej. promo más enérgica)

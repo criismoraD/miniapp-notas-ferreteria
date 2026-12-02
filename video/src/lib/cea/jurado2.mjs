@@ -129,13 +129,13 @@ function seleccion(ctx, x, y, w, h, k) {
 }
 
 /** Cabecera: isotipo + «EL JURADO PREGUNTA» + chip dorado «NIVEL 2». */
-function cabecera(ctx, t, { tIn = 0.1, tOut = Infinity, y = 118 } = {}) {
+function cabecera(ctx, t, { tIn = 0.1, tOut = Infinity, y = 118, nivel = 'NIVEL 2' } = {}) {
   const k = clamp(Math.min(spring(t - tIn, 2.2, 0.7), 1 - prog(t, tOut, 0.35)));
   if (k <= 0.01) return;
   ctx.save();
   ctx.globalAlpha *= k;
   ctx.translate(0, (1 - k) * -30);
-  const t1 = 'EL JURADO PREGUNTA', t2 = 'NIVEL 2';
+  const t1 = 'EL JURADO PREGUNTA', t2 = nivel;
   const w1 = ancho(t1, 30, 'M800', 3), w2 = ancho(t2, 26, 'M900', 2);
   const iso = 54, gap = 16, padC = 18;
   const wTot = iso + gap + w1 + gap + w2 + padC * 2;
@@ -160,7 +160,7 @@ function cabecera(ctx, t, { tIn = 0.1, tOut = Infinity, y = 118 } = {}) {
 }
 
 /** Etiqueta con micrófono: «PREGUNTA DEL JURADO» (o el texto que se pase). */
-function etiqueta(ctx, t, { texto, tIn, tOut, y = 246, icono = 'mic' }) {
+function etiqueta(ctx, t, { texto, tIn, tOut, y = 246, icono = 'mic', borde = null }) {
   const k = Math.min(spring(t - tIn, 2.6, 0.55), 1 - E.inCubic(prog(t, tOut - 0.3, 0.3)));
   if (k <= 0.01) return;
   ctx.save();
@@ -174,7 +174,7 @@ function etiqueta(ctx, t, { texto, tIn, tOut, y = 246, icono = 'mic' }) {
   ctx.fill();
   ctx.shadowColor = 'transparent';
   ctx.lineWidth = 3;
-  ctx.strokeStyle = oroGrad(ctx, -w / 2, 0, w / 2, 0);
+  ctx.strokeStyle = borde || oroGrad(ctx, -w / 2, 0, w / 2, 0);
   ctx.stroke();
   // ícono en un círculo dorado
   const cx = -w / 2 + 34;
@@ -186,6 +186,16 @@ function etiqueta(ctx, t, { texto, tIn, tOut, y = 246, icono = 'mic' }) {
     rr(ctx, cx - 6, -13, 12, 18, 6); ctx.fill();
     ctx.beginPath(); ctx.arc(cx, -2, 10, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(cx, 8); ctx.lineTo(cx, 14); ctx.stroke();
+  } else if (icono === 'birrete') {          // (Nivel 3) el tesista
+    ctx.beginPath(); ctx.moveTo(cx - 15, -3); ctx.lineTo(cx, -10); ctx.lineTo(cx + 15, -3); ctx.lineTo(cx, 4); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx - 8, 1); ctx.lineTo(cx - 8, 8); ctx.quadraticCurveTo(cx, 13, cx + 8, 8); ctx.lineTo(cx + 8, 1); ctx.fill();
+    ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(cx + 13, -3); ctx.lineTo(cx + 13, 9); ctx.stroke();
+  } else if (icono === 'buho') {             // (Nivel 3) el búho
+    ctx.beginPath(); ctx.moveTo(cx - 13, -12); ctx.lineTo(cx - 9, -2); ctx.lineTo(cx - 15, -2); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(cx + 13, -12); ctx.lineTo(cx + 9, -2); ctx.lineTo(cx + 15, -2); ctx.closePath(); ctx.fill();
+    ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx - 6, 1, 5.5, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx + 6, 1, 5.5, 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - 3, 8); ctx.lineTo(cx + 3, 8); ctx.lineTo(cx, 13); ctx.closePath(); ctx.fill();
   } else {
     ctx.font = '30px M900'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(icono, cx, 2);
@@ -436,6 +446,17 @@ function lemaCierre(ctx, t, pals, y) {
   const sp = ancho(' ', 50, 'M800');
   const ws = pals.map((p) => ancho(p.txt, 50, 'M800'));
   const total = ws.reduce((a, b) => a + b, 0) + sp * (pals.length - 1);
+  if (total > 950 && pals.length > 1) {      // no cabe en la tarjeta (948 px): dos líneas lo más parejas posible
+    let mejor = 1, dif = Infinity;
+    for (let c = 1; c < pals.length; c++) {
+      const a = ws.slice(0, c).reduce((x, v) => x + v, 0) + sp * (c - 1);
+      const b = ws.slice(c).reduce((x, v) => x + v, 0) + sp * (pals.length - c - 1);
+      if (Math.max(a, b) < dif) { dif = Math.max(a, b); mejor = c; }
+    }
+    lemaCierre(ctx, t, pals.slice(0, mejor), y - 32);
+    lemaCierre(ctx, t, pals.slice(mejor), y + 34);
+    return;
+  }
   let x = 540 - total / 2;
   ctx.save();
   ctx.font = '50px M800'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
@@ -534,7 +555,7 @@ export function jurado2Storyboard(tl, G) {
     });
     if (tz.length) velos.push({ tIn: tz[0][0].t - 0.2, tOut: subs[subs.length - 1].tOut });
   });
-  const etiquetas = (G.preguntas || []).map((id, i) => {
+  const etiquetas = G.etiquetas ? G.etiquetas(m, sw, S) : (G.preguntas || []).map((id, i) => {
     const k = S.findIndex((s) => s.id === id);
     return { texto: G.preguntas.length > 1 ? `PREGUNTA DEL JURADO · ${i + 1}` : 'PREGUNTA DEL JURADO', tIn: sw[k] + 0.08, tOut: sw[k + 1] };
   });
@@ -543,7 +564,7 @@ export function jurado2Storyboard(tl, G) {
   const lema = G.lema ? G.lema(m, tFin) : palsFin.filter((p) => p.n !== 'y').map((p, i, arr) => ({
     t: p.t, txt: i === 0 ? p.w[0].toUpperCase() + p.w.slice(1) : p.w, oro: i >= arr.length - 3,
   }));
-  const tCea = palabras(ultimo).find((p) => p.n === 'cea')?.t ?? END - 3;
+  const tCea = G.tCea ? G.tCea(m, tFin, END) : palabras(ultimo).find((p) => p.n === 'cea')?.t ?? END - 3;
   const F = { tIn: tFin, lema, tSello: tCea - 0.05, tWa: tCea + 0.55, tWeb: tCea + 0.85 };
 
   // ---- búho: rectángulos en pantalla (abajo a la derecha · abajo a la izquierda en las respuestas · centro al cierre)
@@ -566,7 +587,7 @@ export function jurado2Storyboard(tl, G) {
   // modo híbrido (G.escenas): escenas 2D con personas + pocas piezas 3D + el búho 3D que entra a la escena
   // El búho de las escenas híbridas es el de imágenes (13 expresiones en PNG, src/lib/cea/buho.mjs), salvo G.buho3d.
   const usarPNG = G.buho3d !== true;
-  const ESC = G.escenas ? G.escenas({ m, sw, tFin, END, buhoPNG: usarPNG }) : null;
+  const ESC = G.escenas ? G.escenas({ m, sw, tFin, END, buhoPNG: usarPNG, segs: S }) : null;
   const BUHO_PNG = !!ESC && usarPNG;
   const gestosBuho = ESC ? [...B.gestos, ...ESC.saltosBuho.map(([a, b]) => [a - 0.05, b + 0.1, 'vuela'])] : B.gestos;
   if (BUHO_PNG) for (const [, e] of B.claves) if (!EXPRESIONES.includes(e)) throw new Error(`El búho de imágenes no tiene la expresión «${e}»`);
@@ -578,7 +599,7 @@ export function jurado2Storyboard(tl, G) {
     buho: { claves: clavesB3, gestos: gestosBuho, rect },
     ...(ESC ? { pagina: 'capas.html' } : {}),
   };
-  const VOICE = voiceCurves(tl.env.narradora, tl.envRate);
+  const VOICE = voiceCurves(tl.env[G.vozBuho || 'narradora'], tl.envRate);   // (Nivel 3: el búho habla con su pista)
   const estado = ESC
     ? (t) => { const e = ESC.estado3d(t); return { boca: VOICE.mouth(t), habla: VOICE.act(t), buho: e.buho, piezas: e.piezas }; }
     : (t) => ({ boca: VOICE.mouth(t), habla: VOICE.act(t) });
@@ -713,7 +734,7 @@ export function jurado2Storyboard(tl, G) {
         ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       }
     }
-    cabecera(ctx, t, { tOut: tFin });
+    cabecera(ctx, t, { tOut: tFin, nivel: G.nivel || 'NIVEL 2' });
     for (const v of velos) veloSub(ctx, Math.min(prog(t, v.tIn, 0.3), 1 - prog(t, v.tOut - 0.1, 0.3)));
     for (const e of etiquetas) etiqueta(ctx, t, e);
     for (const s of subs) if (t >= s.tIn - 0.01 && t < s.tOut + 0.2) dibujarTrozo(ctx, t, s.tz, s.pos, s.tIn, s.tOut);

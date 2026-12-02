@@ -475,7 +475,42 @@ def repartir(r, min_pausa=0.2):
 
 
 # proyectos cuyos tiempos por palabra se reparten por sílabas dentro de cada frase (ver repartir)
-REPARTO = ('cea-jurado2-',)
+REPARTO = ('cea-jurado2-', 'cea-jurado3-')
+
+# «EL JURADO PREGUNTA – NIVEL 3» (tercera tanda, guiones_tanda3/10_Guiones_El_Jurado_Pregunta_CEA_Group.pdf): diálogos
+# con varias voces (un miembro del jurado, el tesista y el búho). Cada personaje graba sus líneas de un video en una sola
+# toma; build3 alinea cada toma, la reparte en sus líneas y deja las escenas en el orden del guion, cada una con su
+# archivo y su hablante (audio_prep.py las ubica en la línea de tiempo y arma una pista de voz por hablante).
+#   escena: (id, archivo, hablante, texto)
+JURADO3 = {
+    'cea-jurado3-01': [
+        ('s1_pregunta', 'jurado3_01_presidente.wav', 'presidente',
+         '¿Por qué decidió realizar su investigación precisamente en esta institución y no en otra?'),
+        ('s2_reaccion', 'jurado3_01_tesista.wav', 'tesista', 'Bueno… porque allí me permitieron realizar las encuestas.'),
+        ('s3_alto', 'jurado3_01_buho.wav', 'buho',
+         '¡Cuidado! El acceso no es la única justificación. Debes explicar por qué ese contexto es pertinente para tu '
+         'problema de investigación.'),
+        ('s4_respuesta', 'jurado3_01_tesista.wav', 'tesista',
+         'Elegí esta institución porque presenta las características relacionadas con el problema que deseo estudiar y '
+         'constituye un contexto pertinente para alcanzar mis objetivos.'),
+        ('s5_leccion', 'jurado3_01_buho.wav', 'buho',
+         'Recuerda: no confundas facilidad de acceso con justificación científica.'),
+        ('s6_cta', 'jurado3_01_buho.wav', 'buho', '¿Tu jurado también te preguntaría esto? Síguenos para prepararte.'),
+    ],
+    'cea-jurado3-02': [
+        ('s1_pregunta', 'jurado3_02_secretaria.wav', 'secretaria',
+         'Usted afirma que existe un problema en esta institución. ¿Qué evidencia tiene para demostrarlo?'),
+        ('s2_reaccion', 'jurado3_02_tesista.wav', 'tesista',
+         'Porque observé que muchas personas tienen dificultades con esa situación.'),
+        ('s3_alto', 'jurado3_02_buho.wav', 'buho', '¡Necesitas sustentar esa afirmación con evidencias!'),
+        ('s4_respuesta', 'jurado3_02_tesista.wav', 'tesista',
+         'La problemática se identificó mediante antecedentes documentales, información del contexto y evidencias '
+         'relacionadas con la situación estudiada, lo que permitió justificar la necesidad de investigar.'),
+        ('s5_leccion', 'jurado3_02_buho.wav', 'buho',
+         'Una investigación no debe partir únicamente de una percepción personal. Debe tener un problema fundamentado.'),
+        ('s6_cta', 'jurado3_02_buho.wav', 'buho', 'Guarda este video para tu sustentación.'),
+    ],
+}
 
 
 def build(project):
@@ -535,6 +570,57 @@ def build(project):
               + '  '.join(f'{k}={v:.2f}' for k, v in s['marks'].items()))
 
 
+def build3(project):
+    """Nivel 3: varias tomas (una por personaje) → escenas en el orden del guion, cada una con src y speaker."""
+    lineas = JURADO3[project]
+    por_src = {}
+    for sid, src, quien, text in lineas:
+        por_src.setdefault(src, []).append((sid, quien, text))
+    hechas = {}
+    for src, escenas in por_src.items():
+        r = alinear(str(RAW / src), ' '.join(e[2] for e in escenas))
+        r['inicios'] = repartir(r)
+        words, starts, pauses = r['palabras'], r['inicios'], r['pausas']
+        lst, i = [], 0
+        for sid, quien, text in escenas:
+            toks = TOKEN.findall(text)
+            n = len(toks)
+            w, t = words[i:i + n], starts[i:i + n]
+            seen, marks, claves = {}, {}, []
+            for p, tt in zip(w, t):
+                k = clave(p)
+                seen[k] = seen.get(k, 0) + 1
+                kk = k if seen[k] == 1 else f'{k}_{seen[k]}'
+                marks[kk] = tt
+                claves.append(kk)
+            marks.update(FIX.get(project, {}).get(sid, {}))
+            lst.append(dict(id=sid, src=src, speaker=quien, text=text, sub=text, first=t[0], marks=marks,
+                            words=[[v, marks[k]] for v, k in zip(toks, claves)]))
+            i += n
+        if i != len(words):
+            raise SystemExit(f'{project}/{src}: {len(words)} palabras alineadas, {i} repartidas')
+        for a, b in zip(lst, lst[1:]):
+            tb = b['first']
+            prev = [(pa, pb) for pa, pb in pauses if pb <= tb + 0.06 and pb >= tb - 0.8]
+            cut = (prev[-1][0] + prev[-1][1]) / 2 if prev else tb - 0.08
+            a['cut_b'] = b['cut_a'] = round(cut, 3)
+        lst[0]['cut_a'], lst[-1]['cut_b'] = 0.0, 99.0
+        print(f'{project} · {src}: {r["dur"]:.2f} s · voz {r["voz"][0]:.2f}–{r["voz"][1]:.2f} · pausas '
+              + ', '.join(f'{a:.2f}–{b:.2f}' for a, b in pauses if b - a >= 0.25))
+        for s in lst:
+            hechas[s['id']] = s
+    out = dict(src=lineas[0][1], segments=[])
+    for sid, *_ in lineas:
+        s = hechas[sid]
+        out['segments'].append(dict(id=sid, src=s['src'], speaker=s['speaker'], text=s['text'], sub=s['sub'],
+                                    cut=[s['cut_a'], s['cut_b']], marks=s['marks'], words=s['words']))
+    OUT.mkdir(exist_ok=True)
+    (OUT / f'{project}.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    for s in out['segments']:
+        print(f'  {s["id"]:<13} {s["speaker"]:<10} cut {s["cut"][0]:6.2f}–{s["cut"][1]:6.2f} · '
+              + '  '.join(f'{k}={v:.2f}' for k, v in s['marks'].items()))
+
+
 if __name__ == '__main__':
     for p in (sys.argv[1:] or list(EXPLICA)):
-        build(p)
+        build3(p) if p in JURADO3 else build(p)
