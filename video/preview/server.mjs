@@ -12,7 +12,7 @@
 //   /video.mp4, /poster.jpg   alias del anuncio de ferretería (enlaces compartidos antes)
 //   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
 //   /cea-isotipo.webp         isotipo de GROUP CEA (assets/cea/isotipo.webp)
-//   <video> = jurado3-01 | jurado3-02 | jurado2-01 … jurado2-10 | cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | tut-tesista-h | tut-tesista-v | tut-asesor-h | tut-asesor-v | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
+//   <video> = jurado3-01 … jurado3-10 | jurado2-01 … jurado2-10 | cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | tut-tesista-h | tut-tesista-v | tut-asesor-h | tut-asesor-v | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
 //
 // Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
 // ffmpeg (FFMPEG, imageio-ffmpeg vía PYTHON/python3, o ffmpeg del PATH), se genera al arrancar.
@@ -42,7 +42,7 @@ const PESTANAS = [
 
 const GRUPOS = [
   { id: 'jurado3', pestana: 'jurado-nivel-3', titulo: 'GROUP CEA · El jurado pregunta – Nivel 3 (tercera tanda)', icono: '/cea-isotipo.webp',
-    nota: 'Tercera tanda, a partir del video viral del Nivel 2 (más de 60 mil vistas) y de su reporte: diálogos con voces distintas para el jurado, el tesista y el búho, los mismos personajes del video viral y un gancho exagerado «tipo meme» (abre con «¡ATENCIÓN!» o «¡CUIDADO!», zoom dramático, pánico, «ASÍ NO», grillos, el búho que congela el tiempo, rebobinado y «ASÍ SÍ»). 40–41 s cada uno. Por ahora, los videos 1 y 2 de los 10 guiones.' },
+    nota: 'Tercera tanda, a partir del video viral del Nivel 2 (más de 60 mil vistas) y de su reporte: diálogos con voces distintas para el jurado, el tesista y el búho, los mismos personajes del video viral y un gancho exagerado «tipo meme» (abre con «¡ATENCIÓN!» o «¡CUIDADO!», zoom dramático, pánico, «ASÍ NO», grillos, el búho que congela el tiempo, rebobinado y «ASÍ SÍ»). Los 10 guiones, de 37 a 44 s. Del 3 al 10 cada video abre con un gancho distinto (letrero de piso mojado, ventanas de error, noticiero, «JALÉ LA TESIS, PERO…», bomba, ratonera, «la pregunta del millón», señal de prohibido) y suma ilustraciones vectoriales y piezas 3D.' },
   { id: 'jurado2', pestana: 'jurado-nivel-2', titulo: 'GROUP CEA · El jurado pregunta: ¿qué responderías? – Nivel 2', icono: '/cea-isotipo.webp',
     nota: 'Serie nueva al estilo del video de ejemplo: escenas 2D con personas que interactúan (el jurado y el tesista), algunas piezas en 3D (three.js) y el búho de GROUP CEA de siempre como presentador, que también entra a la escena. Gancho, introducción, información útil, dos preguntas del jurado con su respuesta modelo en pantalla (orientativa) y cierre con el logo. Los 10 videos de la serie.' },
   { id: 'app', pestana: 'app-del-portal', titulo: 'GROUP CEA · App del Portal (APK y notificaciones)', icono: '/cea-isotipo.webp', nota: 'Dos tutoriales verticales de unos 45 s con las pantallas reales del portal V0.28 y las de Android: cómo instalar la APK (con el código QR o con el enlace que GROUP CEA le envía a cada cliente) y cómo funcionan las notificaciones para clientes y asesores.' },
@@ -69,6 +69,46 @@ const VIDEOS = [
     slug: 'jurado3-02', grupo: 'jurado3', tipo: 'Video 2', titulo: '¿Cómo sabe que su problema de investigación realmente existe?', portada: 0.5,
     archivo: 'group-cea_jurado3-02_realidad-problematica_40s_9x16.mp4',
     desc: '«¡CUIDADO!» desde el primer instante (sirena, velo rojo y cinta de precaución). La secretaria revisa el capítulo I y pregunta qué evidencia tiene; zoom dramático y el tesista en pánico («ERROR 404: EVIDENCIA NO ENCONTRADA») responde que lo observó; rayón de disco, sello «ASÍ NO» con «FUENTE: CONFÍA EN MÍ». El búho congela el tiempo con su lupa: AFIRMACIÓN → EVIDENCIAS (datos, antecedentes, fuentes). Rebobinado y «ASÍ SÍ SE RESPONDE»: antecedentes documentales, información del contexto y evidencias de la situación → PROBLEMA FUNDAMENTADO. Lección: PERCEPCIÓN PERSONAL ✗ / PROBLEMA FUNDAMENTADO ✓. «Guarda este video para tu sustentación.»',
+  },
+  {
+    slug: 'jurado3-03', grupo: 'jurado3', tipo: 'Video 3', titulo: '¿Por qué su investigación no tiene hipótesis?', portada: 0.5,
+    archivo: 'group-cea_jurado3-03_hipotesis-segun-el-enfoque_44s_9x16.mp4',
+    desc: '«¡CUIDADO! TESIS SIN HIPÓTESIS» en un letrero amarillo de piso mojado (con charco) que se resbala al salir. El vocal revisa la tesis: «no encuentro hipótesis, ¿por qué no las formuló?»; pánico «BUSCANDO HIPÓTESIS… 0 RESULTADOS», «pensé que todas las investigaciones debían tener hipótesis», sello «ASÍ NO · FUENTE: ME DIJERON» y grillos. El búho congela el tiempo («¡ALTO!» con «¡No necesariamente!»): documentos CUANTITATIVO y CUALITATIVO con «¿?», ENFOQUE · ALCANCE · DISEÑO · CRITERIOS. Rebobinado y «ASÍ SÍ SE RESPONDE»: características metodológicas, no corresponde formular hipótesis, objetivos y preguntas, conforme al diseño. Lección: INVENTAR HIPÓTESIS PARA RELLENAR ✗ / JUSTIFICAR TU DECISIÓN ✓. «¿Tu tesis necesita hipótesis? Coméntanos.»',
+  },
+  {
+    slug: 'jurado3-04', grupo: 'jurado3', tipo: 'Video 4', titulo: '¿Cómo convirtió sus variables en algo que se puede medir?', portada: 0.5,
+    archivo: 'group-cea_jurado3-04_operacionalizacion-de-variables_37s_9x16.mp4',
+    desc: 'Ventanas de error que se cuelgan y dejan estela: «¡CUIDADO CUANDO SUSTENTES! El jurado te puede preguntar esto.», botones ACEPTAR / ENTRAR EN PÁNICO y avisos «VARIABLES NO MEDIBLES» y «JURADO.EXE PREGUNTANDO…»; sale como un televisor que se apaga. El presidente pregunta cómo convirtió sus variables en indicadores medibles; «CARGANDO RESPUESTA… 1 %», «elaboré algunas preguntas», sello «MÉTODO: AL TANTEO». El búho: «¡Te faltó explicar el proceso!» con cuatro huecos «?». «ASÍ SÍ»: escalera de bloques 3D VARIABLE → DIMENSIONES → INDICADORES → ÍTEMS y DEFINICIÓN OPERACIONAL. Lección: VARIABLES SOLO ESCRITAS ✗ / UNA FORMA DE MEDICIÓN ✓. «Síguenos para aprender metodología de investigación.»',
+  },
+  {
+    slug: 'jurado3-05', grupo: 'jurado3', tipo: 'Video 5', titulo: '¿Cómo demuestra que su instrumento realmente mide lo que debe medir?', portada: 0.5,
+    archivo: 'group-cea_jurado3-05_validez-del-instrumento_40s_9x16.mp4',
+    desc: 'Noticiero «ÚLTIMA HORA · EN VIVO» con globo terráqueo, titular «SI EL JURADO TE PREGUNTA ESTO… NO RESPONDAS ASÍ» y cintillo que corre. La secretaria pregunta cómo demuestra que su cuestionario mide lo que debe medir; «VALIDEZ… ¿CON QUÉ SE COME?», «elaboré las preguntas de acuerdo con mi tema», «VALIDADO POR: YO MISMO». El búho: NO ES SUFICIENTE ✗ → VALIDEZ DEL INSTRUMENTO, con tres expertos que revisan el cuestionario (✓ ✓ ✓). «ASÍ SÍ»: proceso de validación, juicio de expertos, pertinencia · claridad · coherencia, procedimiento establecido. Lección: SOLO «BIEN REDACTADO» ✗ / VALIDEZ DEMOSTRADA ✓. «¿Ya validaste tu instrumento?»',
+  },
+  {
+    slug: 'jurado3-06', grupo: 'jurado3', tipo: 'Video 6', titulo: '¿Por qué utilizó esa prueba estadística y no otra?', portada: 0.5,
+    archivo: 'group-cea_jurado3-06_prueba-estadistica_38s_9x16.mp4',
+    desc: '«STORYTIME: JALÉ LA TESIS, PERO…» (lo dice el tesista) con el sello rojo JALADO estampado sobre su tesis. El vocal pregunta por qué Spearman y no Pearson; «¿SPEARMAN? ¿PEARSON? ¿QUIÉNES SON?», «el programa estadístico me dio ese resultado», «FUENTE: EL PROGRAMA». El búho: computadora con la salida del software y barras 3D que crecen, CALCULA → TÚ JUSTIFICAS LA DECISIÓN. «ASÍ SÍ»: coeficiente de Spearman, la distribución de los datos frente a la curva normal, nivel de medición y supuestos evaluados. Lección: «EL PROGRAMA ME LA DIO» ✗ / JUSTIFICAR LA PRUEBA ✓. «La estadística también se defiende.»',
+  },
+  {
+    slug: 'jurado3-07', grupo: 'jurado3', tipo: 'Video 7', titulo: '¿Qué hizo para proteger la información de sus participantes?', portada: 0.5,
+    archivo: 'group-cea_jurado3-07_etica-y-participantes_39s_9x16.mp4',
+    desc: 'Bomba con la mecha encendida: «ESTA RESPUESTA TE PUEDE JALAR LA TESIS»; explota justo en el corte. El presidente pregunta cómo garantizó que los participantes no fueran perjudicados; «¿ÉTICA? NO ESTABA EN EL TEMARIO», «solo les pedí que respondieran las encuestas», «PROTOCOLO: NINGUNO». El búho: consentimiento informado que se marca y se firma, candado 3D que se cierra, DERECHOS e INFORMACIÓN. «ASÍ SÍ»: propósito informado, participación voluntaria, confidencialidad y disposiciones éticas. Lección: SOLO OBTENER DATOS ✗ / RESPETAR A LOS PARTICIPANTES ✓. «La ética también forma parte de tu tesis.»',
+  },
+  {
+    slug: 'jurado3-08', grupo: 'jurado3', tipo: 'Video 8', titulo: '¿Qué haría si otro investigador obtiene resultados diferentes a los suyos?', portada: 0.5,
+    archivo: 'group-cea_jurado3-08_resultados-diferentes_44s_9x16.mp4',
+    desc: 'Ratonera con una tesis de carnada: «¡CUIDADO, TESISTA! ESTA PREGUNTA TIENE TRAMPA»; se dispara con «¡CLAC!». El vocal pregunta si resultados distintos significan que su investigación está equivocada; «CEREBRO.EXE DEJÓ DE FUNCIONAR», «creo que sí…», «CONCLUSIÓN: APRESURADA». El búho («¡No necesariamente!»): dos grupos de participantes en contextos distintos (ciudad y campo, ≠) y MUESTRAS · CONTEXTOS · PROCEDIMIENTOS · CONDICIONES. «ASÍ SÍ»: analizar las diferencias, metodología y contexto, sin asumir un error. Lección: SIEMPRE LOS MISMOS RESULTADOS ✗ / INTERPRETAR CON RIGOR ✓. «¿Te han preguntado algo parecido?»',
+  },
+  {
+    slug: 'jurado3-09', grupo: 'jurado3', tipo: 'Video 9', titulo: '¿Cuál es el verdadero aporte de su investigación?', portada: 0.5,
+    archivo: 'group-cea_jurado3-09_aporte-de-la-investigacion_43s_9x16.mp4',
+    desc: 'Concurso de TV: «LA PREGUNTA DEL MILLÓN · ¿LA SABRÍAS RESPONDER?» con focos cruzados y monedas de S/ que caen. El presidente pide explicar el verdadero aporte; «MODO: RESPUESTA GENÉRICA», «aporta más conocimiento sobre el tema», «APORTE: MUY GENÉRICO». El búho: la institución y un foco 3D que se enciende con «conocimiento»; CONOCIMIENTO · UTILIDAD · CONTRIBUCIÓN. «ASÍ SÍ»: evidencia sobre el problema, comprender las variables, referencia para decidir. Lección: INVESTIGAR UN TEMA ✗ / GENERAR UN APORTE ✓. «¿Cuál es el aporte de tu tesis?»',
+  },
+  {
+    slug: 'jurado3-10', grupo: 'jurado3', tipo: 'Video 10', titulo: '¿Cuál es la mayor limitación de su investigación?', portada: 0.5,
+    archivo: 'group-cea_jurado3-10_limitaciones-del-estudio_44s_9x16.mp4',
+    desc: 'Señal de prohibido sobre un globo de diálogo: «NUNCA DIGAS ESTO EN TU SUSTENTACIÓN» (se sacude con un «no-no» y sale volando hacia la cámara). La secretaria pregunta por la principal limitación; «¿LIMITACIONES? MI TESIS ES PERFECTA», «ninguna, profesora», «TESIS PERFECTA: NO EXISTE». El búho («¡Cuidado!»): advertencia y lupa 3D, RECONOCER UNA LIMITACIÓN ≠ INVESTIGACIÓN DEFICIENTE (tachada). «ASÍ SÍ»: acceso restringido, ajuste en la recolección, criterios respetados y considerada al interpretar. Lección: «NINGUNA LIMITACIÓN» ✗ / HASTA DÓNDE LLEGAN TUS DATOS ✓. «Prepárate para las preguntas difíciles. GROUP CEA.»',
   },
   {
     slug: 'jurado2-01', grupo: 'jurado2', tipo: 'Video 1', titulo: '¿En qué teorías se sustenta tu investigación?', portada: 17.6,
