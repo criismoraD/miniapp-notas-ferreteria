@@ -1,6 +1,26 @@
 {
- "src": "jurado3_01_presidente.wav",
+ "src": "jurado3_01_alerta.wav",
  "segments": [
+  {
+   "id": "s0_alerta",
+   "src": "jurado3_01_alerta.wav",
+   "speaker": "buho",
+   "text": "¡Atención!",
+   "sub": "¡Atención!",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "atencion": 0.26
+   },
+   "words": [
+    [
+     "¡Atención!",
+     0.26
+    ]
+   ]
+  },
   {
    "id": "s1_pregunta",
    "src": "jurado3_01_presidente.wav",

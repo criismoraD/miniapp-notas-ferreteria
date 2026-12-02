@@ -578,22 +578,24 @@ y los mismos personajes. Instrucciones: `INSTRUCCIONES_NIVEL3.md`.
 
 | # | Video | Archivo (`export/`) | Duración |
 |---|---|---|---|
-| 1 | ¿Por qué delimitaste tu investigación en ese lugar y no en otro? | `group-cea_jurado3-01_delimitacion-del-lugar_40s_9x16.mp4` | 40 s |
-| 2 | ¿Cómo sabe que su problema de investigación realmente existe? | `group-cea_jurado3-02_realidad-problematica_39s_9x16.mp4` | 39 s |
+| 1 | ¿Por qué delimitaste tu investigación en ese lugar y no en otro? | `group-cea_jurado3-01_delimitacion-del-lugar_41s_9x16.mp4` | 41 s |
+| 2 | ¿Cómo sabe que su problema de investigación realmente existe? | `group-cea_jurado3-02_realidad-problematica_40s_9x16.mp4` | 40 s |
 
 - **Diálogo con voces distintas:** presidente `voice-03`, secretaria `voice-04`, tesista `voice-05` y el búho `voice-02`
   (una toma por personaje y video: `assets/audio/raw/jurado3_NN_<personaje>.wav`). `tools/explica_seg.py` (`JURADO3`,
   `build3`) reparte cada toma en sus líneas y `tools/audio_prep.py` las ubica con pausas dramáticas (`JURADO3_OPTS`) y
   arma una pista de voz por hablante: cada boca se mueve solo con su voz (el pico del búho con la suya, `G.vozBuho`).
 - **Los mismos personajes del video viral:** el tesista del video 1 y el jurado secretaria · presidente · vocal.
-- **Formato fijo** (`src/lib/cea/jurado3/plantilla.mjs`, 10 tomas): pregunta con zoom dramático en escalones → ¡DUUUN!
+- **Formato fijo** (`src/lib/cea/jurado3/plantilla.mjs`, 10 tomas): abre con una **palabra de alerta** («¡ATENCIÓN!» en el 1,
+  «¡CUIDADO!» en el 2; escena `s0_alerta`, la dice el búho fuera de cuadro) con velo rojo, sirena y cinta de precaución,
+  ya completa en el primer fotograma (pedido del cliente) → pregunta con zoom dramático en escalones → ¡DUUUN!
   y el tesista en pánico (manos a la cara, «!?», «?» 3D, texto de meme) → respuesta floja, chicharra y sello «ASÍ NO»
   frente al jurado (grillos o «FUENTE: CONFÍA EN MÍ») → el búho congela el tiempo («PAUSA», «¡ALTO!») y explica con
   tarjetas → rebobinado VHS → «ASÍ SÍ SE RESPONDE» con las claves en tarjetas y «Respuesta orientativa…» → el jurado
   aprueba («ASÍ SÍ») → lección en meme de dos filas («esto no / esto sí» con el búho) → llamado a la acción y tarjeta de
   marca. Efectos en `src/lib/cea/jurado3/drama.mjs`; fichas `v01.mjs`, `v02.mjs`; piezas 3D `src/tres/jurado3/`.
 - **Audio:** música `build_music_jurado3` (suspenso con «dun… dun… ¡DUUUN!», silencio en el remate, colchón congelado en la
-  pausa, groove luminoso en Fa con la respuesta correcta, resolución con el logo) y efectos sintetizados: golpe grave,
+  pausa, groove luminoso en Fa con la respuesta correcta, resolución con el logo) y efectos sintetizados: sirena de la alerta, golpe grave,
   chicharra, grillos, rayón de disco, rebobinado, pausa, latidos, silbato, «¡ding!» y error.
 - Los golpes se concentran en esos momentos; entre ellos la imagen queda quieta y legible (el cliente rechazó antes los
   pulsos constantes).

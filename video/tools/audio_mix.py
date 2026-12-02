@@ -1283,6 +1283,24 @@ def sfx_rewind(c):
     return y * 0.6 + clic * 0.3      # el chirrido de la cinta se oye claro; el clic final, suave
 
 
+def sfx_sirena(c):
+    """Sirena de alerta «tipo meme» (la apertura «¡ATENCIÓN!»): sube y baja n veces (wiu-wiu) con timbre de bocina y se
+    agacha bajo la voz (duck = [desde, hasta] en s desde el inicio de la señal)."""
+    d = max(0.4, c.get('dur', 0.95))
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    fase = (t / d * c.get('n', 2)) % 1.0
+    f = 640 + 720 * np.sin(np.pi * fase) ** 1.5
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = sum(np.sin(k * ph) / k for k in range(1, 8))
+    y = np.tanh(sos_filter(y, 'bandpass', [380, 4200]) * 1.4)
+    env = np.minimum(t / 0.012, 1) * np.clip((d - t) / 0.14, 0, 1)
+    a, b = c.get('duck', (99.0, 99.0))
+    g = c.get('duck_g', 0.4)
+    r_in, r_out = np.clip((t - a) / 0.05, 0, 1), np.clip((t - b) / 0.08, 0, 1)
+    return y * env * (1 - (1 - g) * r_in * (1 - r_out)) * 0.35
+
+
 def sfx_freeze(c):
     pre = 0.3                          # el «ting» cae 0,3 s después de la señal
     n = int(1.6 * SR)
@@ -1349,7 +1367,8 @@ def build_music_jurado3(dur, marks):
       · pausa del búho: colchón «congelado» (agudo, sin ritmo) con campanitas; rebobinado: silencio (la cinta);
       · «así sí se responde»: groove luminoso en Fa (e-piano, bombo suave, palmas) que sigue con la lección;
       · llamado a la acción: subida B♭ → C y resolución en Fa mayor con el logo.
-    Marcas: dun [3], panico, habla2, buzz, freeze, rew [2], resp, aprueba, lec, cta, fin, cea."""
+    Marcas: inicio (empieza el suspenso; antes, la alerta: solo sirena y voz), dun [3], panico, habla2, buzz, freeze,
+    rew [2], resp, aprueba, lec, cta, fin, cea."""
     n = int(dur * SR) + SR
     drums, bass, harm, lead = Bus(n), Bus(n), Bus(n), Bus(n)
     B = 0.5
@@ -1401,9 +1420,10 @@ def build_music_jurado3(dur, marks):
             drums.add(kick(1.0), t0, 0.6)
 
     # 1 · suspenso con la pregunta (hasta el corte al pánico)
-    acorde('Dm', 0.0, panico, 650, 0.36)
-    bass.add(bass_note(26, panico + 0.2, 0.35), 0.0, 0.6)
-    tt, k = 0.25, 0
+    t0 = marks.get('inicio', 0.0)
+    acorde('Dm', t0, panico, 650, 0.36)
+    bass.add(bass_note(26, panico - t0 + 0.2, 0.35), t0, 0.6)
+    tt, k = t0 + 0.25, 0
     while tt < panico - 0.3:
         drums.add(tick(2600 if k % 2 == 0 else 2050), tt, 0.1 if k % 2 == 0 else 0.07, pan=0.15)
         if k % 2 == 0:
@@ -1551,6 +1571,7 @@ SFX = {
     # Nivel 3 (meme)
     'boom': sfx_boom, 'buzzer': sfx_buzzer, 'crickets': sfx_crickets, 'scratch': sfx_scratch, 'rewind': sfx_rewind,
     'freeze': sfx_freeze, 'heartbeat': sfx_heartbeat, 'whistle': sfx_whistle, 'ding': sfx_ding, 'error': sfx_error,
+    'sirena': sfx_sirena,
 }
 
 

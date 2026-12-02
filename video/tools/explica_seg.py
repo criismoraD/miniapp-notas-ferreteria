@@ -483,7 +483,10 @@ REPARTO = ('cea-jurado2-', 'cea-jurado3-')
 # archivo y su hablante (audio_prep.py las ubica en la línea de tiempo y arma una pista de voz por hablante).
 #   escena: (id, archivo, hablante, texto)
 JURADO3 = {
+    # s0_alerta: la palabra de alerta del inicio (pedido del cliente: «¡ATENCIÓN!» o «¡CUIDADO!» y luego lo demás); la
+    # dice el búho fuera de cuadro. En el 1 va «¡Atención!» porque el búho ya dice «¡Cuidado!» al detener la escena.
     'cea-jurado3-01': [
+        ('s0_alerta', 'jurado3_01_alerta.wav', 'buho', '¡Atención!'),
         ('s1_pregunta', 'jurado3_01_presidente.wav', 'presidente',
          '¿Por qué decidió realizar su investigación precisamente en esta institución y no en otra?'),
         ('s2_reaccion', 'jurado3_01_tesista.wav', 'tesista', 'Bueno… porque allí me permitieron realizar las encuestas.'),
@@ -498,6 +501,7 @@ JURADO3 = {
         ('s6_cta', 'jurado3_01_buho.wav', 'buho', '¿Tu jurado también te preguntaría esto? Síguenos para prepararte.'),
     ],
     'cea-jurado3-02': [
+        ('s0_alerta', 'jurado3_02_alerta.wav', 'buho', '¡Cuidado!'),
         ('s1_pregunta', 'jurado3_02_secretaria.wav', 'secretaria',
          'Usted afirma que existe un problema en esta institución. ¿Qué evidencia tiene para demostrarlo?'),
         ('s2_reaccion', 'jurado3_02_tesista.wav', 'tesista',

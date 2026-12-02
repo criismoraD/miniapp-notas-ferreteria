@@ -2,7 +2,9 @@
 // Diálogos con varias voces (un miembro del jurado, el tesista y el búho) y los mismos personajes del video viral (el
 // tesista del video 1 y el jurado secretaria · presidente · vocal), con un gancho exagerado «tipo meme» y más drama:
 //
-//  A   gancho (0 s): primer plano de quien pregunta; revisa la tesis, levanta la mirada y pregunta; zoom dramático en
+//  0   alerta (0 s, si el guion trae s0_alerta): «¡ATENCIÓN!» / «¡CUIDADO!» con la voz del búho fuera de cuadro, velo
+//      rojo, sirena y cinta de precaución sobre el primer plano de quien va a preguntar (pedido del cliente).
+//  A   gancho: primer plano de quien pregunta; revisa la tesis, levanta la mirada y pregunta; zoom dramático en
 //      escalones con las últimas palabras («dun… dun…»).
 //  B   «¡DUUUN!»: corte al tesista en pánico (manos a la cara, mira a los lados, sudor, «!?», líneas de foco, viñeta
 //      roja, el «?» 3D) y su respuesta floja; chicharra.
@@ -24,7 +26,7 @@ import { confeti, brillitos } from '../jurado2/efectos.mjs';
 import { drawBuho } from '../buho.mjs';
 import * as D from './drama.mjs';
 
-export const SEG3 = ['s1_pregunta', 's2_reaccion', 's3_alto', 's4_respuesta', 's5_leccion', 's6_cta'];
+export const SEG3 = ['s0_alerta', 's1_pregunta', 's2_reaccion', 's3_alto', 's4_respuesta', 's5_leccion', 's6_cta'];
 const JURADO = [FICHAS.secretaria, FICHAS.presidente, FICHAS.vocal];
 const PLACAS = ['SECRETARIA', 'PRESIDENTE', 'VOCAL'];
 const XJ = [230, 540, 850];
@@ -64,6 +66,9 @@ export function tiempos3(V, tl) {
     return base + (off ? parseFloat(off) : 0);
   };
   const p1 = S.s1_pregunta, r2 = S.s2_reaccion, a3 = S.s3_alto, c4 = S.s4_respuesta, l5 = S.s5_leccion, k6 = S.s6_cta;
+  const a0 = S.s0_alerta || null;                   // palabra de alerta del inicio (opcional)
+  const tA = p1.speechStart - 0.5;                  // empieza la toma de la pregunta (0 si no hay alerta)
+  const tAl1 = a0 ? a0.speechEnd + 0.02 : -1;       // sale la alerta
   const tZ = V.zooms.map((w) => R('s1_pregunta')(w) - 0.03);
   const tPanic = p1.speechEnd + 0.12;              // ¡DUUUN!: corte al tesista
   const tBuzz = r2.speechEnd + 0.1;                // sello «ASÍ NO» + chicharra
@@ -74,14 +79,14 @@ export function tiempos3(V, tl) {
   const tLec = l5.speechStart - 0.18;
   const tCta = k6.speechStart - 0.15;
   const tFin = R('s6_cta')(V.tFin);
-  return { S, m, R, p1, r2, a3, c4, l5, k6, tZ, tPanic, tBuzz, tReac, tReac2, tFreeze, tRew0, tRew1, tAprueba, tLec, tCta, tFin,
+  return { S, m, R, a0, tA, tAl1, p1, r2, a3, c4, l5, k6, tZ, tPanic, tBuzz, tReac, tReac2, tFreeze, tRew0, tRew1, tAprueba, tLec, tCta, tFin,
     END: tl.duration };
 }
 
 // ==================================================================== escenas
 export function crearEscenas3(V, T) {
   return function crearEscenas({ buhoPNG = true }) {
-    const { R, p1, r2, a3, c4, l5, k6, tZ, tPanic, tBuzz, tReac, tReac2, tFreeze, tRew0, tRew1, tAprueba, tLec, tCta, tFin } = T;
+    const { R, a0, tA, tAl1, p1, r2, a3, c4, l5, k6, tZ, tPanic, tBuzz, tReac, tReac2, tFreeze, tRew0, tRew1, tAprueba, tLec, tCta, tFin } = T;
     const a = ['secretaria', 'presidente', 'vocal'].indexOf(V.quien);
 
     // ---------------------------------------------------------------- personas
@@ -100,7 +105,7 @@ export function crearEscenas3(V, T) {
         claves.push(
           // A · revisa la tesis (mirada abajo) y levanta la mirada
           [0, { cabeza: { inc: 0.13 }, ojos: { mira: [0.05, 0.9] }, brazoI: BRAZOS.papel(), brazoD: BRAZOS.papel(), cejas: { y: 0, ang: 0 } }, 0.01],
-          [0.34, { cabeza: { inc: -0.02 }, ojos: { mira: [0, 0] }, cejas: { y: 3, ang: -0.24 }, brazoI: BRAZOS.mesa(), brazoD: BRAZOS.mesa() }, 0.3],
+          [tA + 0.34, { cabeza: { inc: -0.02 }, ojos: { mira: [0, 0] }, cejas: { y: 3, ang: -0.24 }, brazoI: BRAZOS.mesa(), brazoD: BRAZOS.mesa() }, 0.3],
           [tZ[1], { cejas: { y: 6, ang: -0.36 }, ojos: { cierre: 0.22 } }, 0.08],
           [tPanic, { cejas: { y: 3, ang: -0.2 }, ojos: { cierre: 0 } }, 0.2],
         );
@@ -202,7 +207,7 @@ export function crearEscenas3(V, T) {
       vaso(ctx, 712, MESA_Y - 14);
       microfono(ctx, 430, MESA_Y - 20, { lado: 1, encendido: mic === 1 || mic === 0 });
       microfono(ctx, 960, MESA_Y - 20, { lado: -1, encendido: mic === 2 });
-      documento(ctx, XJ[a] + (a === 1 ? 0 : 20), MESA_Y - 6, 250, sstep((tp - 0.3) / 0.35));
+      documento(ctx, XJ[a] + (a === 1 ? 0 : 20), MESA_Y - 6, 250, sstep((tp - tA - 0.3) / 0.35));
       jurado.forEach((A, j) => persona(ctx, A.P, A.pose(tp), { x: XJ[j], y: CUELLO_J, s: SJ, partes: 'brazos' }));
       PLACAS.forEach((pl, j) => placaNombre(ctx, XJ[j], MESA_Y + 54, pl));
       if (pintar) pintar('pregunta');
@@ -275,7 +280,7 @@ export function crearEscenas3(V, T) {
     const tomas = [
       { id: 'A', desde: 0, entrada: 'corte',
         camara: (t) => {
-          const z = lerp(2.1, 2.32, k01(t, 0, tZ[0])) * D.zoomGolpes(t, [[tZ[0], 0.16], [tZ[1], 0.22]]);
+          const z = lerp(2.1, 2.32, k01(t, tA, tZ[0])) * D.zoomGolpes(t, [[tZ[0], 0.16], [tZ[1], 0.22]]);
           const y = lerp(985, 935, clamp((z - 2.1) / 1.2));
           const sh = D.sumarTemblores(D.temblor(t, tZ[0], 0.22, 7, 1), D.temblor(t, tZ[1], 0.28, 10, 2));
           return cam(XJ[a] + (a === 1 ? 0 : a === 0 ? 30 : -30), y, z, sh);
@@ -284,10 +289,13 @@ export function crearEscenas3(V, T) {
         sobre: (ctx, t, c) => {
           if (V.destello) {      // brillo en los lentes al levantar la mirada
             const [x, y] = [540 + (V.destello[0] - c.x) * c.z + (c.sx || 0), 960 + (V.destello[1] - c.y) * c.z + (c.sy || 0)];
-            D.destelloLentes(ctx, x, y, t, V.destello[2], { tam: 30 * c.z });
+            D.destelloLentes(ctx, x, y, t, tA + V.destello[2], { tam: 30 * c.z });
           }
           D.vinetaColor(ctx, 0.5 * sstep((t - tZ[0]) / 0.3), '160,16,16');
           D.lineasVelocidad(ctx, { cx: 540, cy: 760, k: D.ventana(t, tZ[1], tPanic - 0.05, 0.05, 0.08), a: 0.4, semilla: 5 });
+          // 0 · alerta del inicio («¡ATENCIÓN!» / «¡CUIDADO!»)
+          if (a0 && t < tAl1 + 0.3) D.alertaInicio(ctx, t, { txt: (V.alerta ?? a0.text).toUpperCase(), t1: tAl1, tGolpe: a0.speechStart,
+            periodo: (a0.speechEnd + 0.12) / 2 });   // (la sirena suena dos veces: «wiu-wiu»)
         } },
       { id: 'B', desde: tPanic, entrada: 'corte',
         camara: (t) => {
@@ -432,7 +440,7 @@ export function crearEscenas3(V, T) {
 export function crearProyecto3(V, tl) {
   const T = tiempos3(V, tl);
   const n2 = String(V.num).padStart(2, '0');
-  const { R, p1, r2, a3, c4, l5, k6, tZ, tPanic, tBuzz, tReac, tReac2, tFreeze, tRew0, tRew1, tAprueba, tLec, tCta, tFin } = T;
+  const { R, a0, tA, tAl1, p1, r2, a3, c4, l5, k6, tZ, tPanic, tBuzz, tReac, tReac2, tFreeze, tRew0, tRew1, tAprueba, tLec, tCta, tFin } = T;
   const quien = { secretaria: 'SECRETARIA DEL JURADO', presidente: 'PRESIDENTE DEL JURADO', vocal: 'VOCAL DEL JURADO' }[V.quien];
   return {
     salida: `group-cea_jurado3-${n2}_${V.slug}`,
@@ -441,8 +449,9 @@ export function crearProyecto3(V, tl) {
     vozBuho: 'buho',
     escenas: crearEscenas3(V, T),
     preguntas: [],
+    sinSubtitulo: ['s0_alerta'],          // la alerta va en grande, en la cinta
     etiquetas: () => [
-      { texto: quien, tIn: 0.15, tOut: p1.speechEnd + 0.3, icono: 'mic', borde: '#FF6A5A' },
+      { texto: quien, tIn: tA + 0.15, tOut: p1.speechEnd + 0.3, icono: 'mic', borde: '#FF6A5A' },
       { texto: 'TESISTA', tIn: r2.speechStart - 0.2, tOut: r2.speechEnd + 0.25, icono: 'birrete' },
       { texto: 'BÚHO CEA', tIn: a3.speechStart - 0.1, tOut: a3.speechEnd + 0.15, icono: 'buho' },
       { texto: 'TESISTA', tIn: c4.speechStart - 0.1, tOut: c4.speechEnd + 0.2, icono: 'birrete' },
@@ -453,6 +462,7 @@ export function crearProyecto3(V, tl) {
     tCea: () => tFin + (V.tSello ?? 1.25),
     lema: (m) => V.lema.map(([w, txt, oro]) => ({ t: m('s6_cta', w), txt, oro: !!oro })),
     marcasMusica: () => ({
+      inicio: tA,                          // el suspenso empieza con la pregunta (en la alerta: sirena y voz)
       dun: [tZ[0], tZ[1], tPanic], panico: tPanic, habla2: r2.speechStart, buzz: tBuzz, reac: tReac,
       freeze: tFreeze, rew: [tRew0, tRew1], resp: tRew1, aprueba: tAprueba, lec: tLec, cta: tCta,
     }),
@@ -475,7 +485,12 @@ export function crearProyecto3(V, tl) {
     sfx: () => {
       const B4 = R('s4_respuesta');
       const base = [
-        ...(V.destello ? [{ type: 'shimmer', t: V.destello[2] - 0.04, gain: 0.3, pan: 0.15 }] : []),
+        ...(a0 ? [
+          { type: 'impact', t: 0, gain: 0.45 },
+          { type: 'sirena', t: 0, gain: 0.3, dur: a0.speechEnd + 0.12, n: 2, duck: [a0.speechStart - 0.03, a0.speechEnd] },
+          { type: 'whoosh', t: tAl1 - 0.06, dur: 0.42, gain: 0.2 },
+        ] : []),
+        ...(V.destello ? [{ type: 'shimmer', t: tA + V.destello[2] - 0.04, gain: 0.3, pan: 0.15 }] : []),
         { type: 'swipe', t: tZ[0] - 0.06, gain: 0.3 },
         { type: 'swipe', t: tZ[1] - 0.06, gain: 0.34 },
         { type: 'boom', t: tPanic - 0.02, gain: 0.62 },

@@ -539,6 +539,7 @@ export function jurado2Storyboard(tl, G) {
   const velos = [];
   const tarjetas = [];
   S.forEach((sg, k) => {
+    if (G.sinSubtitulo?.includes(sg.id)) return;      // (p. ej. la palabra de alerta del Nivel 3, que va en grande)
     const pals = marcarClaves(palabras(sg), G.claves?.[sg.id] || []);
     if (G.respuestas && G.respuestas[sg.id] != null) {
       tarjetas.push({ tIn: sw[k] + 0.12, tOut: sw[k + 1], lay: maquetarRespuesta(pals, G.respuestas[sg.id]) });

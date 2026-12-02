@@ -651,10 +651,12 @@ for _n, _a in JURADO2_AJUSTE.items():
 # jurado, el silencio incómodo tras la respuesta floja (grillos), la pausa del búho que congela la escena y el rebobinado
 # antes de la respuesta correcta. Voz del búho algo ágil (como en el Nivel 2); el jurado pregunta sin apuro y la
 # respuesta correcta del tesista va clara y segura. 35–40 s, como pide el PDF.
-JURADO3_OPTS = dict(at=0.5, max_inner_pause=0.24, outro_tail=2.5,
+# s0_alerta: «¡Atención!» / «¡Cuidado!» desde el primer instante (sin acelerar) y la pregunta medio segundo después
+JURADO3_OPTS = dict(at=0.14, max_inner_pause=0.24, outro_tail=2.5,
                     max_pause={"s1_pregunta": 0.36, "s2_reaccion": 0.45},
-                    tempos={"s1_pregunta": 1.04, "s2_reaccion": 1.04, "s4_respuesta": 1.07},
-                    gaps={"s2_reaccion": 1.05, "s3_alto": 1.45, "s4_respuesta": 1.0, "s5_leccion": 0.75, "s6_cta": 0.45})
+                    tempos={"s0_alerta": 1.0, "s1_pregunta": 1.04, "s2_reaccion": 1.04, "s4_respuesta": 1.07},
+                    gaps={"s1_pregunta": 0.5, "s2_reaccion": 1.05, "s3_alto": 1.45, "s4_respuesta": 1.0, "s5_leccion": 0.75,
+                          "s6_cta": 0.45})
 for _n in (1, 2):
     EXPLICA_TEMPO[f"cea-jurado3-{_n:02d}"] = 1.12
     EXPLICA_OPTS[f"cea-jurado3-{_n:02d}"] = json.loads(json.dumps(JURADO3_OPTS))

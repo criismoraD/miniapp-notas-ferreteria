@@ -26,7 +26,8 @@ y corregirla) y el **CTA conversacional** (F).
 
 | Tiempo | Toma | Qué pasa |
 |---|---|---|
-| 0–5 s | A · gancho | Primer plano de quien pregunta: revisa la tesis (o el capítulo), levanta la mirada y pregunta. Con las últimas palabras, **zoom dramático en escalones** («dun… dun…»). |
+| 0–1 s | 0 · alerta | **Palabra de alerta** (pedido del cliente: «falta una palabra al inicio, ¡ATENCIÓN! o ¡CUIDADO!, y luego lo demás»): la dice el búho fuera de cuadro y se ve en grande en una cinta de precaución amarilla, con sirena y velo rojo sobre quien va a preguntar. Ya está completa en el primer fotograma (el que se ve al pasar el dedo). No repetir la palabra que el búho dice después (en el 1 el búho dice «¡Cuidado!» al detener la escena, por eso abre con «¡ATENCIÓN!»). |
+| 1–6 s | A · gancho | Primer plano de quien pregunta: revisa la tesis (o el capítulo), levanta la mirada y pregunta. Con las últimas palabras, **zoom dramático en escalones** («dun… dun…»). |
 | ~5–10 s | B · pánico | «¡DUUUN!»: corte al tesista en pánico (manos a la cara, mira a los lados, sudor, «!?», líneas de foco, viñeta roja, el «?» 3D y un texto de meme: «MODO PÁNICO: ACTIVADO», «ERROR 404: EVIDENCIA NO ENCONTRADA»…). Luego da su respuesta floja. |
 | ~10–11 s | D · veredicto | Chicharra y corte al jurado: **sello «ASÍ NO»** con un remate («RESPUESTA DÉBIL», «FUENTE: CONFÍA EN MÍ»), cejas, brazos cruzados, lentes; «cri… cri…» si el guion lo pide. |
 | ~11–19 s | E · pausa | **El búho congela el tiempo**: la escena queda en gris azulado («PAUSA»), cartel «¡ALTO!» con silbato, el búho entra volando y explica con 2–4 tarjetas que aparecen con sus palabras (y una pieza 3D: advertencia, lupa…). |
@@ -63,7 +64,8 @@ DEL JURADO con borde rojo, TESISTA, BÚHO CEA) y subtítulos karaoke con las cla
   el búho interviene, corrige y explica.
 - **Búho:** el de imágenes de siempre (13 expresiones en PNG, pico que habla solo con su voz). Voz `voice-02`. No aparece
   hasta la pausa: entra volando a congelar el tiempo.
-- Una toma TTS **por personaje y por video** (sus líneas seguidas): `assets/audio/raw/jurado3_NN_<personaje>.wav`.
+- Una toma TTS **por personaje y por video** (sus líneas seguidas): `assets/audio/raw/jurado3_NN_<personaje>.wav`, más
+  la palabra de alerta aparte con la voz del búho (`jurado3_NN_alerta.wav`, escena `s0_alerta`, sin acelerar).
   La voz dice lo mismo que el guion; los subtítulos lo muestran igual.
 
 ## 5. Precisión académica (se mantiene)
@@ -77,7 +79,7 @@ tarjetas muestran los criterios, no un resultado inventado.
 
 1. **Tomas:** una por personaje con `generate_speech` (voces de la sección 4), con el texto exacto del guion.
 2. **Escenas:** `tools/explica_seg.py` → `JURADO3['cea-jurado3-NN']` = [(id, archivo, hablante, texto), …] en el orden
-   del guion (`s1_pregunta`, `s2_reaccion`, `s3_alto`, `s4_respuesta`, `s5_leccion`, `s6_cta`) →
+   del guion (`s0_alerta`, `s1_pregunta`, `s2_reaccion`, `s3_alto`, `s4_respuesta`, `s5_leccion`, `s6_cta`) →
    `python tools/explica_seg.py cea-jurado3-NN`.
 3. **Tiempos:** `tools/audio_prep.py` (`JURADO3_OPTS`: pausas dramáticas entre réplicas, tempo por línea; ajustar si pasa
    de 40 s) → `python tools/audio_prep.py --project cea-jurado3-NN`.

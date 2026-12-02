@@ -41,7 +41,7 @@ const PESTANAS = [
 
 const GRUPOS = [
   { id: 'jurado3', pestana: 'jurado-nivel-3', titulo: 'GROUP CEA · El jurado pregunta – Nivel 3 (tercera tanda)', icono: '/cea-isotipo.webp',
-    nota: 'Tercera tanda, a partir del video viral del Nivel 2 (más de 60 mil vistas) y de su reporte: diálogos con voces distintas para el jurado, el tesista y el búho, los mismos personajes del video viral y un gancho exagerado «tipo meme» (zoom dramático, pánico, «ASÍ NO», grillos, el búho que congela el tiempo, rebobinado y «ASÍ SÍ»). 35–40 s cada uno. Por ahora, los videos 1 y 2 de los 10 guiones.' },
+    nota: 'Tercera tanda, a partir del video viral del Nivel 2 (más de 60 mil vistas) y de su reporte: diálogos con voces distintas para el jurado, el tesista y el búho, los mismos personajes del video viral y un gancho exagerado «tipo meme» (abre con «¡ATENCIÓN!» o «¡CUIDADO!», zoom dramático, pánico, «ASÍ NO», grillos, el búho que congela el tiempo, rebobinado y «ASÍ SÍ»). 40–41 s cada uno. Por ahora, los videos 1 y 2 de los 10 guiones.' },
   { id: 'jurado2', pestana: 'jurado-nivel-2', titulo: 'GROUP CEA · El jurado pregunta: ¿qué responderías? – Nivel 2', icono: '/cea-isotipo.webp',
     nota: 'Serie nueva al estilo del video de ejemplo: escenas 2D con personas que interactúan (el jurado y el tesista), algunas piezas en 3D (three.js) y el búho de GROUP CEA de siempre como presentador, que también entra a la escena. Gancho, introducción, información útil, dos preguntas del jurado con su respuesta modelo en pantalla (orientativa) y cierre con el logo. Los 10 videos de la serie.' },
   { id: 'app', pestana: 'app-del-portal', titulo: 'GROUP CEA · App del Portal (APK y notificaciones)', icono: '/cea-isotipo.webp', nota: 'Dos tutoriales verticales de unos 45 s con las pantallas reales del portal V0.28 y las de Android: cómo instalar la APK (con el código QR o con el enlace que GROUP CEA le envía a cada cliente) y cómo funcionan las notificaciones para clientes y asesores.' },
@@ -60,14 +60,14 @@ const GRUPOS = [
 // portada = segundo del fotograma que se usa como portada
 const VIDEOS = [
   {
-    slug: 'jurado3-01', grupo: 'jurado3', tipo: 'Video 1', titulo: '¿Por qué delimitaste tu investigación en ese lugar y no en otro?', portada: 6.45,
-    archivo: 'group-cea_jurado3-01_delimitacion-del-lugar_40s_9x16.mp4',
-    desc: 'El presidente revisa la tesis, levanta la mirada (brillo en los lentes) y pregunta; zoom dramático en escalones y ¡DUUUN!: el tesista en pánico (manos a la cara, «!?», «MODO PÁNICO: ACTIVADO») responde «porque allí me permitieron realizar las encuestas»; chicharra, sello «ASÍ NO» y grillos. El búho congela el tiempo («¡ALTO!»): ACCESO ≠ JUSTIFICACIÓN, CONTEXTO PERTINENTE → TU PROBLEMA DE INVESTIGACIÓN. Rebobinado y «ASÍ SÍ SE RESPONDE»: características del problema, contexto pertinente y objetivos; el jurado aprueba. Lección en formato meme: FACILIDAD DE ACCESO ✗ / JUSTIFICACIÓN CIENTÍFICA ✓. «¿Tu jurado también te preguntaría esto? Síguenos para prepararte.»',
+    slug: 'jurado3-01', grupo: 'jurado3', tipo: 'Video 1', titulo: '¿Por qué delimitaste tu investigación en ese lugar y no en otro?', portada: 7.39,
+    archivo: 'group-cea_jurado3-01_delimitacion-del-lugar_41s_9x16.mp4',
+    desc: '«¡ATENCIÓN!» desde el primer instante (sirena, velo rojo y cinta de precaución). El presidente revisa la tesis, levanta la mirada (brillo en los lentes) y pregunta; zoom dramático en escalones y ¡DUUUN!: el tesista en pánico (manos a la cara, «!?», «MODO PÁNICO: ACTIVADO») responde «porque allí me permitieron realizar las encuestas»; chicharra, sello «ASÍ NO» y grillos. El búho congela el tiempo («¡ALTO!»): ACCESO ≠ JUSTIFICACIÓN, CONTEXTO PERTINENTE → TU PROBLEMA DE INVESTIGACIÓN. Rebobinado y «ASÍ SÍ SE RESPONDE»: características del problema, contexto pertinente y objetivos; el jurado aprueba. Lección en formato meme: FACILIDAD DE ACCESO ✗ / JUSTIFICACIÓN CIENTÍFICA ✓. «¿Tu jurado también te preguntaría esto? Síguenos para prepararte.»',
   },
   {
-    slug: 'jurado3-02', grupo: 'jurado3', tipo: 'Video 2', titulo: '¿Cómo sabe que su problema de investigación realmente existe?', portada: 6.95,
-    archivo: 'group-cea_jurado3-02_realidad-problematica_39s_9x16.mp4',
-    desc: 'La secretaria revisa el capítulo I y pregunta qué evidencia tiene; zoom dramático y el tesista en pánico («ERROR 404: EVIDENCIA NO ENCONTRADA») responde que lo observó; rayón de disco, sello «ASÍ NO» con «FUENTE: CONFÍA EN MÍ». El búho congela el tiempo con su lupa: AFIRMACIÓN → EVIDENCIAS (datos, antecedentes, fuentes). Rebobinado y «ASÍ SÍ SE RESPONDE»: antecedentes documentales, información del contexto y evidencias de la situación → PROBLEMA FUNDAMENTADO. Lección: PERCEPCIÓN PERSONAL ✗ / PROBLEMA FUNDAMENTADO ✓. «Guarda este video para tu sustentación.»',
+    slug: 'jurado3-02', grupo: 'jurado3', tipo: 'Video 2', titulo: '¿Cómo sabe que su problema de investigación realmente existe?', portada: 7.7,
+    archivo: 'group-cea_jurado3-02_realidad-problematica_40s_9x16.mp4',
+    desc: '«¡CUIDADO!» desde el primer instante (sirena, velo rojo y cinta de precaución). La secretaria revisa el capítulo I y pregunta qué evidencia tiene; zoom dramático y el tesista en pánico («ERROR 404: EVIDENCIA NO ENCONTRADA») responde que lo observó; rayón de disco, sello «ASÍ NO» con «FUENTE: CONFÍA EN MÍ». El búho congela el tiempo con su lupa: AFIRMACIÓN → EVIDENCIAS (datos, antecedentes, fuentes). Rebobinado y «ASÍ SÍ SE RESPONDE»: antecedentes documentales, información del contexto y evidencias de la situación → PROBLEMA FUNDAMENTADO. Lección: PERCEPCIÓN PERSONAL ✗ / PROBLEMA FUNDAMENTADO ✓. «Guarda este video para tu sustentación.»',
   },
   {
     slug: 'jurado2-01', grupo: 'jurado2', tipo: 'Video 1', titulo: '¿En qué teorías se sustenta tu investigación?', portada: 17.6,

@@ -1,6 +1,26 @@
 {
- "src": "jurado3_02_secretaria.wav",
+ "src": "jurado3_02_alerta.wav",
  "segments": [
+  {
+   "id": "s0_alerta",
+   "src": "jurado3_02_alerta.wav",
+   "speaker": "buho",
+   "text": "¡Cuidado!",
+   "sub": "¡Cuidado!",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "cuidado": 0.26
+   },
+   "words": [
+    [
+     "¡Cuidado!",
+     0.26
+    ]
+   ]
+  },
   {
    "id": "s1_pregunta",
    "src": "jurado3_02_secretaria.wav",

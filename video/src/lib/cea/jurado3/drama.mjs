@@ -9,6 +9,7 @@
 //  · congelar, chipEstado, vhs — la pausa del búho (escena en gris azulado) y el rebobinado (líneas, franjas corridas)
 //  · cartelAlto, iconoVisto, iconoCruz, burbujaComentario, marcador — íconos vectoriales (sin emojis)
 //  · panelDosFilas — formato meme de dos filas («esto no / esto sí») con el búho reaccionando en cada fila
+//  · alertaInicio (cintaPrecaucion, sirena) — la apertura «¡ATENCIÓN!» / «¡CUIDADO!»: velo rojo, sirena y cinta amarilla
 import { createCanvas } from '@napi-rs/canvas';
 import { clamp, lerp, TAU } from '../../core.mjs';
 import { P, rr } from '../jurado2/escenas.mjs';
@@ -530,5 +531,120 @@ export function panelDosFilas(ctx, t, { filas, x = 70, y = 610, w = 940, hFila =
       ctx.restore();
     }
   });
+  ctx.restore();
+}
+
+
+// ------------------------------------------------------------------ apertura de alerta («¡ATENCIÓN!» / «¡CUIDADO!»)
+/** Cinta de precaución amarilla que cruza la pantalla: con texto impreso (franjas negras en los bordes) o solo franjas.
+ *  fase: corrimiento de las franjas (px) · dx: desplazamiento horizontal (entrada / salida). */
+export function cintaPrecaucion(ctx, { y = 960, rot = -0.07, h = 190, dx = 0, txt = null, tam = 124, franja = 24, a = 1, fase = 0,
+  maxW = 860 } = {}) {
+  if (a <= 0.01) return;
+  const L = 1800;                                   // más larga que la pantalla, aun girada
+  ctx.save();
+  ctx.globalAlpha *= clamp(a);
+  ctx.translate(540 + dx, y);
+  ctx.rotate(rot);
+  ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 14;
+  ctx.fillStyle = '#FFD21F';
+  ctx.fillRect(-L / 2, -h / 2, L, h);
+  ctx.shadowColor = 'transparent';
+  const zonas = txt ? [[-h / 2, franja], [h / 2 - franja, franja]] : [[-h / 2, h]];
+  const paso = 64, ancho = 32;
+  const off = ((fase % paso) + paso) % paso;
+  for (const [y0, hh] of zonas) {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(-L / 2, y0, L, hh); ctx.clip();
+    ctx.fillStyle = '#121418';
+    for (let x = -L / 2 - hh - paso + off; x < L / 2 + paso; x += paso) {
+      ctx.beginPath();
+      ctx.moveTo(x, y0 + hh); ctx.lineTo(x + ancho, y0 + hh); ctx.lineTo(x + ancho + hh, y0); ctx.lineTo(x + hh, y0);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  }
+  // brillo plástico de la cinta
+  const gb = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+  gb.addColorStop(0, 'rgba(255,255,255,0.22)'); gb.addColorStop(0.45, 'rgba(255,255,255,0)'); gb.addColorStop(1, 'rgba(0,0,0,0.12)');
+  ctx.fillStyle = gb; ctx.fillRect(-L / 2, -h / 2, L, h);
+  if (txt) {
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `${tam}px M900`; ctx.letterSpacing = '4px';
+    const w = ctx.measureText(txt).width;
+    const esc = Math.min(1, maxW / w);
+    ctx.scale(esc, esc);
+    ctx.fillStyle = '#121418';
+    ctx.fillText(txt, 0, 8);
+  }
+  ctx.restore();
+}
+
+/** Sirena de alarma (como el emoji de la sirena, en vectores): cúpula roja con brillo, base gris y dos rayos que giran. */
+export function sirena(ctx, x, y, t, k, { tam = 170, luz = 1 } = {}) {
+  if (k <= 0.01) return;
+  const s = tam / 150;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s * k, s * k);
+  ctx.rotate(0.07 * Math.sin(t * TAU * 2.1));     // tiembla con el sonido
+  // rayos de luz giratorios (detrás de la cúpula)
+  const ang = t * 7.5;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 2; i++) {
+    const a0 = ang + i * Math.PI;
+    const g = ctx.createRadialGradient(0, -40, 20, 0, -40, 560);
+    g.addColorStop(0, `rgba(255,80,60,${0.5 * luz})`); g.addColorStop(1, 'rgba(255,40,30,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.moveTo(0, -40); ctx.arc(0, -40, 560, a0 - 0.3, a0 + 0.3); ctx.closePath(); ctx.fill();
+  }
+  const hl = ctx.createRadialGradient(0, -45, 20, 0, -45, 190);
+  hl.addColorStop(0, `rgba(255,96,76,${0.75 * luz})`); hl.addColorStop(1, 'rgba(255,40,30,0)');
+  ctx.fillStyle = hl; ctx.beginPath(); ctx.arc(0, -45, 190, 0, TAU); ctx.fill();
+  ctx.restore();
+  // base
+  ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
+  rr(ctx, -84, 16, 168, 40, 10); ctx.fillStyle = '#3F4553'; ctx.fill();
+  ctx.shadowColor = 'transparent';
+  rr(ctx, -72, 16, 144, 12, 6); ctx.fillStyle = '#69717F'; ctx.fill();
+  // cúpula
+  ctx.beginPath();
+  ctx.moveTo(-60, 18); ctx.lineTo(-60, -40); ctx.arc(0, -40, 60, Math.PI, 0); ctx.lineTo(60, 18); ctx.closePath();
+  const gd = ctx.createLinearGradient(-60, 0, 60, 0);
+  gd.addColorStop(0, '#A8130D'); gd.addColorStop(0.42, '#FF4434'); gd.addColorStop(1, '#BC1A11');
+  ctx.fillStyle = gd; ctx.fill();
+  ctx.lineWidth = 6; ctx.strokeStyle = '#6E0A06'; ctx.stroke();
+  // bombilla encendida dentro y brillo
+  const gl = ctx.createRadialGradient(0, -22, 4, 0, -22, 46);
+  gl.addColorStop(0, `rgba(255,236,200,${0.9 * luz})`); gl.addColorStop(1, 'rgba(255,120,90,0)');
+  ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(0, -22, 46, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(-26, -54, 11, 24, -0.25, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.fill();
+  ctx.restore();
+}
+
+/** Apertura de alerta, ya completa en el primer fotograma (el que se ve al pasar el dedo): velo rojo oscuro con viñeta
+ *  que late con la sirena, la sirena arriba y la cinta de precaución con la palabra, más otra cinta cruzada detrás.
+ *  tGolpe: golpe (escala + temblor) con la voz · t1: salen las cintas (barrido) y se levanta el velo · periodo: latido. */
+export function alertaInicio(ctx, t, { txt, t1, tGolpe = 0.14, periodo = 0.47, ySirena = 560, yCinta = 880 } = {}) {
+  const kOut = sstep((t - t1) / 0.24);
+  if (kOut >= 1) return;
+  const vis = 1 - kOut;
+  const lat = 0.5 - 0.5 * Math.cos((Math.max(0, t) * TAU) / periodo);     // 0 → 1 → 0 con cada «wiu» de la sirena
+  ctx.save();
+  ctx.fillStyle = `rgba(58,0,8,${0.58 * vis})`;
+  ctx.fillRect(0, 0, W, H);
+  vinetaColor(ctx, (0.55 + 0.35 * lat) * vis, '210,22,16');
+  // golpe con la voz: escala que vuelve + temblor (en pantalla)
+  const g = zoomPunch(t, tGolpe, 0.09, 0.34);
+  const sh = temblor(t, tGolpe, 0.3, 12, 9);
+  ctx.translate(540 + sh.sx, 960 + sh.sy);
+  ctx.scale(g, g);
+  ctx.translate(-540, -960);
+  const kIn = golpeEntrada(t, -0.3, 0.12);                                // (ya quieta en el fotograma 0)
+  const ex = eio(kOut);
+  cintaPrecaucion(ctx, { y: yCinta + 70, rot: 0.14, h: 84, dx: -1400 * (1 - kIn) - 1500 * ex, fase: -t * 140, a: vis });
+  sirena(ctx, 540, ySirena, t, kIn * (1 - 0.6 * ex), { luz: (0.55 + 0.45 * lat) * vis });
+  cintaPrecaucion(ctx, { y: yCinta, rot: -0.07, h: 200, dx: 1400 * (1 - kIn) + 1500 * ex, txt, fase: t * 140, a: vis });
   ctx.restore();
 }
