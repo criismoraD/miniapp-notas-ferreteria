@@ -429,6 +429,10 @@ FIX = {
         's9_fecha': {'en': 42.80, 'modalidad': 42.90},
         's10_cta': {'te': 45.67, 'quedes': 45.80, 'atras': 46.06, 'grupo': 48.72},
     },
+    # AviMax: el DTW pega «Prueba» a la cola de «desperdiciado…» (51,80 s); la frase empieza tras la pausa de 52,10–52,97 s
+    # y sus palabras se reparten por sílabas hasta la pausa siguiente (54,97 s)
+    'avimax-promo': {'s11_cta': {'prueba': 52.97, 'la': 53.29, 'demo': 53.47, 'de': 53.79, 'avimax': 53.97, 'hoy': 54.43,
+                                 'mismo': 54.61}},
     # tutorial de la tesista: «inicia» y «sesión» por sus sibilantes (ini[c]ia, [s]e[s]ión); «archivos» por la «ch»
     'cea-tutorial-tesista': {
         's2_ingreso': {'al': 4.36, 'portal': 4.46, 'e': 5.05, 'inicia': 5.27, 'sesion': 5.80, 'con': 6.10, 'tu': 6.22,
@@ -638,6 +642,34 @@ JURADO3 = {
     ],
 }
 
+# AVIMAX (avimax-by-dc.web.app): promoción + demo horizontal de ~60 s con historia. Dos voces: la narradora (voice-07,
+# una sola toma) y Julio, el avicultor de la historia (voice-08, una toma por frase para darle su emoción a cada una:
+# la sorpresa del gancho, el alivio cuando ve la alerta a tiempo y la alegría del final).
+AVIMAX = {
+    'avimax-promo': [
+        ('s1_gancho', 'avimax_julio_1.wav', 'julio', '¿Ciento cincuenta y cuatro bajas… y recién me entero?'),
+        ('s2_problema', 'avimax_narradora.wav', 'narradora',
+         'A Julio le pasaba lo que a muchos avicultores: anotaba todo en el cuaderno, pasaba las planillas a Excel los '
+         'domingos… y cuando veía el problema, el ciclo ya había cerrado.'),
+        ('s3_marca', 'avimax_narradora.wav', 'narradora', 'Con AviMax, el lote te dice cómo va… antes de que sea tarde.'),
+        ('s4_registro', 'avimax_narradora.wav', 'narradora',
+         'Ahora Julio crea su lote de engorde y, cada día, registra desde el celular las bajas, el alimento y el peso. '
+         'En menos de dos minutos.'),
+        ('s5_indicadores', 'avimax_narradora.wav', 'narradora',
+         'Al guardar, AviMax calcula la mortalidad, la conversión y el índice de eficiencia, y los compara con la meta.'),
+        ('s6_alerta', 'avimax_narradora.wav', 'narradora', 'Si algo se sale del rango, lo marca en rojo ese mismo día.'),
+        ('s7_atiempo', 'avimax_julio_2.wav', 'julio', '¡Ahora sí lo veo a tiempo!'),
+        ('s8_panel', 'avimax_narradora.wav', 'narradora',
+         'Engorde y ponedoras en un solo sistema: postura, huevo apto, alimento en bodega… y todo se exporta a Excel.'),
+        ('s9_beneficios', 'avimax_narradora.wav', 'narradora', 'Menos bajas evitables, menos alimento desperdiciado…'),
+        ('s10_familia', 'avimax_julio_3.wav', 'julio', '¡Y mis domingos vuelven a ser para la familia!'),
+        ('s11_cta', 'avimax_narradora.wav', 'narradora',
+         'Prueba la demo de AviMax hoy mismo, o escríbenos por WhatsApp y la vemos con los números de tu granja.'),
+    ],
+}
+# videos con diálogo de varias voces (una toma por personaje o por frase): build3
+DIALOGOS = {**JURADO3, **AVIMAX}
+
 
 def build(project):
     src, scenes = EXPLICA[project]
@@ -698,7 +730,7 @@ def build(project):
 
 def build3(project):
     """Nivel 3: varias tomas (una por personaje) → escenas en el orden del guion, cada una con src y speaker."""
-    lineas = JURADO3[project]
+    lineas = DIALOGOS[project]
     por_src = {}
     for sid, src, quien, text, *resto in lineas:          # 5.º campo opcional: subtítulo (mismas palabras)
         por_src.setdefault(src, []).append((sid, quien, text, resto[0] if resto else text))
@@ -720,7 +752,8 @@ def build3(project):
                 marks[kk] = tt
                 claves.append(kk)
             marks.update(FIX.get(project, {}).get(sid, {}))
-            lst.append(dict(id=sid, src=src, speaker=quien, text=text, sub=sub, first=t[0], marks=marks,
+            # (first: la marca de la primera palabra ya corregida, para que el corte entre escenas use el tiempo bueno)
+            lst.append(dict(id=sid, src=src, speaker=quien, text=text, sub=sub, first=marks[claves[0]], marks=marks,
                             words=[[v, marks[k]] for v, k in zip(toks, claves)]))
             i += n
         if i != len(words):
@@ -749,4 +782,4 @@ def build3(project):
 
 if __name__ == '__main__':
     for p in (sys.argv[1:] or list(EXPLICA)):
-        build3(p) if p in JURADO3 else build(p)
+        build3(p) if p in DIALOGOS else build(p)

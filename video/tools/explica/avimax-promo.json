@@ -1,0 +1,1025 @@
+{
+ "src": "avimax_julio_1.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "src": "avimax_julio_1.wav",
+   "speaker": "julio",
+   "text": "¿Ciento cincuenta y cuatro bajas… y recién me entero?",
+   "sub": "¿Ciento cincuenta y cuatro bajas… y recién me entero?",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "ciento": 0.26,
+    "cincuenta": 0.649,
+    "y": 1.21,
+    "cuatro": 1.426,
+    "bajas": 1.815,
+    "y_2": 2.204,
+    "recien": 3.03,
+    "me": 3.356,
+    "entero": 3.538
+   },
+   "words": [
+    [
+     "¿Ciento",
+     0.26
+    ],
+    [
+     "cincuenta",
+     0.649
+    ],
+    [
+     "y",
+     1.21
+    ],
+    [
+     "cuatro",
+     1.426
+    ],
+    [
+     "bajas…",
+     1.815
+    ],
+    [
+     "y",
+     2.204
+    ],
+    [
+     "recién",
+     3.03
+    ],
+    [
+     "me",
+     3.356
+    ],
+    [
+     "entero?",
+     3.538
+    ]
+   ]
+  },
+  {
+   "id": "s2_problema",
+   "src": "avimax_narradora.wav",
+   "speaker": "narradora",
+   "text": "A Julio le pasaba lo que a muchos avicultores: anotaba todo en el cuaderno, pasaba las planillas a Excel los domingos… y cuando veía el problema, el ciclo ya había cerrado.",
+   "sub": "A Julio le pasaba lo que a muchos avicultores: anotaba todo en el cuaderno, pasaba las planillas a Excel los domingos… y cuando veía el problema, el ciclo ya había cerrado.",
+   "cut": [
+    0.0,
+    11.915
+   ],
+   "marks": {
+    "a": 0.29,
+    "julio": 0.449,
+    "le": 0.735,
+    "pasaba": 0.893,
+    "lo": 1.306,
+    "que": 1.465,
+    "a_2": 1.624,
+    "muchos": 1.783,
+    "avicultores": 2.069,
+    "anotaba": 3.29,
+    "todo": 3.958,
+    "en": 4.311,
+    "el": 4.508,
+    "cuaderno": 4.704,
+    "pasaba_2": 5.52,
+    "las": 5.936,
+    "planillas": 6.096,
+    "a_3": 6.512,
+    "excel": 6.672,
+    "los": 6.959,
+    "domingos": 7.119,
+    "y": 7.535,
+    "cuando": 8.23,
+    "veia": 8.506,
+    "el_2": 8.905,
+    "problema": 9.058,
+    "el_3": 9.87,
+    "ciclo": 10.047,
+    "ya": 10.365,
+    "habia": 10.542,
+    "cerrado": 11.001
+   },
+   "words": [
+    [
+     "A",
+     0.29
+    ],
+    [
+     "Julio",
+     0.449
+    ],
+    [
+     "le",
+     0.735
+    ],
+    [
+     "pasaba",
+     0.893
+    ],
+    [
+     "lo",
+     1.306
+    ],
+    [
+     "que",
+     1.465
+    ],
+    [
+     "a",
+     1.624
+    ],
+    [
+     "muchos",
+     1.783
+    ],
+    [
+     "avicultores:",
+     2.069
+    ],
+    [
+     "anotaba",
+     3.29
+    ],
+    [
+     "todo",
+     3.958
+    ],
+    [
+     "en",
+     4.311
+    ],
+    [
+     "el",
+     4.508
+    ],
+    [
+     "cuaderno,",
+     4.704
+    ],
+    [
+     "pasaba",
+     5.52
+    ],
+    [
+     "las",
+     5.936
+    ],
+    [
+     "planillas",
+     6.096
+    ],
+    [
+     "a",
+     6.512
+    ],
+    [
+     "Excel",
+     6.672
+    ],
+    [
+     "los",
+     6.959
+    ],
+    [
+     "domingos…",
+     7.119
+    ],
+    [
+     "y",
+     7.535
+    ],
+    [
+     "cuando",
+     8.23
+    ],
+    [
+     "veía",
+     8.506
+    ],
+    [
+     "el",
+     8.905
+    ],
+    [
+     "problema,",
+     9.058
+    ],
+    [
+     "el",
+     9.87
+    ],
+    [
+     "ciclo",
+     10.047
+    ],
+    [
+     "ya",
+     10.365
+    ],
+    [
+     "había",
+     10.542
+    ],
+    [
+     "cerrado.",
+     11.001
+    ]
+   ]
+  },
+  {
+   "id": "s3_marca",
+   "src": "avimax_narradora.wav",
+   "speaker": "narradora",
+   "text": "Con AviMax, el lote te dice cómo va… antes de que sea tarde.",
+   "sub": "Con AviMax, el lote te dice cómo va… antes de que sea tarde.",
+   "cut": [
+    11.915,
+    16.86
+   ],
+   "marks": {
+    "con": 12.32,
+    "avimax": 12.508,
+    "el": 13.39,
+    "lote": 13.551,
+    "te": 13.842,
+    "dice": 14.003,
+    "como": 14.293,
+    "va": 14.584,
+    "antes": 15.29,
+    "de": 15.56,
+    "que": 15.709,
+    "sea": 15.859,
+    "tarde": 16.129
+   },
+   "words": [
+    [
+     "Con",
+     12.32
+    ],
+    [
+     "AviMax,",
+     12.508
+    ],
+    [
+     "el",
+     13.39
+    ],
+    [
+     "lote",
+     13.551
+    ],
+    [
+     "te",
+     13.842
+    ],
+    [
+     "dice",
+     14.003
+    ],
+    [
+     "cómo",
+     14.293
+    ],
+    [
+     "va…",
+     14.584
+    ],
+    [
+     "antes",
+     15.29
+    ],
+    [
+     "de",
+     15.56
+    ],
+    [
+     "que",
+     15.709
+    ],
+    [
+     "sea",
+     15.859
+    ],
+    [
+     "tarde.",
+     16.129
+    ]
+   ]
+  },
+  {
+   "id": "s4_registro",
+   "src": "avimax_narradora.wav",
+   "speaker": "narradora",
+   "text": "Ahora Julio crea su lote de engorde y, cada día, registra desde el celular las bajas, el alimento y el peso. En menos de dos minutos.",
+   "sub": "Ahora Julio crea su lote de engorde y, cada día, registra desde el celular las bajas, el alimento y el peso. En menos de dos minutos.",
+   "cut": [
+    16.86,
+    26.875
+   ],
+   "marks": {
+    "ahora": 17.28,
+    "julio": 17.655,
+    "crea": 17.914,
+    "su": 18.173,
+    "lote": 18.317,
+    "de": 18.577,
+    "engorde": 18.721,
+    "y": 19.096,
+    "cada": 19.67,
+    "dia": 20.036,
+    "registra": 20.73,
+    "desde": 21.24,
+    "el": 21.593,
+    "celular": 21.789,
+    "las": 22.298,
+    "bajas": 22.495,
+    "el_2": 22.847,
+    "alimento": 23.043,
+    "y_2": 23.71,
+    "el_3": 23.906,
+    "peso": 24.102,
+    "en": 25.02,
+    "menos": 25.208,
+    "de_2": 25.545,
+    "dos": 25.732,
+    "minutos": 25.92
+   },
+   "words": [
+    [
+     "Ahora",
+     17.28
+    ],
+    [
+     "Julio",
+     17.655
+    ],
+    [
+     "crea",
+     17.914
+    ],
+    [
+     "su",
+     18.173
+    ],
+    [
+     "lote",
+     18.317
+    ],
+    [
+     "de",
+     18.577
+    ],
+    [
+     "engorde",
+     18.721
+    ],
+    [
+     "y,",
+     19.096
+    ],
+    [
+     "cada",
+     19.67
+    ],
+    [
+     "día,",
+     20.036
+    ],
+    [
+     "registra",
+     20.73
+    ],
+    [
+     "desde",
+     21.24
+    ],
+    [
+     "el",
+     21.593
+    ],
+    [
+     "celular",
+     21.789
+    ],
+    [
+     "las",
+     22.298
+    ],
+    [
+     "bajas,",
+     22.495
+    ],
+    [
+     "el",
+     22.847
+    ],
+    [
+     "alimento",
+     23.043
+    ],
+    [
+     "y",
+     23.71
+    ],
+    [
+     "el",
+     23.906
+    ],
+    [
+     "peso.",
+     24.102
+    ],
+    [
+     "En",
+     25.02
+    ],
+    [
+     "menos",
+     25.208
+    ],
+    [
+     "de",
+     25.545
+    ],
+    [
+     "dos",
+     25.732
+    ],
+    [
+     "minutos.",
+     25.92
+    ]
+   ]
+  },
+  {
+   "id": "s5_indicadores",
+   "src": "avimax_narradora.wav",
+   "speaker": "narradora",
+   "text": "Al guardar, AviMax calcula la mortalidad, la conversión y el índice de eficiencia, y los compara con la meta.",
+   "sub": "Al guardar, AviMax calcula la mortalidad, la conversión y el índice de eficiencia, y los compara con la meta.",
+   "cut": [
+    26.875,
+    34.71
+   ],
+   "marks": {
+    "al": 27.29,
+    "guardar": 27.472,
+    "avimax": 28.23,
+    "calcula": 28.685,
+    "la": 29.141,
+    "mortalidad": 29.316,
+    "la_2": 30.23,
+    "conversion": 30.414,
+    "y": 30.892,
+    "el": 31.076,
+    "indice": 31.26,
+    "de": 31.739,
+    "eficiencia": 31.923,
+    "y_2": 32.97,
+    "los": 33.121,
+    "compara": 33.272,
+    "con": 33.664,
+    "la_3": 33.815,
+    "meta": 33.966
+   },
+   "words": [
+    [
+     "Al",
+     27.29
+    ],
+    [
+     "guardar,",
+     27.472
+    ],
+    [
+     "AviMax",
+     28.23
+    ],
+    [
+     "calcula",
+     28.685
+    ],
+    [
+     "la",
+     29.141
+    ],
+    [
+     "mortalidad,",
+     29.316
+    ],
+    [
+     "la",
+     30.23
+    ],
+    [
+     "conversión",
+     30.414
+    ],
+    [
+     "y",
+     30.892
+    ],
+    [
+     "el",
+     31.076
+    ],
+    [
+     "índice",
+     31.26
+    ],
+    [
+     "de",
+     31.739
+    ],
+    [
+     "eficiencia,",
+     31.923
+    ],
+    [
+     "y",
+     32.97
+    ],
+    [
+     "los",
+     33.121
+    ],
+    [
+     "compara",
+     33.272
+    ],
+    [
+     "con",
+     33.664
+    ],
+    [
+     "la",
+     33.815
+    ],
+    [
+     "meta.",
+     33.966
+    ]
+   ]
+  },
+  {
+   "id": "s6_alerta",
+   "src": "avimax_narradora.wav",
+   "speaker": "narradora",
+   "text": "Si algo se sale del rango, lo marca en rojo ese mismo día.",
+   "sub": "Si algo se sale del rango, lo marca en rojo ese mismo día.",
+   "cut": [
+    34.71,
+    39.405
+   ],
+   "marks": {
+    "si": 35.14,
+    "algo": 35.297,
+    "se": 35.579,
+    "sale": 35.735,
+    "del": 36.017,
+    "rango": 36.174,
+    "lo": 36.84,
+    "marca": 37.027,
+    "en": 37.364,
+    "rojo": 37.551,
+    "ese": 37.888,
+    "mismo": 38.224,
+    "dia": 38.561
+   },
+   "words": [
+    [
+     "Si",
+     35.14
+    ],
+    [
+     "algo",
+     35.297
+    ],
+    [
+     "se",
+     35.579
+    ],
+    [
+     "sale",
+     35.735
+    ],
+    [
+     "del",
+     36.017
+    ],
+    [
+     "rango,",
+     36.174
+    ],
+    [
+     "lo",
+     36.84
+    ],
+    [
+     "marca",
+     37.027
+    ],
+    [
+     "en",
+     37.364
+    ],
+    [
+     "rojo",
+     37.551
+    ],
+    [
+     "ese",
+     37.888
+    ],
+    [
+     "mismo",
+     38.224
+    ],
+    [
+     "día.",
+     38.561
+    ]
+   ]
+  },
+  {
+   "id": "s7_atiempo",
+   "src": "avimax_julio_2.wav",
+   "speaker": "julio",
+   "text": "¡Ahora sí lo veo a tiempo!",
+   "sub": "¡Ahora sí lo veo a tiempo!",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "ahora": 0.23,
+    "si": 0.71,
+    "lo": 0.895,
+    "veo": 1.079,
+    "a": 1.411,
+    "tiempo": 1.596
+   },
+   "words": [
+    [
+     "¡Ahora",
+     0.23
+    ],
+    [
+     "sí",
+     0.71
+    ],
+    [
+     "lo",
+     0.895
+    ],
+    [
+     "veo",
+     1.079
+    ],
+    [
+     "a",
+     1.411
+    ],
+    [
+     "tiempo!",
+     1.596
+    ]
+   ]
+  },
+  {
+   "id": "s8_panel",
+   "src": "avimax_narradora.wav",
+   "speaker": "narradora",
+   "text": "Engorde y ponedoras en un solo sistema: postura, huevo apto, alimento en bodega… y todo se exporta a Excel.",
+   "sub": "Engorde y ponedoras en un solo sistema: postura, huevo apto, alimento en bodega… y todo se exporta a Excel.",
+   "cut": [
+    39.405,
+    48.23
+   ],
+   "marks": {
+    "engorde": 39.86,
+    "y": 40.31,
+    "ponedoras": 40.484,
+    "en": 41.073,
+    "un": 41.246,
+    "solo": 41.419,
+    "sistema": 41.731,
+    "postura": 42.78,
+    "huevo": 43.71,
+    "apto": 44.072,
+    "alimento": 44.85,
+    "en_2": 45.354,
+    "bodega": 45.503,
+    "y_2": 46.31,
+    "todo": 46.467,
+    "se": 46.75,
+    "exporta": 46.907,
+    "a": 47.316,
+    "excel": 47.473
+   },
+   "words": [
+    [
+     "Engorde",
+     39.86
+    ],
+    [
+     "y",
+     40.31
+    ],
+    [
+     "ponedoras",
+     40.484
+    ],
+    [
+     "en",
+     41.073
+    ],
+    [
+     "un",
+     41.246
+    ],
+    [
+     "solo",
+     41.419
+    ],
+    [
+     "sistema:",
+     41.731
+    ],
+    [
+     "postura,",
+     42.78
+    ],
+    [
+     "huevo",
+     43.71
+    ],
+    [
+     "apto,",
+     44.072
+    ],
+    [
+     "alimento",
+     44.85
+    ],
+    [
+     "en",
+     45.354
+    ],
+    [
+     "bodega…",
+     45.503
+    ],
+    [
+     "y",
+     46.31
+    ],
+    [
+     "todo",
+     46.467
+    ],
+    [
+     "se",
+     46.75
+    ],
+    [
+     "exporta",
+     46.907
+    ],
+    [
+     "a",
+     47.316
+    ],
+    [
+     "Excel.",
+     47.473
+    ]
+   ]
+  },
+  {
+   "id": "s9_beneficios",
+   "src": "avimax_narradora.wav",
+   "speaker": "narradora",
+   "text": "Menos bajas evitables, menos alimento desperdiciado…",
+   "sub": "Menos bajas evitables, menos alimento desperdiciado…",
+   "cut": [
+    48.23,
+    52.535
+   ],
+   "marks": {
+    "menos": 48.66,
+    "bajas": 49.036,
+    "evitables": 49.412,
+    "menos_2": 50.47,
+    "alimento": 50.726,
+    "desperdiciado": 51.208
+   },
+   "words": [
+    [
+     "Menos",
+     48.66
+    ],
+    [
+     "bajas",
+     49.036
+    ],
+    [
+     "evitables,",
+     49.412
+    ],
+    [
+     "menos",
+     50.47
+    ],
+    [
+     "alimento",
+     50.726
+    ],
+    [
+     "desperdiciado…",
+     51.208
+    ]
+   ]
+  },
+  {
+   "id": "s10_familia",
+   "src": "avimax_julio_3.wav",
+   "speaker": "julio",
+   "text": "¡Y mis domingos vuelven a ser para la familia!",
+   "sub": "¡Y mis domingos vuelven a ser para la familia!",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "y": 0.26,
+    "mis": 0.45,
+    "domingos": 0.639,
+    "vuelven": 1.132,
+    "a": 1.474,
+    "ser": 1.663,
+    "para": 1.853,
+    "la": 2.194,
+    "familia": 2.384
+   },
+   "words": [
+    [
+     "¡Y",
+     0.26
+    ],
+    [
+     "mis",
+     0.45
+    ],
+    [
+     "domingos",
+     0.639
+    ],
+    [
+     "vuelven",
+     1.132
+    ],
+    [
+     "a",
+     1.474
+    ],
+    [
+     "ser",
+     1.663
+    ],
+    [
+     "para",
+     1.853
+    ],
+    [
+     "la",
+     2.194
+    ],
+    [
+     "familia!",
+     2.384
+    ]
+   ]
+  },
+  {
+   "id": "s11_cta",
+   "src": "avimax_narradora.wav",
+   "speaker": "narradora",
+   "text": "Prueba la demo de AviMax hoy mismo, o escríbenos por WhatsApp y la vemos con los números de tu granja.",
+   "sub": "Prueba la demo de AviMax hoy mismo, o escríbenos por WhatsApp y la vemos con los números de tu granja.",
+   "cut": [
+    52.535,
+    99.0
+   ],
+   "marks": {
+    "prueba": 52.97,
+    "la": 53.29,
+    "demo": 53.47,
+    "de": 53.79,
+    "avimax": 53.97,
+    "hoy": 54.43,
+    "mismo": 54.61,
+    "o": 55.38,
+    "escribenos": 55.512,
+    "por": 55.961,
+    "whatsapp": 56.093,
+    "y": 56.331,
+    "la_2": 56.84,
+    "vemos": 56.992,
+    "con": 57.267,
+    "los": 57.419,
+    "numeros": 57.572,
+    "de_2": 57.968,
+    "tu": 58.12,
+    "granja": 58.273
+   },
+   "words": [
+    [
+     "Prueba",
+     52.97
+    ],
+    [
+     "la",
+     53.29
+    ],
+    [
+     "demo",
+     53.47
+    ],
+    [
+     "de",
+     53.79
+    ],
+    [
+     "AviMax",
+     53.97
+    ],
+    [
+     "hoy",
+     54.43
+    ],
+    [
+     "mismo,",
+     54.61
+    ],
+    [
+     "o",
+     55.38
+    ],
+    [
+     "escríbenos",
+     55.512
+    ],
+    [
+     "por",
+     55.961
+    ],
+    [
+     "WhatsApp",
+     56.093
+    ],
+    [
+     "y",
+     56.331
+    ],
+    [
+     "la",
+     56.84
+    ],
+    [
+     "vemos",
+     56.992
+    ],
+    [
+     "con",
+     57.267
+    ],
+    [
+     "los",
+     57.419
+    ],
+    [
+     "números",
+     57.572
+    ],
+    [
+     "de",
+     57.968
+    ],
+    [
+     "tu",
+     58.12
+    ],
+    [
+     "granja.",
+     58.273
+    ]
+   ]
+  }
+ ]
+}

@@ -671,6 +671,17 @@ for _p in ("cea-jurado3-02", "cea-jurado3-05", "cea-jurado3-07", "cea-jurado3-08
     EXPLICA_OPTS[_p]["tempos"]["s0_alerta"] = 1.1
     EXPLICA_OPTS[_p]["gaps"]["s1_pregunta"] = 0.4
 
+# AVIMAX · promoción + demo horizontal (~60 s): la narradora algo ágil (tono de anuncio) y Julio a su ritmo natural
+# (sus frases son la emoción de la historia). Respiros donde la imagen lo pide: el «drop» con la marca, la entrada a la
+# demo, el cambio al panel, los beneficios y la llamada final; la última frase de Julio continúa la de la narradora.
+EXPLICA_TEMPO["avimax-promo"] = 1.12
+EXPLICA_OPTS["avimax-promo"] = dict(
+    at=0.45, max_inner_pause=0.22, outro_tail=3.4,
+    tempos={"s1_gancho": 1.0, "s7_atiempo": 1.0, "s10_familia": 1.02},
+    max_pause={"s1_gancho": 0.3},
+    gaps={"s2_problema": 0.45, "s3_marca": 0.75, "s4_registro": 0.7, "s5_indicadores": 0.45, "s6_alerta": 0.4,
+          "s7_atiempo": 0.35, "s8_panel": 0.65, "s9_beneficios": 0.6, "s10_familia": 0.12, "s11_cta": 0.7})
+
 
 def explica_project(name):
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explica", f"{EXPLICA_ALIAS.get(name, name)}.json")
