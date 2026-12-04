@@ -12,6 +12,7 @@
 //   /video.mp4, /poster.jpg   alias del anuncio de ferretería (enlaces compartidos antes)
 //   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
 //   /cea-isotipo.webp         isotipo de GROUP CEA (assets/cea/isotipo.webp)
+//   /avimax-am.png            logo «AM» de AviMax (preview/avimax-am.png, dibujado con src/lib/avimax/marca.mjs)
 //   <video> = jurado3-01 … jurado3-10 | jurado2-01 … jurado2-10 | cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | tut-tesista-h | tut-tesista-v | tut-asesor-h | tut-asesor-v | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
 //
 // Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
@@ -33,6 +34,7 @@ const HOST = process.env.HOST || '0.0.0.0';
 
 // Pestañas de la página: la serie del 11/11/2026 va en su propia pestaña; el resto, en «Videos anteriores».
 const PESTANAS = [
+  { id: 'avimax', titulo: 'AviMax' },
   { id: 'jurado-nivel-3', titulo: 'El jurado pregunta · Nivel 3' },
   { id: 'jurado-nivel-2', titulo: 'El jurado pregunta · Nivel 2' },
   { id: 'app-del-portal', titulo: 'App del Portal' },
@@ -41,6 +43,8 @@ const PESTANAS = [
 ];
 
 const GRUPOS = [
+  { id: 'avimax', pestana: 'avimax', titulo: 'AviMax · Promoción y demo (avimax-by-dc.web.app)', icono: '/avimax-am.png',
+    nota: 'Video horizontal 16:9 de unos 64 s, con historia y demo: Julio, un avicultor (personaje ficticio), descubre las bajas cuando el ciclo ya cerró; con AviMax crea el lote, registra el día desde el celular, ve los indicadores contra su meta y la alerta en rojo el mismo día. Usa la identidad de la web (tema oscuro, amarillo pollito, letra Inter y el logo «AM»), la captura real del panel de la demo, las fotos de la web y una música nueva. Voces: narradora y Julio.' },
   { id: 'jurado3', pestana: 'jurado-nivel-3', titulo: 'GROUP CEA · El jurado pregunta – Nivel 3 (tercera tanda)', icono: '/cea-isotipo.webp',
     nota: 'Tercera tanda, a partir del video viral del Nivel 2 (más de 60 mil vistas) y de su reporte: diálogos con voces distintas para el jurado, el tesista y el búho, los mismos personajes del video viral y un gancho exagerado «tipo meme» (apertura llamativa, zoom dramático, pánico, «ASÍ NO», grillos, el búho que congela el tiempo, rebobinado y «ASÍ SÍ»). Los 10 guiones, de 37 a 44 s. Cada video abre con un gancho distinto (cinta «¡ATENCIÓN!», fantasma «¿TU PROBLEMA EXISTE… O ES UN FANTASMA?», letrero de piso mojado, ventanas de error, noticiero, «DESAPROBÉ LA TESIS, PERO…», bomba, ratonera, «la pregunta del millón», señal de prohibido) y suma ilustraciones vectoriales y piezas 3D. Para bajarlos todos: 2 ZIP (videos 1 a 5 y 6 a 10; GitHub no acepta archivos de más de 100 MB), que al descomprimirlos quedan en la misma carpeta.',
     zip: [
@@ -66,6 +70,11 @@ const GRUPOS = [
 
 // portada = segundo del fotograma que se usa como portada
 const VIDEOS = [
+  {
+    slug: 'avimax-promo', grupo: 'avimax', tipo: 'Promoción + demo · horizontal', titulo: 'AviMax: el lote te dice cómo va antes de que sea tarde', portada: 18.7, horizontal: true,
+    archivo: 'avimax_promocion-demo_64s_16x9.mp4',
+    desc: 'Gancho: «¿Ciento cincuenta y cuatro bajas… y recién me entero?» (cierre del ciclo, cuaderno con el total en rojo). El problema: cuaderno, planillas y Excel los domingos; el pico de bajas del día 18 se ve recién el día 42 («CICLO CERRADO»). Entra la marca con su lema. Demo en los tres pasos de la web: 01 crea el lote, 02 registra el día en el celular (bajas, alimento, peso; menos de 2 minutos), 03 decide con indicadores (la captura real del panel en 3D y sus filas en grande: mortalidad, conversión e IEP fuera de meta, 7/10). La alerta en rojo el mismo día y Julio: «¡Ahora sí lo veo a tiempo!». Engorde y ponedoras en un solo sistema (las fotos de la web), almacén de alimento y exportación a Excel. Beneficios con la nota de cifras ilustrativas de la web, el domingo en familia y el cierre con la demo y los dos WhatsApp.',
+  },
   {
     slug: 'jurado3-01', grupo: 'jurado3', tipo: 'Video 1', titulo: '¿Por qué delimitaste tu investigación en ese lugar y no en otro?', portada: 0.5,
     archivo: 'group-cea_jurado3-01_delimitacion-del-lugar_41s_9x16.mp4',
@@ -878,6 +887,7 @@ const server = http.createServer((req, res) => {
   if (nombre === '' || nombre === 'index.html') return enviarPagina(req, res);
   if (nombre === 'icono.png') return enviarArchivo(req, res, ICON, { tipo: 'image/png', cache: 'public, max-age=3600' });
   if (nombre === 'cea-isotipo.webp') return enviarArchivo(req, res, CEA_ISO, { tipo: 'image/webp', cache: 'public, max-age=3600' });
+  if (nombre === 'avimax-am.png') return enviarArchivo(req, res, path.join(HERE, 'avimax-am.png'), { tipo: 'image/png', cache: 'public, max-age=3600' });
   const mz = /^([a-z0-9-]+)\.zip$/.exec(nombre);
   if (mz) {
     const g = GRUPOS.find((x) => zipsDe(x).some((z) => z.slug === mz[1]));

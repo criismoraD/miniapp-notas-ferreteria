@@ -4,6 +4,10 @@
 // video 2 (tesista2, presidenta, secretario, vocal2). Para un video nuevo se agregan fichas, no se cambian las que hay.
 // Peinados: 'corto', 'canoso', 'mono', 'barba', 'coleta', 'melena', 'rizado', 'calvo' (todos con vista de espaldas);
 // opcionales por ficha: lentes, bigote, aretes, pestanas, cejasC (color), cejaW (grosor), sueter.
+// AviMax (personas fuera del jurado): polo (polo con cuello y botones, sin saco), cuello: 'redondo' (blusa o polo de
+// cuello redondo), mangaCorta (antebrazo descubierto), gorra { c, cS, visera } (gorra con visera sobre el pelo); manos
+// 'celular' (el reverso del celular hacia la cámara) y 'celularPantalla' (la pantalla hacia la cámara, con pantalla(ctx)
+// opcional en la ficha para dibujar su contenido).
 //
 // persona(ctx, P, pose, { x, y, s, partes, recorteY }) dibuja el busto con el origen en la base del cuello (x, y) y
 // escala s (1 = cabeza de 140 px de alto). P es la ficha del personaje (colores, peinado, accesorios) y pose el
@@ -64,6 +68,21 @@ export const FICHAS = {
     saco: '#4E6A49', sacoS: '#364F38', camisa: '#F4F6FA', corbata: null,
     hombros: 1.02,
   },
+  // ---- AviMax: Julio, el avicultor de la historia (polo celeste y gorra, como en la foto de la web), y su esposa
+  julio: {
+    piel: '#B47A55', pielS: '#8E5A3B', pielL: '#C99069', labio: '#8C4C3D',
+    pelo: 'corto', peloC: '#17110E', peloL: '#382B25', ojos: '#24160F', bigote: '#2A1D17', cejaW: 4.2,
+    saco: '#86C3E6', sacoS: '#5E9DC6', camisa: '#A6D4EE', corbata: null,
+    polo: true, mangaCorta: true,
+    gorra: { c: '#26384C', cS: '#16222F', visera: '#2E4560', frente: '#F1E8D4', frenteS: '#D9CDB2', parche: '#26384C' },
+    hombros: 1.06,
+  },
+  esposa: {
+    piel: '#C48C6A', pielS: '#9E6A4C', pielL: '#D9A483', labio: '#A9474E',
+    pelo: 'melena', peloC: '#21160F', peloL: '#4A3326', ojos: '#2A1A12', aretes: '#E8C35A', pestanas: true, cejaW: 3.6,
+    saco: '#E07A5F', sacoS: '#B85A43', camisa: '#E07A5F', corbata: null, cuello: 'redondo', mangaCorta: true,
+    hombros: 0.92,
+  },
   vocal2: {   // vocal mayor: calvo con canas a los costados, bigote blanco, saco marrón y corbata azul
     piel: '#F0C4A2', pielS: '#D09C7C', pielL: '#FBDAC2', labio: '#B26F5E',
     pelo: 'calvo', peloC: '#B6BBC4', peloL: '#E4E7EB', ojos: '#3A2A20', cejasC: '#9A9EA6', bigote: '#D2D5DB',
@@ -111,6 +130,8 @@ function torso(ctx, P) {
   ctx.fillStyle = gl;
   ctx.fillRect(-W - 20, -20, W * 2 + 40, 360);
   ctx.restore();
+  if (P.polo) { cuelloPolo(ctx, P); return; }
+  if (P.cuello === 'redondo') { cuelloRedondo(ctx, P); return; }
   if (P.sueter) {
     // suéter con cuello de camisa
     ctx.beginPath();
@@ -506,6 +527,99 @@ function lentes(ctx, P, giro) {
   ctx.restore();
 }
 
+// polo: abertura con botones y cuello de dos solapas (sin saco)
+function cuelloPolo(ctx, P) {
+  // piel en la abertura
+  ctx.fillStyle = P.pielS;
+  ctx.beginPath(); ctx.moveTo(-17, -14); ctx.lineTo(17, -14); ctx.lineTo(0, 30); ctx.closePath(); ctx.fill();
+  // tapeta con dos botones
+  ctx.fillStyle = P.sacoS;
+  ctx.beginPath(); ctx.moveTo(-11, 2); ctx.lineTo(11, 2); ctx.lineTo(11, 86); ctx.lineTo(-11, 86); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = P.saco;
+  ctx.fillRect(-8, 4, 16, 80);
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  for (const y of [34, 62]) { ctx.beginPath(); ctx.arc(0, y, 3.6, 0, TAU); ctx.fill(); }
+  // cuello: dos solapas con su sombra
+  for (const s of [-1, 1]) {
+    ctx.fillStyle = 'rgba(0,0,0,0.16)';
+    ctx.beginPath(); ctx.moveTo(s * 20, -14); ctx.lineTo(s * 4, 30); ctx.lineTo(s * 50, 22); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = lin(ctx, s * 50, -10, s * 4, 20, [[0, P.camisa], [1, P.saco]]);
+    ctx.beginPath();
+    ctx.moveTo(s * 18, -18); ctx.quadraticCurveTo(s * 34, -24, s * 44, -10);
+    ctx.lineTo(s * 52, 16); ctx.lineTo(s * 6, 26); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.12)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(s * 52, 16); ctx.lineTo(s * 6, 26); ctx.stroke();
+  }
+}
+
+// blusa o polo de cuello redondo
+function cuelloRedondo(ctx, P) {
+  ctx.fillStyle = P.pielS;
+  ctx.beginPath(); ctx.ellipse(0, -10, 40, 26, 0, 0, Math.PI); ctx.fill();
+  ctx.fillStyle = P.piel;
+  ctx.beginPath(); ctx.ellipse(0, -12, 34, 21, 0, 0, Math.PI); ctx.fill();
+  ctx.strokeStyle = P.sacoS; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.ellipse(0, -10, 40, 26, 0, 0.08, Math.PI - 0.08); ctx.stroke();
+}
+
+// gorra con visera (vista de frente; la visera se corre con el giro de la cabeza). G.frente: color del panel delantero
+// (gorra de chofer: frente claro y costados de malla oscura)
+function gorra(ctx, P, giro) {
+  const G = P.gorra;
+  const gx = giro * 12;
+  ctx.save();
+  // sombra de la visera sobre la frente
+  ctx.save();
+  ctx.clip(CARA_P);
+  ctx.fillStyle = 'rgba(30,14,8,0.34)';
+  ctx.beginPath(); ctx.ellipse(gx, -142, 64, 16, 0, 0, TAU); ctx.fill();
+  ctx.restore();
+  // copa: costados oscuros
+  ctx.fillStyle = lin(ctx, -64, -214, 64, -150, [[0, G.c], [0.6, G.c], [1, G.cS]]);
+  ctx.beginPath();
+  ctx.moveTo(-62, -146);
+  ctx.bezierCurveTo(-66, -186, -42, -214, 2, -214);
+  ctx.bezierCurveTo(46, -214, 68, -186, 62, -146);
+  ctx.quadraticCurveTo(0, -156, -62, -146);
+  ctx.closePath();
+  ctx.fill();
+  // malla de los costados (puntos)
+  ctx.fillStyle = 'rgba(255,255,255,0.07)';
+  for (let yy = -196; yy < -152; yy += 7) for (let xx = -58; xx <= 58; xx += 7) {
+    if (Math.abs(xx) < 36) continue;
+    ctx.beginPath(); ctx.arc(xx + ((yy / 7) % 2 ? 3 : 0), yy, 1.6, 0, TAU); ctx.fill();
+  }
+  // panel delantero claro
+  const fr = G.frente || G.c;
+  ctx.fillStyle = lin(ctx, -40, -216, 40, -150, [[0, fr], [1, G.frenteS || fr]]);
+  ctx.beginPath();
+  ctx.moveTo(-40 + gx * 0.5, -150);
+  ctx.bezierCurveTo(-44 + gx * 0.5, -186, -26 + gx * 0.5, -214, 2 + gx * 0.5, -214);
+  ctx.bezierCurveTo(30 + gx * 0.5, -214, 48 + gx * 0.5, -186, 44 + gx * 0.5, -150);
+  ctx.quadraticCurveTo(2 + gx * 0.5, -156, -40 + gx * 0.5, -150);
+  ctx.closePath();
+  ctx.fill();
+  if (G.parche) {
+    ctx.fillStyle = G.parche;
+    ctx.beginPath(); ctx.ellipse(2 + gx * 0.6, -180, 17, 12, 0, 0, TAU); ctx.fill();
+  }
+  ctx.fillStyle = G.cS; ctx.beginPath(); ctx.arc(2 + gx * 0.4, -213, 5.5, 0, TAU); ctx.fill();
+  // visera (se ve su cara de arriba, curvada, saliendo hacia la cámara)
+  ctx.fillStyle = 'rgba(0,0,0,0.25)';
+  ctx.beginPath(); ctx.ellipse(gx * 1.2, -132, 60, 12, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = lin(ctx, 0, -156, 0, -124, [[0, G.visera || G.cS], [1, G.cS]]);
+  ctx.beginPath();
+  ctx.moveTo(-60 + gx, -150);
+  ctx.quadraticCurveTo(gx * 1.1, -158, 60 + gx, -150);
+  ctx.bezierCurveTo(70 + gx * 1.3, -140, 52 + gx * 1.3, -126, gx * 1.3, -124);
+  ctx.bezierCurveTo(-52 + gx * 1.3, -126, -70 + gx * 1.3, -140, -60 + gx, -150);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(-50 + gx, -147); ctx.quadraticCurveTo(gx * 1.1, -153, 50 + gx, -147); ctx.stroke();
+  ctx.restore();
+}
+
 function cabeza(ctx, P, pose) {
   const c = pose.cabeza || {};
   const giro = clamp(c.giro || 0, -1, 1);
@@ -564,6 +678,7 @@ function cabeza(ctx, P, pose) {
   boca(ctx, P, pose.boca || 'neutra', pose.habla || 0, giro);
   lentes(ctx, P, giro);
   peloDelante(ctx, P);
+  if (P.gorra) gorra(ctx, P, giro);
   // gota de sudor (nervios)
   const sd = clamp(pose.sudor || 0);
   if (sd > 0.01) {
@@ -623,6 +738,33 @@ function mano(ctx, P, tipo, ang) {
       ctx.fillStyle = '#20252E'; R(ctx, -8, -10, 16, 66, 7); ctx.fill();
       ctx.fillStyle = '#5B6475'; ctx.beginPath(); ctx.arc(0, 62, 15, 0, TAU); ctx.fill();
       ctx.fillStyle = piel; R(ctx, -19, 4, 38, 26, 12); ctx.fill();
+    } else if (tipo === 'celular' || tipo === 'celularPantalla') {
+      ctx.save();
+      ctx.rotate(-ang);
+      ctx.translate(0, -58);
+      ctx.rotate(-0.08);
+      // palma detrás del celular
+      ctx.fillStyle = piel; R(ctx, -26, 6, 52, 52, 18); ctx.fill();
+      // cuerpo del celular
+      ctx.fillStyle = '#121318'; R(ctx, -38, -70, 76, 140, 13); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 2; R(ctx, -38, -70, 76, 140, 13); ctx.stroke();
+      if (tipo === 'celularPantalla') {
+        ctx.save();
+        R(ctx, -33, -65, 66, 130, 9); ctx.clip();
+        ctx.fillStyle = '#0f0d08'; ctx.fillRect(-33, -65, 66, 130);
+        if (P.pantalla) P.pantalla(ctx, -33, -65, 66, 130);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = '#23252D'; R(ctx, -34, -66, 68, 132, 10); ctx.fill();
+        ctx.fillStyle = '#0B0C10'; R(ctx, -27, -58, 26, 34, 8); ctx.fill();
+        ctx.fillStyle = '#3A3F4D';
+        for (const [cx, cy] of [[-20, -50], [-8, -50], [-14, -34]]) { ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, TAU); ctx.fill(); }
+      }
+      // dedos que lo sujetan (derecha) y pulgar (izquierda)
+      ctx.fillStyle = piel;
+      for (let k = 0; k < 4; k++) { R(ctx, 30, -26 + k * 17, 16, 15, 7); ctx.fill(); }
+      R(ctx, -46, 4, 17, 34, 8); ctx.fill();
+      ctx.restore();
     } else if (tipo === 'papel') {
       ctx.fillStyle = '#FBF8F2'; R(ctx, -34, 14, 60, 78, 4); ctx.fill();
       ctx.strokeStyle = 'rgba(11,46,89,0.35)'; ctx.lineWidth = 3;
@@ -641,6 +783,42 @@ function brazo(ctx, P, s, b) {
   const wx = s * b.m[0], wy = b.m[1];
   ctx.save();
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (P.mangaCorta) {
+    // antebrazo descubierto: piel del codo a la muñeca y manga corta hasta media distancia del codo
+    const qx = sx + (ex - sx) * 0.58, qy = sy + (ey - sy) * 0.58;
+    ctx.strokeStyle = P.pielS; ctx.lineWidth = 40;
+    ctx.beginPath(); ctx.moveTo(qx, qy); ctx.lineTo(ex, ey); ctx.lineTo(wx, wy); ctx.stroke();
+    ctx.strokeStyle = P.piel; ctx.lineWidth = 32;
+    ctx.beginPath(); ctx.moveTo(qx, qy); ctx.lineTo(ex, ey); ctx.lineTo(wx, wy); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.moveTo(ex - s * 7, ey); ctx.lineTo(wx - s * 7, wy); ctx.stroke();
+    const L = Math.hypot(qx - sx, qy - sy) || 1;
+    const dx = (qx - sx) / L, dy = (qy - sy) / L, nx = -dy, ny = dx;
+    const manga = (r0, r1, color) => {     // cuerpo de la manga y hombro redondo (rellenos aparte: sin huecos)
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(sx + nx * r0, sy + ny * r0);
+      ctx.lineTo(qx + nx * r1, qy + ny * r1);
+      ctx.lineTo(qx - nx * r1, qy - ny * r1);
+      ctx.lineTo(sx - nx * r0, sy - ny * r0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath(); ctx.arc(sx, sy, r0, 0, TAU); ctx.fill();
+    };
+    manga(33, 30, P.sacoS);
+    manga(28, 25, P.saco);
+    // basta (dobladillo) y brillo
+    ctx.strokeStyle = P.sacoS; ctx.lineWidth = 5; ctx.lineCap = 'butt';
+    ctx.beginPath(); ctx.moveTo(qx + nx * 27 - dx * 7, qy + ny * 27 - dy * 7); ctx.lineTo(qx - nx * 27 - dx * 7, qy - ny * 27 - dy * 7); ctx.stroke();
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 12;
+    ctx.beginPath(); ctx.moveTo(sx - s * 10, sy + 4); ctx.lineTo(qx - s * 10 - dx * 12, qy - dy * 12); ctx.stroke();
+    const ang = Math.atan2(wy - ey, wx - ex) - Math.PI / 2;
+    ctx.translate(wx, wy);
+    mano(ctx, P, b.mano || 'puno', ang + (b.rm || 0) * s);
+    ctx.restore();
+    return;
+  }
   // manga: contorno oscuro, color y brillo
   ctx.strokeStyle = P.sacoS; ctx.lineWidth = 56;
   ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.lineTo(wx, wy); ctx.stroke();

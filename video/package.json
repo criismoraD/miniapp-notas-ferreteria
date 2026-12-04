@@ -6,6 +6,7 @@
   "description": "Videos promocionales con motion graphics: Manos a la Obra (anuncio y tutorial, versión ferretería y para cualquier negocio) y GROUP CEA (serie de tesis, Portal del Cliente, tutoriales del portal para tesista y asesor y curso de IA para ventas)",
   "dependencies": {
     "@fontsource/caveat": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
     "@fontsource/lato": "^5.3.0",
     "@fontsource/montserrat": "^5.3.0",
     "@fontsource/noto-color-emoji": "^5.3.2",
@@ -76,7 +77,8 @@
     "build:cea-jurado3-07": "PROJECT=cea-jurado3-07 npm run _build",
     "build:cea-jurado3-08": "PROJECT=cea-jurado3-08 npm run _build",
     "build:cea-jurado3-09": "PROJECT=cea-jurado3-09 npm run _build",
-    "build:cea-jurado3-10": "PROJECT=cea-jurado3-10 npm run _build"
+    "build:cea-jurado3-10": "PROJECT=cea-jurado3-10 npm run _build",
+    "build:avimax-promo": "PROJECT=avimax-promo npm run _build"
   },
   "optionalDependencies": {
     "@sparticuz/chromium": "^158.0.0"

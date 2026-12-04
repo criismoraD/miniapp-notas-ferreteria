@@ -1662,15 +1662,238 @@ def build_music_jurado3(dur, marks):
     return mix[: int(dur * SR)]
 
 
+# ------------------------------------------------------------------- AviMax (promoción + demo, 16:9)
+AV_CHORDS = {
+    'F': ([57, 60, 65], 41), 'C': ([55, 60, 64], 36), 'Dm': ([57, 62, 65], 38), 'Bb': ([58, 62, 65], 34),
+    'Gm': ([58, 62, 67], 43), 'A7': ([57, 61, 64, 67], 45), 'Am': ([57, 60, 64], 45),
+}
+
+
+def build_music_avimax(dur, marks):
+    """Música original de la promo de AviMax (120 BPM, compases de 2 s).
+
+    Problema en Re menor (tic-tac de reloj, pizzicato, pulso grave) que se corta en seco con el sello «CICLO CERRADO»;
+    platillo al revés hacia el «drop» de la marca (campanas en Fa mayor); groove optimista Fa–Do–Rem–Sib con marimba en
+    la demo; tensión a medio tiempo y «sirena» suave en la alerta; vuelve el groove con «¡A tiempo!», crece en los
+    beneficios, se entibia en la escena familiar (sin bombo) y cierra con un acorde de Fa y campanas.
+    """
+    n = int(dur * SR) + SR
+    drums, bass, harm, lead, fx = Bus(n), Bus(n), Bus(n), Bus(n), Bus(n)
+    B = 0.5
+    S = B / 4
+    g = lambda k, d=None: float(marks.get(k, d))
+    golpe, cerrado, negro, drop = g('golpe'), g('cerrado'), g('negro'), g('drop')
+    demo, alerta, rojo, atiempo = g('demo'), g('alerta'), g('rojo'), g('atiempo')
+    panel, benef, familia, cta, fin = g('panel'), g('benef'), g('familia'), g('cta'), g('fin')
+    final = fin + 0.25
+    prob = 4.4
+
+    def bloques(a, b, seq, paso=2.0):
+        out, t, i = [], a, 0
+        while t < b - 1e-6:
+            out.append((seq[i % len(seq)], t, min(t + paso, b)))
+            t += paso
+            i += 1
+        return out
+
+    # ---- 1. el problema (Re menor)
+    intro = bloques(0.0, cerrado + 0.12, ['Dm', 'Bb', 'Gm', 'A7'], 4.0)
+    for name, a, b in intro:
+        notes, root = AV_CHORDS[name]
+        harm.add(pad_chord(notes, b - a + 0.15, 1000), a, 0.5)
+    for i in range(int(cerrado / B)):
+        fx.add(woodblock(1300 if i % 2 else 950), i * B + 0.02, 0.34, pan=0.35 if i % 2 else -0.35)
+    pat = [0, 2, 1, 2, 0, 2, 1, 3]
+    for name, a, b in bloques(prob, cerrado, ['Dm', 'Bb', 'Gm', 'A7'], 2.0):
+        notes, root = AV_CHORDS[name]
+        t, k = a, 0
+        while t < b - 1e-6:
+            harm.add(pizz(notes[pat[k % 8] % len(notes)] + 12, 0.28), t, 0.62, pan=0.28 if k % 2 else -0.28)
+            t += B / 2
+            k += 1
+        bass.add(bass_note(root, 1.6, 0.6), a, 0.75)
+    bass.add(bass_note(26, 1.4, 0.4), golpe - 0.02, 1.0)        # golpe grave en «bajas»
+    t = 9.0
+    while t < cerrado - 1e-6:                                     # pulso que crece hacia el cierre del ciclo
+        drums.add(kick(0.55 + 0.35 * (t - 9.0) / (cerrado - 9.0)), t, 0.7)
+        t += B
+    # silencio tras el sello y platillo al revés hacia el drop
+    rev = crash(1.4)[::-1]
+    fx.add(rev, drop - len(rev) / SR + 0.02, 0.55)
+
+    # ---- 2. la marca: drop con campanas en Fa
+    drums.add(crash(2.8), drop, 0.85)
+    bass.add(kick(1.15), drop, 1.0)
+    bass.add(bass_note(29, 1.8, 0.8), drop, 1.0)
+    for j, nn in enumerate([77, 81, 84, 89]):
+        lead.add(bell(nn, 1.8, 1.7), drop + j * 0.12, 0.42, pan=(-0.3, -0.1, 0.1, 0.3)[j])
+    marca = bloques(drop, demo, ['F', 'C', 'Dm', 'Bb'])
+    for name, a, b in marca:
+        notes, root = AV_CHORDS[name]
+        harm.add(pad_chord(notes + [notes[0] + 12], b - a + 0.2, 1900), a, 0.5)
+        for st in (0, 6, 8, 14):
+            tt = a + st * S
+            if tt < b - 1e-6:
+                bass.add(bass_note(root + (12 if st == 6 else 0), S * 1.6, 0.8), tt, 0.7)
+    t, i = drop + 1.0, 0
+    while t < demo - 1e-6:
+        drums.add(shaker(), t, 0.4 if i % 2 else 0.22, pan=0.4)
+        t += S
+        i += 1
+
+    # ---- groove (demo, «a tiempo», panel, beneficios, cierre)
+    def groove(a, b, full=True, kick_g=0.95):
+        i = 0
+        while a + i * S < b - 1e-6:
+            tt = a + i * S
+            st = i % 16
+            if st % 4 == 0:
+                drums.add(kick(), tt, kick_g)
+            if st in (4, 12):
+                drums.add(clap(), tt, 0.8)
+            if st in (2, 6, 10, 14):
+                drums.add(hat(True), tt, 0.62, pan=0.2)
+            elif full:
+                drums.add(hat(False), tt, 0.42, pan=-0.2)
+            drums.add(shaker(), tt + (0.012 if i % 2 else 0), 0.4 if i % 2 else 0.2, pan=0.4)
+            i += 1
+
+    def armonia(a, b, seq, stabs=True, bajo=True, corte=2100, pad_g=0.42):
+        for name, x0, x1 in bloques(a, b, seq):
+            notes, root = AV_CHORDS[name]
+            harm.add(pad_chord(notes, x1 - x0 + 0.2, corte), x0, pad_g)
+            if bajo:
+                for st, iv in [(0, 0), (3, 0), (6, 7), (8, 0), (10, 12), (11, 0), (14, 7)]:
+                    tt = x0 + st * S
+                    if tt < x1 - 1e-6:
+                        bass.add(bass_note(root + iv, S * (2 if st in (0, 8) else 1.4) + 0.05), tt, 0.9)
+            if stabs:
+                for st in (2, 6, 10, 14):
+                    tt = x0 + st * S
+                    if tt < x1 - 1e-6:
+                        for j, nn in enumerate(notes):
+                            harm.add(pluck(nn + 12, 0.3, 0.85), tt, 0.3, pan=(-0.35, 0.0, 0.35, 0.2)[j % 4])
+
+    def arps(a, b, seq, gain=0.36):
+        bl = bloques(a, b, seq)
+        t, k = a, 0
+        while t < b - 1e-6:
+            name = next((nm for nm, x0, x1 in bl if x0 <= t < x1), seq[0])
+            notes, _ = AV_CHORDS[name]
+            sq = [notes[0] + 12, notes[1] + 12, notes[2] + 12, notes[1] + 24]
+            lead.add(marimba(sq[k % 4]), t, gain, pan=0.45 if k % 2 else -0.45)
+            t += S
+            k += 1
+
+    PROG = ['F', 'C', 'Dm', 'Bb']
+    groove(demo, alerta - 0.02)
+    armonia(demo, alerta, PROG)
+    arps(demo + 8.0, alerta - 0.02, PROG, 0.3)
+    for k in range(4):                                            # relleno de caja antes de la alerta
+        drums.add(snare(), alerta - 0.5 + k * S, 0.3 + 0.12 * k)
+
+    # ---- 3. alerta: medio tiempo, Re menor filtrado y «sirena» suave en «rojo»
+    for name, a, b in bloques(alerta, atiempo, ['Dm', 'Bb', 'Gm', 'A7']):
+        notes, root = AV_CHORDS[name]
+        harm.add(pad_chord(notes, b - a + 0.2, 900), a, 0.55)
+        bass.add(bass_note(root, 1.0, 0.5), a, 0.85)
+    t, i = alerta, 0
+    while t < atiempo - 0.6 - 1e-6:
+        if i % 8 == 0:
+            drums.add(kick(0.9), t, 0.85)
+        drums.add(hat(False), t + B / 2, 0.3, pan=-0.2)
+        t += B / 2
+        i += 1
+    for j in range(3):
+        for dt, nn in ((0.0, 81), (0.14, 82)):
+            lead.add(pluck(nn, 0.16, 1.0), rojo + j * 0.32 + dt, 0.3, pan=0.15)
+    t = atiempo - 0.6
+    while t < atiempo - 1e-6:
+        drums.add(snare(), t, 0.22 + 0.6 * (t - (atiempo - 0.6)))
+        t += S / 2
+
+    # ---- 4. «¡A tiempo!» y el panel
+    drums.add(crash(2.4), atiempo, 0.75)
+    for j, nn in enumerate([72, 77, 81, 84]):
+        lead.add(bell(nn, 1.4, 1.6), atiempo + j * 0.07, 0.36, pan=(-0.25, -0.08, 0.08, 0.25)[j])
+    groove(atiempo, benef)
+    armonia(atiempo, benef, PROG)
+    arps(panel, benef, PROG, 0.34)
+
+    # ---- 5. beneficios: crece hacia la familia
+    groove(benef, familia)
+    armonia(benef, familia, ['Bb', 'C'])
+    t = familia - 1.0
+    while t < familia - 1e-6:
+        drums.add(snare(), t, 0.25 + 0.55 * (t - (familia - 1.0)))
+        t += S / 2
+
+    # ---- 6. familia: cálido, sin bombo
+    drums.add(crash(2.2), familia, 0.55)
+    armonia(familia, cta, ['F', 'Bb', 'F', 'C'], stabs=False, bajo=False, corte=2300, pad_g=0.5)
+    for name, a, b in bloques(familia, cta, ['F', 'Bb', 'F', 'C']):
+        notes, root = AV_CHORDS[name]
+        bass.add(bass_note(root, 1.8, 0.6), a, 0.7)
+        t, k = a, 0
+        while t < b - 1e-6:
+            lead.add(pluck([notes[0] + 12, notes[1] + 12, notes[2] + 12, notes[1] + 24][k % 4], 0.5, 0.7), t, 0.32, pan=0.3 if k % 2 else -0.3)
+            t += B / 2
+            k += 1
+    t = familia
+    while t < cta - 1e-6:
+        drums.add(clap(), t + B, 0.32)
+        drums.add(shaker(), t + B / 2, 0.25, pan=0.35)
+        t += 2 * B
+
+    # ---- 7. cierre
+    groove(cta, final)
+    armonia(cta, final, PROG)
+    arps(cta + 2.0, final, PROG, 0.3)
+    drums.add(crash(2.6), cta, 0.7)
+    notes, root = AV_CHORDS['F']
+    harm.add(pad_chord(notes + [72, 77], dur - final + 0.6, 2300), final, 0.66)
+    bass.add(bass_note(root, 1.4, 0.8), final, 1.0)
+    bass.add(kick(1.1), final, 1.0)
+    drums.add(crash(3.0), final, 0.8)
+    for j, nn in enumerate([77, 81, 84, 89]):
+        lead.add(bell(nn, 2.4, 1.8), final + j * 0.06, 0.4, pan=(-0.3, -0.1, 0.1, 0.3)[j])
+
+    # bombeo (sidechain) en los tramos con bombo
+    pump = np.ones(n)
+    for a, b in ((demo, alerta), (atiempo, familia), (cta, final)):
+        for bt in np.arange(a, b - 1e-6, B):
+            i = int(bt * SR)
+            k = int(0.35 * SR)
+            seg = 1 - 0.5 * np.exp(-np.arange(min(k, n - i)) / (0.07 * SR))
+            pump[i:i + len(seg)] = np.minimum(pump[i:i + len(seg)], seg)
+    bass.x *= pump[:, None]
+    harm.x *= pump[:, None] ** 0.8
+
+    # corte seco con el sello (todo lo del problema se apaga en ~60 ms)
+    i0, i1 = int(cerrado * SR), int((cerrado + 0.06) * SR)
+    for bus in (harm, bass, fx, drums):
+        bus.x[i0:i1] *= np.linspace(1, 0, i1 - i0)[:, None]
+        j1 = int((drop - 1.45) * SR)
+        bus.x[i1:max(i1, j1)] *= 0.0
+    mix = drums.x * 0.9 + bass.x * 0.95 + harm.x * 0.85 + lead.x * 0.8 + fx.x * 0.8
+    mix = mix + reverb(mix, 1.2, 0.16)
+    fade_n = int(1.4 * SR)
+    end_i = int(dur * SR)
+    mix[end_i - fade_n:end_i] *= np.linspace(1, 0, fade_n)[:, None] ** 1.5
+    mix[end_i:] = 0
+    return mix[: int(dur * SR)]
+
+
 # Música por tipo de video: los proyectos *-negocios usan la misma que su par; cea-jurado2-* la de «El jurado pregunta – Nivel 2»;
 # el resto de cea-* la de GROUP CEA.
-KIND = ('cea-jurado3' if PROJECT.startswith('cea-jurado3') else 'cea-jurado2' if PROJECT.startswith('cea-jurado2') else 'cea' if PROJECT.startswith('cea')
+KIND = ('avimax' if PROJECT.startswith('avimax') else 'cea-jurado3' if PROJECT.startswith('cea-jurado3') else 'cea-jurado2' if PROJECT.startswith('cea-jurado2') else 'cea' if PROJECT.startswith('cea')
         else 'tutorial' if PROJECT.startswith('tutorial') else 'anuncio')
 MUSIC = {'anuncio': lambda dur, marks: build_music(dur, marks),
          'tutorial': lambda dur, marks: build_music_tutorial(dur, marks),
          'cea': lambda dur, marks: build_music_cea(dur, marks),
          'cea-jurado2': lambda dur, marks: build_music_jurado2(dur, marks),
-         'cea-jurado3': lambda dur, marks: build_music_jurado3(dur, marks)}
+         'cea-jurado3': lambda dur, marks: build_music_jurado3(dur, marks),
+         'avimax': lambda dur, marks: build_music_avimax(dur, marks)}
 
 SFX = {
     'whoosh': sfx_whoosh, 'swoosh_up': sfx_swoosh_up, 'swipe': sfx_swipe, 'pop': sfx_pop,
@@ -1801,7 +2024,7 @@ def main():
     duck_m = 10 ** (-9.5 * act / 20)
     duck_s = 10 ** (-4 * act / 20)
 
-    music_gain = {'anuncio': 0.42, 'tutorial': 0.70, 'cea': 0.60, 'cea-jurado2': 0.62, 'cea-jurado3': 0.62}[KIND]
+    music_gain = {'anuncio': 0.42, 'tutorial': 0.70, 'cea': 0.60, 'cea-jurado2': 0.62, 'cea-jurado3': 0.62, 'avimax': 0.38}[KIND]
     if marks.get('soft'):
         music_gain *= 0.85          # música aún más por debajo de la voz
     music_gain *= float(marks.get('musicGain', 1.0))   # ajuste por proyecto (p. ej. promo más enérgica)

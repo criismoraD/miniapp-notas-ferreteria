@@ -759,6 +759,43 @@ x64, apunta `CHROME` a un Chrome o Chromium instalado (p. ej. `CHROME="C:/Progra
 Con la versión híbrida el render tarda ~0,3 s por fotograma con WebGL por software (unos 7 min por video en 2 núcleos;
 la versión toda en 3D tardaba ~1 s por fotograma).
 
+## AviMax · promoción + demo (horizontal 16:9, 64 s · pestaña «AviMax»)
+
+Pedido del cliente: «entra a esta web (https://avimax-by-dc.web.app/) y crea un video promocional, con animaciones y una
+historia para este producto, que sea tipo promoción y demo». Eligió **horizontal 16:9**, **unos 60 s** y pasar **sus
+capturas**: mandó el panel real de la demo (tema oscuro), dos capturas de la web y el HTML y el CSS de la página (la web
+no tiene logo aparte: se usa el cuadrado «AM» de su cabecera). Voces elegidas en las audiciones: **voice-07** (narradora)
+y **voice-08** (Julio).
+
+| Video | Archivo | Duración |
+|---|---|---|
+| AviMax: el lote te dice cómo va antes de que sea tarde | `avimax_promocion-demo_64s_16x9.mp4` | 63,5 s |
+
+- **Historia:** Julio, un avicultor (personaje ficticio, con el polo celeste y la gorra de la foto de la web), cierra el
+  ciclo y recién ve el total: «¿Ciento cincuenta y cuatro bajas… y recién me entero?» → el problema (cuaderno, dos
+  planillas y Excel los domingos; el pico de bajas del día 18 se ve el día 42, sello «CICLO CERRADO») → entra la marca
+  con el lema de la web → **demo en los tres pasos de la web**: 01 crea el lote, 02 registra el día en el celular (bajas,
+  alimento, peso; «menos de 2 minutos»), 03 decide con indicadores (la captura real del panel en una ventana con
+  perspectiva real y sus filas en grande: mortalidad, conversión, IEP fuera de meta, 7/10) → la alerta en rojo el mismo
+  día y Julio: «¡Ahora sí lo veo a tiempo!» → engorde y ponedoras en un solo sistema (las fotos de la web), almacén de
+  alimento y exportación a CSV/Excel → beneficios (−12 %, −8 %, 6 h, con la nota de **cifras ilustrativas** de la web) →
+  «¡Y mis domingos vuelven a ser para la familia!» → cierre con la tarjeta amarilla de la web: «Prueba la demo»,
+  avimax-by-dc.web.app y los dos WhatsApp (Braulio Delgado +51 988 316 533 y Renato Delgado +51 950 254 106).
+- **Fiel a la web:** los datos son los de la demo (ENG-2026-04, IEP 180.8 frente a 380, almacén 3,540 kg…); la alerta
+  se muestra dentro del sistema (la web no dice que mande notificaciones) y no se promete que funcione sin internet.
+- **Identidad:** tema oscuro de `estilos.css` (fondo #0f0d08, amarillo #ffd23f → #e0a800), letra **Inter**
+  (`@fontsource/inter`), el logo «AM», el fondo del hero (cuadrícula y focos) y los estilos de pastillas, botones y
+  tarjetas. Captura del panel sin la barra del navegador (`assets/avimax/panel_demo_real.png`) y fotos recortadas de la
+  web (`assets/avimax/foto_*.jpg`).
+- **Código:** `src/projects/avimax-promo.mjs` (escenas, transiciones, efectos) + `src/lib/avimax/` (`marca.mjs`:
+  tokens, texto, logo, piezas de interfaz, fondo y dibujo en perspectiva; `granja.mjs`: galpón por dentro en perspectiva,
+  pollos animados, granja al atardecer, cuaderno, planilla, gráfico y sello; `pantallas.mjs`: ventana con la captura
+  real, celular, registro del día, filas de metas, tarjetas de engorde/ponedoras, almacén, exportar y cierre).
+  Personas: `src/lib/cea/personas.mjs` suma, como opciones nuevas, polo, cuello redondo, manga corta, gorra y manos con
+  celular (fichas `julio` y `esposa`; las fichas anteriores no cambian). Audio: `tools/explica_seg.py` (`AVIMAX`, varias
+  voces), `tools/audio_prep.py` y `tools/audio_mix.py` (`build_music_avimax`: problema en Re menor con tic-tac, corte
+  seco con el sello, «drop» con campanas en Fa y groove Fa–Do–Rem–Sib con marimba).
+
 ## Vista previa en el navegador
 
 ```bash
@@ -766,9 +803,9 @@ cd video
 npm run preview        # http://localhost:8080   (otro puerto: PORT=3000 npm run preview)
 ```
 
-Página con pestañas: **«El jurado pregunta · Nivel 3»** (la tercera tanda, abierta por defecto), **«El jurado pregunta · Nivel 2»** (la serie con personas y piezas 3D), **«App del Portal»**, **«Videos 11/11/2026»** (la serie «El jurado pregunta») y **«Videos anteriores»** (GROUP CEA: tesis, Portal del Cliente, tutoriales del portal, cursos y Tesis 2 · ferretería · cualquier negocio), cada una con sus videos por grupo (`/#videos-11-11-2026` y `/#anteriores` abren cada pestaña): reproductor con portada,
+Página con pestañas: **«AviMax»** (la promo + demo horizontal, abierta por defecto), **«El jurado pregunta · Nivel 3»** (la tercera tanda), **«El jurado pregunta · Nivel 2»** (la serie con personas y piezas 3D), **«App del Portal»**, **«Videos 11/11/2026»** (la serie «El jurado pregunta») y **«Videos anteriores»** (GROUP CEA: tesis, Portal del Cliente, tutoriales del portal, cursos y Tesis 2 · ferretería · cualquier negocio), cada una con sus videos por grupo (`/#videos-11-11-2026` y `/#anteriores` abren cada pestaña): reproductor con portada,
 duración, peso y botón de descarga. Solo necesita Node, sin `npm install`: `preview/server.mjs` no usa
-dependencias y las portadas ya están en `preview/portadas/`. La pestaña «Videos 11/11/2026» tiene el botón **«Descargar los 10 videos (ZIP)»** (`/jurado-11-11-2026.zip` → `group-cea_el-jurado-pregunta_10-videos_11-11-2026.zip`, ~97 MB): el servidor lo arma sin dependencias (ZIP sin compresión, con CRC-32), lo guarda en `export/` junto a los videos (también está en la rama, para bajarlo desde GitHub) y lo rehace solo si falta o si ya no coincide con los videos (nombre o tamaño de cada MP4; después hay que confirmarlo de nuevo en git). La pestaña «El jurado pregunta · Nivel 3» tiene dos botones, **«Videos 1 a 5 (ZIP)»** y **«Videos 6 a 10 (ZIP)»** (`/jurado-nivel-3-videos-01-05.zip` → `group-cea_el-jurado-pregunta_nivel-3_videos-01-a-05.zip` y `/jurado-nivel-3-videos-06-10.zip` → `…_videos-06-a-10.zip`, ~97 MB cada uno), armados igual: en dos partes porque GitHub no acepta archivos de más de 100 MB (en `preview/server.mjs`, `zip` puede ser una lista de partes con sus videos). En la página, cada video, portada y botón de descarga lleva `?v=<tamaño+fecha>` del archivo: al regenerar un video el navegador baja el nuevo y no la copia que tenía en caché. Rutas directas: `/jurado3-01.mp4` … `/jurado3-10.mp4`, `/jurado2-01.mp4` … `/jurado2-10.mp4`, `/jurado-01.mp4` … `/jurado-10.mp4`, `/tut-tesista-h.mp4`, `/tut-tesista-v.mp4`, `/tut-asesor-h.mp4`, `/tut-asesor-v.mp4`, `/curso-ia.mp4`, `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/cea-problema.mp4`, `/cea2-problema.mp4` … `/cea2-jurado.mp4`, `/anuncio.mp4`,
+dependencias y las portadas ya están en `preview/portadas/`. La pestaña «Videos 11/11/2026» tiene el botón **«Descargar los 10 videos (ZIP)»** (`/jurado-11-11-2026.zip` → `group-cea_el-jurado-pregunta_10-videos_11-11-2026.zip`, ~97 MB): el servidor lo arma sin dependencias (ZIP sin compresión, con CRC-32), lo guarda en `export/` junto a los videos (también está en la rama, para bajarlo desde GitHub) y lo rehace solo si falta o si ya no coincide con los videos (nombre o tamaño de cada MP4; después hay que confirmarlo de nuevo en git). La pestaña «El jurado pregunta · Nivel 3» tiene dos botones, **«Videos 1 a 5 (ZIP)»** y **«Videos 6 a 10 (ZIP)»** (`/jurado-nivel-3-videos-01-05.zip` → `group-cea_el-jurado-pregunta_nivel-3_videos-01-a-05.zip` y `/jurado-nivel-3-videos-06-10.zip` → `…_videos-06-a-10.zip`, ~97 MB cada uno), armados igual: en dos partes porque GitHub no acepta archivos de más de 100 MB (en `preview/server.mjs`, `zip` puede ser una lista de partes con sus videos). En la página, cada video, portada y botón de descarga lleva `?v=<tamaño+fecha>` del archivo: al regenerar un video el navegador baja el nuevo y no la copia que tenía en caché. Rutas directas: `/avimax-promo.mp4`, `/jurado3-01.mp4` … `/jurado3-10.mp4`, `/jurado2-01.mp4` … `/jurado2-10.mp4`, `/jurado-01.mp4` … `/jurado-10.mp4`, `/tut-tesista-h.mp4`, `/tut-tesista-v.mp4`, `/tut-asesor-h.mp4`, `/tut-asesor-v.mp4`, `/curso-ia.mp4`, `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/cea-problema.mp4`, `/cea2-problema.mp4` … `/cea2-jurado.mp4`, `/anuncio.mp4`,
 `/tutorial.mp4`, `/anuncio-negocios.mp4` y `/tutorial-negocios.mp4` (`.jpg` para la portada;
 `?descargar=1` baja el archivo). Si se vuelve a renderizar un video, `npm run portadas` regenera las
 portadas (necesita ffmpeg, p. ej. `PYTHON=python3` con `imageio-ffmpeg`).
@@ -800,9 +837,10 @@ PYTHON=python3 npm run build:cea-jurado2-01      # GROUP CEA · «El jurado preg
 PYTHON=python3 npm run build:cea-jurado2-02      # GROUP CEA · «El jurado pregunta – Nivel 2» 2 (hipótesis general y específicas)
 PYTHON=python3 npm run build:cea-jurado2-03      # GROUP CEA · «El jurado pregunta – Nivel 2» 3 (hasta cea-jurado2-10; plantilla)
 PYTHON=python3 npm run build:cea-jurado3-01      # GROUP CEA · «El jurado pregunta – Nivel 3» 1 (también cea-jurado3-02 … cea-jurado3-10)
+PYTHON=python3 npm run build:avimax-promo         # AviMax · promoción + demo horizontal (antes: python tools/explica_seg.py avimax-promo)
 ```
 
-Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion|cea-problema|cea2-problema|cea2-objetivos|cea2-metodologia|cea2-encuesta|cea2-jurado|cea-portal-motion|cea-portal-celular|cea-portal-celular-buho|cea-curso-ia|cea-tutorial-tesista-h|cea-tutorial-tesista-v|cea-tutorial-asesor-h|cea-tutorial-asesor-v|cea-jurado-01 … cea-jurado-10|cea-app-instalar|cea-app-notificaciones|cea-jurado2-01 … cea-jurado2-10|cea-jurado3-01 … cea-jurado3-10`, por defecto `anuncio`):
+Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion|cea-problema|cea2-problema|cea2-objetivos|cea2-metodologia|cea2-encuesta|cea2-jurado|cea-portal-motion|cea-portal-celular|cea-portal-celular-buho|cea-curso-ia|cea-tutorial-tesista-h|cea-tutorial-tesista-v|cea-tutorial-asesor-h|cea-tutorial-asesor-v|cea-jurado-01 … cea-jurado-10|cea-app-instalar|cea-app-notificaciones|cea-jurado2-01 … cea-jurado2-10|cea-jurado3-01 … cea-jurado3-10|avimax-promo`, por defecto `anuncio`):
 
 | Comando | Qué hace |
 |---|---|
