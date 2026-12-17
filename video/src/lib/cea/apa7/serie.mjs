@@ -186,11 +186,13 @@ export function invitaComentar(ctx, t, o) {
   const yCaja = y1 - 58;
   if (!opciones.length) {
     const vis = burbujas.filter((b) => t >= b.t - 0.05);
+    // cada comentario nuevo (y la respuesta enviada) empuja hacia arriba a los anteriores, con suavidad
+    const sube = escribe ? eo(clamp((t - escribe.tEnvia) / 0.45)) : 0;
     vis.forEach((b, j) => {
-      const fila = vis.length - 1 - j;
+      const fila = vis.slice(j + 1).reduce((a, b2) => a + eo(clamp((t - (b2.t - 0.05)) / 0.35)), 0) + sube;
       const y = yCaja - 150 - fila * 128;
-      const k = resorte(t, b.t - 0.05, Infinity, 3, 0.55);
-      if (k <= 0.01 || y < yy - 20) return;
+      const k = resorte(t, b.t - 0.05, Infinity, 3, 0.55) * clamp((y - (yy - 20)) / 70);
+      if (k <= 0.01) return;
       const wTxt = Math.min(700, medir(b.txt, 'M700', 34) + 10);
       const w = Math.max(wTxt, medir(b.user, 'M800', 26) + 10) + 150;
       const x = 90;
@@ -355,4 +357,63 @@ export function fichaNumero(ctx, x, y, { n, lbl, oro = false, k = 1, w = 400, h 
   texto(ctx, lbl, 0, h * 0.27, { f: 'M900', size: 44, ls: 1.5, color: oro ? A.navyD : A.blanco, align: 'center', maxW: w - 40 });
   if (sub) texto(ctx, sub, 0, h * 0.4, { f: 'M700', size: 26, color: oro ? A.navy : A.celeste, align: 'center', maxW: w - 40 });
   ctx.restore();
+}
+
+/** Tecla 3D de teclado con su rótulo; press 0..1 la hunde, glow la ilumina. */
+export function tecla(ctx, x, y, w, h, txt, { press = 0, k = 1, glow = 0, size = null, rot = 0, escX = 1 } = {}) {
+  if (k <= 0.01) return;
+  const lift = 18 * (1 - clamp(press));
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k * Math.max(0.02, escX), k);
+  ctx.globalAlpha *= clamp(k * 1.6);
+  if (glow > 0.01) halo(ctx, 0, 0, Math.max(w, h) * 0.95, '242,201,106', 0.6 * glow);
+  sombra(ctx, 'rgba(0,4,16,0.6)', 28, 14 - 8 * clamp(press));
+  rr(ctx, -w / 2, -h / 2, w, h, 26);
+  ctx.fillStyle = lin(ctx, 0, -h / 2, 0, h / 2, [[0, '#2A3B5C'], [1, '#121D33']]); ctx.fill();
+  sinSombra(ctx);
+  const tx = -w / 2 + 9, ty = -h / 2 - lift + 4, tw = w - 18, th = h - 24;
+  rr(ctx, tx, ty, tw, th, 20);
+  ctx.fillStyle = lin(ctx, 0, ty, 0, ty + th, [[0, '#FFFFFF'], [1, '#D5DDEA']]); ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = glow > 0.3 ? A.oro : 'rgba(11,46,89,0.25)'; ctx.stroke();
+  texto(ctx, txt, 0, ty + th / 2 + 3, { f: 'M900', size: size ?? h * 0.36, color: A.navy, align: 'center', ls: 1 });
+  ctx.restore();
+}
+
+/** Baliza de alarma (sirena giratoria) con dos haces de luz que barren la pantalla. on 0..1 enciende los haces. */
+export function baliza(ctx, t, x, y, s, { on = 1, k = 1, color = '255,60,50', vel = 7.5 } = {}) {
+  if (k <= 0.01) return;
+  const a = t * vel;
+  if (on > 0.01) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const da of [0, Math.PI]) {
+      ctx.save();
+      ctx.translate(x, y - s * 0.32);
+      ctx.rotate(a + da);
+      const g = ctx.createLinearGradient(0, 0, 1500, 0);
+      g.addColorStop(0, `rgba(${color},${0.62 * on})`); g.addColorStop(0.7, `rgba(${color},${0.12 * on})`); g.addColorStop(1, `rgba(${color},0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(1500, -300); ctx.lineTo(1500, 300); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  ctx.save();
+  ctx.translate(x, y); ctx.scale((k * s) / 100, (k * s) / 100);
+  sombra(ctx, 'rgba(0,4,16,0.55)', 20, 8);
+  rr(ctx, -74, 18, 148, 38, 10); ctx.fillStyle = lin(ctx, 0, 18, 0, 56, [[0, '#4A5568'], [1, '#1F2733']]); ctx.fill();
+  sinSombra(ctx);
+  ctx.beginPath(); ctx.moveTo(-58, 20); ctx.lineTo(-58, -28); ctx.arc(0, -28, 58, Math.PI, 0); ctx.lineTo(58, 20); ctx.closePath();
+  const fl = 0.6 + 0.4 * Math.abs(Math.sin(a));
+  ctx.fillStyle = lin(ctx, 0, -86, 0, 20, [[0, `rgba(255,${150 * fl | 0},${130 * fl | 0},1)`], [1, '#B3140D']]); ctx.fill();
+  ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.stroke();
+  // reflejo del foco que gira
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(-58, 20); ctx.lineTo(-58, -28); ctx.arc(0, -28, 58, Math.PI, 0); ctx.lineTo(58, 20); ctx.closePath(); ctx.clip();
+  const fx = Math.sin(a) * 50;
+  ctx.fillStyle = `rgba(255,240,220,${0.55 * on})`;
+  ctx.beginPath(); ctx.ellipse(fx, -20, 18, 44, 0, 0, TAU); ctx.fill();
+  ctx.restore();
+  ctx.restore();
+  if (on > 0.01) halo(ctx, x, y - s * 0.3, s * 1.6, color, 0.45 * on * fl);
 }

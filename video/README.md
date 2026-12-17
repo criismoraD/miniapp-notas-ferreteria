@@ -802,11 +802,16 @@ Pedido: serie de 11 tutoriales animados de 40 a 60 s con el **Búho CEA** como p
 explicación con ejemplos visuales y cierre con «¡Síguenos y comparte este video para aprender más sobre tesis y normas
 APA 7!» y el lema de GROUP CEA), «interactivos con muchos elementos visuales», con **una música mejor** y con los
 personajes que haya. Calendario del cliente: semana 1 → videos 1 a 3, semana 2 → 4 a 6, semana 3 → 7 a 9, semana 4 →
-10 y 11. Se hizo primero el **video 1, de prueba**, para validar el estilo antes de los demás.
+10 y 11. Se hizo primero el **video 1, de prueba**, para validar el estilo antes de los demás; aprobado ese estilo,
+siguen los videos 2 a 11, cada uno con **un gancho llamativo desde el primer instante** y, en varios (2, 3, 6, 9 y 11),
+**una invitación a comentar** antes de la llamada final (encuesta o comentarios de ejemplo con una respuesta que se
+escribe y se envía) para generar interacción.
 
 | Video | Archivo | Duración |
 |---|---|---|
 | 1 · 5 errores que cometes al citar con APA 7 | `group-cea_apa7-01_5-errores-al-citar_60s_9x16.mp4` | 59,9 s |
+| 2 · ¿Cita narrativa o cita parentética? | `group-cea_apa7-02_narrativa-vs-parentetica_42s_9x16.mp4` | 42,4 s |
+| 3 · ¿Cómo citar correctamente una frase textual? | `group-cea_apa7-03_cita-textual-corta_47s_9x16.mp4` | 46,7 s |
 
 - **Video 1** (voz del búho: voice-02, es-MX; el audio dice «Grupo Cea» y la pantalla, GROUP CEA), **contado como una
   historia**: gancho con señal de ¡ALTO!, cintas de «ATENCIÓN», «¡TESISTA!» y el documento «Tesis_final_v7.docx» con
@@ -820,6 +825,20 @@ personajes que haya. Calendario del cliente: semana 1 → videos 1 a 3, semana 2
   cámara retrocede): vuelve el documento del gancho y cada subrayado se corrige con un visto («SIN ERRORES», confeti,
   «Tesis_final_corregida.docx») → SÍGUENOS → SIGUIENDO, COMPARTE → tarjeta de GROUP CEA con «Tu investigación merece
   calidad», WhatsApp 997 489 442 y grupoceaperu.com. Unas 130 señales de efectos de sonido.
+- **Video 2** (semana 1): gancho «DUELO» (señal de ¡CUIDADO! que se balancea; cae un «≠» entre las dos citas, la
+  pantalla se parte en azul y dorado y el «≠» se vuelve «VS») → fichas 1 y 2 que se barajan → CITA NARRATIVA (se
+  escribe en vivo; el búho se asoma por detrás de la tarjeta con la lupa) → CITA PARENTÉTICA (dos paréntesis gigantes
+  se cierran sobre «Pérez, 2023») → «¡AMBAS SON CORRECTAS!» con el sello FUENTE RECONOCIDA → **¡COMENTA!**: encuesta
+  «¿Y tú cuál usas más?» (narrativa / parentética) → SÍGUENOS, COMPARTE y la marca con «Aprende a investigar
+  correctamente».
+- **Video 3** (semana 1): gancho «¿COPIAR Y PEGAR?» (teclas CTRL + C y CTRL + V en 3D, la frase del libro se pega en la
+  tesis sin la página; baliza de alarma con haces de luz en «¡Cuidado!» y una flecha que une el número de página del
+  libro con la casilla «?») → comillas gigantes que chocan: CITA TEXTUAL CORTA y el contador de 39 casillas («MENOS DE
+  40 PALABRAS») → caso 1 INCORRECTO (señal de ALTO; el pin del localizador cae sobre la casilla) → caso 2 CORRECTO (la
+  tarjeta gira y se escribe «, p. 25»; comillas, autor + año + página) → caso 3 sin páginas (página web con párrafos
+  numerados, «párr. 4», y video en 12:45, «marca de tiempo») → PARÁFRASIS ≠ CITA TEXTUAL → **¡COMENTA!** «¿Alguna vez
+  olvidaste la página?» (comentarios de ejemplo y una respuesta que se envía) → SÍGUENOS, COMPARTE y la marca con «Tu
+  tesis merece calidad».
 - **Identidad:** azul #0B2E59 y dorado #C89B3C, subtítulos grandes (karaoke con las frases clave en dorado, ocultos
   cuando la pantalla ya muestra el mismo título), ejemplos en tarjetas tipo documento con letra **Tinos**
   (`@fontsource/tinos`, OFL-1.1; métricas compatibles con Times New Roman), cabeceras en Montserrat y logo oficial al final.
@@ -838,7 +857,10 @@ personajes que haya. Calendario del cliente: semana 1 → videos 1 a 3, semana 2
   golpe orquestal en «¡Alto!», redoble de timbal) → «drop» en Fa con el «5» (batería, bajo sintetizado, piano eléctrico,
   marimba y un motivo de kalimba) → corte seco en «el quinto error» → base liviana bajo cada error, con un color
   distinto por error y redoble + platillo en cada cambio → estribillo con metales, kalimba y glockenspiel en el cierre →
-  acorde final de piano, cuerdas y glockenspiel con el logo.
+  acorde final de piano, cuerdas y glockenspiel con el logo. Los videos 2 a 11 usan la misma canción con su propia
+  tonalidad e instrumento del motivo (`tono` y `lead` en las marcas `T` de cada video: el 2 con vibráfono, el 3 con
+  xilófono), el golpe orquestal en la alerta del gancho (`alto`), una base por sección y, bajo la invitación a
+  comentar, la batería que baja y vuelve con todo en la llamada final.
 - **Nota académica:** autores, títulos y DOI son ilustrativos; los guiones resumen reglas generales de APA 7 y cada
   universidad puede pedir requisitos adicionales.
 - **Código:** `src/projects/cea-apa7-01.mjs` → `src/lib/cea/apa7/`: `base.mjs` (fuentes, paleta, curvas, íconos),
@@ -846,12 +868,14 @@ personajes que haya. Calendario del cliente: semana 1 → videos 1 a 3, semana 2
   `personajes.mjs`, `piezas.mjs` (barra de la serie, contador de errores, cabeceras, píldoras, CTA, tarjeta de marca),
   `viaje.mjs` (profundidad: hojas de la tesis en 3D, saltos de cámara con estelas, entradas desde el punto de fuga,
   director del búho, hilo dorado),
-  `plantilla.mjs` (orden de capas común a los 11 videos) y `v01.mjs` (escenas y tiempos del video 1). Audio:
+  `plantilla.mjs` (orden de capas común a los 11 videos), `serie.mjs` (lo común a los videos 2 a 11: tiempos por
+  escena, cámara, viaje por la tesis, invitación a comentar con encuesta o comentarios, llamada final, marca, teclas 3D
+  y baliza de alarma) y `v01.mjs` … `v03.mjs` (escenas y tiempos de cada video; `src/projects/cea-apa7-NN.mjs`). Audio:
   `tools/explica_seg.py` (`APA7`), `tools/audio_prep.py` y `tools/audio_mix.py`.
 - **Para regenerarlo** hace falta, además, `pip install --no-deps tinysoundfont` y la SoundFont: descarga
   `GeneralUser-GS.sf2` (32 MB) desde la página del autor (https://www.schristiancollins.com/generaluser) o su repositorio
   oficial (https://github.com/mrbumpy409/GeneralUser-GS) y guárdala en `video/build/sf2/GeneralUser-GS.sf2` (no se
-  versiona). Luego: `PYTHON=python3 npm run build:cea-apa7-01`.
+  versiona). Luego: `PYTHON=python3 npm run build:cea-apa7-01` (y `build:cea-apa7-02`, `build:cea-apa7-03`, …).
 
 ## Vista previa en el navegador
 
@@ -862,7 +886,7 @@ npm run preview        # http://localhost:8080   (otro puerto: PORT=3000 npm run
 
 Página con pestañas: **«Búho CEA te enseña · Normas APA 7»** (la serie nueva, abierta por defecto), **«AviMax»** (la promo + demo horizontal), **«El jurado pregunta · Nivel 3»** (la tercera tanda), **«El jurado pregunta · Nivel 2»** (la serie con personas y piezas 3D), **«App del Portal»**, **«Videos 11/11/2026»** (la serie «El jurado pregunta») y **«Videos anteriores»** (GROUP CEA: tesis, Portal del Cliente, tutoriales del portal, cursos y Tesis 2 · ferretería · cualquier negocio), cada una con sus videos por grupo (`/#videos-11-11-2026` y `/#anteriores` abren cada pestaña): reproductor con portada,
 duración, peso y botón de descarga. Solo necesita Node, sin `npm install`: `preview/server.mjs` no usa
-dependencias y las portadas ya están en `preview/portadas/`. La pestaña «Videos 11/11/2026» tiene el botón **«Descargar los 10 videos (ZIP)»** (`/jurado-11-11-2026.zip` → `group-cea_el-jurado-pregunta_10-videos_11-11-2026.zip`, ~97 MB): el servidor lo arma sin dependencias (ZIP sin compresión, con CRC-32), lo guarda en `export/` junto a los videos (también está en la rama, para bajarlo desde GitHub) y lo rehace solo si falta o si ya no coincide con los videos (nombre o tamaño de cada MP4; después hay que confirmarlo de nuevo en git). La pestaña «El jurado pregunta · Nivel 3» tiene dos botones, **«Videos 1 a 5 (ZIP)»** y **«Videos 6 a 10 (ZIP)»** (`/jurado-nivel-3-videos-01-05.zip` → `group-cea_el-jurado-pregunta_nivel-3_videos-01-a-05.zip` y `/jurado-nivel-3-videos-06-10.zip` → `…_videos-06-a-10.zip`, ~97 MB cada uno), armados igual: en dos partes porque GitHub no acepta archivos de más de 100 MB (en `preview/server.mjs`, `zip` puede ser una lista de partes con sus videos). En la página, cada video, portada y botón de descarga lleva `?v=<tamaño+fecha>` del archivo: al regenerar un video el navegador baja el nuevo y no la copia que tenía en caché. Rutas directas: `/apa7-01.mp4`, `/avimax-promo.mp4`, `/jurado3-01.mp4` … `/jurado3-10.mp4`, `/jurado2-01.mp4` … `/jurado2-10.mp4`, `/jurado-01.mp4` … `/jurado-10.mp4`, `/tut-tesista-h.mp4`, `/tut-tesista-v.mp4`, `/tut-asesor-h.mp4`, `/tut-asesor-v.mp4`, `/curso-ia.mp4`, `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/cea-problema.mp4`, `/cea2-problema.mp4` … `/cea2-jurado.mp4`, `/anuncio.mp4`,
+dependencias y las portadas ya están en `preview/portadas/`. La pestaña «Videos 11/11/2026» tiene el botón **«Descargar los 10 videos (ZIP)»** (`/jurado-11-11-2026.zip` → `group-cea_el-jurado-pregunta_10-videos_11-11-2026.zip`, ~97 MB): el servidor lo arma sin dependencias (ZIP sin compresión, con CRC-32), lo guarda en `export/` junto a los videos (también está en la rama, para bajarlo desde GitHub) y lo rehace solo si falta o si ya no coincide con los videos (nombre o tamaño de cada MP4; después hay que confirmarlo de nuevo en git). La pestaña «El jurado pregunta · Nivel 3» tiene dos botones, **«Videos 1 a 5 (ZIP)»** y **«Videos 6 a 10 (ZIP)»** (`/jurado-nivel-3-videos-01-05.zip` → `group-cea_el-jurado-pregunta_nivel-3_videos-01-a-05.zip` y `/jurado-nivel-3-videos-06-10.zip` → `…_videos-06-a-10.zip`, ~97 MB cada uno), armados igual: en dos partes porque GitHub no acepta archivos de más de 100 MB (en `preview/server.mjs`, `zip` puede ser una lista de partes con sus videos). En la página, cada video, portada y botón de descarga lleva `?v=<tamaño+fecha>` del archivo: al regenerar un video el navegador baja el nuevo y no la copia que tenía en caché. Rutas directas: `/apa7-01.mp4` … `/apa7-03.mp4`, `/avimax-promo.mp4`, `/jurado3-01.mp4` … `/jurado3-10.mp4`, `/jurado2-01.mp4` … `/jurado2-10.mp4`, `/jurado-01.mp4` … `/jurado-10.mp4`, `/tut-tesista-h.mp4`, `/tut-tesista-v.mp4`, `/tut-asesor-h.mp4`, `/tut-asesor-v.mp4`, `/curso-ia.mp4`, `/cea-marco-teorico.mp4`, `/cea-tema-tesis.mp4`, `/cea-metodologia.mp4`, `/cea-resultados.mp4`, `/cea-sustentacion.mp4`, `/cea-problema.mp4`, `/cea2-problema.mp4` … `/cea2-jurado.mp4`, `/anuncio.mp4`,
 `/tutorial.mp4`, `/anuncio-negocios.mp4` y `/tutorial-negocios.mp4` (`.jpg` para la portada;
 `?descargar=1` baja el archivo). Si se vuelve a renderizar un video, `npm run portadas` regenera las
 portadas (necesita ffmpeg, p. ej. `PYTHON=python3` con `imageio-ffmpeg`).
@@ -896,9 +920,10 @@ PYTHON=python3 npm run build:cea-jurado2-03      # GROUP CEA · «El jurado preg
 PYTHON=python3 npm run build:cea-jurado3-01      # GROUP CEA · «El jurado pregunta – Nivel 3» 1 (también cea-jurado3-02 … cea-jurado3-10)
 PYTHON=python3 npm run build:avimax-promo         # AviMax · promoción + demo horizontal (antes: python tools/explica_seg.py avimax-promo)
 PYTHON=python3 npm run build:cea-apa7-01         # GROUP CEA · «Búho CEA te enseña – Normas APA 7» 1 (necesita tinysoundfont y la SoundFont, ver su sección)
+PYTHON=python3 npm run build:cea-apa7-02         # … video 2 (igual con build:cea-apa7-03)
 ```
 
-Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion|cea-problema|cea2-problema|cea2-objetivos|cea2-metodologia|cea2-encuesta|cea2-jurado|cea-portal-motion|cea-portal-celular|cea-portal-celular-buho|cea-curso-ia|cea-tutorial-tesista-h|cea-tutorial-tesista-v|cea-tutorial-asesor-h|cea-tutorial-asesor-v|cea-jurado-01 … cea-jurado-10|cea-app-instalar|cea-app-notificaciones|cea-jurado2-01 … cea-jurado2-10|cea-jurado3-01 … cea-jurado3-10|avimax-promo|cea-apa7-01`, por defecto `anuncio`):
+Pasos individuales (`--project anuncio|tutorial|anuncio-negocios|tutorial-negocios|cea-marco-teorico|cea-tema-tesis|cea-metodologia|cea-resultados|cea-sustentacion|cea-problema|cea2-problema|cea2-objetivos|cea2-metodologia|cea2-encuesta|cea2-jurado|cea-portal-motion|cea-portal-celular|cea-portal-celular-buho|cea-curso-ia|cea-tutorial-tesista-h|cea-tutorial-tesista-v|cea-tutorial-asesor-h|cea-tutorial-asesor-v|cea-jurado-01 … cea-jurado-10|cea-app-instalar|cea-app-notificaciones|cea-jurado2-01 … cea-jurado2-10|cea-jurado3-01 … cea-jurado3-10|avimax-promo|cea-apa7-01 … cea-apa7-03`, por defecto `anuncio`):
 
 | Comando | Qué hace |
 |---|---|

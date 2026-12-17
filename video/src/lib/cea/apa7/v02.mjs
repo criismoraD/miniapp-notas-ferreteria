@@ -305,9 +305,9 @@ export function buildStoryboard(tl) {
       k: kIn(0.18), desde: 'fondo', giro: 0.08, kTrazo: clamp((t - tCor) / 0.3),
       tramos: [{ s: '…generar nuevos conocimientos ' }, { s: '(Pérez, 2023)', f: 'T700', c: A.verdeD }, { s: '.' }] });
     const yA = Math.min(1090, rP.y + rP.h + 68);
-    const kA = resorte(t, tCor - 0.04, Infinity, 3, 0.55);
+    const kA = resorte(t, tAm - 0.06, Infinity, 3, 0.55);
     if (kA > 0.01) {
-      onda(ctx, 540, yA, t, tCor, { r0: 80, r1: 420, achata: 0.3, color: '30,200,120', ancho: 12 });
+      onda(ctx, 540, yA, t, tAm, { r0: 80, r1: 420, achata: 0.3, color: '30,200,120', ancho: 12 });
       pildora(ctx, '¡AMBAS SON CORRECTAS!', 540, yA, { k: kA, bg: oroGrad(ctx, 240, yA - 40, 840, yA + 40), fg: A.navyD, size: 40, h: 82, f: 'M900', ls: 1.5 });
     }
     selloGoma(ctx, 'FUENTE RECONOCIDA', 735, rP.y + rP.h - 46, t, tFuente - 0.08, { color: A.verde, tam: 40, rot: -0.1, icono: 'visto' });
@@ -424,7 +424,7 @@ export function buildStoryboard(tl) {
     C(sw[4] - 0.15, 'whoosh', 0.7),
     // cierre
     C(sw[4] + 0.15, 'paper', 0.6), C(s5('ambas') - 0.02, 'success_small', 0.5, -0.3), C(s5('correctas') - 0.02, 'success_small', 0.5, 0.3),
-    C(s5('correctas') + 0.05, 'pop_big', 0.55), C(tFuente - 0.1, 'impact', 0.5), C(tFuente - 0.02, 'confetti', 0.8), C(tFuente, 'success', 0.6),
+    C(s5('ambas') - 0.04, 'pop_big', 0.55), C(tFuente - 0.1, 'impact', 0.5), C(tFuente - 0.02, 'confetti', 0.8), C(tFuente, 'success', 0.6),
     // invitación a comentar
     C(sw[5] + 0.02, 'swoosh_up', 0.6), C(sw[5] + 0.1, 'pop_big', 0.6), C(s6('comenta') - 0.05, 'ding', 0.45),
     C(s6('narrativa') - 0.04, 'pop', 0.6, -0.2), C(s6('narrativa') + 0.3, 'ticks', 0.4), C(s6('parentetica') - 0.04, 'pop', 0.6, 0.2),
@@ -474,7 +474,9 @@ export function buildStoryboard(tl) {
       excluir: ['s8_marca'],
     },
     subsAlpha: (t) => Math.min(sstep((t - (s1('no') - 0.25)) / 0.12), 1 - ventana(t, s1('narrativa') - 0.15, sw[1] - 0.1, 0.1, 0.12),
-      1 - ventana(t, sw[5] + 0.05, sw[6] - 0.15, 0.12, 0.12)),
+      1 - ventana(t, sw[5] + 0.05, sw[6] - 0.15, 0.12, 0.12),
+      // «Ambas formas son correctas»: lo dice la píldora «¡AMBAS SON CORRECTAS!» (sin subtítulo duplicado)
+      1 - ventana(t, s5('ambas') - 0.1, s5('siempre') - 0.08, 0.1, 0.1)),
     camara,
     rojo: (t) => 0.85 * (1 - sstep((t - 0.8) / 0.8)),
     destello: (t) => 0.4 * pulso(t, s1('cuidado'), 0.25) + 0.35 * pulso(t, s1('cita'), 0.3),

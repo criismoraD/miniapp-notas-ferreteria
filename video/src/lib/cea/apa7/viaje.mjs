@@ -204,8 +204,9 @@ export function directorBuho(claves, { saltos = [], niega = [], base = {} } = {}
       const v = t - t1;
       o.sq += 0.11 * Math.exp(-v * 9) * Math.cos(v * 26);
     }
-    const p = crudo(t - 1 / 60);
-    o.vel = Math.hypot(o.x - p.x, o.y - p.y) * 60 + Math.abs(Math.log(o.w / p.w)) * 60 * 260;
+    // velocidad del desplazamiento (sin los brincos en el sitio, que no dejan estela)
+    const p = crudo(t - 1 / 60), c = crudo(t);
+    o.vel = Math.hypot(c.x - p.x, c.y - p.y) * 60 + Math.abs(Math.log(c.w / p.w)) * 60 * 260;
     o.pasado = (dt) => crudo(t - dt);
     return o;
   }
