@@ -820,9 +820,13 @@ personajes que haya. Calendario del cliente: semana 1 → videos 1 a 3, semana 2
 - **Identidad:** azul #0B2E59 y dorado #C89B3C, subtítulos grandes (karaoke con las frases clave en dorado, ocultos
   cuando la pantalla ya muestra el mismo título), ejemplos en tarjetas tipo documento con letra **Tinos**
   (`@fontsource/tinos`, OFL-1.1; métricas compatibles con Times New Roman), cabeceras en Montserrat y logo oficial al final.
-- **Personajes:** el búho original (PNG, expresiones que cambian en seco, pico que habla, birrete en la marca) y una
-  tesista 2D nueva (`TESISTAS_APA[1]`, sin reutilizar fichas anteriores) que reacciona en su escritorio con una laptop
-  con stickers.
+- **Personajes:** el búho original (PNG, expresiones que cambian en seco, pico que habla, birrete en la marca) y un
+  **jurado** 2D nuevo (`JURADOS_APA[1]`: barba entrecana, lentes, terno gris perla; sin reutilizar fichas anteriores) en
+  su mesa con placa «JURADO», que **califica cada ejemplo con una paleta**: roja «OBSERVADO» ✗ cuando aparece el error
+  (niega con la cabeza) y la voltea a verde «APROBADO» ✓ cuando entra la corrección (asiente), sincronizada con la voz y
+  los efectos; en el cierre levanta «APROBADO» con el confeti, pulgar arriba, aplaude y saluda en la marca. Reemplaza a
+  la tesista detrás de la laptop de la primera versión, que no aportaba (`juradoMesa` y `paleta` en `personajes.mjs`;
+  `tesistaEscritorio` sigue disponible).
 - **Música nueva** (`build_music_apa7` en `tools/audio_mix.py`, 120 BPM): instrumentos muestreados reales de la
   SoundFont **GeneralUser GS v2.0.3** (S. Christian Collins; su licencia permite usarla sin restricción para crear
   música propia, privada o comercial) tocados con **TinySoundFont**. Gancho en Re menor (cuerdas, pizzicato que crece,

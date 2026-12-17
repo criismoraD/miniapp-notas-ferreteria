@@ -1,25 +1,27 @@
 // Plantilla común de «BÚHO CEA TE ENSEÑA – NORMAS APA 7» (9:16, lienzo 2D puro, sin Chromium).
 // Capas de cada fotograma (de atrás hacia adelante):
 //   fondo azul con signos de cita flotando · polvo dorado · ESCENARIO (escenas del video, con cámara: golpes de zoom
-//   y sacudidas) · barra de la serie · pista de errores/pasos · cabeceras · tarjeta de marca · tesista en su escritorio
-//   · búho CEA (pico con la voz, expresiones con cambio seco) · reacciones · subtítulos karaoke · efectos encima ·
-//   viñeta.
+//   y sacudidas) · barra de la serie · pista de errores/pasos · cabeceras · tarjeta de marca · personaje del video
+//   (jurado con paletas o tesista en su escritorio) · búho CEA (pico con la voz, expresiones con cambio seco) ·
+//   reacciones · subtítulos karaoke · efectos encima · viñeta.
 // Cada video define G (ver v01.mjs): escenas [{ desde, hasta, dibujar(ctx, t) }], buho { claves, x, y, w },
-// tesista { ficha, claves, asiente, niega, aplaude, teclear, pos }, reacciones(ctx, t), subs { claves, excluir },
+// jurado { ficha, claves, asiente, niega, aplaude, paletas, pos } o tesista { ficha, claves, asiente, niega, aplaude,
+// teclear, pos }, reacciones(ctx, t), subs { claves, excluir },
 // pista(t), cabeceras [], marca {}, camara(t) → { z, sx, sy }, rojo(t), destello(t), encima(ctx, t), cues, T, output.
 import { clamp } from '../../core.mjs';
 import { voiceCurves } from '../buho.mjs';
 import { W, H, eo, sstep } from './base.mjs';
 import { fondo, vineta, polvo, destello } from './fondo.mjs';
 import { prepararSubs, dibujarSubs } from './subtitulos.mjs';
-import { tesistaEscritorio, buho } from './personajes.mjs';
+import { tesistaEscritorio, juradoMesa, buho } from './personajes.mjs';
 import { barraSerie, pista, cabeceraError, tarjetaMarca } from './piezas.mjs';
 
 export function apa7Storyboard(tl, G) {
   const END = tl.duration;
   const voz = voiceCurves(tl.env.buho, tl.envRate);
   const subs = prepararSubs(tl, G.subs || {});
-  const tes = tesistaEscritorio(G.tesista.ficha, G.tesista);
+  const tes = G.tesista ? tesistaEscritorio(G.tesista.ficha, G.tesista) : null;
+  const jur = G.jurado ? juradoMesa(G.jurado.ficha, G.jurado) : null;
   const escenas = G.escenas.map((e, i) => ({ salida: 0.28, ...e, i }));
 
   function renderFrame(ctx, t) {
@@ -50,7 +52,8 @@ export function apa7Storyboard(tl, G) {
     for (const c of G.cabeceras || []) cabeceraError(ctx, t, c);
     if (G.marca) tarjetaMarca(ctx, t, G.marca);
     // ---- personajes
-    tes(ctx, t, G.tesista.pos || {});
+    if (tes) tes(ctx, t, G.tesista.pos || {});
+    if (jur) jur(ctx, t, G.jurado.pos || {});
     buho(ctx, t, { ...G.buho, claves: G.buho.claves, voz });
     G.reacciones?.(ctx, t);
     // ---- textos y efectos

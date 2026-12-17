@@ -1,8 +1,8 @@
 // «BÚHO CEA TE ENSEÑA – NORMAS APA 7» · Video 1: «5 errores que cometes al citar con APA 7» (≈60 s, 9:16).
 // Todo va sincronizado con las marcas de la voz del búho (timeline.json). Escenas:
-//  1) Gancho: señal «ALTO» con cintas de precaución y velo rojo desde el fotograma 0 («¡TESISTA!»), la tesista con
-//     las manos arriba; su documento de tesis se llena de subrayados rojos (1…5) y cae un «5» gigante: ERRORES AL CITAR
-//     CON APA 7.
+//  1) Gancho: señal «ALTO» con cintas de precaución y velo rojo desde el fotograma 0 («¡TESISTA!»), el jurado con la
+//     paleta roja «OBSERVADO» en alto; el documento de tesis se llena de subrayados rojos (1…5) y cae un «5» gigante:
+//     ERRORES AL CITAR CON APA 7.
 //  2) Intro: la pista de 5 errores se llena hasta el final; el 5.º tiene candado (se abrirá en el error 5); tarjeta
 //     «ERROR 5 · AL FINAL DEL VIDEO» y fuentes (libro, artículo, web) marcadas con ✗.
 //  3–7) Cada error: cabecera «ERROR n» que entra grande y se acomoda; tarjeta INCORRECTO (roja) y CORRECTO (verde) con
@@ -10,6 +10,8 @@
 //     avatares de autores, localizadores alternativos, páginas «Tu tesis» / «Referencias» y partes de la referencia.
 //  8) Cierre: repaso con visto en los 5 errores, confeti, botones SÍGUENOS (se vuelve SIGUIENDO) y COMPARTE con
 //     corazones, chips TESIS y NORMAS APA 7.
+// Abajo a la derecha, un jurado en su mesa califica cada ejemplo: paleta roja «OBSERVADO» ✗ cuando aparece el error y
+// verde «APROBADO» ✓ cuando entra la corrección (en el cierre, «APROBADO» con el confeti, pulgar arriba y aplausos).
 //  9) Marca: tarjeta blanca con el logo oficial, lema con la voz, WhatsApp y web.
 // Los autores, años y títulos son ejemplos ilustrativos (lo dice la franja de cada tarjeta).
 import { clamp, lerp, TAU } from '../../core.mjs';
@@ -20,7 +22,7 @@ import { A, medir, texto, rr, lin, sombra, sinSombra, eo, eio, sstep, ventana, r
 import { onda, rafaga, brillitos, rayos, confeti } from './fondo.mjs';
 import { tarjetaCita, pagina, ventanaDoc, selloGoma, maquetar } from './documento.mjs';
 import { pildora, botonCTA, corazones, octagono, cinta, numeroGigante, avatar } from './piezas.mjs';
-import { TESISTAS_APA, signo, gotas } from './personajes.mjs';
+import { JURADOS_APA, signo } from './personajes.mjs';
 import { apa7Storyboard } from './plantilla.mjs';
 
 export const SALIDA = 'group-cea_apa7-01_5-errores-al-citar_60s_9x16.mp4';
@@ -548,62 +550,82 @@ export function buildStoryboard(tl) {
   }
 
   // ================================================================ personajes
-  const tesistaClaves = [
-    [0, { boca: 'o', cejas: { y: -7 }, brazoI: BR.levanta(), brazoD: BR.levanta(), sudor: 0.8, ojos: { mira: [0, 0] }, cabeza: { giro: 0, inc: -0.04 } }, 0.01],
-    [s1('si') - 0.1, { boca: 'neutra', cejas: { y: 0 }, brazoI: BR.teclea(0), brazoD: BR.teclea(1.3), sudor: 0, cabeza: { giro: -0.1, inc: 0.07 }, ojos: { mira: [0, 0.65] } }, 0.4],
-    [s1('podrias') - 0.05, { boca: 'preocupada', sudor: 0.7, ojos: { mira: [-0.45, -0.6] }, cabeza: { inc: -0.06, giro: -0.22 } }, 0.3],
-    [s1('cinco') - 0.04, { boca: 'o', cejas: { y: -8 } }, 0.12],
-    [s1('apa') + 0.3, { boca: 'preocupada', cejas: { y: -2 } }, 0.3],
-    [s1('y') - 0.05, { brazoI: BR.palma(), brazoD: BR.palma(), boca: 'preocupada', cabeza: { inc: 0.12, giro: -0.15 }, ojos: { mira: [-0.5, -0.2] } }, 0.3],
-    [sw[1] - 0.1, { brazoI: BR.teclea(0), brazoD: BR.teclea(1.3), boca: 'neutra', sudor: 0, cabeza: { inc: 0, giro: -0.26 }, ojos: { mira: [-0.6, 0.05] }, cejas: { y: 0 } }, 0.4],
-    [s2('quedate'), { boca: 'sonrisa' }, 0.25],
-    [s2('quinto') - 0.05, { boca: 'o', cejas: { y: -6 }, ojos: { mira: [-0.4, -0.5] } }, 0.2],
-    [s2('incorrectamente') - 0.05, { boca: 'preocupada', cejas: { y: -2 }, brazoD: BR.barbilla() }, 0.35],
-    [sw[2] - 0.3, { boca: 'neutra', brazoD: BR.teclea(1.3), cejas: { y: 0 }, ojos: { mira: [-0.6, 0.05] } }, 0.4],
-    [s3('literalmente'), { ojos: { mira: [-0.4, -0.55] }, cabeza: { inc: -0.05, giro: -0.25 } }, 0.3],
-    [s3('debes') + 0.1, { boca: 'preocupada', sudor: 0.8, cejas: { y: -5 } }, 0.2],
-    [s3('pagina') + 0.05, { boca: 'sonrisa', sudor: 0, cejas: { y: 0 } }, 0.25],
-    [s3('alternativo'), { ojos: { mira: [0, 0.65] }, cabeza: { inc: 0.07, giro: -0.1 } }, 0.3],
-    [s3('paginada') + 0.2, { ojos: { mira: [-0.6, 0.05] }, cabeza: { inc: 0, giro: -0.26 } }, 0.35],
-    [s4('escribas'), { boca: 'o', ojos: { mira: [-0.4, -0.55] } }, 0.2],
-    [s4('palabras') - 0.05, { boca: 'preocupada', brazoD: BR.frente(), cabeza: { inc: 0.1 } }, 0.25],
-    [s4('tambien'), { boca: 'sonrisa', brazoD: BR.teclea(1.3), cabeza: { inc: -0.02 } }, 0.3],
-    [s4('citar') + 0.3, { boca: 'amplia', brazoD: BR.pulgar() }, 0.3],
-    [sw[4] - 0.1, { boca: 'neutra', brazoD: BR.teclea(1.3), ojos: { mira: [-0.6, 0.05] } }, 0.35],
-    [s5('tres') - 0.05, { boca: 'o', ojos: { mira: [-0.35, -0.6] }, cabeza: { inc: -0.06 } }, 0.25],
-    [s5('apa'), { boca: 'preocupada', cejas: { y: -3 } }, 0.25],
-    [s5('primer'), { boca: 'neutra', cejas: { y: 0 } }, 0.25],
-    [s5('et') - 0.02, { boca: 'amplia', brazoD: BR.indiceArriba(), cejas: { y: -5 } }, 0.25],
-    [s5('primera'), { boca: 'sonrisa', brazoD: BR.teclea(1.3), cejas: { y: 0 }, ojos: { mira: [0, 0.65] }, cabeza: { inc: 0.07 } }, 0.35],
-    [s5('ambiguedad') + 0.4, { ojos: { mira: [-0.6, 0.05] }, cabeza: { inc: 0 } }, 0.35],
-    [s6('citar'), { boca: 'neutra', ojos: { mira: [-0.35, -0.5] } }, 0.25],
-    [s6('tambien'), { boca: 'preocupada', cejas: { y: -3 } }, 0.25],
-    [s6('que') + 0.05, { boca: 'o', sudor: 0.9, cejas: { y: -7 } }, 0.15],
-    [s6('lector') + 0.4, { boca: 'sonrisa', sudor: 0, cejas: { y: 0 } }, 0.25],
-    [sw[6] + 0.2, { brazoD: BR.barbilla(), boca: 'neutra', ojos: { mira: [-0.35, -0.55] } }, 0.35],
-    [s7('referencia'), { boca: 'o' }, 0.2],
-    [s7('referencia') + 0.45, { boca: 'sonrisa' }, 0.2],
-    [s7('localizarla'), { brazoD: BR.pulgar(), boca: 'amplia' }, 0.3],
-    [sw[7] + 0.1, { brazoD: BR.teclea(1.3), boca: 'sonrisa', ojos: { mira: [-0.6, 0.05] } }, 0.35],
-    [s8('errores') - 0.05, { brazoI: BR.celebra(), brazoD: BR.celebra(), boca: 'amplia', cabeza: { inc: -0.08 } }, 0.25],
-    [s8('siguenos') - 0.1, { brazoI: BR.teclea(0), brazoD: BR.pulgar(), cabeza: { inc: 0 } }, 0.3],
-    [s8('comparte') + 0.3, { brazoD: BR.teclea(1.3) }, 0.3],
-    [s8('tesis'), { boca: 'sonrisa' }, 0.3],
-    [sw[8] + 0.35, { brazoD: { ...BR.palma(), rm: 0.45 }, boca: 'amplia', ojos: { mira: [0, 0] }, cabeza: { giro: 0 } }, 0.3],
-    [sw[8] + 0.65, { brazoD: { ...BR.palma(), rm: -0.15 } }, 0.22],
-    [sw[8] + 0.9, { brazoD: { ...BR.palma(), rm: 0.45 } }, 0.22],
-    [sw[8] + 1.15, { brazoD: { ...BR.palma(), rm: -0.15 } }, 0.22],
-    [sw[8] + 1.4, { brazoD: { ...BR.palma(), rm: 0.45 } }, 0.22],
-    [s9('calidad'), { brazoD: BR.pulgar() }, 0.3],
+  // Jurado (reemplaza a la tesista del escritorio, que no sumaba): califica cada ejemplo con su paleta. Roja
+  // «OBSERVADO» cuando aparece el error (con el zumbido) y verde «APROBADO» cuando entra la corrección; en el cierre,
+  // «APROBADO» con el confeti, pulgar arriba con «síguenos», aplausos y saludo en la marca.
+  const juradoClaves = [
+    [0, { boca: 'abierta', cejas: { y: 5, ang: 0.32 }, ojos: { mira: [-0.15, -0.05] }, cabeza: { giro: -0.06, inc: -0.04 } }, 0.01],
+    [s1('si') - 0.1, { boca: 'neutra', cejas: { y: 1, ang: 0.14 }, ojos: { mira: [-0.35, -0.4] }, cabeza: { giro: -0.2, inc: 0.02 } }, 0.35],
+    [s1('podrias') - 0.05, { brazoD: BR.lentes(), cejas: { y: 3, ang: 0.26 } }, 0.3],
+    [s1('cinco') - 0.14, { brazoD: BR.mesa(), boca: 'o', cejas: { y: -6, ang: 0 } }, 0.14],
+    [s1('apa') + 0.25, { boca: 'neutra', cejas: { y: 4, ang: 0.32 } }, 0.3],
+    [s1('y'), { boca: 'preocupada' }, 0.25],
+    [sw[1] - 0.05, { boca: 'neutra', cejas: { y: 1, ang: 0.1 }, ojos: { mira: [-0.4, -0.55] } }, 0.35],
+    [s2('quedate'), { boca: 'sonrisa', cejas: { y: -1, ang: 0 } }, 0.3],
+    [s2('quinto') - 0.05, { boca: 'o', cejas: { y: -7, ang: -0.05 }, ojos: { mira: [-0.35, -0.7] } }, 0.2],
+    [s2('puede'), { boca: 'neutra', cejas: { y: 2, ang: 0.22 } }, 0.3],
+    [s2('incorrectamente') - 0.1, { brazoD: BR.barbilla(), cejas: { y: 3, ang: 0.28 }, ojos: { mira: [-0.4, -0.3] } }, 0.35],
+    [sw[2] - 0.25, { brazoD: BR.mesa(), cejas: { y: 1, ang: 0.12 } }, 0.35],
+    // error 1
+    [s3('literalmente') - 0.1, { brazoD: BR.barbilla(), ojos: { mira: [-0.4, -0.5] }, cabeza: { inc: -0.04, giro: -0.22 } }, 0.35],
+    [s3('autor') - 0.3, { brazoD: BR.lentes(), cejas: { y: 2, ang: 0.2 } }, 0.25],
+    [s3('debes') - 0.05, { brazoD: BR.mesa(), boca: 'preocupada', cejas: { y: 4, ang: 0.34 } }, 0.2],
+    [s3('pagina') + 0.32, { boca: 'sonrisa', cejas: { y: -2, ang: -0.04 } }, 0.25],
+    [s3('paginada'), { boca: 'neutra', cejas: { y: 1, ang: 0.1 }, ojos: { mira: [-0.3, -0.3] } }, 0.35],
+    // error 2
+    [sw[3] + 0.3, { ojos: { mira: [-0.4, -0.5] }, cejas: { y: 2, ang: 0.16 } }, 0.3],
+    [s4('palabras') - 0.14, { boca: 'preocupada', cejas: { y: 4, ang: 0.34 } }, 0.2],
+    [s4('citar') + 0.22, { boca: 'sonrisa', cejas: { y: -2, ang: -0.04 } }, 0.25],
+    [sw[4] + 0.3, { boca: 'neutra', cejas: { y: 1, ang: 0.1 } }, 0.35],
+    // error 3
+    [s5('tres') - 0.05, { boca: 'o', cejas: { y: -5, ang: 0 }, ojos: { mira: [-0.35, -0.65] } }, 0.25],
+    [s5('utiliza') - 0.12, { boca: 'preocupada', cejas: { y: 4, ang: 0.34 }, ojos: { mira: [-0.4, -0.45] } }, 0.2],
+    [s5('al') + 0.02, { boca: 'sonrisa', cejas: { y: -2, ang: -0.04 } }, 0.25],
+    [s5('primera') + 0.35, { brazoD: BR.indiceArriba(), boca: 'neutra', cejas: { y: -3, ang: 0 } }, 0.3],
+    [s5('ambiguedad') + 0.3, { brazoD: BR.mesa(), cejas: { y: 1, ang: 0.1 } }, 0.35],
+    // error 4
+    [s6('citar'), { brazoD: BR.lentes(), ojos: { mira: [-0.4, -0.4] }, cejas: { y: 2, ang: 0.16 } }, 0.3],
+    [s6('que') - 0.06, { brazoD: BR.mesa(), boca: 'preocupada', cejas: { y: 4, ang: 0.34 } }, 0.2],
+    [s6('lector') + 0.46, { boca: 'sonrisa', cejas: { y: -2, ang: -0.04 } }, 0.25],
+    [sw[6] + 0.25, { boca: 'neutra', cejas: { y: 1, ang: 0.1 } }, 0.35],
+    // error 5
+    [s7('cita') - 0.16, { boca: 'preocupada', cejas: { y: 4, ang: 0.32 }, ojos: { mira: [-0.4, -0.45] } }, 0.2],
+    [s7('referencia') - 0.1, { brazoD: BR.lentes(), boca: 'neutra', cejas: { y: 2, ang: 0.18 } }, 0.3],
+    [s7('necesarios'), { brazoD: BR.mesa() }, 0.35],
+    [s7('localizarla') + 0.16, { boca: 'amplia', cejas: { y: -2, ang: -0.04 } }, 0.25],
+    // cierre
+    [s8('ahora') - 0.1, { boca: 'sonrisa', ojos: { mira: [-0.2, -0.3] } }, 0.3],
+    [s8('errores') - 0.14, { brazoD: BR.pulgar(), boca: 'amplia', cejas: { y: -5, ang: -0.08 }, ojos: { mira: [-0.1, -0.15] }, cabeza: { giro: -0.08, inc: -0.05 } }, 0.25],
+    [s8('siguenos') - 0.15, { boca: 'sonrisa', cabeza: { inc: 0 } }, 0.3],
+    [s8('tesis'), { brazoD: BR.mesa(), ojos: { mira: [-0.3, -0.3] } }, 0.35],
+    // marca: saluda y pulgar arriba
+    [sw[8] + 0.35, { brazoI: { ...BR.palma(), rm: 0.45 }, boca: 'amplia', ojos: { mira: [0, 0] }, cabeza: { giro: 0 } }, 0.3],
+    [sw[8] + 0.65, { brazoI: { ...BR.palma(), rm: -0.15 } }, 0.22],
+    [sw[8] + 0.9, { brazoI: { ...BR.palma(), rm: 0.45 } }, 0.22],
+    [sw[8] + 1.15, { brazoI: { ...BR.palma(), rm: -0.15 } }, 0.22],
+    [sw[8] + 1.4, { brazoI: { ...BR.palma(), rm: 0.45 } }, 0.22],
+    [s9('calidad'), { brazoI: BR.pulgar() }, 0.3],
   ];
-  const tesista = {
-    ficha: TESISTAS_APA[1],
-    claves: tesistaClaves,
-    asiente: [[s2('quedate'), s2('final') + 0.4], [s3('pagina') + 0.1, s3('pagina') + 0.9], [s6('lector') + 0.45, s6('fuente') + 0.6], [s8('tesis'), s8('siete') + 0.3]],
-    niega: [[s5('utiliza') - 0.1, s5('primer') - 0.05]],
+  const jurado = {
+    ficha: JURADOS_APA[1],
+    claves: juradoClaves,
+    paletas: [
+      { sube: -1, baja: s1('si') - 0.25 },                                                     // «¡ALTO!» desde el fotograma 0
+      { sube: s1('cinco') - 0.16, baja: sw[1] - 0.3 },                                          // «5 errores»
+      { sube: s3('debes') - 0.04, verde: s3('pagina') + 0.36, baja: s3('alternativo') + 0.3 },  // error 1
+      { sube: s4('palabras') - 0.14, verde: s4('citar') + 0.26, baja: sw[4] + 0.5 },            // error 2
+      { sube: s5('utiliza') - 0.1, verde: s5('al') + 0.06, baja: s5('primera') + 0.2 },         // error 3
+      { sube: s6('que') - 0.04, verde: s6('lector') + 0.5, baja: sw[6] - 0.2 },                 // error 4 (NO ESTÁ → se agrega)
+      { sube: s7('cita') - 0.14, verde: s7('localizarla') + 0.12, baja: sw[7] + 0.1 },          // error 5
+      { sube: s8('errores') - 0.16, cara: 'verde', baja: s8('comparte') + 0.08 },               // cierre: ¡APROBADO!
+    ],
+    asiente: [[s2('quedate'), s2('final') + 0.3], [s3('pagina') + 0.42, s3('pagina') + 1.1], [s4('citar') + 0.32, s4('citar') + 0.95],
+      [s5('al') + 0.12, s5('al') + 0.8], [s6('lector') + 0.56, s6('fuente') + 0.4], [s7('localizarla') + 0.3, sw[7] + 0.2],
+      [s8('tesis'), s8('siete') + 0.3]],
+    niega: [[s1('y') + 0.05, s1('siquiera') + 0.3], [s3('debes') + 0.05, s3('incluir') + 0.35], [s4('palabras') - 0.02, s4('tambien') - 0.25],
+      [s5('utiliza') + 0.02, s5('primer') - 0.05], [s6('que') + 0.05, s6('lector') - 0.05], [s7('cita') - 0.05, s7('identifica') + 0.35]],
     aplaude: [[s8('comparte') + 0.55, s8('para') + 0.3]],
-    escribe: [[s1('si'), s1('podrias') - 0.08], [s3('alternativo') + 0.05, s3('paginada') + 0.15], [s5('primera') + 0.1, s5('ambiguedad') + 0.3]],
-    pos: { x: 822, y: 1652, s: 1.3, mesaY: 1772, laptopS: 0.62 },
+    pos: { x: 880, y: 1660, s: 1.32, mesaY: 1772, sp: 1.1 },
   };
   const buho = {
     x: 262, y: 1756, w: 455, glow: 0.85,
@@ -619,23 +641,6 @@ export function buildStoryboard(tl) {
       [sw[8], 'birrete'],
     ],
   };
-  function reacciones(ctx, t) {
-    const hx = 930, hy = 1418;
-    signo(ctx, '!', hx, hy, t, s1('alto') - 0.05, { tOut: s1('si') - 0.2, color: A.ambar });
-    gotas(ctx, 742, 1470, t, s1('alto'), { tOut: s1('si') - 0.3 });
-    signo(ctx, '!', hx, hy, t, s1('cinco'), { tOut: s1('apa') + 0.4, color: A.rojo });
-    gotas(ctx, 742, 1470, t, s1('cinco'), { tOut: s1('apa') + 0.6 });
-    signo(ctx, '?', hx, hy, t, s1('y') + 0.05, { tOut: sw[1] - 0.15, color: A.oroL });
-    signo(ctx, '!', hx, hy, t, s3('debes') + 0.12, { tOut: s3('pagina') + 0.1, color: A.rojo });
-    gotas(ctx, 742, 1470, t, s3('debes') + 0.12, { tOut: s3('pagina') });
-    signo(ctx, '!', hx, hy, t, s4('palabras') - 0.05, { tOut: s4('tambien'), color: A.rojo });
-    signo(ctx, '?', hx, hy, t, s5('apa') + 0.05, { tOut: s5('primer') + 0.2, color: A.oroL });
-    bombilla(ctx, 822, 1335, 64, { k: resorte(t, s5('et'), s5('primera'), 3, 0.5), luz: 1, rot: Math.sin(t * 4) * 0.08 });
-    signo(ctx, '!?', hx, hy, t, s6('que') + 0.05, { tOut: s6('lector') + 0.3, color: A.rojo, tam: 80 });
-    gotas(ctx, 742, 1470, t, s6('que') + 0.05, { tOut: s6('lector') + 0.2 });
-    bombilla(ctx, 822, 1335, 64, { k: resorte(t, s7('referencia') + 0.1, s7('datos'), 3, 0.5), luz: 1, rot: Math.sin(t * 4) * 0.08 });
-  }
-
   // ================================================================ cámara, destellos, efectos encima
   const golpes = [[s1('alto'), 12], [s1('tesista'), 9], [s1('cinco'), 18], [s1('errores'), 8], [s1('apa'), 8], [s2('error'), 6],
     [s3('debes') + 0.12, 7], [s4('palabras') - 0.05, 7], [s6('que') + 0.05, 8], [s8('errores'), 6]];
@@ -737,9 +742,8 @@ export function buildStoryboard(tl) {
     },
     marca: { tIn: sw[8] + 0.02, tLogo: s9('grupo') - 0.05, lemaPals, tWa: s9('calidad') + 0.2, tWeb: s9('calidad') + 0.55, y0: 300, y1: 1290 },
     barraAlpha: (t) => 1 - sstep((t - sw[8]) / 0.3),
-    tesista,
+    jurado,
     buho,
-    reacciones,
     subs: {
       claves: {
         s1_gancho: ['5 errores', 'APA 7.'], s2_intro: ['quinto error'], s3_error1: ['página', 'localizador alternativo'],
