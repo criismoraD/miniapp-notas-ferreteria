@@ -845,12 +845,11 @@ escribe y se envía) para generar interacción.
 - **Video 4** (semana 2): gancho «¡ATENCIÓN, TESISTA!» (sirena gigante con haces de luz y velo rojo; el párrafo completo
   de un libro, 44 palabras, se selecciona y dos comillas gigantes lo aprietan como cita corta → ✗) → CITA TEXTUAL y una
   cinta métrica que se estira hasta 40+ («LARGA» se estira con ella) → parte 1, el error: la cita larga entre comillas
-  dentro del párrafo de la tesis y un contador que pasa la marca de 40 → parte 2, en la pausa sin voz: la tesis se encoge
+  dentro del párrafo de la tesis y un contador que pasa la marca de 40 → parte 2, narrada: la tesis se encoge
   y una lista se marca regla por regla mientras el documento cambia (párrafo separado, las comillas salen volando,
   sangría de 1,27 cm en la regla de Word, interlineado doble, autor + año + página) → parte 3: la referencia cae antes del
   punto (✗) y salta después de la puntuación final → medidor de palabras: menos de 40 → COMILLAS, 40 o más → BLOQUE
-  INDEPENDIENTE → SÍGUENOS, COMPARTE y la marca con «Aprende sin complicarte». (La pausa de las reglas se alargó a 6,6 s
-  para que se alcancen a leer.)
+  INDEPENDIENTE → SÍGUENOS, COMPARTE y la marca con «Aprende sin complicarte». La locución acompaña la lista de reglas.
 - **Video 5** (semana 2): gancho «¡OJO!» (las dos O son ojos que miran y desconfían; dos palabras de la idea de un autor
   giran y cambian y una mano pega «¡YA ES MÍA!» sobre su nombre, que en «tuya» se tacha y se despega) → PARAFRASEAR
   coronado por una bombilla, ✓ CORRECTAMENTE y TUS PALABRAS + (Autor, año) → paso 1: la idea original con las palabras

@@ -6,7 +6,7 @@
 //  2) Intro: CITA TEXTUAL y una cinta métrica que se estira hasta 40+: «LARGA» se estira con ella; insignia APA 7.
 //  3) Parte 1 · el error: la tesis con la cita larga entre comillas dentro del párrafo (INCORRECTO); un contador cuenta las
 //     palabras resaltándolas y pasa la marca de 40; «bloque independiente».
-//     Pausa sin voz · parte 2: las cinco reglas una por una, cada una con su cambio en el documento: párrafo separado (¶),
+//     Parte 2 narrada: las cinco reglas una por una, cada una con su cambio en el documento: párrafo separado (¶),
 //     sin comillas (salen volando), sangría de 1,27 cm (la regla de Word y la flecha), interlineado doble y autor, año y
 //     página (se escribe la referencia) → CORRECTO.
 //  4) Parte 3 · ¿dónde va la referencia?: final del bloque en grande; la referencia cae antes del punto (✗) y salta
@@ -61,7 +61,7 @@ export function buildStoryboard(tl) {
   const s6 = mk('s6_cta'), s7 = mk('s7_marca');
   const FIJO = sw.map((v) => v + 0.62);
   const desde = (k, tt) => Math.max(FIJO[k] + 0.1, tt);
-  // reglas (pausa sin voz entre la parte 1 y la parte 3)
+  // reglas narradas entre la parte 1 y la parte 3
   const R = [0, 1, 2, 3, 4].map((i) => porId.s3_error.speechEnd + 0.04 + i * 1.15);
 
   // ================================================================ 1) GANCHO · ¡ATENCIÓN, TESISTA!
@@ -803,6 +803,7 @@ export function buildStoryboard(tl) {
       corte: { s3_error: porId.s3_error.speechEnd },
     },
     subsAlpha: (t) => Math.min(sstep((t - (tSi - 0.15)) / 0.12), 1 - ventana(t, s2('una') - 0.12, sw[2] - 0.1, 0.12, 0.12),
+      1 - ventana(t, porId.s3_error.speechEnd + 0.05, sw[3], 0.12, 0.12),
       1 - ventana(t, sw[4] + 0.05, sw[5] + 0.12, 0.12, 0.1)),
     camara,
     rojo: (t) => 0.75 * ventana(t, -1, tSi - 0.1, 0.1, 0.5) * (0.72 + 0.28 * Math.sin(t * 14)) + 0.45 * ventana(t, tCorta - 0.05, tCorta + 0.35, 0.05, 0.3),

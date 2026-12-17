@@ -24,7 +24,7 @@ import { dibujarBuho, VP } from './viaje.mjs';
 export function apa7Storyboard(tl, G) {
   const END = tl.duration;
   const voz = voiceCurves(tl.env.buho, tl.envRate);
-  const subs = prepararSubs(tl, G.subs || {});
+  const subs = prepararSubs(tl.extraSubs?.length ? { ...tl, segments: [...tl.segments, ...tl.extraSubs].sort((a, b) => a.start - b.start) } : tl, G.subs || {});
   const tes = G.tesista ? tesistaEscritorio(G.tesista.ficha, G.tesista) : null;
   const jur = G.jurado ? juradoMesa(G.jurado.ficha, G.jurado) : null;
   const escenas = G.escenas.map((e, i) => ({ salida: 0.28, ...e, i }));

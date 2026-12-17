@@ -1005,6 +1005,26 @@ def main():
         if p["speaker"] not in tracks:          # otros hablantes (Nivel 3: jurado, tesista, búho)
             tracks[p["speaker"]] = np.zeros(n, dtype=np.float32)
         tracks[p["speaker"]][i0: i0 + len(a)] += a
+    # Video 4: narrar la lista visual durante el hueco entre escenas, sin alterar sus marcas.
+    extra_subs = []
+    if PROJECT == "cea-apa7-04":
+        fast = os.path.join(BUILD, "apa7_04_reglas_tempo.wav")
+        stretch(os.path.join(RAW, "apa7_04_reglas.wav"), fast, 1.5)
+        a = normalize_speech(fade_edges(sosfilt(hp, load_wav(fast)).astype(np.float32)))
+        inicio = next(p["speechEnd"] for p in placed if p["id"] == "s3_error") + 0.12
+        limite = next(p["speechStart"] for p in placed if p["id"] == "s4_puntuacion") - 0.08
+        assert inicio + len(a) / SR <= limite, "La narración de reglas invade la escena siguiente"
+        i = round(inicio * SR)
+        voice[i:i + len(a)] += a
+        tracks["buho"][i:i + len(a)] += a
+        texto = "En párrafo aparte, sin comillas, con sangría e interlineado doble. Incluye autor, año y página."
+        tiempos = [0.30, 0.48, 0.91, 1.80, 2.10, 3.10, 3.35, 4.20, 4.35, 5.05, 6.15, 6.55, 7.75, 8.20, 8.45]
+        palabras = texto.split()
+        assert len(palabras) == len(tiempos)
+        extra_subs.append(dict(id="s3_reglas", text=texto, sub=texto, speaker="buho",
+            start=inicio, end=inicio + len(a) / SR, speechStart=inicio + 0.2,
+            speechEnd=inicio + 9.1 / 1.5,
+            words=[[w, round(inicio + t / 1.5, 3)] for w, t in zip(palabras, tiempos)]))
     wavfile.write(os.path.join(BUILD, "voice.wav"), SR, voice)
 
     def env_db(sig):
@@ -1018,7 +1038,7 @@ def main():
 
     timeline = dict(
         fps=30, width=1080, height=1920, duration=total, bpm=BPM, beat=BEAT,
-        envRate=ENV_RATE,
+        envRate=ENV_RATE, extraSubs=extra_subs,
         segments=[{k: v for k, v in p.items() if k != "audio"} for p in placed],
         env={name: env_db(sig) for name, sig in tracks.items()},
     )
