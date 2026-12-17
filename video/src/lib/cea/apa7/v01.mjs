@@ -1,28 +1,34 @@
 // «BÚHO CEA TE ENSEÑA – NORMAS APA 7» · Video 1: «5 errores que cometes al citar con APA 7» (≈60 s, 9:16).
-// Todo va sincronizado con las marcas de la voz del búho (timeline.json). Escenas:
-//  1) Gancho: señal «ALTO» con cintas de precaución y velo rojo desde el fotograma 0 («¡TESISTA!»), el jurado con la
-//     paleta roja «OBSERVADO» en alto; el documento de tesis se llena de subrayados rojos (1…5) y cae un «5» gigante:
-//     ERRORES AL CITAR CON APA 7.
+// Todo va sincronizado con las marcas de la voz del búho (timeline.json). Se cuenta como una historia: la tesis del gancho
+// tiene 5 subrayados rojos; la cámara se sumerge en ella (hojas de la tesis en 3D que pasan junto a la cámara, saltos con
+// estelas de luz, tarjetas que llegan desde el punto de fuga) y cada error es un capítulo que el búho narrador recorre
+// moviéndose por la pantalla (cambia de lugar, de tamaño y de capa); al final salimos de la tesis y queda corregida.
+// Escenas:
+//  1) Gancho: señal «ALTO» con cintas de precaución y velo rojo desde el fotograma 0 («¡TESISTA!»); el documento de
+//     tesis se llena de subrayados rojos (1…5) y cae un «5» gigante: ERRORES AL CITAR CON APA 7.
 //  2) Intro: la pista de 5 errores se llena hasta el final; el 5.º tiene candado (se abrirá en el error 5); tarjeta
 //     «ERROR 5 · AL FINAL DEL VIDEO» y fuentes (libro, artículo, web) marcadas con ✗.
-//  3–7) Cada error: cabecera «ERROR n» que entra grande y se acomoda; tarjeta INCORRECTO (roja) y CORRECTO (verde) con
-//     la corrección escrita en vivo (cursor) y resaltada en dorado; mano que toca, tacha o arrastra; sellos, lupa,
-//     avatares de autores, localizadores alternativos, páginas «Tu tesis» / «Referencias» y partes de la referencia.
-//  8) Cierre: repaso con visto en los 5 errores, confeti, botones SÍGUENOS (se vuelve SIGUIENDO) y COMPARTE con
-//     corazones, chips TESIS y NORMAS APA 7.
-// Abajo a la derecha, un jurado en su mesa califica cada ejemplo: paleta roja «OBSERVADO» ✗ cuando aparece el error y
-// verde «APROBADO» ✓ cuando entra la corrección (en el cierre, «APROBADO» con el confeti, pulgar arriba y aplausos).
+//  3–7) Cada error: cabecera «ERROR n» que entra grande y se acomoda; tarjeta INCORRECTO (roja) y CORRECTO (verde) que
+//     llegan desde el fondo, con la corrección escrita en vivo (cursor) y resaltada en dorado; sellos, avatares de
+//     autores, localizadores alternativos, páginas «Tu tesis» / «Referencias» y partes de la referencia. El búho:
+//     (1) se zambulle en la tesis, se asoma por encima de la tarjeta con su lupa y salta a primer plano; (2) pasa junto
+//     a la cámara, entra deslizándose y se acerca en primer plano; (3) cae desde arriba, la tarjeta le cae encima y
+//     vuela sobre los apellidos de sobra tachándolos; (4) llega desde el fondo y revisa la lista de referencias con la
+//     lupa; (5) sube en primer plano y un hilo dorado une la cita con su referencia.
+//  8) Cierre: salimos de la tesis (la cámara retrocede): vuelve el documento del gancho y cada subrayado se corrige con
+//     un visto («SIN ERRORES», confeti); el búho pulsa SÍGUENOS (se vuelve SIGUIENDO) y COMPARTE con corazones; chips
+//     TESIS y NORMAS APA 7.
 //  9) Marca: tarjeta blanca con el logo oficial, lema con la voz, WhatsApp y web.
 // Los autores, años y títulos son ejemplos ilustrativos (lo dice la franja de cada tarjeta).
 import { clamp, lerp, TAU } from '../../core.mjs';
-import { BRAZOS as BR } from '../personas.mjs';
 import { A, medir, texto, rr, lin, sombra, sinSombra, eo, eio, sstep, ventana, resorte, pulso, sacudida, insignia,
   trazoVisto, icoLibro, icoDoc, icoWeb, icoReloj, icoAlerta, icoCandado, icoCompartir, icoMas, lupa, bombilla, flecha, mano,
   toque, halo, escalarEn, oroGrad } from './base.mjs';
 import { onda, rafaga, brillitos, rayos, confeti } from './fondo.mjs';
 import { tarjetaCita, pagina, ventanaDoc, selloGoma, maquetar } from './documento.mjs';
 import { pildora, botonCTA, corazones, octagono, cinta, numeroGigante, avatar } from './piezas.mjs';
-import { JURADOS_APA, signo } from './personajes.mjs';
+import { signo } from './personajes.mjs';
+import { camaraViaje, mundoHojas, lineasWarp, directorBuho, haciaFondo, hiloDorado } from './viaje.mjs';
 import { apa7Storyboard } from './plantilla.mjs';
 
 export const SALIDA = 'group-cea_apa7-01_5-errores-al-citar_60s_9x16.mp4';
@@ -228,12 +234,12 @@ export function buildStoryboard(tl) {
     // entra centrada y sube cuando llega la tarjeta CORRECTO
     const hI = tarjetaCita(ctx, t, { ...oI, y: 0, k: 0 }).h;
     const yI = lerp(800 - hI / 2, 478, eio(clamp((t - (tC - 0.42)) / 0.45)));
-    const rI = tarjetaCita(ctx, t, { ...oI, y: yI, k: eo(clamp((t - t0) / 0.45)), desde: 'izq', kTrazo: clamp((t - t0 - 0.2) / 0.3),
+    const rI = tarjetaCita(ctx, t, { ...oI, y: yI, k: eo(clamp((t - t0) / 0.45)), desde: 'fondo', kTrazo: clamp((t - t0 - 0.2) / 0.3),
       sacudir: sacudida(t, tDeb + 0.12, 0.3, 8, 3) });
     selloGoma(ctx, 'FALTA LA PÁGINA', 760, rI.y + rI.h - 36, t, tDeb + 0.12, { tam: 30, rot: -0.06, icono: 'cruz' });
     const yC = 478 + hI + 30;
     const kC = eo(clamp((t - tC) / 0.42));
-    const rC = tarjetaCita(ctx, t, { x: 70, y: yC, w: 940, estado: 'bien', nota: 'Ejemplo ilustrativo', k: kC, desde: 'der', size: 44,
+    const rC = tarjetaCita(ctx, t, { x: 70, y: yC, w: 940, estado: 'bien', nota: 'Ejemplo ilustrativo', k: kC, desde: 'fondo', giro: 0.08, size: 44,
       kTrazo: clamp((t - tPag) / 0.3),
       tramos: [
         { s: Q + ' (Pérez, 2023' },
@@ -274,12 +280,12 @@ export function buildStoryboard(tl) {
       tramos: [{ s: 'Escribir una idea tomada de otro investigador ', f: 'M700', c: A.tinta }, { s: 'sin mencionar su fuente.', f: 'M800', c: A.rojo, id: 'sin', onda: '224,49,43' }] };
     const hI = tarjetaCita(ctx, t, { ...oI, y: 0, k: 0 }).h;
     const yI = lerp(800 - hI / 2, 478, eio(clamp((t - (tC - 0.42)) / 0.45)));
-    const rI = tarjetaCita(ctx, t, { ...oI, y: yI, k: eo(clamp((t - t0) / 0.42)), desde: 'izq', kTrazo: clamp((t - t0 - 0.15) / 0.3),
+    const rI = tarjetaCita(ctx, t, { ...oI, y: yI, k: eo(clamp((t - t0) / 0.42)), desde: 'fondo', kTrazo: clamp((t - t0 - 0.15) / 0.3),
       sacudir: sacudida(t, tPal - 0.05, 0.3, 8, 4) });
     selloGoma(ctx, 'SIN FUENTE', 790, rI.y + rI.h - 38, t, tPal - 0.05, { tam: 32, rot: -0.06, icono: 'cruz' });
     const yC = 478 + hI + 30;
     const kC = eo(clamp((t - tC) / 0.42));
-    const rC = tarjetaCita(ctx, t, { x: 70, y: yC, w: 940, estado: 'bien', nota: 'Ejemplo ilustrativo', k: kC, desde: 'der', size: 44,
+    const rC = tarjetaCita(ctx, t, { x: 70, y: yC, w: 940, estado: 'bien', nota: 'Ejemplo ilustrativo', k: kC, desde: 'fondo', giro: 0.08, size: 44,
       kTrazo: clamp((t - tTam) / 0.3),
       tramos: [
         { s: 'La investigación permite generar nuevos conocimientos ' },
@@ -325,7 +331,7 @@ export function buildStoryboard(tl) {
     }
     const yI = 680;
     const kI = eo(clamp((t - (tApa - 0.15)) / 0.42));
-    const rI = tarjetaCita(ctx, t, { x: 70, y: yI, w: 940, estado: 'mal', nota: 'Ejemplo ilustrativo', k: kI, desde: 'izq', size: 44, kTrazo: clamp((t - tApa) / 0.3),
+    const rI = tarjetaCita(ctx, t, { x: 70, y: yI, w: 940, estado: 'mal', nota: 'Ejemplo ilustrativo', k: kI, desde: 'fondo', size: 44, kTrazo: clamp((t - tApa) / 0.3),
       tramos: [
         { s: '(' },
         { s: 'Pérez', id: 'p1', hl: '242,201,106', hlK: eo(clamp((t - tPri) / 0.3)), hlA: 0.45 },
@@ -333,15 +339,10 @@ export function buildStoryboard(tl) {
         { s: 'López, García y Torres', id: 'otros', ...(t > tUt ? { onda: '224,49,43', ondaA: clamp((t - tUt) / 0.2) } : {}), tachar: eo(clamp((t - tSeg) / 0.35)) },
         { s: ', 2023).' },
       ] });
-    const o = rI.cajas.otros;
-    if (o) {
-      const kM = ventana(t, tSeg - 0.35, tSeg + 0.55, 0.22, 0.25);
-      const u = eio(clamp((t - tSeg) / 0.35));
-      mano(ctx, lerp(o.x0, o.x1, u), o.cy + 8, { alpha: kM, s: 0.72, press: t > tSeg && t < tSeg + 0.4 ? 1 : 0 });
-    }
+    // (los apellidos de sobra los tacha el búho volando sobre ellos: ver el director del búho)
     const yC = rI.y + rI.h + 30;
     const kC = eo(clamp((t - (tEt - 0.25)) / 0.42));
-    const rC = tarjetaCita(ctx, t, { x: 70, y: yC, w: 940, estado: 'bien', nota: 'Ejemplo ilustrativo', k: kC, desde: 'der', size: 44, kTrazo: clamp((t - tEt) / 0.3),
+    const rC = tarjetaCita(ctx, t, { x: 70, y: yC, w: 940, estado: 'bien', nota: 'Ejemplo ilustrativo', k: kC, desde: 'fondo', giro: 0.08, size: 44, kTrazo: clamp((t - tEt) / 0.3),
       tramos: [
         { s: '(Pérez ' },
         { s: 'et al.', id: 'etal', vis: clamp((t - tEt) / 0.3), cursor: t < tEt + 0.95, c: A.verdeD, f: 'T700', hl: '242,201,106',
@@ -357,14 +358,17 @@ export function buildStoryboard(tl) {
   }
 
   // ================================================================ 6) ERROR 4 · la fuente que falta en referencias
+  const size4 = 33;
+  const malTr4 = [{ s: 'Citar a ', f: 'M700' }, { s: 'Pérez (2023)', f: 'M800', c: A.rojo }, { s: ' en tu tesis, pero no incluir su obra en las referencias.', f: 'M700' }];
+  const bienTr4 = [{ s: 'Comprobar que las obras citadas aparezcan en la ', f: 'M700' }, { s: 'lista de referencias', f: 'M800', c: A.verdeD },
+    { s: ', salvo las excepciones previstas por APA.', f: 'M700' }];
+  const alto4 = (tr) => maquetar(tr, { size: size4, lh: 1.3, maxW: 940 - 68 }).alto;
+  const minH4 = 62 + 34 * 0.85 + Math.max(alto4(malTr4), alto4(bienTr4)) + 34 * 0.75;
+  const yP4 = 478 + minH4 + 30;                              // las páginas «Tu tesis» / «Referencias»
+  const filaR4 = (i) => yP4 + 112 + i * 58;                  // renglones de «Referencias»
   function error4(ctx, t) {
     const tNo = s6('no'), tBas = s6('basta'), tCit = s6('citar'), tTam = s6('tambien'), tQue = s6('que'), tLec = s6('lector'), tFue = s6('fuente');
-    const size = 33;
-    const malTr = [{ s: 'Citar a ', f: 'M700' }, { s: 'Pérez (2023)', f: 'M800', c: A.rojo }, { s: ' en tu tesis, pero no incluir su obra en las referencias.', f: 'M700' }];
-    const bienTr = [{ s: 'Comprobar que las obras citadas aparezcan en la ', f: 'M700' }, { s: 'lista de referencias', f: 'M800', c: A.verdeD },
-      { s: ', salvo las excepciones previstas por APA.', f: 'M700' }];
-    const alto = (tr) => maquetar(tr, { size, lh: 1.3, maxW: 940 - 68 }).alto;
-    const minH = 62 + 34 * 0.85 + Math.max(alto(malTr), alto(bienTr)) + 34 * 0.75;
+    const size = size4, malTr = malTr4, bienTr = bienTr4, minH = minH4;
     const t0 = desde(5, tNo - 0.12);
     const kF = eo(clamp((t - t0) / 0.42));
     const kG = clamp((t - (s6('permitir') + 0.1)) / 0.42);     // gira a CORRECTO mientras la lupa revisa la lista
@@ -372,7 +376,7 @@ export function buildStoryboard(tl) {
     ctx.save();
     const cyF = 478 + minH / 2;
     ctx.translate(0, cyF); ctx.scale(1, Math.max(0.03, Math.abs(Math.cos(kG * Math.PI)))); ctx.translate(0, -cyF);
-    tarjetaCita(ctx, t, { x: 70, y: 478, w: 940, estado: verso ? 'bien' : 'mal', nota: 'Ejemplo ilustrativo', k: kF, desde: 'izq', size, lh: 1.3, minH,
+    tarjetaCita(ctx, t, { x: 70, y: 478, w: 940, estado: verso ? 'bien' : 'mal', nota: 'Ejemplo ilustrativo', k: kF, desde: 'fondo', size, lh: 1.3, minH,
       tramos: verso ? bienTr : malTr, kTrazo: verso ? clamp((kG - 0.5) * 3) : clamp((t - t0 - 0.15) / 0.3) });
     ctx.restore();
     if (kG > 0.2 && kG < 1) halo(ctx, 540, cyF, 520, '120,230,170', 0.4 * Math.sin(kG * Math.PI));
@@ -395,13 +399,7 @@ export function buildStoryboard(tl) {
     const c = pl.cajas.cita;
     if (c) flecha(ctx, c.x1 + 6, c.cy - 10, xR + 60, yP + 60, eo(clamp((t - tCit - 0.08) / 0.4)), { color: A.oroL, ancho: 6, curva: -0.35, punta: 22,
       alpha: 1 - sstep((t - tQue) / 0.3), guion: [14, 10] });
-    // lupa que busca a Pérez en la lista
-    if (t > tTam - 0.1 && t < tLec + 0.4) {
-      const u = clamp((t - tTam) / (tQue - tTam));
-      const fila = u < 0.75 ? lerp(0, 3, u / 0.75) : lerp(3, 2, (u - 0.75) / 0.25);
-      const lx = xR + wR / 2 + Math.sin(u * 8) * 110 * (1 - sstep((u - 0.8) / 0.2));
-      lupa(ctx, lx, filaY(fila) - 4, 58, { alpha: ventana(t, tTam - 0.1, tLec + 0.15, 0.2, 0.25) });
-    }
+    // (la lista la revisa el búho con su lupa: ver el director del búho)
     // casilla vacía, «NO ESTÁ» y el arrastre de la referencia correcta
     if (t >= tQue && t < tLand + 0.1) {
       ctx.save();
@@ -436,7 +434,7 @@ export function buildStoryboard(tl) {
       tramos: [{ s: 'CITA:', f: 'M900', c: A.rojo }, { s: ' ' }, { s: '(Pérez, 2023).', id: 'cita', hl: '120,175,255', hlK: eo(clamp((t - tCi) / 0.3)), hlA: 0.22 }] };
     const hI = tarjetaCita(ctx, t, { ...oI, y: 0, k: 0 }).h;
     const yI = lerp(800 - hI / 2, 478, eio(clamp((t - (tC - 0.42)) / 0.45)));
-    const rI = tarjetaCita(ctx, t, { ...oI, y: yI, k: eo(clamp((t - t0) / 0.42)), desde: 'izq', kTrazo: clamp((t - t0 - 0.15) / 0.3) });
+    const rI = tarjetaCita(ctx, t, { ...oI, y: yI, k: eo(clamp((t - t0) / 0.42)), desde: 'fondo', kTrazo: clamp((t - t0 - 0.15) / 0.3) });
     const ci = rI.cajas.cita;
     if (ci) {
       const kCo = resorte(t, tDen - 0.06, Infinity, 3, 0.55);
@@ -449,10 +447,18 @@ export function buildStoryboard(tl) {
     const cols = { au: '47,107,196', an: '30,158,94', ti: '200,155,60', ed: '140,90,200' };
     const tL = { au: tDat - 0.04, an: tNec - 0.04, ti: tNec + 0.24, ed: tPara - 0.04 };
     const hl = (id) => ({ id, hl: cols[id], hlK: eo(clamp((t - tL[id]) / 0.25)), hlA: 0.32 });
-    const rC = tarjetaCita(ctx, t, { x: 70, y: yC, w: 940, estado: 'bien', nota: 'Ejemplo ilustrativo', k: kC, desde: 'der', size: 44, kTrazo: clamp((t - tRef) / 0.3),
+    const rC = tarjetaCita(ctx, t, { x: 70, y: yC, w: 940, estado: 'bien', nota: 'Ejemplo ilustrativo', k: kC, desde: 'fondo', giro: 0.08, size: 44, kTrazo: clamp((t - tRef) / 0.3),
       cab: 'En tu lista de referencias:',
       tramos: [{ s: 'REFERENCIA:', f: 'M900', c: A.verdeD }, { s: ' ' }, { s: 'Pérez, J.', ...hl('au') }, { s: ' ' }, { s: '(2023).', ...hl('an') }, { s: ' ' },
         { s: 'Título del libro.', f: 'T400i', ...hl('ti') }, { s: ' ' }, { s: 'Editorial.', ...hl('ed') }] });
+    // hilo dorado: la cita te lleva a su referencia («…para localizarla»)
+    const au = rC.cajas.au;
+    if (ci && au) {
+      const kH = clamp((t - (tPara - 0.05)) / 0.55);
+      const P0 = [ci.x0 - 6, ci.cy + 10], P3 = [au.x0 - 8, au.cy];
+      hiloDorado(ctx, [P0, [P0[0] - 170, P0[1] + 70], [P3[0] - 200, P3[1] - 90], P3], eio(kH), t, { ancho: 6 });
+      if (kH >= 1) brillitos(ctx, P3[0], P3[1], t, tPara + 0.5, { r: 90, n: 7, tam: 12 });
+    }
     // leyenda: los datos que permiten localizar la fuente
     const yL = Math.min(1100, rC.y + rC.h + 48);
     const ley = [['AUTOR', 'au'], ['AÑO', 'an'], ['TÍTULO', 'ti'], ['EDITORIAL', 'ed']];
@@ -483,49 +489,65 @@ export function buildStoryboard(tl) {
     });
   }
 
-  // ================================================================ 8) CIERRE
-  const ITEMS = ['La página en la cita textual', 'Citar también al parafrasear', 'et al. con 3 o más autores', 'Cada cita, en las referencias',
-    'Cita y referencia no son lo mismo'];
+  // ================================================================ 8) CIERRE · salimos de la tesis y queda corregida
+  const tapS = s8('siguenos') + 0.3, tapC = s8('comparte') + 0.36;
   function cierre(ctx, t) {
-    const tAh = s8('ahora'), tYa = s8('ya'), tCon = s8('conoces'), tEst = s8('estos'), tCin = s8('cinco'), tErr = s8('errores');
+    const tYa = s8('ya'), tCon = s8('conoces'), tEst = s8('estos'), tCin = s8('cinco'), tErr = s8('errores');
     const tSig = s8('siguenos'), tCom = s8('comparte'), tTes = s8('tesis'), tApa = s8('apa');
     const ticks = [tYa, tCon, tEst, tCin, tErr - 0.06];
-    const kCard = resorte(t, tAh - 0.12, Infinity, 2.4, 0.7);
-    const kSale = sstep((t - (tSig - 0.3)) / 0.3);
-    if (kCard > 0.01 && kSale < 1) {
+    // ---- la tesis del gancho vista desde fuera (la cámara retrocede): cada subrayado rojo se corrige con un visto
+    const kIn = clamp((t - (sw[7] + 0.16)) / 0.6);
+    const kOut = clamp((t - (tSig - 0.34)) / 0.42);
+    if (kIn > 0 && kOut < 1) {
       ctx.save();
-      ctx.globalAlpha *= 1 - kSale;
-      escalarEn(ctx, 540, 690, kCard * (1 - 0.15 * kSale));
-      ctx.translate(0, -kSale * 120);
-      sombra(ctx, 'rgba(0,4,16,0.55)', 40, 16);
-      rr(ctx, 90, 330, 900, 730, 40);
-      ctx.fillStyle = A.papel; ctx.fill();
-      sinSombra(ctx);
-      ctx.lineWidth = 4; ctx.strokeStyle = oroGrad(ctx, 90, 330, 990, 1060); ctx.stroke();
-      texto(ctx, 'REPASO EXPRÉS', 540, 410, { f: 'M900', size: 50, color: A.navy, align: 'center', ls: 4 });
-      ctx.fillStyle = oroGrad(ctx, 380, 0, 700, 0); rr(ctx, 400, 446, 280, 8, 4); ctx.fill();
-      ITEMS.forEach((s, i) => {
-        const y = 530 + i * 110;
-        const kR = resorte(t, tAh + 0.05 + i * 0.07, Infinity, 3, 0.6);
-        const hecho = t >= ticks[i];
-        const kH = resorte(t, ticks[i], Infinity, 3.4, 0.45);
-        ctx.save();
-        ctx.globalAlpha *= clamp(kR * 1.5);
-        ctx.translate((1 - eo(clamp(kR))) * 60, 0);
-        if (hecho) { rr(ctx, 130, y - 44, 820, 88, 22); ctx.fillStyle = `rgba(30,158,94,${0.12 * clamp(kH)})`; ctx.fill(); }
-        if (hecho) insignia(ctx, 190, y, 34, 'bien', kH, clamp((t - ticks[i]) / 0.25), { borde: null });
-        else {
-          ctx.beginPath(); ctx.arc(190, y, 34, 0, TAU); ctx.fillStyle = A.navy; ctx.fill();
-          texto(ctx, String(i + 1), 190, y + 2, { f: 'M900', size: 34, color: A.blanco, align: 'center' });
+      ctx.globalAlpha *= clamp(kIn * 1.8);
+      escalarEn(ctx, 540, 720, lerp(1.7, 1, eo(kIn)));
+      if (kOut > 0) haciaFondo(ctx, 540, 720, kOut);
+      ventanaDoc(ctx, t, { x: 70, y: 318, w: 940, h: 800, archivo: t >= ticks[4] ? 'Tesis_final_corregida.docx' : 'Tesis_final_v7.docx' });
+      const hecho = (i) => t >= ticks[i];
+      const tip = (i) => clamp((t - ticks[i]) / 0.3);
+      const verde = (i) => ({ c: A.verdeD, f: 'T700', hl: '30,158,94', hlK: eo(clamp((t - ticks[i] - 0.12) / 0.3)), hlA: 0.2 });
+      const mal = { onda: '224,49,43', ondaA: 1 };
+      const filas = [
+        { i: 0, size: 27, tramos: hecho(0)
+          ? [{ s: '“Es un proceso sistemático” (Pérez, 2023' }, { s: ', p. 25', id: 'e0', vis: tip(0), ...verde(0) }, { s: ').' }]
+          : [{ s: '“Es un proceso sistemático” ' }, { s: '(Pérez, 2023)', id: 'e0', ...mal }, { s: '.' }] },
+        { i: 2, size: 27, tramos: hecho(1)
+          ? [{ s: 'El aprendizaje mejora con la participación activa' }, { s: ' (Pérez, 2023)', id: 'e1', vis: tip(1), ...verde(1) }, { s: '.' }]
+          : [{ s: 'El aprendizaje mejora con la participación activa.', id: 'e1', ...mal }] },
+        { i: 4, size: 27, tramos: hecho(2)
+          ? [{ s: 'Diversos autores (Pérez ' }, { s: 'et al.', id: 'e2', vis: tip(2), ...verde(2) }, { s: ', 2023).' }]
+          : [{ s: 'Diversos autores ' }, { s: '(Pérez, López, García y Torres, 2023)', id: 'e2', ...mal }, { s: '.' }] },
+        { i: 6, size: 27, tramos: [{ s: 'Según ' }, { s: 'Rojas (2021)', id: 'e3', ...(hecho(3) ? verde(3) : mal) }, { s: ', la tesis exige rigor.' }] },
+        { i: 8, size: 27, tramos: hecho(4) ? [{ s: 'Referencias:', f: 'T700', id: 'e4' }]
+          : [{ s: 'Referencias: ', f: 'T700' }, { s: '(Pérez, 2023).', id: 'e4', ...mal }] },
+      ];
+      // las referencias que faltaban se escriben en la lista (las piezas se escriben una tras otra)
+      const seguidas = (partes, p) => {
+        let n = p * partes.reduce((a, q) => a + q.s.length, 0);
+        return partes.map((q) => { const vis = clamp(n / q.s.length); n -= q.s.length; return { ...q, vis }; });
+      };
+      const ref = (i, k, autor) => ({ i, size: 25, tramos: seguidas([{ s: autor, ...verde(k) }, { s: 'Título del libro.', f: 'T400i', c: A.verdeD },
+        { s: ' Editorial.', c: A.verdeD }], clamp((t - ticks[k]) / 0.45)) });
+      if (hecho(4)) filas.push(ref(9, 4, 'Pérez, J. (2023). '));
+      if (hecho(3)) filas.push(ref(10, 3, 'Rojas, M. (2021). '));
+      const pg = pagina(ctx, t, { x: 104, y: 478, w: 872, h: 610, titulo: 'Capítulo II · Marco teórico', tamTitulo: 30, paso: 47, renglones: 11,
+        yTexto: 112, filas, margen: 64, vacios: [9, 10] });
+      for (let i = 0; i < 5; i++) {
+        const c = pg.cajas['e' + i];
+        if (!c) continue;
+        if (hecho(i)) {
+          insignia(ctx, 136, c.cy, 20, 'bien', resorte(t, ticks[i], Infinity, 3.4, 0.45), clamp((t - ticks[i]) / 0.25), { borde: null });
+          brillitos(ctx, c.cx, c.cy, t, ticks[i], { r: 110, n: 7, tam: 12 });
+        } else {
+          ctx.beginPath(); ctx.arc(136, c.cy, 19, 0, TAU); ctx.fillStyle = A.rojo; ctx.fill();
+          texto(ctx, String(i + 1), 136, c.cy + 1, { f: 'M900', size: 22, color: A.blanco, align: 'center' });
         }
-        texto(ctx, s, 250, y + 2, { f: 'M800', size: 36, color: A.navy, maxW: 680 });
-        ctx.restore();
-        if (hecho) brillitos(ctx, 190, y, t, ticks[i], { r: 80, n: 6, tam: 12 });
-      });
+      }
+      selloGoma(ctx, 'SIN ERRORES', 800, 925, t, tErr + 0.02, { color: A.verde, tam: 40, rot: -0.12, icono: 'visto' });
       ctx.restore();
     }
-    // llamadas a la acción
-    const tapS = tSig + 0.3, tapC = tCom + 0.36;
+    // llamadas a la acción (los botones los pulsa el búho con un cabezazo: ver el director del búho)
     const kS = resorte(t, tSig - 0.12, Infinity, 3, 0.5);
     const siguiendo = t >= tapS + 0.06;
     botonCTA(ctx, siguiendo ? 'SIGUIENDO' : 'SÍGUENOS', 540, 580, { k: kS, w: 640, h: 134, estilo: siguiendo ? 'verde' : 'oro', press: pulso(t, tapS, 0.28),
@@ -535,13 +557,8 @@ export function buildStoryboard(tl) {
     botonCTA(ctx, 'COMPARTE', 540, 790, { k: kC, w: 640, h: 134, estilo: 'blanco', press: pulso(t, tapC, 0.28),
       icono: (c, x, y, s, col) => icoCompartir(c, x, y, s, col) });
     onda(ctx, 540, 800, t, tapC, { r0: 120, r1: 460, achata: 0.32, color: '242,201,106', ancho: 12 });
-    // mano que toca los dos botones
-    if (t > tSig - 0.1 && t < tapC + 0.6) {
-      const a = ventana(t, tSig - 0.05, tapC + 0.35, 0.2, 0.25);
-      const u1 = eo(clamp((t - (tSig - 0.05)) / 0.32)), u2 = eio(clamp((t - (tapS + 0.2)) / ((tapC - tapS) - 0.25)));
-      const px = lerp(lerp(980, 720, u1), 720, u2), py = lerp(lerp(900, 600, u1), 810, u2);
-      mano(ctx, px, py, { alpha: a, s: 0.85, press: Math.max(pulso(t, tapS, 0.25), pulso(t, tapC, 0.25)) });
-    }
+    toque(ctx, 812, 580, t, tapS, { color: '255,255,255', r1: 80 });
+    toque(ctx, 812, 790, t, tapC, { color: '242,201,106', r1: 80 });
     corazones(ctx, t, tapC + 0.05, tapC + 2.4, { x: 860, y: 1010, n: 16 });
     // TESIS · NORMAS APA 7
     const kT = resorte(t, tTes - 0.06, Infinity, 3, 0.55), kA = resorte(t, tApa - 0.06, Infinity, 3, 0.55);
@@ -549,105 +566,141 @@ export function buildStoryboard(tl) {
     pildora(ctx, 'NORMAS APA 7', 690, 985, { k: kA, bg: oroGrad(ctx, 480, 950, 900, 1020), fg: A.navyD, size: 36, h: 72, f: 'M900' });
   }
 
-  // ================================================================ personajes
-  // Jurado (reemplaza a la tesista del escritorio, que no sumaba): califica cada ejemplo con su paleta. Roja
-  // «OBSERVADO» cuando aparece el error (con el zumbido) y verde «APROBADO» cuando entra la corrección; en el cierre,
-  // «APROBADO» con el confeti, pulgar arriba con «síguenos», aplausos y saludo en la marca.
-  const juradoClaves = [
-    [0, { boca: 'abierta', cejas: { y: 5, ang: 0.32 }, ojos: { mira: [-0.15, -0.05] }, cabeza: { giro: -0.06, inc: -0.04 } }, 0.01],
-    [s1('si') - 0.1, { boca: 'neutra', cejas: { y: 1, ang: 0.14 }, ojos: { mira: [-0.35, -0.4] }, cabeza: { giro: -0.2, inc: 0.02 } }, 0.35],
-    [s1('podrias') - 0.05, { brazoD: BR.lentes(), cejas: { y: 3, ang: 0.26 } }, 0.3],
-    [s1('cinco') - 0.14, { brazoD: BR.mesa(), boca: 'o', cejas: { y: -6, ang: 0 } }, 0.14],
-    [s1('apa') + 0.25, { boca: 'neutra', cejas: { y: 4, ang: 0.32 } }, 0.3],
-    [s1('y'), { boca: 'preocupada' }, 0.25],
-    [sw[1] - 0.05, { boca: 'neutra', cejas: { y: 1, ang: 0.1 }, ojos: { mira: [-0.4, -0.55] } }, 0.35],
-    [s2('quedate'), { boca: 'sonrisa', cejas: { y: -1, ang: 0 } }, 0.3],
-    [s2('quinto') - 0.05, { boca: 'o', cejas: { y: -7, ang: -0.05 }, ojos: { mira: [-0.35, -0.7] } }, 0.2],
-    [s2('puede'), { boca: 'neutra', cejas: { y: 2, ang: 0.22 } }, 0.3],
-    [s2('incorrectamente') - 0.1, { brazoD: BR.barbilla(), cejas: { y: 3, ang: 0.28 }, ojos: { mira: [-0.4, -0.3] } }, 0.35],
-    [sw[2] - 0.25, { brazoD: BR.mesa(), cejas: { y: 1, ang: 0.12 } }, 0.35],
-    // error 1
-    [s3('literalmente') - 0.1, { brazoD: BR.barbilla(), ojos: { mira: [-0.4, -0.5] }, cabeza: { inc: -0.04, giro: -0.22 } }, 0.35],
-    [s3('autor') - 0.3, { brazoD: BR.lentes(), cejas: { y: 2, ang: 0.2 } }, 0.25],
-    [s3('debes') - 0.05, { brazoD: BR.mesa(), boca: 'preocupada', cejas: { y: 4, ang: 0.34 } }, 0.2],
-    [s3('pagina') + 0.32, { boca: 'sonrisa', cejas: { y: -2, ang: -0.04 } }, 0.25],
-    [s3('paginada'), { boca: 'neutra', cejas: { y: 1, ang: 0.1 }, ojos: { mira: [-0.3, -0.3] } }, 0.35],
-    // error 2
-    [sw[3] + 0.3, { ojos: { mira: [-0.4, -0.5] }, cejas: { y: 2, ang: 0.16 } }, 0.3],
-    [s4('palabras') - 0.14, { boca: 'preocupada', cejas: { y: 4, ang: 0.34 } }, 0.2],
-    [s4('citar') + 0.22, { boca: 'sonrisa', cejas: { y: -2, ang: -0.04 } }, 0.25],
-    [sw[4] + 0.3, { boca: 'neutra', cejas: { y: 1, ang: 0.1 } }, 0.35],
-    // error 3
-    [s5('tres') - 0.05, { boca: 'o', cejas: { y: -5, ang: 0 }, ojos: { mira: [-0.35, -0.65] } }, 0.25],
-    [s5('utiliza') - 0.12, { boca: 'preocupada', cejas: { y: 4, ang: 0.34 }, ojos: { mira: [-0.4, -0.45] } }, 0.2],
-    [s5('al') + 0.02, { boca: 'sonrisa', cejas: { y: -2, ang: -0.04 } }, 0.25],
-    [s5('primera') + 0.35, { brazoD: BR.indiceArriba(), boca: 'neutra', cejas: { y: -3, ang: 0 } }, 0.3],
-    [s5('ambiguedad') + 0.3, { brazoD: BR.mesa(), cejas: { y: 1, ang: 0.1 } }, 0.35],
-    // error 4
-    [s6('citar'), { brazoD: BR.lentes(), ojos: { mira: [-0.4, -0.4] }, cejas: { y: 2, ang: 0.16 } }, 0.3],
-    [s6('que') - 0.06, { brazoD: BR.mesa(), boca: 'preocupada', cejas: { y: 4, ang: 0.34 } }, 0.2],
-    [s6('lector') + 0.46, { boca: 'sonrisa', cejas: { y: -2, ang: -0.04 } }, 0.25],
-    [sw[6] + 0.25, { boca: 'neutra', cejas: { y: 1, ang: 0.1 } }, 0.35],
-    // error 5
-    [s7('cita') - 0.16, { boca: 'preocupada', cejas: { y: 4, ang: 0.32 }, ojos: { mira: [-0.4, -0.45] } }, 0.2],
-    [s7('referencia') - 0.1, { brazoD: BR.lentes(), boca: 'neutra', cejas: { y: 2, ang: 0.18 } }, 0.3],
-    [s7('necesarios'), { brazoD: BR.mesa() }, 0.35],
-    [s7('localizarla') + 0.16, { boca: 'amplia', cejas: { y: -2, ang: -0.04 } }, 0.25],
-    // cierre
-    [s8('ahora') - 0.1, { boca: 'sonrisa', ojos: { mira: [-0.2, -0.3] } }, 0.3],
-    [s8('errores') - 0.14, { brazoD: BR.pulgar(), boca: 'amplia', cejas: { y: -5, ang: -0.08 }, ojos: { mira: [-0.1, -0.15] }, cabeza: { giro: -0.08, inc: -0.05 } }, 0.25],
-    [s8('siguenos') - 0.15, { boca: 'sonrisa', cabeza: { inc: 0 } }, 0.3],
-    [s8('tesis'), { brazoD: BR.mesa(), ojos: { mira: [-0.3, -0.3] } }, 0.35],
-    // marca: saluda y pulgar arriba
-    [sw[8] + 0.35, { brazoI: { ...BR.palma(), rm: 0.45 }, boca: 'amplia', ojos: { mira: [0, 0] }, cabeza: { giro: 0 } }, 0.3],
-    [sw[8] + 0.65, { brazoI: { ...BR.palma(), rm: -0.15 } }, 0.22],
-    [sw[8] + 0.9, { brazoI: { ...BR.palma(), rm: 0.45 } }, 0.22],
-    [sw[8] + 1.15, { brazoI: { ...BR.palma(), rm: -0.15 } }, 0.22],
-    [sw[8] + 1.4, { brazoI: { ...BR.palma(), rm: 0.45 } }, 0.22],
-    [s9('calidad'), { brazoI: BR.pulgar() }, 0.3],
-  ];
-  const jurado = {
-    ficha: JURADOS_APA[1],
-    claves: juradoClaves,
-    paletas: [
-      { sube: -1, baja: s1('si') - 0.25 },                                                     // «¡ALTO!» desde el fotograma 0
-      { sube: s1('cinco') - 0.16, baja: sw[1] - 0.3 },                                          // «5 errores»
-      { sube: s3('debes') - 0.04, verde: s3('pagina') + 0.36, baja: s3('alternativo') + 0.3 },  // error 1
-      { sube: s4('palabras') - 0.14, verde: s4('citar') + 0.26, baja: sw[4] + 0.5 },            // error 2
-      { sube: s5('utiliza') - 0.1, verde: s5('al') + 0.06, baja: s5('primera') + 0.2 },         // error 3
-      { sube: s6('que') - 0.04, verde: s6('lector') + 0.5, baja: sw[6] - 0.2 },                 // error 4 (NO ESTÁ → se agrega)
-      { sube: s7('cita') - 0.14, verde: s7('localizarla') + 0.12, baja: sw[7] + 0.1 },          // error 5
-      { sube: s8('errores') - 0.16, cara: 'verde', baja: s8('comparte') + 0.08 },               // cierre: ¡APROBADO!
-    ],
-    asiente: [[s2('quedate'), s2('final') + 0.3], [s3('pagina') + 0.42, s3('pagina') + 1.1], [s4('citar') + 0.32, s4('citar') + 0.95],
-      [s5('al') + 0.12, s5('al') + 0.8], [s6('lector') + 0.56, s6('fuente') + 0.4], [s7('localizarla') + 0.3, sw[7] + 0.2],
-      [s8('tesis'), s8('siete') + 0.3]],
-    niega: [[s1('y') + 0.05, s1('siquiera') + 0.3], [s3('debes') + 0.05, s3('incluir') + 0.35], [s4('palabras') - 0.02, s4('tambien') - 0.25],
-      [s5('utiliza') + 0.02, s5('primer') - 0.05], [s6('que') + 0.05, s6('lector') - 0.05], [s7('cita') - 0.05, s7('identifica') + 0.35]],
-    aplaude: [[s8('comparte') + 0.55, s8('para') + 0.3]],
-    pos: { x: 880, y: 1660, s: 1.32, mesaY: 1772, sp: 1.1 },
-  };
+  // ================================================================ búho narrador: se mueve por la pantalla
+  // Cambia de lugar, de tamaño (profundidad) y de capa en cada momento de la historia; las expresiones cambian en seco.
+  // Posiciones: la esquina del gancho/intro, abajo a la izquierda, y primeros planos que suben desde el borde inferior
+  // (la cabeza queda por debajo de los subtítulos).
+  const ESQ = { x: 262, y: 1756, w: 455 };
+  const BI = { x: 215, y: 1800, w: 400 };
+  const PRI = { x: 250, y: 1960, w: 600 };
+  const PRC = { x: 540, y: 1975, w: 640 };
+  // bordes de tarjetas que usa el búho (se miden sin dibujar)
+  const hI1 = tarjetaCita(null, 0, { x: 70, y: 0, w: 940, estado: 'mal', nota: 'Ejemplo ilustrativo', size: 44, extraB: 40, k: 0,
+    tramos: [{ s: Q }, { s: ' (' }, { s: 'Pérez, 2023' }, { s: ').' }] }).h;
+  const top1 = 800 - hI1 / 2;                              // borde superior de la tarjeta INCORRECTO del error 1 (centrada)
+  const otros3 = tarjetaCita(null, 0, { x: 70, y: 680, w: 940, estado: 'mal', nota: 'Ejemplo ilustrativo', size: 44, k: 0,
+    tramos: [{ s: '(' }, { s: 'Pérez', id: 'p1' }, { s: ', ' }, { s: 'López, García y Torres', id: 'otros' }, { s: ', 2023).' }] }).cajas.otros;
+  // error 4: la lupa (en el ojo derecho del búho) recorre los renglones de «Referencias» y se detiene en el hueco
+  const wL = 230, ojoX = 0.165 * wL, ojoY = 0.4 * wL;
+  const tScan0 = s6('tambien') - 0.1, tScan1 = s6('que') - 0.05;
+  const lenteX = (u) => 755 + Math.sin(u * 8) * 110 * (1 - sstep((u - 0.8) / 0.2));
+  const filaU = (u) => (u < 0.75 ? lerp(0, 3, u / 0.75) : lerp(3, 2, (u - 0.75) / 0.25));
+  const director = directorBuho([
+    [0, { ...ESQ, capa: 'frente', piso: 1 }, 0],
+    // → error 1: se zambulle en la tesis (vuela hacia el punto de fuga y se hace pequeño)
+    [sw[2] - 0.06, { x: 540, y: 900, w: 46, alpha: 0, piso: 0 }, 0.6, { curva: 'entra', arco: -150 }],
+    // se asoma por encima de la tarjeta INCORRECTO (detrás de ella) y revisa la cita con su lupa
+    [sw[2] + 1.62, { x: 805, y: top1 + 300, w: 300, alpha: 1, capa: 'detras', piso: 0 }, 0],
+    [sw[2] + 1.64, { y: top1 + 52 }, 0.34, { curva: 'sale', rebote: 0 }],
+    [sw[2] + 1.9, { lupa: 1, rot: -0.1 }, 0.3],
+    [s3('autor') + 0.15, { lupa: 0, rot: 0 }, 0.3],
+    // salta por encima de la tarjeta y cae en primer plano («¡debes incluir la página!»)
+    [s3('debes') - 0.26, { ...PRI, capa: 'frente', piso: 1 }, 0.55, { arco: -560, cambio: 0.35 }],
+    // al centro para los localizadores alternativos
+    [s3('localizador') - 0.2, { x: 560, y: 1835, w: 430, rot: -0.05 }, 0.5, { arco: -90 }],
+    [s3('cuando'), { rot: 0.08 }, 0.4],
+    // → error 2: pasa junto a la cámara (crece y sale por abajo)…
+    [sw[3] - 0.12, { x: 720, y: 2550, w: 1500, rot: 0, alpha: 0, piso: 0 }, 0.42, { curva: 'entra' }],
+    // …y entra deslizándose desde la izquierda
+    [sw[3] + 0.5, { x: -260, y: 1800, w: 400, alpha: 1, rot: 0.2, piso: 1 }, 0],
+    [sw[3] + 0.52, { x: 215, rot: 0 }, 0.5, { curva: 'sale' }],
+    // primer plano al centro: «¡también debes citar!»
+    [s4('tambien') - 0.22, { ...PRC }, 0.42, { arco: -70 }],
+    // → error 3: se agacha y sale por abajo…
+    [sw[4] - 0.25, { y: 2500 }, 0.3, { curva: 'entra' }],
+    // …y cae desde arriba al centro, de pie sobre los subtítulos
+    [sw[4] + 0.6, { x: 540, y: -260, w: 470, piso: 0 }, 0],
+    [sw[4] + 0.62, { y: 1135 }, 0.45, { curva: 'entra', rebote: 1 }],
+    // la tarjeta INCORRECTO llega desde el fondo y le cae encima (queda detrás, asomándose por debajo)
+    [s5('apa') - 0.25, { capa: 'detras' }, 0],
+    [s5('apa') + 0.28, { y: 1148, w: 452 }, 0.14, { rebote: 1 }],
+    // baja, sale de detrás y vuela sobre los apellidos de sobra, que se tachan a su paso
+    [s5('seguido') - 0.6, { y: 1430, w: 400 }, 0.2, { curva: 'entra', rebote: 0 }],
+    [s5('seguido') - 0.38, { capa: 'frente' }, 0],
+    [s5('seguido') - 0.36, { x: (otros3?.x0 ?? 360) - 30, y: (otros3?.cy ?? 800) + 88, w: 210 }, 0.32, { arco: -80, rebote: 0 }],
+    [s5('seguido'), { x: (otros3?.x1 ?? 860) + 20 }, 0.36, { curva: 'lineal', rebote: 0 }],
+    [s5('seguido') + 0.42, { ...BI, piso: 1 }, 0.45, { arco: -110 }],
+    [s5('salvo'), { rot: 0.1 }, 0.35],
+    // → error 4: sale volando por la derecha y vuelve desde el fondo
+    [sw[5] - 0.22, { x: 1260, y: 1150, w: 380, rot: 0, piso: 0 }, 0.42, { curva: 'entra', arco: -220 }],
+    [sw[5] + 0.34, { x: 540, y: 880, w: 40, alpha: 0 }, 0],
+    [sw[5] + 0.36, { ...BI, x: 230, alpha: 1, piso: 1 }, 0.55, { curva: 'sale' }],
+    // detective: revisa la lista de referencias con la lupa…
+    [tScan0 - 0.34, { x: lenteX(0) - ojoX, y: filaR4(0) + ojoY, w: wL, lupa: 1, piso: 0 }, 0.34, { arco: -60 }],
+    [tScan0, {}, tScan1 - tScan0, { curva: 'lineal', rebote: 0, ruta: (e, u) => ({ x: lenteX(u) - ojoX, y: filaR4(filaU(u)) + ojoY }) }],
+    // …«¡no está!»: salta fuera para dejar ver el hueco
+    [s6('que') + 0.08, { ...BI, x: 240, lupa: 0, piso: 1 }, 0.42, { arco: -120 }],
+    // → error 5: se zambulle otra vez…
+    [sw[6] - 0.08, { x: 540, y: 900, w: 46, alpha: 0, piso: 0 }, 0.55, { curva: 'entra', arco: -120 }],
+    // …y sube desde el borde inferior en primer plano («la cita identifica la fuente…»)
+    [sw[6] + 0.45, { ...PRC, y: 2400, alpha: 1, piso: 1 }, 0],
+    [sw[6] + 0.47, { y: PRC.y }, 0.42, { curva: 'sale', rebote: 0 }],
+    // a la izquierda cuando llega la referencia
+    [s7('referencia') - 0.4, { ...BI }, 0.45, { arco: -70 }],
+    [s7('datos') - 0.1, { rot: -0.06 }, 0.35],
+    [s7('localizarla') - 0.2, { rot: 0 }, 0.3],
+    // → cierre: salimos de la tesis; primer plano al centro
+    [sw[7] - 0.1, { ...PRC }, 0.55, { arco: -120 }],
+    // pulsa SÍGUENOS y COMPARTE con un cabezazo
+    [tapS - 0.5, { x: 905, y: 655, w: 250, piso: 0 }, 0.42, { arco: -60 }],
+    [tapS - 0.05, { x: 866 }, 0.06, { curva: 'lineal', rebote: 0 }],
+    [tapS + 0.02, { x: 905 }, 0.16, { rebote: 0 }],
+    [tapC - 0.42, { y: 865 }, 0.3, { arco: -40, rebote: 0 }],
+    [tapC - 0.05, { x: 866 }, 0.06, { curva: 'lineal', rebote: 0 }],
+    [tapC + 0.02, { x: 905 }, 0.16, { rebote: 0 }],
+    [s8('para') - 0.15, { x: 540, y: 1840, w: 440, piso: 1 }, 0.5, { arco: -60 }],
+    // marca
+    [sw[8] - 0.12, { ...ESQ }, 0.5, { arco: -80 }],
+  ], {
+    saltos: [[s4('palabras') - 0.02, 70, 0.3], [s5('al') + 0.12, 60, 0.3], [s6('lector') + 0.62, 70, 0.3],
+      [s7('localizarla') + 0.12, 90, 0.36], [s8('errores') - 0.02, 130, 0.42]],
+    niega: [[s4('propias') - 0.1, s4('palabras') - 0.08], [s6('no') - 0.02, s6('citar') + 0.15]],
+  });
   const buho = {
-    x: 262, y: 1756, w: 455, glow: 0.85,
+    glow: 0.85,
     claves: [
       [0, 'serio'], [s1('si') - 0.06, 'curioso'], [s1('podrias') - 0.05, 'preocupado'], [s1('cinco') - 0.05, 'sorprendido'], [s1('apa') - 0.05, 'confiado'],
       [s1('y') - 0.05, 'confundido'], [s2('quedate') - 0.06, 'guino'], [s2('quinto') - 0.05, 'serio'], [s2('incorrectamente') - 0.05, 'preocupado'],
-      [sw[2], 'pensativo'], [s3('autor') - 0.05, 'serio'], [s3('pagina') - 0.05, 'idea'], [s3('cuando') - 0.05, 'feliz'],
-      [sw[3], 'sorprendido'], [s4('tambien') - 0.05, 'confiado'],
-      [sw[4], 'pensativo'], [s5('apa') - 0.05, 'serio'], [s5('et') - 0.05, 'idea'], [s5('primera') - 0.05, 'feliz'], [s5('salvo') - 0.05, 'curioso'],
-      [sw[5], 'serio'], [s6('tambien') - 0.05, 'curioso'], [s6('fuente') - 0.05, 'feliz'],
-      [sw[6], 'pensativo'], [s7('referencia') - 0.05, 'idea'], [s7('datos') - 0.05, 'confiado'],
+      // error 1
+      [sw[2] - 0.06, 'emocionado'], [sw[2] + 1.6, 'curioso'], [s3('autor') - 0.05, 'pensativo'], [s3('debes') - 0.28, 'sorprendido'],
+      [s3('debes') + 0.3, 'serio'], [s3('pagina') - 0.05, 'idea'], [s3('cuando') - 0.05, 'feliz'],
+      // error 2
+      [sw[3] + 0.48, 'curioso'], [s4('palabras') - 0.05, 'sorprendido'], [s4('tambien') - 0.05, 'idea'], [s4('citar') + 0.1, 'confiado'],
+      // error 3
+      [sw[4] + 0.58, 'emocionado'], [s5('tres') - 0.05, 'sorprendido'], [s5('apa') + 0.25, 'confundido'], [s5('primer') - 0.05, 'serio'],
+      [s5('seguido') - 0.4, 'riendo'], [s5('et') - 0.05, 'idea'], [s5('primera') - 0.05, 'feliz'], [s5('salvo') - 0.05, 'curioso'],
+      // error 4
+      [sw[5] + 0.3, 'serio'], [tScan0 - 0.36, 'pensativo'], [s6('que') - 0.05, 'sorprendido'], [s6('lector') + 0.45, 'feliz'], [s6('fuente') + 0.1, 'confiado'],
+      // error 5
+      [sw[6] - 0.08, 'emocionado'], [s7('cita') - 0.05, 'serio'], [s7('referencia') - 0.05, 'idea'], [s7('datos') - 0.05, 'confiado'],
+      [s7('localizarla') + 0.05, 'feliz'],
+      // cierre
       [sw[7], 'emocionado'], [s8('errores') - 0.05, 'riendo'], [s8('siguenos') - 0.05, 'guino'], [s8('para') - 0.05, 'feliz'],
       [sw[8], 'birrete'],
     ],
   };
+  // ================================================================ mundo: hojas de la tesis en 3D y saltos del viaje
+  const viaje = camaraViaje([[sw[2] - 0.12, 2.6, 0.85], [sw[3] - 0.1, 2.2, 0.7], [sw[4] - 0.1, 2.2, 0.7], [sw[5] - 0.1, 2.2, 0.7],
+    [sw[6] - 0.1, 2.2, 0.7], [sw[7] - 0.06, -2.6, 0.9]], { v: 0.12 });
+  const aMundo = (t) => Math.min(sstep((t - (sw[2] - 0.4)) / 0.6), 1 - sstep((t - (sw[8] - 0.15)) / 0.5));
+  function mundo(ctx, t, cam) {
+    const a = aMundo(t);
+    if (a <= 0.01) return;
+    mundoHojas(ctx, t, { camZ: viaje.z(t), camX: -cam.sx / 620, camY: -cam.sy / 620, a });
+    lineasWarp(ctx, t, viaje.warp(t) * a);
+  }
   // ================================================================ cámara, destellos, efectos encima
   const golpes = [[s1('alto'), 12], [s1('tesista'), 9], [s1('cinco'), 18], [s1('errores'), 8], [s1('apa'), 8], [s2('error'), 6],
     [s3('debes') + 0.12, 7], [s4('palabras') - 0.05, 7], [s6('que') + 0.05, 8], [s8('errores'), 6]];
   function camara(t) {
     let z = punch(t, s1('alto'), 0.05, 0.5) * punch(t, s1('cinco'), 0.07, 0.6) * punch(t, s2('quinto'), 0.035, 0.5) * punch(t, s8('errores'), 0.04, 0.5);
+    // la cámara «respira» dentro de cada capítulo (se acerca y vuelve) y deriva suave durante la historia (paralaje)
+    for (let k = 2; k <= 6; k++) if (t >= sw[k] && t < sw[k + 1]) z *= 1 + 0.022 * Math.sin(Math.PI * clamp((t - sw[k]) / (sw[k + 1] - sw[k])));
     let sx = 0, sy = 0;
     golpes.forEach(([t0, a], i) => { const [dx, dy] = sacudida(t, t0, 0.38, a, i + 1); sx += dx; sy += dy; });
+    const kd = sstep((t - sw[2]) / 1.2) * (1 - sstep((t - (sw[8] - 0.3)) / 0.6));
+    sx += kd * (Math.sin(t * 0.47) * 11 + Math.sin(t * 0.19 + 2) * 7);
+    sy += kd * Math.sin(t * 0.37 + 1) * 8;
     return { z, sx, sy };
   }
   function encima(ctx, t) {
@@ -705,6 +758,16 @@ export function buildStoryboard(tl) {
     C(s8('siguenos') - 0.12, 'pop_big', 0.7), C(s8('siguenos') + 0.3, 'tap', 0.7), C(s8('siguenos') + 0.34, 'ding', 0.5),
     C(s8('comparte') - 0.1, 'pop_big', 0.6), C(s8('comparte') + 0.36, 'tap', 0.7), C(s8('comparte') + 0.4, 'shimmer', 0.5),
     C(s8('tesis') - 0.06, 'pop', 0.55, -0.3), C(s8('apa') - 0.06, 'pop', 0.6, 0.3),
+    // búho narrador: saltos, caídas y vuelos
+    C(sw[2] + 1.64, 'pop', 0.4, 0.45), C(s3('debes') - 0.26, 'boing', 0.45, 0.3), C(s3('debes') + 0.29, 'step', 0.5, -0.35),
+    C(sw[3] + 0.52, 'swipe', 0.45, -0.5),
+    C(sw[4] + 0.62, 'whoosh', 0.45), C(sw[4] + 1.06, 'boing', 0.5), C(s5('apa') + 0.4, 'boing', 0.4),
+    C(s5('seguido') - 0.36, 'swoosh_up', 0.4, -0.2),
+    C(sw[5] + 0.36, 'whoosh', 0.4), C(tScan0 - 0.34, 'swipe', 0.45, 0.3), C(s6('que') + 0.08, 'boing', 0.45),
+    C(sw[6] + 0.47, 'swoosh_up', 0.5),
+    C(s7('para') - 0.05, 'shimmer', 0.45),
+    C(sw[7] + 0.1, 'paper', 0.6),
+    C(tapS - 0.5, 'whoosh', 0.4, 0.4), C(tapC - 0.42, 'swipe', 0.35, 0.4), C(s8('para') - 0.15, 'whoosh', 0.35),
     // marca
     C(sw[8] - 0.05, 'whoosh', 0.7), C(s9('grupo') - 0.05, 'logo', 0.8), C(s9('grupo') + 0.1, 'confetti', 0.5),
     C(s9('calidad') + 0.2, 'pop', 0.55), C(s9('calidad') + 0.55, 'pop', 0.5),
@@ -717,20 +780,20 @@ export function buildStoryboard(tl) {
     output: SALIDA,
     escenas: [
       { desde: 0, hasta: sw[1], dibujar: gancho },
-      { desde: sw[1], hasta: sw[2], dibujar: intro },
-      { desde: sw[2], hasta: sw[3], dibujar: error1 },
-      { desde: sw[3], hasta: sw[4], dibujar: error2 },
-      { desde: sw[4], hasta: sw[5], dibujar: error3 },
-      { desde: sw[5], hasta: sw[6], dibujar: error4 },
-      { desde: sw[6], hasta: sw[7], dibujar: error5 },
+      { desde: sw[1], hasta: sw[2], dibujar: intro, pasa: 'camara', salida: 0.42 },
+      { desde: sw[2], hasta: sw[3], dibujar: error1, pasa: 'camara', salida: 0.42 },
+      { desde: sw[3], hasta: sw[4], dibujar: error2, pasa: 'camara', salida: 0.42 },
+      { desde: sw[4], hasta: sw[5], dibujar: error3, pasa: 'camara', salida: 0.42 },
+      { desde: sw[5], hasta: sw[6], dibujar: error4, pasa: 'camara', salida: 0.42 },
+      { desde: sw[6], hasta: sw[7], dibujar: error5, pasa: 'fondo', salida: 0.5 },
       { desde: sw[7], hasta: sw[8], dibujar: cierre },
     ],
     cabeceras: [
-      { n: 1, titulo: 'NO COLOCAR *LA PÁGINA* EN UNA CITA TEXTUAL', tIn: sw[2] + 0.02, tFijo: FIJO[2], tOut: sw[3] - 0.1 },
-      { n: 2, titulo: 'PARAFRASEAR *SIN RECONOCER AL AUTOR*', tIn: sw[3] + 0.02, tFijo: FIJO[3], tOut: sw[4] - 0.1 },
-      { n: 3, titulo: 'ESCRIBIR INCORRECTAMENTE *ET\u00A0AL.*', tIn: sw[4] + 0.02, tFijo: FIJO[4], tOut: sw[5] - 0.1 },
-      { n: 4, titulo: 'OLVIDAR UNA FUENTE EN LA *LISTA DE REFERENCIAS*', tIn: sw[5] + 0.02, tFijo: FIJO[5], tOut: sw[6] - 0.1 },
-      { n: 5, titulo: 'CONFUNDIR UNA *CITA* CON UNA *REFERENCIA*', tIn: sw[6] + 0.02, tFijo: FIJO[6], tOut: sw[7] - 0.1 },
+      { n: 1, titulo: 'NO COLOCAR *LA PÁGINA* EN UNA CITA TEXTUAL', tIn: sw[2] + 0.12, tFijo: FIJO[2], tOut: sw[3] - 0.1 },
+      { n: 2, titulo: 'PARAFRASEAR *SIN RECONOCER AL AUTOR*', tIn: sw[3] + 0.12, tFijo: FIJO[3], tOut: sw[4] - 0.1 },
+      { n: 3, titulo: 'ESCRIBIR INCORRECTAMENTE *ET\u00A0AL.*', tIn: sw[4] + 0.12, tFijo: FIJO[4], tOut: sw[5] - 0.1 },
+      { n: 4, titulo: 'OLVIDAR UNA FUENTE EN LA *LISTA DE REFERENCIAS*', tIn: sw[5] + 0.12, tFijo: FIJO[5], tOut: sw[6] - 0.1 },
+      { n: 5, titulo: 'CONFUNDIR UNA *CITA* CON UNA *REFERENCIA*', tIn: sw[6] + 0.12, tFijo: FIJO[6], tOut: sw[7] - 0.1 },
     ],
     pista: (t) => {
       if (t < sw[1] + 0.25) return { kIn: 0 };
@@ -742,8 +805,9 @@ export function buildStoryboard(tl) {
     },
     marca: { tIn: sw[8] + 0.02, tLogo: s9('grupo') - 0.05, lemaPals, tWa: s9('calidad') + 0.2, tWeb: s9('calidad') + 0.55, y0: 300, y1: 1290 },
     barraAlpha: (t) => 1 - sstep((t - sw[8]) / 0.3),
-    jurado,
     buho,
+    director,
+    mundo,
     subs: {
       claves: {
         s1_gancho: ['5 errores', 'APA 7.'], s2_intro: ['quinto error'], s3_error1: ['página', 'localizador alternativo'],

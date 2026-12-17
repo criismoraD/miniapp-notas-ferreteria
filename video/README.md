@@ -808,25 +808,30 @@ personajes que haya. Calendario del cliente: semana 1 → videos 1 a 3, semana 2
 |---|---|---|
 | 1 · 5 errores que cometes al citar con APA 7 | `group-cea_apa7-01_5-errores-al-citar_60s_9x16.mp4` | 59,9 s |
 
-- **Video 1** (voz del búho: voice-02, es-MX; el audio dice «Grupo Cea» y la pantalla, GROUP CEA): gancho con señal de
-  ¡ALTO!, cintas de «ATENCIÓN», «¡TESISTA!» y el documento «Tesis_final_v7.docx» con cinco subrayados rojos numerados →
-  «5 ERRORES AL CITAR CON APA 7» → intro con el contador de errores (el error 5 queda con candado, «¡HASTA EL FINAL!») →
-  los cinco errores con tarjetas INCORRECTO ✗ / CORRECTO ✓: página en la cita textual (sello FALTA LA PÁGINA, «p. 25»
-  que se escribe, párrafo o marca de tiempo si no hay páginas), paráfrasis sin autor (sello SIN FUENTE), *et al.* (cuatro
-  autores que se juntan, desde la primera cita y salvo ambigüedad), fuente olvidada en las referencias (la lupa busca y
-  NO ESTÁ; la entrada se agrega) y cita frente a referencia (se abre el candado) → repaso exprés con confeti, SÍGUENOS →
-  SIGUIENDO, COMPARTE → tarjeta de GROUP CEA con «Tu investigación merece calidad», WhatsApp 997 489 442 y
-  grupoceaperu.com. Unas 110 señales de efectos de sonido.
+- **Video 1** (voz del búho: voice-02, es-MX; el audio dice «Grupo Cea» y la pantalla, GROUP CEA), **contado como una
+  historia**: gancho con señal de ¡ALTO!, cintas de «ATENCIÓN», «¡TESISTA!» y el documento «Tesis_final_v7.docx» con
+  cinco subrayados rojos numerados → «5 ERRORES AL CITAR CON APA 7» → intro con el contador de errores (el error 5 queda
+  con candado, «¡HASTA EL FINAL!») → la cámara se sumerge en la tesis (hojas en 3D que pasan junto a la cámara, saltos con
+  estelas de luz, cada escena vuela junto a la cámara al terminar) y cada error es un capítulo con tarjetas INCORRECTO ✗ /
+  CORRECTO ✓ que llegan desde el fondo: página en la cita textual (sello FALTA LA PÁGINA, «p. 25» que se escribe,
+  párrafo o marca de tiempo si no hay páginas), paráfrasis sin autor (sello SIN FUENTE), *et al.* (cuatro autores que se
+  juntan, desde la primera cita y salvo ambigüedad), fuente olvidada en las referencias (NO ESTÁ; la entrada se agrega)
+  y cita frente a referencia (se abre el candado; un hilo dorado une la cita con su referencia) → salimos de la tesis (la
+  cámara retrocede): vuelve el documento del gancho y cada subrayado se corrige con un visto («SIN ERRORES», confeti,
+  «Tesis_final_corregida.docx») → SÍGUENOS → SIGUIENDO, COMPARTE → tarjeta de GROUP CEA con «Tu investigación merece
+  calidad», WhatsApp 997 489 442 y grupoceaperu.com. Unas 130 señales de efectos de sonido.
 - **Identidad:** azul #0B2E59 y dorado #C89B3C, subtítulos grandes (karaoke con las frases clave en dorado, ocultos
   cuando la pantalla ya muestra el mismo título), ejemplos en tarjetas tipo documento con letra **Tinos**
   (`@fontsource/tinos`, OFL-1.1; métricas compatibles con Times New Roman), cabeceras en Montserrat y logo oficial al final.
-- **Personajes:** el búho original (PNG, expresiones que cambian en seco, pico que habla, birrete en la marca) y un
-  **jurado** 2D nuevo (`JURADOS_APA[1]`: barba entrecana, lentes, terno gris perla; sin reutilizar fichas anteriores) en
-  su mesa con placa «JURADO», que **califica cada ejemplo con una paleta**: roja «OBSERVADO» ✗ cuando aparece el error
-  (niega con la cabeza) y la voltea a verde «APROBADO» ✓ cuando entra la corrección (asiente), sincronizada con la voz y
-  los efectos; en el cierre levanta «APROBADO» con el confeti, pulgar arriba, aplaude y saluda en la marca. Reemplaza a
-  la tesista detrás de la laptop de la primera versión, que no aportaba (`juradoMesa` y `paleta` en `personajes.mjs`;
-  `tesistaEscritorio` sigue disponible).
+- **Personaje: solo el búho narrador, que se mueve por la pantalla** (`directorBuho` en `viaje.mjs`: claves de
+  posición, tamaño = profundidad, capa delante o detrás de las tarjetas, arcos, aplastado al aterrizar, estela de
+  velocidad y lupa con el ojo aumentado). Se zambulle en la tesis, se asoma por encima de una tarjeta con su lupa, salta
+  a primer plano, pasa junto a la cámara, entra deslizándose, cae desde arriba y una tarjeta le cae encima, tacha los
+  apellidos de sobra volando sobre ellos, revisa la lista de referencias con la lupa, sube desde el borde en primer plano
+  y pulsa SÍGUENOS y COMPARTE con un cabezazo. Es el PNG original (expresiones que cambian en seco, pico que habla,
+  birrete en la marca). Reemplaza a los personajes de las versiones anteriores, que no aportaban: la tesista detrás de
+  la laptop (v1) y el jurado con paletas OBSERVADO / APROBADO (v2); su código sigue en `personajes.mjs`
+  (`tesistaEscritorio`, `juradoMesa`).
 - **Música nueva** (`build_music_apa7` en `tools/audio_mix.py`, 120 BPM): instrumentos muestreados reales de la
   SoundFont **GeneralUser GS v2.0.3** (S. Christian Collins; su licencia permite usarla sin restricción para crear
   música propia, privada o comercial) tocados con **TinySoundFont**. Gancho en Re menor (cuerdas, pizzicato que crece,
@@ -839,6 +844,8 @@ personajes que haya. Calendario del cliente: semana 1 → videos 1 a 3, semana 2
 - **Código:** `src/projects/cea-apa7-01.mjs` → `src/lib/cea/apa7/`: `base.mjs` (fuentes, paleta, curvas, íconos),
   `fondo.mjs`, `documento.mjs` (texto tipo documento, `tarjetaCita`, sello de goma), `subtitulos.mjs` (karaoke),
   `personajes.mjs`, `piezas.mjs` (barra de la serie, contador de errores, cabeceras, píldoras, CTA, tarjeta de marca),
+  `viaje.mjs` (profundidad: hojas de la tesis en 3D, saltos de cámara con estelas, entradas desde el punto de fuga,
+  director del búho, hilo dorado),
   `plantilla.mjs` (orden de capas común a los 11 videos) y `v01.mjs` (escenas y tiempos del video 1). Audio:
   `tools/explica_seg.py` (`APA7`), `tools/audio_prep.py` y `tools/audio_mix.py`.
 - **Para regenerarlo** hace falta, además, `pip install --no-deps tinysoundfont` y la SoundFont: descarga

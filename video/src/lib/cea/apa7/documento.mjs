@@ -196,16 +196,28 @@ export function tarjetaCita(ctx, t, o) {
   if (k <= 0.01) return res;
   const kk = clamp(k);
   ctx.save();
-  const off = (1 - eo(kk)) * 140;
-  const [dx, dy] = desde === 'izq' ? [-off * 1.6, 0] : desde === 'der' ? [off * 1.6, 0] : desde === 'arriba' ? [0, -off] : [0, off];
-  ctx.translate(dx + sacudir[0], dy + sacudir[1]);
-  ctx.globalAlpha *= clamp(kk * 1.8);
-  // leve giro 3D al entrar (se «asienta»)
   const cx = x + w / 2, cy = y + h / 2;
-  ctx.translate(cx, cy);
-  ctx.rotate((1 - eo(kk)) * (desde === 'izq' ? -0.06 : desde === 'der' ? 0.06 : 0.025));
-  ctx.scale(lerp(0.92, 1, eo(kk)), lerp(0.92, 1, eo(kk)));
-  ctx.translate(-cx, -cy);
+  if (desde === 'fondo') {
+    // llega desde el punto de fuga del viaje (540, 860): pequeña y lejana → crece hasta su lugar, con un leve giro
+    const e = eo(kk), sc = lerp(0.36, 1, e);
+    ctx.translate(sacudir[0], sacudir[1]);
+    ctx.translate((540 - cx) * (1 - sc), (860 - cy) * (1 - sc));
+    ctx.translate(cx, cy);
+    ctx.rotate((1 - e) * (o.giro ?? -0.08));
+    ctx.scale(sc, sc);
+    ctx.translate(-cx, -cy);
+    ctx.globalAlpha *= clamp(kk * 2.2);
+  } else {
+    const off = (1 - eo(kk)) * 140;
+    const [dx, dy] = desde === 'izq' ? [-off * 1.6, 0] : desde === 'der' ? [off * 1.6, 0] : desde === 'arriba' ? [0, -off] : [0, off];
+    ctx.translate(dx + sacudir[0], dy + sacudir[1]);
+    ctx.globalAlpha *= clamp(kk * 1.8);
+    // leve giro 3D al entrar (se «asienta»)
+    ctx.translate(cx, cy);
+    ctx.rotate((1 - eo(kk)) * (desde === 'izq' ? -0.06 : desde === 'der' ? 0.06 : 0.025));
+    ctx.scale(lerp(0.92, 1, eo(kk)), lerp(0.92, 1, eo(kk)));
+    ctx.translate(-cx, -cy);
+  }
   // papel
   sombra(ctx, 'rgba(0,6,22,0.5)', 34, 14);
   rr(ctx, x, y, w, h, r);
