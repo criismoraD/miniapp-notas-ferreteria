@@ -13,6 +13,7 @@
     "@fontsource/playfair-display": "^5.3.0",
     "@fontsource/poppins": "^5.3.0",
     "@fontsource/roboto": "^5.3.0",
+    "@fontsource/tinos": "^5.3.1",
     "@napi-rs/canvas": "^1.0.13",
     "puppeteer-core": "^25.19.0",
     "three": "^0.187.0"
@@ -78,7 +79,8 @@
     "build:cea-jurado3-08": "PROJECT=cea-jurado3-08 npm run _build",
     "build:cea-jurado3-09": "PROJECT=cea-jurado3-09 npm run _build",
     "build:cea-jurado3-10": "PROJECT=cea-jurado3-10 npm run _build",
-    "build:avimax-promo": "PROJECT=avimax-promo npm run _build"
+    "build:avimax-promo": "PROJECT=avimax-promo npm run _build",
+    "build:cea-apa7-01": "PROJECT=cea-apa7-01 npm run _build"
   },
   "optionalDependencies": {
     "@sparticuz/chromium": "^158.0.0"

@@ -683,6 +683,17 @@ EXPLICA_OPTS["avimax-promo"] = dict(
           "s7_atiempo": 0.35, "s8_panel": 0.65, "s9_beneficios": 0.6, "s10_familia": 0.12, "s11_cta": 0.7})
 
 
+# «BÚHO CEA TE ENSEÑA – NORMAS APA 7» (tutorial dinámico de 50–60 s): voz del búho ágil (como en el Nivel 3) y un respiro
+# antes de cada error para el número y el título en pantalla (el búho no los lee); tras las líneas cortas de los errores
+# 2 y 4 queda un poco más de aire para leer el ejemplo correcto; el 5 (el que anuncia la introducción) entra con pausa.
+EXPLICA_TEMPO["cea-apa7-01"] = 1.18
+EXPLICA_OPTS["cea-apa7-01"] = dict(
+    at=0.22, max_inner_pause=0.22, outro_tail=1.9,
+    max_pause={"s1_gancho": 0.3},
+    gaps={"s2_intro": 0.34, "s3_error1": 0.85, "s4_error2": 0.8, "s5_error3": 1.0, "s6_error4": 0.8,
+          "s7_error5": 1.0, "s8_cierre": 0.72, "s9_marca": 0.3})
+
+
 def explica_project(name):
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explica", f"{EXPLICA_ALIAS.get(name, name)}.json")
     with open(path, encoding="utf-8") as f:

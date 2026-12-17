@@ -667,8 +667,46 @@ AVIMAX = {
          'Prueba la demo de AviMax hoy mismo, o escríbenos por WhatsApp y la vemos con los números de tu granja.'),
     ],
 }
+# «BÚHO CEA TE ENSEÑA – NORMAS APA 7» (TikTok / Reels, 9:16, 50–60 s): el búho (voice-02) dice sus líneas del guion
+# tal cual; los títulos de cada error y los ejemplos INCORRECTO / CORRECTO van solo en pantalla. Cuatro tomas por video
+# (gancho + introducción · errores 1–3 · errores 4–5 · cierre + marca) que build3 reparte en sus escenas. La voz dice
+# «Apa siete», «et al» y «Grupo Cea»; los subtítulos muestran «APA 7», «et al.», «GROUP CEA» y las cifras.
+#   escena: (id, archivo, hablante, texto de la voz, subtítulo con las mismas palabras)
+APA7 = {
+    'cea-apa7-01': [
+        ('s1_gancho', 'apa7_01_a.wav', 'buho',
+         '¡Alto, tesista! Si estás haciendo tu tesis, podrías estar cometiendo estos cinco errores al citar con Apa '
+         'siete. ¡Y quizás ni siquiera te has dado cuenta!',
+         '¡Alto, tesista! Si estás haciendo tu tesis, podrías estar cometiendo estos 5 errores al citar con APA 7. '
+         '¡Y quizás ni siquiera te has dado cuenta!'),
+        ('s2_intro', 'apa7_01_a.wav', 'buho',
+         'Quédate hasta el final, porque el quinto error puede hacer que presentes incorrectamente tus fuentes de '
+         'información.'),
+        ('s3_error1', 'apa7_01_b.wav', 'buho',
+         'Si reproduces literalmente las palabras de un autor, debes incluir la página o un localizador alternativo '
+         'cuando la fuente no esté paginada.'),
+        ('s4_error2', 'apa7_01_b.wav', 'buho', '¡Aunque escribas con tus propias palabras, también debes citar!'),
+        ('s5_error3', 'apa7_01_b.wav', 'buho',
+         'Para una obra de tres o más autores, Apa siete utiliza el primer apellido seguido de et al, desde la primera '
+         'cita, salvo casos de ambigüedad.',
+         'Para una obra de 3 o más autores, APA 7 utiliza el primer apellido seguido de et al., desde la primera '
+         'cita, salvo casos de ambigüedad.'),
+        ('s6_error4', 'apa7_01_c.wav', 'buho',
+         '¡No basta con citar! También debes permitir que el lector encuentre la fuente.'),
+        ('s7_error5', 'apa7_01_c.wav', 'buho',
+         'La cita identifica la fuente dentro del texto; la referencia proporciona los datos necesarios para '
+         'localizarla.'),
+        ('s8_cierre', 'apa7_01_d.wav', 'buho',
+         '¡Ahora ya conoces estos cinco errores! ¡Síguenos y comparte este video para aprender más sobre tesis y '
+         'normas Apa siete!',
+         '¡Ahora ya conoces estos 5 errores! ¡Síguenos y comparte este video para aprender más sobre tesis y '
+         'normas APA 7!'),
+        ('s9_marca', 'apa7_01_d.wav', 'buho', 'Grupo Cea. Tu investigación merece calidad.',
+         'GROUP CEA. Tu investigación merece calidad.'),
+    ],
+}
 # videos con diálogo de varias voces (una toma por personaje o por frase): build3
-DIALOGOS = {**JURADO3, **AVIMAX}
+DIALOGOS = {**JURADO3, **AVIMAX, **APA7}
 
 
 def build(project):
@@ -728,6 +766,12 @@ def build(project):
               + '  '.join(f'{k}={v:.2f}' for k, v in s['marks'].items()))
 
 
+# cortes manuales entre escenas de una misma toma (build3): {proyecto: {escena siguiente: segundo del archivo original}}
+# · APA 7 · 1: entre «…te has dado cuenta!» y «Quédate…» hay dos pausas con una inspiración en medio (10,78–10,99 s); el
+#   corte va en la primera pausa para que la inspiración quede con la frase que sigue y no alargue el gancho.
+CORTES = {'cea-apa7-01': {'s2_intro': 10.62}}
+
+
 def build3(project):
     """Nivel 3: varias tomas (una por personaje) → escenas en el orden del guion, cada una con src y speaker."""
     lineas = DIALOGOS[project]
@@ -762,6 +806,7 @@ def build3(project):
             tb = b['first']
             prev = [(pa, pb) for pa, pb in pauses if pb <= tb + 0.06 and pb >= tb - 0.8]
             cut = (prev[-1][0] + prev[-1][1]) / 2 if prev else tb - 0.08
+            cut = CORTES.get(project, {}).get(b['id'], cut)      # corte manual (tiempo del archivo original)
             a['cut_b'] = b['cut_a'] = round(cut, 3)
         lst[0]['cut_a'], lst[-1]['cut_b'] = 0.0, 99.0
         print(f'{project} · {src}: {r["dur"]:.2f} s · voz {r["voz"][0]:.2f}–{r["voz"][1]:.2f} · pausas '

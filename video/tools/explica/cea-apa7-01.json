@@ -1,0 +1,915 @@
+{
+ "src": "apa7_01_a.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "src": "apa7_01_a.wav",
+   "speaker": "buho",
+   "text": "¡Alto, tesista! Si estás haciendo tu tesis, podrías estar cometiendo estos cinco errores al citar con Apa siete. ¡Y quizás ni siquiera te has dado cuenta!",
+   "sub": "¡Alto, tesista! Si estás haciendo tu tesis, podrías estar cometiendo estos 5 errores al citar con APA 7. ¡Y quizás ni siquiera te has dado cuenta!",
+   "cut": [
+    0.0,
+    10.62
+   ],
+   "marks": {
+    "alto": 0.28,
+    "tesista": 0.715,
+    "si": 1.91,
+    "estas": 2.074,
+    "haciendo": 2.369,
+    "tu": 2.795,
+    "tesis": 2.959,
+    "podrias": 3.61,
+    "estar": 4.118,
+    "cometiendo": 4.471,
+    "estos": 5.135,
+    "cinco": 5.487,
+    "errores": 5.84,
+    "al": 6.348,
+    "citar": 6.544,
+    "con": 6.896,
+    "apa": 7.091,
+    "siete": 7.443,
+    "y": 8.39,
+    "quizas": 8.557,
+    "ni": 8.857,
+    "siquiera": 9.024,
+    "te": 9.458,
+    "has": 9.625,
+    "dado": 9.792,
+    "cuenta": 10.093
+   },
+   "words": [
+    [
+     "¡Alto,",
+     0.28
+    ],
+    [
+     "tesista!",
+     0.715
+    ],
+    [
+     "Si",
+     1.91
+    ],
+    [
+     "estás",
+     2.074
+    ],
+    [
+     "haciendo",
+     2.369
+    ],
+    [
+     "tu",
+     2.795
+    ],
+    [
+     "tesis,",
+     2.959
+    ],
+    [
+     "podrías",
+     3.61
+    ],
+    [
+     "estar",
+     4.118
+    ],
+    [
+     "cometiendo",
+     4.471
+    ],
+    [
+     "estos",
+     5.135
+    ],
+    [
+     "cinco",
+     5.487
+    ],
+    [
+     "errores",
+     5.84
+    ],
+    [
+     "al",
+     6.348
+    ],
+    [
+     "citar",
+     6.544
+    ],
+    [
+     "con",
+     6.896
+    ],
+    [
+     "Apa",
+     7.091
+    ],
+    [
+     "siete.",
+     7.443
+    ],
+    [
+     "¡Y",
+     8.39
+    ],
+    [
+     "quizás",
+     8.557
+    ],
+    [
+     "ni",
+     8.857
+    ],
+    [
+     "siquiera",
+     9.024
+    ],
+    [
+     "te",
+     9.458
+    ],
+    [
+     "has",
+     9.625
+    ],
+    [
+     "dado",
+     9.792
+    ],
+    [
+     "cuenta!",
+     10.093
+    ]
+   ]
+  },
+  {
+   "id": "s2_intro",
+   "src": "apa7_01_a.wav",
+   "speaker": "buho",
+   "text": "Quédate hasta el final, porque el quinto error puede hacer que presentes incorrectamente tus fuentes de información.",
+   "sub": "Quédate hasta el final, porque el quinto error puede hacer que presentes incorrectamente tus fuentes de información.",
+   "cut": [
+    10.62,
+    99.0
+   ],
+   "marks": {
+    "quedate": 11.15,
+    "hasta": 11.511,
+    "el": 11.762,
+    "final": 11.901,
+    "porque": 12.6,
+    "el_2": 12.896,
+    "quinto": 13.061,
+    "error": 13.357,
+    "puede": 14.02,
+    "hacer": 14.345,
+    "que": 14.669,
+    "presentes": 14.85,
+    "incorrectamente": 15.319,
+    "tus": 16.221,
+    "fuentes": 16.401,
+    "de": 16.726,
+    "informacion": 16.906
+   },
+   "words": [
+    [
+     "Quédate",
+     11.15
+    ],
+    [
+     "hasta",
+     11.511
+    ],
+    [
+     "el",
+     11.762
+    ],
+    [
+     "final,",
+     11.901
+    ],
+    [
+     "porque",
+     12.6
+    ],
+    [
+     "el",
+     12.896
+    ],
+    [
+     "quinto",
+     13.061
+    ],
+    [
+     "error",
+     13.357
+    ],
+    [
+     "puede",
+     14.02
+    ],
+    [
+     "hacer",
+     14.345
+    ],
+    [
+     "que",
+     14.669
+    ],
+    [
+     "presentes",
+     14.85
+    ],
+    [
+     "incorrectamente",
+     15.319
+    ],
+    [
+     "tus",
+     16.221
+    ],
+    [
+     "fuentes",
+     16.401
+    ],
+    [
+     "de",
+     16.726
+    ],
+    [
+     "información.",
+     16.906
+    ]
+   ]
+  },
+  {
+   "id": "s3_error1",
+   "src": "apa7_01_b.wav",
+   "speaker": "buho",
+   "text": "Si reproduces literalmente las palabras de un autor, debes incluir la página o un localizador alternativo cuando la fuente no esté paginada.",
+   "sub": "Si reproduces literalmente las palabras de un autor, debes incluir la página o un localizador alternativo cuando la fuente no esté paginada.",
+   "cut": [
+    0.0,
+    9.345
+   ],
+   "marks": {
+    "si": 0.36,
+    "reproduces": 0.544,
+    "literalmente": 1.171,
+    "las": 1.945,
+    "palabras": 2.129,
+    "de": 2.608,
+    "un": 2.792,
+    "autor": 2.977,
+    "debes": 3.73,
+    "incluir": 4.027,
+    "la": 4.325,
+    "pagina": 4.49,
+    "o": 4.919,
+    "un_2": 5.084,
+    "localizador": 5.249,
+    "alternativo": 5.943,
+    "cuando": 6.637,
+    "la_2": 7.24,
+    "fuente": 7.435,
+    "no": 7.786,
+    "este": 7.981,
+    "paginada": 8.332
+   },
+   "words": [
+    [
+     "Si",
+     0.36
+    ],
+    [
+     "reproduces",
+     0.544
+    ],
+    [
+     "literalmente",
+     1.171
+    ],
+    [
+     "las",
+     1.945
+    ],
+    [
+     "palabras",
+     2.129
+    ],
+    [
+     "de",
+     2.608
+    ],
+    [
+     "un",
+     2.792
+    ],
+    [
+     "autor,",
+     2.977
+    ],
+    [
+     "debes",
+     3.73
+    ],
+    [
+     "incluir",
+     4.027
+    ],
+    [
+     "la",
+     4.325
+    ],
+    [
+     "página",
+     4.49
+    ],
+    [
+     "o",
+     4.919
+    ],
+    [
+     "un",
+     5.084
+    ],
+    [
+     "localizador",
+     5.249
+    ],
+    [
+     "alternativo",
+     5.943
+    ],
+    [
+     "cuando",
+     6.637
+    ],
+    [
+     "la",
+     7.24
+    ],
+    [
+     "fuente",
+     7.435
+    ],
+    [
+     "no",
+     7.786
+    ],
+    [
+     "esté",
+     7.981
+    ],
+    [
+     "paginada.",
+     8.332
+    ]
+   ]
+  },
+  {
+   "id": "s4_error2",
+   "src": "apa7_01_b.wav",
+   "speaker": "buho",
+   "text": "¡Aunque escribas con tus propias palabras, también debes citar!",
+   "sub": "¡Aunque escribas con tus propias palabras, también debes citar!",
+   "cut": [
+    9.345,
+    13.38
+   ],
+   "marks": {
+    "aunque": 9.64,
+    "escribas": 9.963,
+    "con": 10.43,
+    "tus": 10.61,
+    "propias": 10.789,
+    "palabras": 11.113,
+    "tambien": 11.98,
+    "debes": 12.303,
+    "citar": 12.626
+   },
+   "words": [
+    [
+     "¡Aunque",
+     9.64
+    ],
+    [
+     "escribas",
+     9.963
+    ],
+    [
+     "con",
+     10.43
+    ],
+    [
+     "tus",
+     10.61
+    ],
+    [
+     "propias",
+     10.789
+    ],
+    [
+     "palabras,",
+     11.113
+    ],
+    [
+     "también",
+     11.98
+    ],
+    [
+     "debes",
+     12.303
+    ],
+    [
+     "citar!",
+     12.626
+    ]
+   ]
+  },
+  {
+   "id": "s5_error3",
+   "src": "apa7_01_b.wav",
+   "speaker": "buho",
+   "text": "Para una obra de tres o más autores, Apa siete utiliza el primer apellido seguido de et al, desde la primera cita, salvo casos de ambigüedad.",
+   "sub": "Para una obra de 3 o más autores, APA 7 utiliza el primer apellido seguido de et al., desde la primera cita, salvo casos de ambigüedad.",
+   "cut": [
+    13.38,
+    99.0
+   ],
+   "marks": {
+    "para": 13.76,
+    "una": 14.06,
+    "obra": 14.361,
+    "de": 14.661,
+    "tres": 14.828,
+    "o": 14.995,
+    "mas": 15.162,
+    "autores": 15.329,
+    "apa": 16.23,
+    "siete": 16.588,
+    "utiliza": 16.947,
+    "el": 17.624,
+    "primer": 17.823,
+    "apellido": 18.182,
+    "seguido": 18.859,
+    "de_2": 19.377,
+    "et": 19.576,
+    "al": 19.775,
+    "desde": 20.38,
+    "la": 20.654,
+    "primera": 20.807,
+    "cita": 21.203,
+    "salvo": 21.93,
+    "casos": 22.193,
+    "de_3": 22.456,
+    "ambiguedad": 22.602
+   },
+   "words": [
+    [
+     "Para",
+     13.76
+    ],
+    [
+     "una",
+     14.06
+    ],
+    [
+     "obra",
+     14.361
+    ],
+    [
+     "de",
+     14.661
+    ],
+    [
+     "tres",
+     14.828
+    ],
+    [
+     "o",
+     14.995
+    ],
+    [
+     "más",
+     15.162
+    ],
+    [
+     "autores,",
+     15.329
+    ],
+    [
+     "Apa",
+     16.23
+    ],
+    [
+     "siete",
+     16.588
+    ],
+    [
+     "utiliza",
+     16.947
+    ],
+    [
+     "el",
+     17.624
+    ],
+    [
+     "primer",
+     17.823
+    ],
+    [
+     "apellido",
+     18.182
+    ],
+    [
+     "seguido",
+     18.859
+    ],
+    [
+     "de",
+     19.377
+    ],
+    [
+     "et",
+     19.576
+    ],
+    [
+     "al,",
+     19.775
+    ],
+    [
+     "desde",
+     20.38
+    ],
+    [
+     "la",
+     20.654
+    ],
+    [
+     "primera",
+     20.807
+    ],
+    [
+     "cita,",
+     21.203
+    ],
+    [
+     "salvo",
+     21.93
+    ],
+    [
+     "casos",
+     22.193
+    ],
+    [
+     "de",
+     22.456
+    ],
+    [
+     "ambigüedad.",
+     22.602
+    ]
+   ]
+  },
+  {
+   "id": "s6_error4",
+   "src": "apa7_01_c.wav",
+   "speaker": "buho",
+   "text": "¡No basta con citar! También debes permitir que el lector encuentre la fuente.",
+   "sub": "¡No basta con citar! También debes permitir que el lector encuentre la fuente.",
+   "cut": [
+    0.0,
+    5.34
+   ],
+   "marks": {
+    "no": 0.32,
+    "basta": 0.541,
+    "con": 0.939,
+    "citar": 1.16,
+    "tambien": 2.0,
+    "debes": 2.352,
+    "permitir": 2.705,
+    "que": 3.214,
+    "el": 3.41,
+    "lector": 3.605,
+    "encuentre": 3.958,
+    "la": 4.467,
+    "fuente": 4.663
+   },
+   "words": [
+    [
+     "¡No",
+     0.32
+    ],
+    [
+     "basta",
+     0.541
+    ],
+    [
+     "con",
+     0.939
+    ],
+    [
+     "citar!",
+     1.16
+    ],
+    [
+     "También",
+     2.0
+    ],
+    [
+     "debes",
+     2.352
+    ],
+    [
+     "permitir",
+     2.705
+    ],
+    [
+     "que",
+     3.214
+    ],
+    [
+     "el",
+     3.41
+    ],
+    [
+     "lector",
+     3.605
+    ],
+    [
+     "encuentre",
+     3.958
+    ],
+    [
+     "la",
+     4.467
+    ],
+    [
+     "fuente.",
+     4.663
+    ]
+   ]
+  },
+  {
+   "id": "s7_error5",
+   "src": "apa7_01_c.wav",
+   "speaker": "buho",
+   "text": "La cita identifica la fuente dentro del texto; la referencia proporciona los datos necesarios para localizarla.",
+   "sub": "La cita identifica la fuente dentro del texto; la referencia proporciona los datos necesarios para localizarla.",
+   "cut": [
+    5.34,
+    99.0
+   ],
+   "marks": {
+    "la": 5.61,
+    "cita": 5.816,
+    "identifica": 6.188,
+    "la_2": 7.055,
+    "fuente": 7.261,
+    "dentro": 7.633,
+    "del": 8.004,
+    "texto": 8.211,
+    "la_3": 9.16,
+    "referencia": 9.342,
+    "proporciona": 9.963,
+    "los": 10.583,
+    "datos": 10.766,
+    "necesarios": 11.094,
+    "para": 11.714,
+    "localizarla": 12.043
+   },
+   "words": [
+    [
+     "La",
+     5.61
+    ],
+    [
+     "cita",
+     5.816
+    ],
+    [
+     "identifica",
+     6.188
+    ],
+    [
+     "la",
+     7.055
+    ],
+    [
+     "fuente",
+     7.261
+    ],
+    [
+     "dentro",
+     7.633
+    ],
+    [
+     "del",
+     8.004
+    ],
+    [
+     "texto;",
+     8.211
+    ],
+    [
+     "la",
+     9.16
+    ],
+    [
+     "referencia",
+     9.342
+    ],
+    [
+     "proporciona",
+     9.963
+    ],
+    [
+     "los",
+     10.583
+    ],
+    [
+     "datos",
+     10.766
+    ],
+    [
+     "necesarios",
+     11.094
+    ],
+    [
+     "para",
+     11.714
+    ],
+    [
+     "localizarla.",
+     12.043
+    ]
+   ]
+  },
+  {
+   "id": "s8_cierre",
+   "src": "apa7_01_d.wav",
+   "speaker": "buho",
+   "text": "¡Ahora ya conoces estos cinco errores! ¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!",
+   "sub": "¡Ahora ya conoces estos 5 errores! ¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!",
+   "cut": [
+    0.0,
+    8.665
+   ],
+   "marks": {
+    "ahora": 0.27,
+    "ya": 0.795,
+    "conoces": 0.997,
+    "estos": 1.522,
+    "cinco": 1.885,
+    "errores": 2.249,
+    "siguenos": 3.35,
+    "y": 3.849,
+    "comparte": 4.04,
+    "este": 4.539,
+    "video": 4.884,
+    "para": 5.383,
+    "aprender": 5.728,
+    "mas": 6.227,
+    "sobre": 6.418,
+    "tesis": 6.764,
+    "y_2": 7.109,
+    "normas": 7.301,
+    "apa": 7.646,
+    "siete": 7.991
+   },
+   "words": [
+    [
+     "¡Ahora",
+     0.27
+    ],
+    [
+     "ya",
+     0.795
+    ],
+    [
+     "conoces",
+     0.997
+    ],
+    [
+     "estos",
+     1.522
+    ],
+    [
+     "cinco",
+     1.885
+    ],
+    [
+     "errores!",
+     2.249
+    ],
+    [
+     "¡Síguenos",
+     3.35
+    ],
+    [
+     "y",
+     3.849
+    ],
+    [
+     "comparte",
+     4.04
+    ],
+    [
+     "este",
+     4.539
+    ],
+    [
+     "video",
+     4.884
+    ],
+    [
+     "para",
+     5.383
+    ],
+    [
+     "aprender",
+     5.728
+    ],
+    [
+     "más",
+     6.227
+    ],
+    [
+     "sobre",
+     6.418
+    ],
+    [
+     "tesis",
+     6.764
+    ],
+    [
+     "y",
+     7.109
+    ],
+    [
+     "normas",
+     7.301
+    ],
+    [
+     "Apa",
+     7.646
+    ],
+    [
+     "siete!",
+     7.991
+    ]
+   ]
+  },
+  {
+   "id": "s9_marca",
+   "src": "apa7_01_d.wav",
+   "speaker": "buho",
+   "text": "Grupo Cea. Tu investigación merece calidad.",
+   "sub": "GROUP CEA. Tu investigación merece calidad.",
+   "cut": [
+    8.665,
+    99.0
+   ],
+   "marks": {
+    "grupo": 8.94,
+    "cea": 9.311,
+    "tu": 10.16,
+    "investigacion": 10.37,
+    "merece": 11.251,
+    "calidad": 11.796
+   },
+   "words": [
+    [
+     "Grupo",
+     8.94
+    ],
+    [
+     "Cea.",
+     9.311
+    ],
+    [
+     "Tu",
+     10.16
+    ],
+    [
+     "investigación",
+     10.37
+    ],
+    [
+     "merece",
+     11.251
+    ],
+    [
+     "calidad.",
+     11.796
+    ]
+   ]
+  }
+ ]
+}

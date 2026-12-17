@@ -13,7 +13,7 @@
 //   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
 //   /cea-isotipo.webp         isotipo de GROUP CEA (assets/cea/isotipo.webp)
 //   /avimax-am.png            logo «AM» de AviMax (preview/avimax-am.png, dibujado con src/lib/avimax/marca.mjs)
-//   <video> = jurado3-01 … jurado3-10 | jurado2-01 … jurado2-10 | cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | tut-tesista-h | tut-tesista-v | tut-asesor-h | tut-asesor-v | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
+//   <video> = apa7-01 | jurado3-01 … jurado3-10 | jurado2-01 … jurado2-10 | cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | tut-tesista-h | tut-tesista-v | tut-asesor-h | tut-asesor-v | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
 //
 // Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
 // ffmpeg (FFMPEG, imageio-ffmpeg vía PYTHON/python3, o ffmpeg del PATH), se genera al arrancar.
@@ -34,6 +34,7 @@ const HOST = process.env.HOST || '0.0.0.0';
 
 // Pestañas de la página: la serie del 11/11/2026 va en su propia pestaña; el resto, en «Videos anteriores».
 const PESTANAS = [
+  { id: 'normas-apa-7', titulo: 'Búho CEA te enseña · Normas APA 7' },
   { id: 'avimax', titulo: 'AviMax' },
   { id: 'jurado-nivel-3', titulo: 'El jurado pregunta · Nivel 3' },
   { id: 'jurado-nivel-2', titulo: 'El jurado pregunta · Nivel 2' },
@@ -43,6 +44,8 @@ const PESTANAS = [
 ];
 
 const GRUPOS = [
+  { id: 'apa7', pestana: 'normas-apa-7', titulo: 'GROUP CEA · Búho CEA te enseña – Normas APA 7', icono: '/cea-isotipo.webp',
+    nota: 'Serie nueva de tutoriales animados para TikTok y Facebook Reels (9:16, 40 a 60 s) con el búho de GROUP CEA como protagonista: gancho, introducción, explicación con ejemplos visuales en tarjetas tipo documento (INCORRECTO ✗ / CORRECTO ✓, con letra tipo Times) y cierre con «¡Síguenos y comparte…!» y el logo. Más interactiva: sellos, lupa, casillas que se completan, contador de errores y una tesista animada que reacciona. Música nueva con instrumentos reales (piano eléctrico, marimba, kalimba, cuerdas, metales y batería). Autores, títulos y DOI son ilustrativos; cada universidad puede pedir requisitos adicionales. Video 1 de prueba.' },
   { id: 'avimax', pestana: 'avimax', titulo: 'AviMax · Promoción y demo (avimax-by-dc.web.app)', icono: '/avimax-am.png',
     nota: 'Video horizontal 16:9 de unos 64 s, con historia y demo: Julio, un avicultor (personaje ficticio), descubre las bajas cuando el ciclo ya cerró; con AviMax crea el lote, registra el día desde el celular, ve los indicadores contra su meta y la alerta en rojo el mismo día. Usa la identidad de la web (tema oscuro, amarillo pollito, letra Inter y el logo «AM»), la captura real del panel de la demo, las fotos de la web y una música nueva. Voces: narradora y Julio.' },
   { id: 'jurado3', pestana: 'jurado-nivel-3', titulo: 'GROUP CEA · El jurado pregunta – Nivel 3 (tercera tanda)', icono: '/cea-isotipo.webp',
@@ -70,6 +73,11 @@ const GRUPOS = [
 
 // portada = segundo del fotograma que se usa como portada
 const VIDEOS = [
+  {
+    slug: 'apa7-01', grupo: 'apa7', tipo: 'Video 1 · prueba', titulo: '5 errores que cometes al citar con APA 7', portada: 6.6,
+    archivo: 'group-cea_apa7-01_5-errores-al-citar_60s_9x16.mp4',
+    desc: 'Gancho: señal de ¡ALTO! con cintas de «ATENCIÓN», «¡TESISTA!» y el documento «Tesis_final_v7.docx» con cinco subrayados rojos numerados; entra en grande «5 ERRORES AL CITAR CON APA 7». Intro: el contador de errores se llena y el error 5 queda con candado («AL FINAL DEL VIDEO»), con «¡HASTA EL FINAL!». Error 1, falta la página en la cita textual: sello FALTA LA PÁGINA, se escribe «p. 25» y, si no hay páginas, párrafo o marca de tiempo. Error 2, parafrasear sin reconocer al autor: sello SIN FUENTE y la idea vuelve a su autor. Error 3, et al.: cuatro autores se juntan en «Pérez et al.», desde la primera cita y salvo ambigüedad. Error 4, olvidar una fuente en las referencias: la lupa busca a Pérez (2023) en la lista, NO ESTÁ, y la entrada se agrega. Error 5, se abre el candado: la cita va dentro del texto y la referencia completa va en la lista. Cierre: repaso exprés, confeti, SÍGUENOS → SIGUIENDO, COMPARTE y la tarjeta de GROUP CEA con «Tu investigación merece calidad», el WhatsApp y la web. Ejemplos ilustrativos.',
+  },
   {
     slug: 'avimax-promo', grupo: 'avimax', tipo: 'Promoción + demo · horizontal', titulo: 'AviMax: el lote te dice cómo va antes de que sea tarde', portada: 18.7, horizontal: true,
     archivo: 'avimax_promocion-demo_64s_16x9.mp4',
