@@ -4,6 +4,7 @@ import { A, texto, rr, sombra, sinSombra, eo, sstep, ventana, pulso, escalarEn }
 import { confeti, onda } from './fondo.mjs';
 import { directorBuho } from './viaje.mjs';
 import { apa7Storyboard } from './plantilla.mjs';
+import { ganchoEntrevista, introEntrevista } from './impacto.mjs';
 import { tiempos, EST, camaraSerie, viajeTesis, llamadaFinal, toquesCTA, clavesCTA, cuesCTA, lema, cuesMarca, cue as C } from './serie.mjs';
 
 export const SALIDA = 'group-cea_apa7-07_comunicacion-personal_47s_9x16.mp4';
@@ -23,45 +24,40 @@ export function buildStoryboard(tl) {
   }
   function label(ctx,s,x,y,{size=40,color=A.navyD,f='M900',align='center'}={}) { texto(ctx,s,x,y,{f,size,color,align}); }
   function pop(ctx,t,t0,draw) { const k=eo(clamp((t-t0)/.3)); if(k<=0)return; ctx.save();ctx.globalAlpha*=k;ctx.translate(0,18*(1-k));draw();ctx.restore(); }
-  function apertura(ctx,t) {
-    // Micrófono de entrevista y cinta STORYTIME, sin personajes secundarios.
-    const k=eo(clamp(t/.35)); ctx.save(); escalarEn(ctx,540,720,.87+.13*k);
-    ctx.fillStyle='#C89B3C'; rr(ctx,460,380,160,300,80);ctx.fill();
-    ctx.lineWidth=12;ctx.strokeStyle=A.blanco;ctx.beginPath();ctx.arc(540,560,126,0,Math.PI);ctx.stroke();
-    ctx.fillStyle=A.blanco;rr(ctx,530,686,20,82,8);ctx.fill();rr(ctx,475,758,130,17,8);ctx.fill();
-    for(let j=0;j<5;j++){ctx.fillStyle='rgba(11,46,89,.28)';rr(ctx,481,414+j*43,118,9,5);ctx.fill();}
-    ctx.strokeStyle=A.oroL;ctx.lineWidth=8;for(let j=0;j<3;j++){let rad=170+j*48+14*Math.sin(t*4-j);ctx.globalAlpha=.7-j*.17;ctx.beginPath();ctx.arc(540,530,rad,-.65,.65);ctx.stroke();ctx.beginPath();ctx.arc(540,530,rad,Math.PI-.65,Math.PI+.65);ctx.stroke();}
-    ctx.restore();
-    pop(ctx,t,.05,()=>label(ctx,'STORYTIME',540,330,{size:72,color:A.oroL}));
-    pop(ctx,t,.5,()=>{label(ctx,'¿ENTREVISTASTE',540,900,{size:62,color:A.blanco});label(ctx,'A UN ESPECIALISTA?',540,982,{size:61,color:A.blanco});});
-    pop(ctx,t,a('no')-.05,()=>{ctx.save();ctx.translate(540,1080);ctx.rotate(-.045);rr(ctx,-365,-57,730,114,20);ctx.fillStyle=A.rojo;ctx.fill();label(ctx,'¡NO ES UN LIBRO!',0,3,{size:59,color:A.blanco});ctx.restore();});
-  }
-  function intro(ctx,t) {
-    pop(ctx,t,sw[1]+.04,()=>{label(ctx,'COMUNICACIÓN',540,530,{size:72,color:A.blanco});label(ctx,'PERSONAL',540,625,{size:92,color:A.oroL});});
-    pop(ctx,t,b('citar'),()=>{tarjeta(ctx,t,{x:125,y:735,w:830,h:250,t0:b('citar')});label(ctx,'¿DÓNDE SE CITA?',540,820,{size:46});label(ctx,'APA 7',540,920,{size:69,color:A.azul});});
-  }
+  function apertura(ctx,t) { ganchoEntrevista(ctx,t,porId.s1_gancho); }
+  function intro(ctx,t) { introEntrevista(ctx,t,porId.s2_intro,sw[1]); }
   function solo(ctx,t) {
     // Tres comunicaciones visuales: micrófono, sobre y diálogo. Los iconos viajan hacia el texto.
     const t0=[sw[2]+.25,c('correos'),c('conversaciones')];const names=['ENTREVISTA','CORREO','DIÁLOGO'];
-    t0.forEach((ts,j)=>{const u=eo(clamp((t-ts+.3)/.5));if(u<=0)return;const x=220+j*320,y=565;ctx.save();ctx.globalAlpha*=u;ctx.translate(x,y+(1-u)*90);ctx.rotate((1-u)*(j-1)*.3);ctx.fillStyle='#F7FAFD';rr(ctx,-125,-105,250,210,26);ctx.fill();ctx.strokeStyle=A.oroD;ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle=A.azul;ctx.lineWidth=9;
+    t0.forEach((ts,j)=>{const u=eo(clamp((t-ts+.3)/.5));if(u<=0)return;const settle=j===0?eo(clamp((t-c('correos')+.7)/.6)):j===2?eo(clamp((t-ts)/.65)):1;
+      const dest=220+j*320,x=lerp(540,dest,settle),y=565;ctx.save();ctx.globalAlpha*=u;ctx.translate(x,y+(1-u)*90);ctx.rotate((1-u)*(j-1)*.3);const sc=j===0?lerp(1.45,1,settle):1;ctx.scale(sc,sc);ctx.fillStyle='#F7FAFD';rr(ctx,-125,-105,250,210,26);ctx.fill();ctx.strokeStyle=A.oroD;ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle=A.azul;ctx.lineWidth=9;
       if(j===0){ctx.beginPath();ctx.arc(0,-20,36,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(0,16);ctx.lineTo(0,60);ctx.lineTo(40,60);ctx.stroke();}
       if(j===1){rr(ctx,-66,-45,132,95,12);ctx.stroke();ctx.beginPath();ctx.moveTo(-63,-39);ctx.lineTo(0,6);ctx.lineTo(63,-39);ctx.stroke();}
       if(j===2){rr(ctx,-68,-50,136,96,22);ctx.stroke();ctx.beginPath();ctx.moveTo(-32,46);ctx.lineTo(-47,71);ctx.lineTo(1,46);ctx.stroke();}
       label(ctx,names[j],0,82,{size:25,color:A.navyD});ctx.restore();});
+    // Las tres comunicaciones confluyen en la hoja: rutas punteadas y un destello acompañan la voz.
+    const route=eo(clamp((t-c('unicamente')+.5)/.6));if(route>0){ctx.save();ctx.strokeStyle=A.oroL;ctx.lineWidth=7;ctx.setLineDash([13,12]);[220,540,860].forEach(x=>{ctx.beginPath();ctx.moveTo(x,680);ctx.lineTo(lerp(x,540,route),lerp(680,745,route));ctx.stroke();});ctx.setLineDash([]);ctx.restore();onda(ctx,540,745,t,c('unicamente'),{r0:20,r1:190,achata:.5,color:'242,201,106',ancho:7});}
     pop(ctx,t,c('unicamente')-.4,()=>{const u=eo(clamp((t-c('unicamente')+.4)/.6));ctx.save();ctx.translate(0,120*(1-u));tarjeta(ctx,t,{x:90,y:750,w:900,h:285,t0:c('unicamente')-.4});label(ctx,'SOLO EN EL TEXTO',540,805,{size:42,color:'#137B4B'});ctx.strokeStyle=A.oroD;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(540,705);ctx.lineTo(540,742);ctx.stroke();ctx.restore();});
     pop(ctx,t,c('dentro')-.1,()=>{label(ctx,'(A. López, comunicación personal,',540,893,{f:'T400',size:43});label(ctx,'15 de marzo de 2026).',540,957,{f:'T400',size:46});});
   }
   function narrativa(ctx,t) {
     tarjeta(ctx,t,{y:465,h:460,t0:sw[3]+.1});
+    if(t<d('lopez')){ctx.save();ctx.globalAlpha=.4;ctx.fillStyle='#A9BFD2';rr(ctx,260,620,560,12,6);ctx.fill();rr(ctx,310,700,460,12,6);ctx.fill();rr(ctx,355,780,370,12,6);ctx.fill();ctx.restore();}
     pop(ctx,t,sw[3]+.25,()=>label(ctx,'CITA NARRATIVA',540,540,{size:46,color:A.azul}));
     pop(ctx,t,d('lopez')-.1,()=>label(ctx,'A. López',540,638,{size:63,f:'T700'}));
     pop(ctx,t,d('comunicacion')-.1,()=>label(ctx,'(comunicación personal,',540,720,{size:48,f:'T400'}));
     pop(ctx,t,d('quince')-.1,()=>label(ctx,'15 de marzo de 2026)',540,790,{size:48,f:'T400'}));
     pop(ctx,t,d('explico')-.1,()=>label(ctx,'explicó que…',540,865,{size:48,f:'T400'}));
+    // Pluma y subrayado: sigue el apellido, la fecha y la conclusión al ritmo del ejemplo.
+    const active=t<d('comunicacion')?638:t<d('quince')?720:t<d('explico')?790:865;
+    const ink=eo(clamp((t-(active===638?d('lopez'):active===720?d('comunicacion'):active===790?d('quince'):d('explico')))/.5));
+    ctx.save();ctx.strokeStyle='#C89B3C';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(325,active+35);ctx.lineTo(lerp(325,755,ink),active+35);ctx.stroke();ctx.translate(lerp(325,755,ink),active+22);ctx.rotate(.5);rr(ctx,-6,-30,12,60,6);ctx.fillStyle='#1B5AA3';ctx.fill();ctx.restore();
+
   }
   function recuerda(ctx,t) {
     tarjeta(ctx,t,{y:460,h:440,t0:sw[4]+.1});
     pop(ctx,t,sw[4]+.25,()=>{label(ctx,'LISTA DE REFERENCIAS',540,555,{size:40});label(ctx,'ENTREVISTA PERSONAL',540,665,{size:43,f:'T700'});ctx.strokeStyle=A.rojo;ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(175,645);const u=eo(clamp((t-e('no'))/.5));ctx.lineTo(lerp(175,905,u),lerp(645,685,u));ctx.stroke();});
+    if(t>e('no'))onda(ctx,540,660,t,e('no'),{r0:30,r1:420,achata:.4,color:'220,65,60',ancho:9});
     pop(ctx,t,e('porque')-.15,()=>{rr(ctx,145,740,790,100,20);ctx.fillStyle='#FFEBE7';ctx.fill();label(ctx,'NO ES RECUPERABLE',540,790,{size:45,color:A.rojo});});
   }
   function cierre(ctx,t){ pop(ctx,t,sw[5]+.1,()=>{label(ctx,'¡RECUERDA!',540,560,{size:80,color:A.oroL});label(ctx,'EN EL TEXTO',540,710,{size:66,color:A.blanco});label(ctx,'NO EN REFERENCIAS',540,825,{size:58,color:A.blanco});}); }
@@ -75,7 +71,7 @@ export function buildStoryboard(tl) {
     [sw[5]-.05,{x:540,y:1840,w:480},.45,{arco:-70}], ...clavesCTA({tapS,tapC,tPara:g('para'),tMarca:sw[7]})
   ],{saltos:[[a('no'),50,.3],[c('unicamente'),50,.3],[d('lopez'),40,.3],[e('referencias'),45,.3],[f('detalle'),45,.3]],niega:[[a('no'),a('libro')+.3],[e('no'),e('referencias')+.3]]});
   const buho={glow:.85,claves:[[0,'curioso'],[a('no'),'serio'],[sw[1],'feliz'],[sw[2],'pensativo'],[c('unicamente'),'idea'],[sw[3],'confiado'],[sw[4],'serio'],[sw[5],'emocionado'],[sw[6],'guino'],[sw[7],'birrete']]};
-  const cues=[C(.02,'mic_on',.6),C(.05,'boom',.45),C(a('no'),'error',.55),C(sw[1],'whoosh',.5),C(sw[2],'paper',.5),
+  const cues=[C(.02,'mic_on',.6),C(.05,'boom',.45),C(a('especialista')+.15,'swipe',.35),C(a('no'),'error',.55),C(sw[1],'whoosh',.5),C(b('comunicacion')-.2,'paper',.35),C(sw[2],'paper',.5),
     ...['entrevistas','correos','conversaciones','unicamente'].map(x=>C(c(x),'pop',.45)),C(sw[3],'swipe',.5),C(d('lopez'),'typing',.4),
     C(sw[4],'whoosh',.5),C(e('referencias'),'error',.5),C(e('porque'),'ding',.45),C(sw[5],'success',.5),...cuesCTA(g,{tapS,tapC}),...cuesMarca(sw[7],h,'diferencia')];
   return apa7Storyboard(tl,{
