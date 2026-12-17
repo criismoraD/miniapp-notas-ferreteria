@@ -722,6 +722,8 @@ for _n, (_tempo, _gaps) in APA7_SERIE.items():
     EXPLICA_OPTS[f"cea-apa7-{_n:02d}"] = dict(at=0.22, max_inner_pause=0.17 if _n == 11 else 0.2, outro_tail=1.9,
                                               max_pause={"s1_gancho": 0.3}, gaps=dict(_gaps))
 
+# La nueva toma del gancho necesita un poco menos de cola, sin acelerar la frase.
+EXPLICA_OPTS["cea-apa7-11"]["outro_tail"] = 1.7
 
 def explica_project(name):
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explica", f"{EXPLICA_ALIAS.get(name, name)}.json")
@@ -741,6 +743,16 @@ def explica_project(name):
             seg["max_pause"] = s["max_pause"]
         if s["id"] in opts.get("tempos", {}):      # tempo propio de la escena (p. ej. respuestas más pausadas)
             seg["tempo"] = opts["tempos"][s["id"]]
+        if name == "cea-apa7-11" and s["id"] == "s1_gancho":
+            # Toma nueva, grabada completa para pronunciar «cuidado» con claridad.
+            # Marcas medidas en el WAV nuevo (segundos de la toma original).
+            tiempos = [0.24, 0.50, 0.86, 1.00, 1.44, 1.78, 3.06, 4.07, 4.40, 4.69, 5.06, 5.88, 6.21, 6.57]
+            claves = ["tus", "tablas", "y", "figuras", "estan", "desordenadas", "cuidado", "apa", "siete", "tambien", "establece", "como", "debes", "presentarlas"]
+            seg["src"] = "apa7_11_gancho_v2.wav"
+            seg["cut"] = (0.0, 99.0)
+            seg["marks"] = dict(zip(claves, tiempos))
+            seg["words"] = [[w[0], t] for w, t in zip(s["words"], tiempos)]
+            seg["tempo"] = 1.16
         segs.append(seg)
     sched = {segs[0]["id"]: dict(at=opts.get("at", 0.35))}   # «at»: cuándo empieza la voz (apertura más larga)
     gap = opts.get("gap")              # separación general entre escenas (por defecto 0.36 s; 0.40 s antes del cierre)

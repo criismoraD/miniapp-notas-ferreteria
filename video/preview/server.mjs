@@ -107,27 +107,27 @@ const VIDEOS = [
   {
     slug: 'apa7-07', grupo: 'apa7', tipo: 'Video 7 · semana 3', titulo: '¿Cómo citar una comunicación personal en APA 7?', portada: 2.0,
     archivo: 'group-cea_apa7-07_comunicacion-personal_47s_9x16.mp4',
-    desc: 'Gancho STORYTIME con micrófono: una entrevista no se cita como un libro. El búho explica las comunicaciones no recuperables, presenta citas parentética y narrativa ilustrativas y recuerda que no van en la lista de referencias. Cierre con SÍGUENOS, COMPARTE y GROUP CEA.',
+    desc: 'Gancho STORYTIME con micrófono y ondas; entrevista, sobre y diálogo se convierten en una cita, y el búho recuerda que una entrevista no recuperable no se cita como un libro. El búho explica las comunicaciones no recuperables, presenta citas parentética y narrativa ilustrativas y recuerda que no van en la lista de referencias. Cierre con SÍGUENOS, COMPARTE y GROUP CEA.',
   },
   {
     slug: 'apa7-08', grupo: 'apa7', tipo: 'Video 8 · semana 3', titulo: '¿Todas tus citas aparecen en las referencias?', portada: 1.2,
     archivo: 'group-cea_apa7-08_citas-y-referencias_41s_9x16.mp4',
-    desc: 'Última hora: falta una fuente. Compara citas y referencias, explica la regla general y la excepción de comunicaciones personales. Ejemplos ilustrativos.',
+    desc: 'Última hora: dos hojas entran en escena; sus citas y referencias se emparejan y una queda sin pareja. Un sobre representa la excepción de comunicaciones personales. Ejemplos ilustrativos.',
   },
   {
     slug: 'apa7-09', grupo: 'apa7', tipo: 'Video 9 · semana 3', titulo: '¿Cómo elaborar la referencia de un libro?', portada: 1.2,
     archivo: 'group-cea_apa7-09_referencia-de-libro_46s_9x16.mp4',
-    desc: 'Reto APA 7: autor, año, título en cursiva y editorial; sin ciudad. Incluye invitación a comentar. Ejemplo ilustrativo.',
+    desc: 'Reto APA 7: las piezas vuelan desde un libro y construyen la referencia: autor, año, título en cursiva y editorial, sin ciudad. Incluye invitación a comentar. Ejemplo ilustrativo.',
   },
   {
     slug: 'apa7-10', grupo: 'apa7', tipo: 'Video 10 · semana 4', titulo: '¿Cómo colocar correctamente el DOI?', portada: 1.2,
     archivo: 'group-cea_apa7-10_como-escribir-el-doi_42s_9x16.mp4',
-    desc: 'Alerta DOI: formato URL, obras impresas y uso del DOI real. El enlace mostrado es ilustrativo.',
+    desc: 'Alerta DOI: una etiqueta se corrige a formato URL; una hoja de artículo y una ficha ilustran el DOI en obras impresas y la necesidad de usar el DOI real. El enlace mostrado es ilustrativo.',
   },
   {
-    slug: 'apa7-11', grupo: 'apa7', tipo: 'Video 11 · semana 4', titulo: '¿Cómo presentar tablas y figuras?', portada: 1.2,
+    slug: 'apa7-11', grupo: 'apa7', tipo: 'Video 11 · semana 4', titulo: '¿Cómo presentar tablas y figuras?', portada: 4.0,
     archivo: 'group-cea_apa7-11_tablas-y-figuras_55s_9x16.mp4',
-    desc: 'Número, título, contenido y nota; figuras, orden y menciones en el texto. Incluye invitación a comentar. Datos ilustrativos.',
+    desc: 'Una tabla desordenada se recompone; sus piezas llegan una a una: número, título, contenido y nota. Después aparecen una figura, su orden y las menciones en el texto. Incluye invitación a comentar. Datos ilustrativos.',
   },
   {
     slug: 'avimax-promo', grupo: 'avimax', tipo: 'Promoción + demo · horizontal', titulo: 'AviMax: el lote te dice cómo va antes de que sea tarde', portada: 18.7, horizontal: true,

@@ -819,10 +819,11 @@ escribe y se envía) para generar interacción.
 | 8 · ¿Todas tus citas aparecen en las referencias? | `group-cea_apa7-08_citas-y-referencias_41s_9x16.mp4` | 40,8 s |
 | 9 · ¿Cómo elaborar la referencia de un libro? | `group-cea_apa7-09_referencia-de-libro_46s_9x16.mp4` | 46,1 s |
 | 10 · ¿Cómo colocar correctamente el DOI? | `group-cea_apa7-10_como-escribir-el-doi_42s_9x16.mp4` | 42,2 s |
-| 11 · ¿Cómo presentar tablas y figuras? | `group-cea_apa7-11_tablas-y-figuras_55s_9x16.mp4` | 54,6 s |
+| 11 · ¿Cómo presentar tablas y figuras? | `group-cea_apa7-11_tablas-y-figuras_55s_9x16.mp4` | 55,0 s |
 
 El ZIP de la serie completa se genera bajo demanda en la vista previa (botón «Descargar los 11 videos»); contiene solo las versiones actuales de APA 7. No se versiona por superar el límite de 100 MiB de GitHub.
 
+- **Segunda versión 7–11**: más elementos visuales animados (comunicaciones que viajan a la cita, comparación de hojas, libro que arma una referencia, identificador que pasa a formato de enlace y tabla que se ordena); el gancho del video 11 se regrabó para mejorar «cuidado».
 - **Videos 8–11**: comparación de citas y referencias (con excepción de comunicaciones personales); referencia de libro sin ciudad; DOI como URL; tablas y figuras con número, título, contenido y nota cuando corresponda. Los videos 9 y 11 invitan a comentar. Ejemplos ilustrativos.
 - **Video 7** (semana 3): STORYTIME con micrófono; comunicaciones no recuperables solo en el texto, ejemplo parentético y narrativo, y recordatorio de que no se incluyen en referencias. Ejemplos ilustrativos.
 

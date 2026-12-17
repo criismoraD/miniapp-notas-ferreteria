@@ -1,5 +1,5 @@
 // Búho CEA te enseña · 07: comunicaciones personales. Ejemplos ilustrativos.
-import { clamp } from '../../core.mjs';
+import { clamp, lerp } from '../../core.mjs';
 import { A, texto, rr, sombra, sinSombra, eo, sstep, ventana, pulso, escalarEn } from './base.mjs';
 import { confeti, onda } from './fondo.mjs';
 import { directorBuho } from './viaje.mjs';
@@ -30,6 +30,7 @@ export function buildStoryboard(tl) {
     ctx.lineWidth=12;ctx.strokeStyle=A.blanco;ctx.beginPath();ctx.arc(540,560,126,0,Math.PI);ctx.stroke();
     ctx.fillStyle=A.blanco;rr(ctx,530,686,20,82,8);ctx.fill();rr(ctx,475,758,130,17,8);ctx.fill();
     for(let j=0;j<5;j++){ctx.fillStyle='rgba(11,46,89,.28)';rr(ctx,481,414+j*43,118,9,5);ctx.fill();}
+    ctx.strokeStyle=A.oroL;ctx.lineWidth=8;for(let j=0;j<3;j++){let rad=170+j*48+14*Math.sin(t*4-j);ctx.globalAlpha=.7-j*.17;ctx.beginPath();ctx.arc(540,530,rad,-.65,.65);ctx.stroke();ctx.beginPath();ctx.arc(540,530,rad,Math.PI-.65,Math.PI+.65);ctx.stroke();}
     ctx.restore();
     pop(ctx,t,.05,()=>label(ctx,'STORYTIME',540,330,{size:72,color:A.oroL}));
     pop(ctx,t,.5,()=>{label(ctx,'¿ENTREVISTASTE',540,900,{size:62,color:A.blanco});label(ctx,'A UN ESPECIALISTA?',540,982,{size:61,color:A.blanco});});
@@ -40,21 +41,27 @@ export function buildStoryboard(tl) {
     pop(ctx,t,b('citar'),()=>{tarjeta(ctx,t,{x:125,y:735,w:830,h:250,t0:b('citar')});label(ctx,'¿DÓNDE SE CITA?',540,820,{size:46});label(ctx,'APA 7',540,920,{size:69,color:A.azul});});
   }
   function solo(ctx,t) {
-    tarjeta(ctx,t,{y:425,h:610,t0:sw[2]+.12});
-    pop(ctx,t,sw[2]+.25,()=>label(ctx,'ENTREVISTA NO RECUPERABLE',540,515,{size:35}));
-    pop(ctx,t,c('correos')-.1,()=>label(ctx,'CORREO PRIVADO',540,590,{size:39}));
-    pop(ctx,t,c('conversaciones')-.1,()=>label(ctx,'CONVERSACIÓN',540,665,{size:39}));
-    pop(ctx,t,c('unicamente')-.15,()=>{rr(ctx,150,730,780,86,18);ctx.fillStyle='#DDF4E7';ctx.fill();label(ctx,'SOLO EN EL TEXTO',540,775,{size:48,color:'#137B4B'});});
-    pop(ctx,t,c('dentro'),()=>{label(ctx,'(A. López, comunicación personal,',540,894,{f:'T400',size:43});label(ctx,'15 de marzo de 2026).',540,956,{f:'T400',size:46});});
+    // Tres comunicaciones visuales: micrófono, sobre y diálogo. Los iconos viajan hacia el texto.
+    const t0=[sw[2]+.25,c('correos'),c('conversaciones')];const names=['ENTREVISTA','CORREO','DIÁLOGO'];
+    t0.forEach((ts,j)=>{const u=eo(clamp((t-ts+.3)/.5));if(u<=0)return;const x=220+j*320,y=565;ctx.save();ctx.globalAlpha*=u;ctx.translate(x,y+(1-u)*90);ctx.rotate((1-u)*(j-1)*.3);ctx.fillStyle='#F7FAFD';rr(ctx,-125,-105,250,210,26);ctx.fill();ctx.strokeStyle=A.oroD;ctx.lineWidth=5;ctx.stroke();ctx.strokeStyle=A.azul;ctx.lineWidth=9;
+      if(j===0){ctx.beginPath();ctx.arc(0,-20,36,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(0,16);ctx.lineTo(0,60);ctx.lineTo(40,60);ctx.stroke();}
+      if(j===1){rr(ctx,-66,-45,132,95,12);ctx.stroke();ctx.beginPath();ctx.moveTo(-63,-39);ctx.lineTo(0,6);ctx.lineTo(63,-39);ctx.stroke();}
+      if(j===2){rr(ctx,-68,-50,136,96,22);ctx.stroke();ctx.beginPath();ctx.moveTo(-32,46);ctx.lineTo(-47,71);ctx.lineTo(1,46);ctx.stroke();}
+      label(ctx,names[j],0,82,{size:25,color:A.navyD});ctx.restore();});
+    pop(ctx,t,c('unicamente')-.4,()=>{const u=eo(clamp((t-c('unicamente')+.4)/.6));ctx.save();ctx.translate(0,120*(1-u));tarjeta(ctx,t,{x:90,y:750,w:900,h:285,t0:c('unicamente')-.4});label(ctx,'SOLO EN EL TEXTO',540,805,{size:42,color:'#137B4B'});ctx.strokeStyle=A.oroD;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(540,705);ctx.lineTo(540,742);ctx.stroke();ctx.restore();});
+    pop(ctx,t,c('dentro')-.1,()=>{label(ctx,'(A. López, comunicación personal,',540,893,{f:'T400',size:43});label(ctx,'15 de marzo de 2026).',540,957,{f:'T400',size:46});});
   }
   function narrativa(ctx,t) {
     tarjeta(ctx,t,{y:465,h:460,t0:sw[3]+.1});
     pop(ctx,t,sw[3]+.25,()=>label(ctx,'CITA NARRATIVA',540,540,{size:46,color:A.azul}));
-    pop(ctx,t,d('lopez')-.1,()=>{label(ctx,'A. López',540,638,{size:63,f:'T700'});label(ctx,'(comunicación personal,',540,720,{size:48,f:'T400'});label(ctx,'15 de marzo de 2026)',540,790,{size:48,f:'T400'});label(ctx,'explicó que…',540,865,{size:48,f:'T400'});});
+    pop(ctx,t,d('lopez')-.1,()=>label(ctx,'A. López',540,638,{size:63,f:'T700'}));
+    pop(ctx,t,d('comunicacion')-.1,()=>label(ctx,'(comunicación personal,',540,720,{size:48,f:'T400'}));
+    pop(ctx,t,d('quince')-.1,()=>label(ctx,'15 de marzo de 2026)',540,790,{size:48,f:'T400'}));
+    pop(ctx,t,d('explico')-.1,()=>label(ctx,'explicó que…',540,865,{size:48,f:'T400'}));
   }
   function recuerda(ctx,t) {
     tarjeta(ctx,t,{y:460,h:440,t0:sw[4]+.1});
-    pop(ctx,t,sw[4]+.25,()=>{label(ctx,'LISTA DE REFERENCIAS',540,555,{size:40});label(ctx,'ENTREVISTA PERSONAL',540,665,{size:43,f:'T700'});ctx.strokeStyle=A.rojo;ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(175,645);ctx.lineTo(905,685);ctx.stroke();});
+    pop(ctx,t,sw[4]+.25,()=>{label(ctx,'LISTA DE REFERENCIAS',540,555,{size:40});label(ctx,'ENTREVISTA PERSONAL',540,665,{size:43,f:'T700'});ctx.strokeStyle=A.rojo;ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(175,645);const u=eo(clamp((t-e('no'))/.5));ctx.lineTo(lerp(175,905,u),lerp(645,685,u));ctx.stroke();});
     pop(ctx,t,e('porque')-.15,()=>{rr(ctx,145,740,790,100,20);ctx.fillStyle='#FFEBE7';ctx.fill();label(ctx,'NO ES RECUPERABLE',540,790,{size:45,color:A.rojo});});
   }
   function cierre(ctx,t){ pop(ctx,t,sw[5]+.1,()=>{label(ctx,'¡RECUERDA!',540,560,{size:80,color:A.oroL});label(ctx,'EN EL TEXTO',540,710,{size:66,color:A.blanco});label(ctx,'NO EN REFERENCIAS',540,825,{size:58,color:A.blanco});}); }
