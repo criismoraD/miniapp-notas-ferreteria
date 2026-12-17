@@ -18,7 +18,7 @@ export function maquetar(tramos, { size = 44, lh = 1.38, maxW = 800, alinear = '
     const f = tr.f || 'T400';
     if (!visible) { piezas.push({ ri, txt: '', w: 0, vacio: true, f }); return; }
     // separa en palabras y espacios (los espacios pueden partir renglón)
-    for (const m of visible.matchAll(/(\s+)|([^\s]+)/g)) {
+    for (const m of visible.matchAll(/([^\S\u00A0]+)|((?:[^\s]|\u00A0)+)/g)) {   // (\u00A0 no parte renglón)
       const txt = m[0];
       const pad = !m[1] && tr.padX ? tr.padX : 0;
       piezas.push({ ri, txt, w: medir(m[1] ? ' ' : txt, f, size) + pad * 2, pad, esp: !!m[1], f });

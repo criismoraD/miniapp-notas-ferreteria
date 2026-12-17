@@ -702,7 +702,7 @@ APA7_SERIE = {
                "s7_cta": 0.45, "s8_marca": 0.3}),
     3: (1.18, {"s2_intro": 0.34, "s3_incorrecto": 1.0, "s4_correcto": 1.05, "s5_sinpaginas": 0.5, "s6_cierre": 0.7,
                "s7_comenta": 0.5, "s8_cta": 0.45, "s9_marca": 0.3}),
-    4: (1.02, {"s2_intro": 0.34, "s3_error": 1.3, "s4_puntuacion": 5.2, "s5_cierre": 0.8, "s6_cta": 0.5, "s7_marca": 0.3}),
+    4: (1.02, {"s2_intro": 0.34, "s3_error": 1.3, "s4_puntuacion": 6.6, "s5_cierre": 0.8, "s6_cta": 0.5, "s7_marca": 0.3}),
     5: (1.15, {"s2_intro": 0.34, "s3_original": 1.3, "s4_incorrecto": 1.5, "s5_correcto": 1.5, "s6_cierre": 0.7,
                "s7_cta": 0.45, "s8_marca": 0.3}),
     6: (1.2, {"s2_intro": 0.34, "s3_regla": 1.05, "s4_importante": 1.0, "s5_ambiguedad": 0.4, "s6_cierre": 0.6,
