@@ -13,7 +13,7 @@
 //   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
 //   /cea-isotipo.webp         isotipo de GROUP CEA (assets/cea/isotipo.webp)
 //   /avimax-am.png            logo «AM» de AviMax (preview/avimax-am.png, dibujado con src/lib/avimax/marca.mjs)
-//   <video> = apa7-01 … apa7-07 | jurado3-01 … jurado3-10 | jurado2-01 … jurado2-10 | cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | tut-tesista-h | tut-tesista-v | tut-asesor-h | tut-asesor-v | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
+//   <video> = apa7-01 … apa7-11 | jurado3-01 … jurado3-10 | jurado2-01 … jurado2-10 | cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | tut-tesista-h | tut-tesista-v | tut-asesor-h | tut-asesor-v | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
 //
 // Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
 // ffmpeg (FFMPEG, imageio-ffmpeg vía PYTHON/python3, o ffmpeg del PATH), se genera al arrancar.
@@ -45,7 +45,8 @@ const PESTANAS = [
 
 const GRUPOS = [
   { id: 'apa7', pestana: 'normas-apa-7', titulo: 'GROUP CEA · Búho CEA te enseña – Normas APA 7', icono: '/cea-isotipo.webp',
-    nota: 'Serie nueva de tutoriales animados para TikTok y Facebook Reels (9:16, 40 a 60 s) con el búho de GROUP CEA como protagonista: gancho, introducción, explicación con ejemplos visuales en tarjetas tipo documento (INCORRECTO ✗ / CORRECTO ✓, con letra tipo Times) y cierre con «¡Síguenos y comparte…!» y el logo. Más interactiva y contada como una historia: el búho narrador se mueve por la pantalla (se asoma, salta, se acerca en primer plano, revisa con su lupa), con profundidad (hojas de la tesis en 3D, tarjetas que llegan desde el fondo), sellos, casillas que se completan y contador de errores. Música nueva con instrumentos reales (piano eléctrico, marimba, kalimba, cuerdas, metales y batería). Autores, títulos y DOI son ilustrativos; cada universidad puede pedir requisitos adicionales. Video 1 de prueba.' },
+    zip: { slug: 'apa7-serie-completa', archivo: 'group-cea_apa7_serie-completa_01-11.zip', carpeta: 'GROUP-CEA_APA7', videos: Array.from({length: 11}, (_, i) => `apa7-${String(i + 1).padStart(2, '0')}`) },
+    nota: 'Serie nueva de tutoriales animados para TikTok y Facebook Reels (9:16, 40 a 60 s) con el búho de GROUP CEA como protagonista: gancho, introducción, explicación con ejemplos visuales en tarjetas tipo documento (INCORRECTO ✗ / CORRECTO ✓, con letra tipo Times) y cierre con «¡Síguenos y comparte…!» y el logo. Más interactiva y contada como una historia: el búho narrador se mueve por la pantalla (se asoma, salta, se acerca en primer plano, revisa con su lupa), con profundidad (hojas de la tesis en 3D, tarjetas que llegan desde el fondo), sellos, casillas que se completan y contador de errores. Música nueva con instrumentos reales (piano eléctrico, marimba, kalimba, cuerdas, metales y batería). Autores, títulos y DOI son ilustrativos; cada universidad puede pedir requisitos adicionales. Serie completa: videos 1 al 11.' },
   { id: 'avimax', pestana: 'avimax', titulo: 'AviMax · Promoción y demo (avimax-by-dc.web.app)', icono: '/avimax-am.png',
     nota: 'Video horizontal 16:9 de unos 64 s, con historia y demo: Julio, un avicultor (personaje ficticio), descubre las bajas cuando el ciclo ya cerró; con AviMax crea el lote, registra el día desde el celular, ve los indicadores contra su meta y la alerta en rojo el mismo día. Usa la identidad de la web (tema oscuro, amarillo pollito, letra Inter y el logo «AM»), la captura real del panel de la demo, las fotos de la web y una música nueva. Voces: narradora y Julio.' },
   { id: 'jurado3', pestana: 'jurado-nivel-3', titulo: 'GROUP CEA · El jurado pregunta – Nivel 3 (tercera tanda)', icono: '/cea-isotipo.webp',
@@ -107,6 +108,26 @@ const VIDEOS = [
     slug: 'apa7-07', grupo: 'apa7', tipo: 'Video 7 · semana 3', titulo: '¿Cómo citar una comunicación personal en APA 7?', portada: 2.0,
     archivo: 'group-cea_apa7-07_comunicacion-personal_47s_9x16.mp4',
     desc: 'Gancho STORYTIME con micrófono: una entrevista no se cita como un libro. El búho explica las comunicaciones no recuperables, presenta citas parentética y narrativa ilustrativas y recuerda que no van en la lista de referencias. Cierre con SÍGUENOS, COMPARTE y GROUP CEA.',
+  },
+  {
+    slug: 'apa7-08', grupo: 'apa7', tipo: 'Video 8 · semana 3', titulo: '¿Todas tus citas aparecen en las referencias?', portada: 1.2,
+    archivo: 'group-cea_apa7-08_citas-y-referencias_41s_9x16.mp4',
+    desc: 'Última hora: falta una fuente. Compara citas y referencias, explica la regla general y la excepción de comunicaciones personales. Ejemplos ilustrativos.',
+  },
+  {
+    slug: 'apa7-09', grupo: 'apa7', tipo: 'Video 9 · semana 3', titulo: '¿Cómo elaborar la referencia de un libro?', portada: 1.2,
+    archivo: 'group-cea_apa7-09_referencia-de-libro_46s_9x16.mp4',
+    desc: 'Reto APA 7: autor, año, título en cursiva y editorial; sin ciudad. Incluye invitación a comentar. Ejemplo ilustrativo.',
+  },
+  {
+    slug: 'apa7-10', grupo: 'apa7', tipo: 'Video 10 · semana 4', titulo: '¿Cómo colocar correctamente el DOI?', portada: 1.2,
+    archivo: 'group-cea_apa7-10_como-escribir-el-doi_42s_9x16.mp4',
+    desc: 'Alerta DOI: formato URL, obras impresas y uso del DOI real. El enlace mostrado es ilustrativo.',
+  },
+  {
+    slug: 'apa7-11', grupo: 'apa7', tipo: 'Video 11 · semana 4', titulo: '¿Cómo presentar tablas y figuras?', portada: 1.2,
+    archivo: 'group-cea_apa7-11_tablas-y-figuras_55s_9x16.mp4',
+    desc: 'Número, título, contenido y nota; figuras, orden y menciones en el texto. Incluye invitación a comentar. Datos ilustrativos.',
   },
   {
     slug: 'avimax-promo', grupo: 'avimax', tipo: 'Promoción + demo · horizontal', titulo: 'AviMax: el lote te dice cómo va antes de que sea tarde', portada: 18.7, horizontal: true,
@@ -652,7 +673,7 @@ const disponible = (v) => Boolean(statArchivo(archivoDe(v)));
 function asegurarZip(g, z) {
   const vids = videosDelZip(g, z);
   const sts = vids.map((v) => statArchivo(archivoDe(v)));
-  if (!vids.length || sts.some((st) => !st)) return null;
+  if (!vids.length || (z.videos && vids.length !== z.videos.length) || sts.some((st) => !st)) return null;
   const esperado = vids.map((v, i) => ({ nombre: `${z.carpeta}/${v.archivo}`, size: sts[i].size }));
   const actual = entradasZip(zipDe(z));
   if (actual && actual.length === esperado.length && actual.every((e, i) => e.nombre === esperado[i].nombre && e.size === esperado[i].size)) return zipDe(z);
@@ -808,7 +829,7 @@ function botonZip(g) {
   const botones = zipsDe(g).map((z) => {
     const vids = videosDelZip(g, z);
     const sts = vids.map((v) => statArchivo(archivoDe(v)));
-    if (!vids.length || sts.some((st) => !st)) return '';
+    if (!vids.length || (z.videos && vids.length !== z.videos.length) || sts.some((st) => !st)) return '';
     const zst = statArchivo(zipDe(z));
     const mb = (zst ? zst.size : sts.reduce((a, st) => a + st.size, 0)) / 1048576;
     const texto = z.etiqueta ? `${z.etiqueta} (ZIP · ${coma(mb, 0)} MB)` : `Descargar los ${vids.length} videos (ZIP · ${coma(mb, 0)} MB)`;
