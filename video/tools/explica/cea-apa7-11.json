@@ -1,0 +1,1000 @@
+{
+ "src": "apa7_11.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "src": "apa7_11.wav",
+   "speaker": "buho",
+   "text": "¿Tus tablas y figuras están desordenadas? ¡Cuidado! Apa siete también establece cómo debes presentarlas.",
+   "sub": "¿Tus tablas y figuras están desordenadas? ¡Cuidado! APA 7 también establece cómo debes presentarlas.",
+   "cut": [
+    0.0,
+    7.485
+   ],
+   "marks": {
+    "tus": 0.27,
+    "tablas": 0.444,
+    "y": 0.756,
+    "figuras": 0.929,
+    "estan": 1.38,
+    "desordenadas": 1.693,
+    "cuidado": 3.02,
+    "apa": 4.14,
+    "siete": 4.476,
+    "tambien": 4.812,
+    "establece": 5.147,
+    "como": 5.782,
+    "debes": 6.118,
+    "presentarlas": 6.453
+   },
+   "words": [
+    [
+     "¿Tus",
+     0.27
+    ],
+    [
+     "tablas",
+     0.444
+    ],
+    [
+     "y",
+     0.756
+    ],
+    [
+     "figuras",
+     0.929
+    ],
+    [
+     "están",
+     1.38
+    ],
+    [
+     "desordenadas?",
+     1.693
+    ],
+    [
+     "¡Cuidado!",
+     3.02
+    ],
+    [
+     "Apa",
+     4.14
+    ],
+    [
+     "siete",
+     4.476
+    ],
+    [
+     "también",
+     4.812
+    ],
+    [
+     "establece",
+     5.147
+    ],
+    [
+     "cómo",
+     5.782
+    ],
+    [
+     "debes",
+     6.118
+    ],
+    [
+     "presentarlas.",
+     6.453
+    ]
+   ]
+  },
+  {
+   "id": "s2_intro",
+   "src": "apa7_11.wav",
+   "speaker": "buho",
+   "text": "Te enseño los elementos básicos que debes revisar en tu tesis.",
+   "sub": "Te enseño los elementos básicos que debes revisar en tu tesis.",
+   "cut": [
+    7.485,
+    11.315
+   ],
+   "marks": {
+    "te": 7.83,
+    "enseno": 7.986,
+    "los": 8.391,
+    "elementos": 8.547,
+    "basicos": 9.077,
+    "que": 9.482,
+    "debes": 9.638,
+    "revisar": 9.919,
+    "en": 10.324,
+    "tu": 10.48,
+    "tesis": 10.636
+   },
+   "words": [
+    [
+     "Te",
+     7.83
+    ],
+    [
+     "enseño",
+     7.986
+    ],
+    [
+     "los",
+     8.391
+    ],
+    [
+     "elementos",
+     8.547
+    ],
+    [
+     "básicos",
+     9.077
+    ],
+    [
+     "que",
+     9.482
+    ],
+    [
+     "debes",
+     9.638
+    ],
+    [
+     "revisar",
+     9.919
+    ],
+    [
+     "en",
+     10.324
+    ],
+    [
+     "tu",
+     10.48
+    ],
+    [
+     "tesis.",
+     10.636
+    ]
+   ]
+  },
+  {
+   "id": "s3_numero",
+   "src": "apa7_11.wav",
+   "speaker": "buho",
+   "text": "Primero: el número de la tabla debe ir en negrita.",
+   "sub": "Primero: el número de la tabla debe ir en negrita.",
+   "cut": [
+    11.315,
+    14.965
+   ],
+   "marks": {
+    "primero": 11.67,
+    "el": 12.54,
+    "numero": 12.686,
+    "de": 13.067,
+    "la": 13.213,
+    "tabla": 13.359,
+    "debe": 13.623,
+    "ir": 13.886,
+    "en": 14.032,
+    "negrita": 14.179
+   },
+   "words": [
+    [
+     "Primero:",
+     11.67
+    ],
+    [
+     "el",
+     12.54
+    ],
+    [
+     "número",
+     12.686
+    ],
+    [
+     "de",
+     13.067
+    ],
+    [
+     "la",
+     13.213
+    ],
+    [
+     "tabla",
+     13.359
+    ],
+    [
+     "debe",
+     13.623
+    ],
+    [
+     "ir",
+     13.886
+    ],
+    [
+     "en",
+     14.032
+    ],
+    [
+     "negrita.",
+     14.179
+    ]
+   ]
+  },
+  {
+   "id": "s4_titulo",
+   "src": "apa7_11.wav",
+   "speaker": "buho",
+   "text": "Segundo: el título debe colocarse debajo del número, en cursiva y con una descripción clara.",
+   "sub": "Segundo: el título debe colocarse debajo del número, en cursiva y con una descripción clara.",
+   "cut": [
+    14.965,
+    21.71
+   ],
+   "marks": {
+    "segundo": 15.33,
+    "el": 16.2,
+    "titulo": 16.357,
+    "debe": 16.765,
+    "colocarse": 17.048,
+    "debajo": 17.582,
+    "del": 17.991,
+    "numero": 18.148,
+    "en": 18.89,
+    "cursiva": 19.038,
+    "y": 19.421,
+    "con": 19.85,
+    "una": 20.049,
+    "descripcion": 20.408,
+    "clara": 20.926
+   },
+   "words": [
+    [
+     "Segundo:",
+     15.33
+    ],
+    [
+     "el",
+     16.2
+    ],
+    [
+     "título",
+     16.357
+    ],
+    [
+     "debe",
+     16.765
+    ],
+    [
+     "colocarse",
+     17.048
+    ],
+    [
+     "debajo",
+     17.582
+    ],
+    [
+     "del",
+     17.991
+    ],
+    [
+     "número,",
+     18.148
+    ],
+    [
+     "en",
+     18.89
+    ],
+    [
+     "cursiva",
+     19.038
+    ],
+    [
+     "y",
+     19.421
+    ],
+    [
+     "con",
+     19.85
+    ],
+    [
+     "una",
+     20.049
+    ],
+    [
+     "descripción",
+     20.408
+    ],
+    [
+     "clara.",
+     20.926
+    ]
+   ]
+  },
+  {
+   "id": "s5_contenido",
+   "src": "apa7_11.wav",
+   "speaker": "buho",
+   "text": "Tercero: coloca el contenido de la tabla debajo del título.",
+   "sub": "Tercero: coloca el contenido de la tabla debajo del título.",
+   "cut": [
+    21.71,
+    26.095
+   ],
+   "marks": {
+    "tercero": 22.08,
+    "coloca": 22.97,
+    "el": 23.384,
+    "contenido": 23.543,
+    "de": 24.084,
+    "la": 24.243,
+    "tabla": 24.402,
+    "debajo": 24.689,
+    "del": 25.103,
+    "titulo": 25.262
+   },
+   "words": [
+    [
+     "Tercero:",
+     22.08
+    ],
+    [
+     "coloca",
+     22.97
+    ],
+    [
+     "el",
+     23.384
+    ],
+    [
+     "contenido",
+     23.543
+    ],
+    [
+     "de",
+     24.084
+    ],
+    [
+     "la",
+     24.243
+    ],
+    [
+     "tabla",
+     24.402
+    ],
+    [
+     "debajo",
+     24.689
+    ],
+    [
+     "del",
+     25.103
+    ],
+    [
+     "título.",
+     25.262
+    ]
+   ]
+  },
+  {
+   "id": "s6_nota",
+   "src": "apa7_11.wav",
+   "speaker": "buho",
+   "text": "Cuarto: agrega una nota debajo cuando necesites explicar abreviaturas, información o la procedencia de los datos.",
+   "sub": "Cuarto: agrega una nota debajo cuando necesites explicar abreviaturas, información o la procedencia de los datos.",
+   "cut": [
+    26.095,
+    33.7
+   ],
+   "marks": {
+    "cuarto": 26.47,
+    "agrega": 27.25,
+    "una": 27.682,
+    "nota": 27.981,
+    "debajo": 28.279,
+    "cuando": 28.711,
+    "necesites": 29.01,
+    "explicar": 29.574,
+    "abreviaturas": 30.006,
+    "informacion": 31.05,
+    "o": 31.652,
+    "la": 31.829,
+    "procedencia": 32.006,
+    "de": 32.608,
+    "los": 32.785,
+    "datos": 32.962
+   },
+   "words": [
+    [
+     "Cuarto:",
+     26.47
+    ],
+    [
+     "agrega",
+     27.25
+    ],
+    [
+     "una",
+     27.682
+    ],
+    [
+     "nota",
+     27.981
+    ],
+    [
+     "debajo",
+     28.279
+    ],
+    [
+     "cuando",
+     28.711
+    ],
+    [
+     "necesites",
+     29.01
+    ],
+    [
+     "explicar",
+     29.574
+    ],
+    [
+     "abreviaturas,",
+     30.006
+    ],
+    [
+     "información",
+     31.05
+    ],
+    [
+     "o",
+     31.652
+    ],
+    [
+     "la",
+     31.829
+    ],
+    [
+     "procedencia",
+     32.006
+    ],
+    [
+     "de",
+     32.608
+    ],
+    [
+     "los",
+     32.785
+    ],
+    [
+     "datos.",
+     32.962
+    ]
+   ]
+  },
+  {
+   "id": "s7_figura",
+   "src": "apa7_11.wav",
+   "speaker": "buho",
+   "text": "Ahora observa una figura. ¡Las figuras también llevan número en negrita, título en cursiva y una nota cuando sea necesaria!",
+   "sub": "Ahora observa una figura. ¡Las figuras también llevan número en negrita, título en cursiva y una nota cuando sea necesaria!",
+   "cut": [
+    33.7,
+    42.185
+   ],
+   "marks": {
+    "ahora": 34.07,
+    "observa": 34.428,
+    "una": 34.786,
+    "figura": 35.034,
+    "las": 36.0,
+    "figuras": 36.184,
+    "tambien": 36.663,
+    "llevan": 36.995,
+    "numero": 37.326,
+    "en": 37.805,
+    "negrita": 37.989,
+    "titulo": 38.87,
+    "en_2": 39.247,
+    "cursiva": 39.392,
+    "y": 40.05,
+    "una_2": 40.194,
+    "nota": 40.453,
+    "cuando": 40.712,
+    "sea": 40.971,
+    "necesaria": 41.23
+   },
+   "words": [
+    [
+     "Ahora",
+     34.07
+    ],
+    [
+     "observa",
+     34.428
+    ],
+    [
+     "una",
+     34.786
+    ],
+    [
+     "figura.",
+     35.034
+    ],
+    [
+     "¡Las",
+     36.0
+    ],
+    [
+     "figuras",
+     36.184
+    ],
+    [
+     "también",
+     36.663
+    ],
+    [
+     "llevan",
+     36.995
+    ],
+    [
+     "número",
+     37.326
+    ],
+    [
+     "en",
+     37.805
+    ],
+    [
+     "negrita,",
+     37.989
+    ],
+    [
+     "título",
+     38.87
+    ],
+    [
+     "en",
+     39.247
+    ],
+    [
+     "cursiva",
+     39.392
+    ],
+    [
+     "y",
+     40.05
+    ],
+    [
+     "una",
+     40.194
+    ],
+    [
+     "nota",
+     40.453
+    ],
+    [
+     "cuando",
+     40.712
+    ],
+    [
+     "sea",
+     40.971
+    ],
+    [
+     "necesaria!",
+     41.23
+    ]
+   ]
+  },
+  {
+   "id": "s8_orden",
+   "src": "apa7_11.wav",
+   "speaker": "buho",
+   "text": "Recuerda que las tablas y figuras deben numerarse en el orden en que aparecen y mencionarse en el texto.",
+   "sub": "Recuerda que las tablas y figuras deben numerarse en el orden en que aparecen y mencionarse en el texto.",
+   "cut": [
+    42.185,
+    48.29
+   ],
+   "marks": {
+    "recuerda": 42.61,
+    "que": 43.035,
+    "las": 43.198,
+    "tablas": 43.361,
+    "y": 43.655,
+    "figuras": 43.819,
+    "deben": 44.243,
+    "numerarse": 44.537,
+    "en": 45.092,
+    "el": 45.256,
+    "orden": 45.419,
+    "en_2": 45.713,
+    "que_2": 45.876,
+    "aparecen": 46.04,
+    "y_2": 46.595,
+    "mencionarse": 46.758,
+    "en_3": 47.314,
+    "el_2": 47.477,
+    "texto": 47.64
+   },
+   "words": [
+    [
+     "Recuerda",
+     42.61
+    ],
+    [
+     "que",
+     43.035
+    ],
+    [
+     "las",
+     43.198
+    ],
+    [
+     "tablas",
+     43.361
+    ],
+    [
+     "y",
+     43.655
+    ],
+    [
+     "figuras",
+     43.819
+    ],
+    [
+     "deben",
+     44.243
+    ],
+    [
+     "numerarse",
+     44.537
+    ],
+    [
+     "en",
+     45.092
+    ],
+    [
+     "el",
+     45.256
+    ],
+    [
+     "orden",
+     45.419
+    ],
+    [
+     "en",
+     45.713
+    ],
+    [
+     "que",
+     45.876
+    ],
+    [
+     "aparecen",
+     46.04
+    ],
+    [
+     "y",
+     46.595
+    ],
+    [
+     "mencionarse",
+     46.758
+    ],
+    [
+     "en",
+     47.314
+    ],
+    [
+     "el",
+     47.477
+    ],
+    [
+     "texto.",
+     47.64
+    ]
+   ]
+  },
+  {
+   "id": "s9_cierre",
+   "src": "apa7_11.wav",
+   "speaker": "buho",
+   "text": "¡No basta con insertar una tabla o imagen! También debes presentarla correctamente.",
+   "sub": "¡No basta con insertar una tabla o imagen! También debes presentarla correctamente.",
+   "cut": [
+    48.29,
+    53.935
+   ],
+   "marks": {
+    "no": 48.6,
+    "basta": 48.762,
+    "con": 49.054,
+    "insertar": 49.216,
+    "una": 49.637,
+    "tabla": 49.929,
+    "o": 50.221,
+    "imagen": 50.383,
+    "tambien": 51.28,
+    "debes": 51.628,
+    "presentarla": 51.976,
+    "correctamente": 52.634
+   },
+   "words": [
+    [
+     "¡No",
+     48.6
+    ],
+    [
+     "basta",
+     48.762
+    ],
+    [
+     "con",
+     49.054
+    ],
+    [
+     "insertar",
+     49.216
+    ],
+    [
+     "una",
+     49.637
+    ],
+    [
+     "tabla",
+     49.929
+    ],
+    [
+     "o",
+     50.221
+    ],
+    [
+     "imagen!",
+     50.383
+    ],
+    [
+     "También",
+     51.28
+    ],
+    [
+     "debes",
+     51.628
+    ],
+    [
+     "presentarla",
+     51.976
+    ],
+    [
+     "correctamente.",
+     52.634
+    ]
+   ]
+  },
+  {
+   "id": "s10_comenta",
+   "src": "apa7_11.wav",
+   "speaker": "buho",
+   "text": "¿Qué otro tema de Apa siete quieres que expliquemos? Escríbelo en los comentarios.",
+   "sub": "¿Qué otro tema de APA 7 quieres que expliquemos? Escríbelo en los comentarios.",
+   "cut": [
+    53.935,
+    58.805
+   ],
+   "marks": {
+    "que": 54.37,
+    "otro": 54.515,
+    "tema": 54.777,
+    "de": 55.039,
+    "apa": 55.184,
+    "siete": 55.446,
+    "quieres": 55.708,
+    "que_2": 55.969,
+    "expliquemos": 56.115,
+    "escribelo": 57.18,
+    "en": 57.674,
+    "los": 57.82,
+    "comentarios": 57.965
+   },
+   "words": [
+    [
+     "¿Qué",
+     54.37
+    ],
+    [
+     "otro",
+     54.515
+    ],
+    [
+     "tema",
+     54.777
+    ],
+    [
+     "de",
+     55.039
+    ],
+    [
+     "Apa",
+     55.184
+    ],
+    [
+     "siete",
+     55.446
+    ],
+    [
+     "quieres",
+     55.708
+    ],
+    [
+     "que",
+     55.969
+    ],
+    [
+     "expliquemos?",
+     56.115
+    ],
+    [
+     "Escríbelo",
+     57.18
+    ],
+    [
+     "en",
+     57.674
+    ],
+    [
+     "los",
+     57.82
+    ],
+    [
+     "comentarios.",
+     57.965
+    ]
+   ]
+  },
+  {
+   "id": "s11_cta",
+   "src": "apa7_11.wav",
+   "speaker": "buho",
+   "text": "¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!",
+   "sub": "¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!",
+   "cut": [
+    58.805,
+    63.645
+   ],
+   "marks": {
+    "siguenos": 59.11,
+    "y": 59.529,
+    "comparte": 59.691,
+    "este": 60.11,
+    "video": 60.401,
+    "para": 60.82,
+    "aprender": 61.111,
+    "mas": 61.53,
+    "sobre": 61.691,
+    "tesis": 61.982,
+    "y_2": 62.272,
+    "normas": 62.434,
+    "apa": 62.724,
+    "siete": 63.014
+   },
+   "words": [
+    [
+     "¡Síguenos",
+     59.11
+    ],
+    [
+     "y",
+     59.529
+    ],
+    [
+     "comparte",
+     59.691
+    ],
+    [
+     "este",
+     60.11
+    ],
+    [
+     "video",
+     60.401
+    ],
+    [
+     "para",
+     60.82
+    ],
+    [
+     "aprender",
+     61.111
+    ],
+    [
+     "más",
+     61.53
+    ],
+    [
+     "sobre",
+     61.691
+    ],
+    [
+     "tesis",
+     61.982
+    ],
+    [
+     "y",
+     62.272
+    ],
+    [
+     "normas",
+     62.434
+    ],
+    [
+     "Apa",
+     62.724
+    ],
+    [
+     "siete!",
+     63.014
+    ]
+   ]
+  },
+  {
+   "id": "s12_marca",
+   "src": "apa7_11.wav",
+   "speaker": "buho",
+   "text": "Grupo Cea. Calidad en cada detalle de tu tesis.",
+   "sub": "GROUP CEA. Calidad en cada detalle de tu tesis.",
+   "cut": [
+    63.645,
+    99.0
+   ],
+   "marks": {
+    "grupo": 63.94,
+    "cea": 64.246,
+    "calidad": 65.04,
+    "en": 65.46,
+    "cada": 65.621,
+    "detalle": 65.912,
+    "de": 66.331,
+    "tu": 66.493,
+    "tesis": 66.654
+   },
+   "words": [
+    [
+     "Grupo",
+     63.94
+    ],
+    [
+     "Cea.",
+     64.246
+    ],
+    [
+     "Calidad",
+     65.04
+    ],
+    [
+     "en",
+     65.46
+    ],
+    [
+     "cada",
+     65.621
+    ],
+    [
+     "detalle",
+     65.912
+    ],
+    [
+     "de",
+     66.331
+    ],
+    [
+     "tu",
+     66.493
+    ],
+    [
+     "tesis.",
+     66.654
+    ]
+   ]
+  }
+ ]
+}

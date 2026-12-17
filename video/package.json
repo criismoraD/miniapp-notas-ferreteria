@@ -80,7 +80,17 @@
     "build:cea-jurado3-09": "PROJECT=cea-jurado3-09 npm run _build",
     "build:cea-jurado3-10": "PROJECT=cea-jurado3-10 npm run _build",
     "build:avimax-promo": "PROJECT=avimax-promo npm run _build",
-    "build:cea-apa7-01": "PROJECT=cea-apa7-01 npm run _build"
+    "build:cea-apa7-01": "PROJECT=cea-apa7-01 npm run _build",
+    "build:cea-apa7-02": "PROJECT=cea-apa7-02 npm run _build",
+    "build:cea-apa7-03": "PROJECT=cea-apa7-03 npm run _build",
+    "build:cea-apa7-04": "PROJECT=cea-apa7-04 npm run _build",
+    "build:cea-apa7-05": "PROJECT=cea-apa7-05 npm run _build",
+    "build:cea-apa7-06": "PROJECT=cea-apa7-06 npm run _build",
+    "build:cea-apa7-07": "PROJECT=cea-apa7-07 npm run _build",
+    "build:cea-apa7-08": "PROJECT=cea-apa7-08 npm run _build",
+    "build:cea-apa7-09": "PROJECT=cea-apa7-09 npm run _build",
+    "build:cea-apa7-10": "PROJECT=cea-apa7-10 npm run _build",
+    "build:cea-apa7-11": "PROJECT=cea-apa7-11 npm run _build"
   },
   "optionalDependencies": {
     "@sparticuz/chromium": "^158.0.0"

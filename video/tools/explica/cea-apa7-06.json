@@ -1,0 +1,715 @@
+{
+ "src": "apa7_06.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "src": "apa7_06.wav",
+   "speaker": "buho",
+   "text": "¿Todavía escribes los apellidos de todos los autores dentro de tus citas? ¡Podrías estar cometiendo un error!",
+   "sub": "¿Todavía escribes los apellidos de todos los autores dentro de tus citas? ¡Podrías estar cometiendo un error!",
+   "cut": [
+    0.0,
+    6.89
+   ],
+   "marks": {
+    "todavia": 0.26,
+    "escribes": 0.857,
+    "los": 1.313,
+    "apellidos": 1.488,
+    "de": 2.085,
+    "todos": 2.261,
+    "los_2": 2.576,
+    "autores": 2.752,
+    "dentro": 3.208,
+    "de_2": 3.524,
+    "tus": 3.7,
+    "citas": 3.875,
+    "podrias": 4.76,
+    "estar": 5.202,
+    "cometiendo": 5.508,
+    "un": 6.086,
+    "error": 6.256
+   },
+   "words": [
+    [
+     "¿Todavía",
+     0.26
+    ],
+    [
+     "escribes",
+     0.857
+    ],
+    [
+     "los",
+     1.313
+    ],
+    [
+     "apellidos",
+     1.488
+    ],
+    [
+     "de",
+     2.085
+    ],
+    [
+     "todos",
+     2.261
+    ],
+    [
+     "los",
+     2.576
+    ],
+    [
+     "autores",
+     2.752
+    ],
+    [
+     "dentro",
+     3.208
+    ],
+    [
+     "de",
+     3.524
+    ],
+    [
+     "tus",
+     3.7
+    ],
+    [
+     "citas?",
+     3.875
+    ],
+    [
+     "¡Podrías",
+     4.76
+    ],
+    [
+     "estar",
+     5.202
+    ],
+    [
+     "cometiendo",
+     5.508
+    ],
+    [
+     "un",
+     6.086
+    ],
+    [
+     "error!",
+     6.256
+    ]
+   ]
+  },
+  {
+   "id": "s2_intro",
+   "src": "apa7_06.wav",
+   "speaker": "buho",
+   "text": "Te explico cómo utilizar correctamente et al en Apa siete.",
+   "sub": "Te explico cómo utilizar correctamente et al. en APA 7.",
+   "cut": [
+    6.89,
+    11.84
+   ],
+   "marks": {
+    "te": 7.17,
+    "explico": 7.345,
+    "como": 7.802,
+    "utilizar": 8.117,
+    "correctamente": 8.714,
+    "et": 9.8,
+    "al": 10.059,
+    "en": 10.65,
+    "apa": 10.824,
+    "siete": 11.138
+   },
+   "words": [
+    [
+     "Te",
+     7.17
+    ],
+    [
+     "explico",
+     7.345
+    ],
+    [
+     "cómo",
+     7.802
+    ],
+    [
+     "utilizar",
+     8.117
+    ],
+    [
+     "correctamente",
+     8.714
+    ],
+    [
+     "et",
+     9.8
+    ],
+    [
+     "al",
+     10.059
+    ],
+    [
+     "en",
+     10.65
+    ],
+    [
+     "Apa",
+     10.824
+    ],
+    [
+     "siete.",
+     11.138
+    ]
+   ]
+  },
+  {
+   "id": "s3_regla",
+   "src": "apa7_06.wav",
+   "speaker": "buho",
+   "text": "Para una obra con tres o más autores, Apa siete utiliza el apellido del primer autor seguido de et al, desde la primera cita.",
+   "sub": "Para una obra con 3 o más autores, APA 7 utiliza el apellido del primer autor seguido de et al., desde la primera cita.",
+   "cut": [
+    11.84,
+    21.085
+   ],
+   "marks": {
+    "para": 12.18,
+    "una": 12.514,
+    "obra": 12.848,
+    "con": 13.183,
+    "tres": 13.368,
+    "o": 13.554,
+    "mas": 13.74,
+    "autores": 13.925,
+    "apa": 14.79,
+    "siete": 15.096,
+    "utiliza": 15.403,
+    "el": 15.981,
+    "apellido": 16.151,
+    "del": 16.73,
+    "primer": 16.9,
+    "autor": 17.206,
+    "seguido": 17.86,
+    "de": 18.453,
+    "et": 18.68,
+    "al": 18.908,
+    "desde": 19.44,
+    "la": 19.76,
+    "primera": 19.938,
+    "cita": 20.4
+   },
+   "words": [
+    [
+     "Para",
+     12.18
+    ],
+    [
+     "una",
+     12.514
+    ],
+    [
+     "obra",
+     12.848
+    ],
+    [
+     "con",
+     13.183
+    ],
+    [
+     "tres",
+     13.368
+    ],
+    [
+     "o",
+     13.554
+    ],
+    [
+     "más",
+     13.74
+    ],
+    [
+     "autores,",
+     13.925
+    ],
+    [
+     "Apa",
+     14.79
+    ],
+    [
+     "siete",
+     15.096
+    ],
+    [
+     "utiliza",
+     15.403
+    ],
+    [
+     "el",
+     15.981
+    ],
+    [
+     "apellido",
+     16.151
+    ],
+    [
+     "del",
+     16.73
+    ],
+    [
+     "primer",
+     16.9
+    ],
+    [
+     "autor",
+     17.206
+    ],
+    [
+     "seguido",
+     17.86
+    ],
+    [
+     "de",
+     18.453
+    ],
+    [
+     "et",
+     18.68
+    ],
+    [
+     "al,",
+     18.908
+    ],
+    [
+     "desde",
+     19.44
+    ],
+    [
+     "la",
+     19.76
+    ],
+    [
+     "primera",
+     19.938
+    ],
+    [
+     "cita.",
+     20.4
+    ]
+   ]
+  },
+  {
+   "id": "s4_importante",
+   "src": "apa7_06.wav",
+   "speaker": "buho",
+   "text": "¡Importante! Et al no se escribe en cursiva. Lleva punto después de al, porque es una abreviatura.",
+   "sub": "¡Importante! Et al. no se escribe en cursiva. Lleva punto después de al., porque es una abreviatura.",
+   "cut": [
+    21.085,
+    28.425
+   ],
+   "marks": {
+    "importante": 21.4,
+    "et": 22.54,
+    "al": 22.74,
+    "no": 22.941,
+    "se": 23.141,
+    "escribe": 23.342,
+    "en": 23.863,
+    "cursiva": 24.063,
+    "lleva": 25.1,
+    "punto": 25.456,
+    "despues": 25.812,
+    "de": 26.169,
+    "al_2": 26.367,
+    "porque": 26.85,
+    "es": 27.108,
+    "una": 27.251,
+    "abreviatura": 27.509
+   },
+   "words": [
+    [
+     "¡Importante!",
+     21.4
+    ],
+    [
+     "Et",
+     22.54
+    ],
+    [
+     "al",
+     22.74
+    ],
+    [
+     "no",
+     22.941
+    ],
+    [
+     "se",
+     23.141
+    ],
+    [
+     "escribe",
+     23.342
+    ],
+    [
+     "en",
+     23.863
+    ],
+    [
+     "cursiva.",
+     24.063
+    ],
+    [
+     "Lleva",
+     25.1
+    ],
+    [
+     "punto",
+     25.456
+    ],
+    [
+     "después",
+     25.812
+    ],
+    [
+     "de",
+     26.169
+    ],
+    [
+     "al,",
+     26.367
+    ],
+    [
+     "porque",
+     26.85
+    ],
+    [
+     "es",
+     27.108
+    ],
+    [
+     "una",
+     27.251
+    ],
+    [
+     "abreviatura.",
+     27.509
+    ]
+   ]
+  },
+  {
+   "id": "s5_ambiguedad",
+   "src": "apa7_06.wav",
+   "speaker": "buho",
+   "text": "Y recuerda: si la abreviación genera ambigüedad entre dos trabajos, debes incluir más apellidos para diferenciarlos.",
+   "sub": "Y recuerda: si la abreviación genera ambigüedad entre dos trabajos, debes incluir más apellidos para diferenciarlos.",
+   "cut": [
+    28.425,
+    36.095
+   ],
+   "marks": {
+    "y": 28.7,
+    "recuerda": 28.904,
+    "si": 29.433,
+    "la": 29.636,
+    "abreviacion": 29.84,
+    "genera": 30.532,
+    "ambiguedad": 31.062,
+    "entre": 31.754,
+    "dos": 32.12,
+    "trabajos": 32.324,
+    "debes": 33.15,
+    "incluir": 33.488,
+    "mas": 33.826,
+    "apellidos": 34.013,
+    "para": 34.651,
+    "diferenciarlos": 34.989
+   },
+   "words": [
+    [
+     "Y",
+     28.7
+    ],
+    [
+     "recuerda:",
+     28.904
+    ],
+    [
+     "si",
+     29.433
+    ],
+    [
+     "la",
+     29.636
+    ],
+    [
+     "abreviación",
+     29.84
+    ],
+    [
+     "genera",
+     30.532
+    ],
+    [
+     "ambigüedad",
+     31.062
+    ],
+    [
+     "entre",
+     31.754
+    ],
+    [
+     "dos",
+     32.12
+    ],
+    [
+     "trabajos,",
+     32.324
+    ],
+    [
+     "debes",
+     33.15
+    ],
+    [
+     "incluir",
+     33.488
+    ],
+    [
+     "más",
+     33.826
+    ],
+    [
+     "apellidos",
+     34.013
+    ],
+    [
+     "para",
+     34.651
+    ],
+    [
+     "diferenciarlos.",
+     34.989
+    ]
+   ]
+  },
+  {
+   "id": "s6_cierre",
+   "src": "apa7_06.wav",
+   "speaker": "buho",
+   "text": "¡Ahora ya sabes cómo hacerlo!",
+   "sub": "¡Ahora ya sabes cómo hacerlo!",
+   "cut": [
+    36.095,
+    38.195
+   ],
+   "marks": {
+    "ahora": 36.36,
+    "ya": 36.775,
+    "sabes": 36.935,
+    "como": 37.222,
+    "hacerlo": 37.51
+   },
+   "words": [
+    [
+     "¡Ahora",
+     36.36
+    ],
+    [
+     "ya",
+     36.775
+    ],
+    [
+     "sabes",
+     36.935
+    ],
+    [
+     "cómo",
+     37.222
+    ],
+    [
+     "hacerlo!",
+     37.51
+    ]
+   ]
+  },
+  {
+   "id": "s7_comenta",
+   "src": "apa7_06.wav",
+   "speaker": "buho",
+   "text": "¿Lo sabías? Comenta sí o no.",
+   "sub": "¿Lo sabías? Comenta sí o no.",
+   "cut": [
+    38.195,
+    41.08
+   ],
+   "marks": {
+    "lo": 38.42,
+    "sabias": 38.567,
+    "comenta": 39.48,
+    "si": 40.028,
+    "o": 40.239,
+    "no": 40.45
+   },
+   "words": [
+    [
+     "¿Lo",
+     38.42
+    ],
+    [
+     "sabías?",
+     38.567
+    ],
+    [
+     "Comenta",
+     39.48
+    ],
+    [
+     "sí",
+     40.028
+    ],
+    [
+     "o",
+     40.239
+    ],
+    [
+     "no.",
+     40.45
+    ]
+   ]
+  },
+  {
+   "id": "s8_cta",
+   "src": "apa7_06.wav",
+   "speaker": "buho",
+   "text": "¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!",
+   "sub": "¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!",
+   "cut": [
+    41.08,
+    47.63
+   ],
+   "marks": {
+    "siguenos": 41.44,
+    "y": 41.981,
+    "comparte": 42.189,
+    "este": 42.73,
+    "video": 43.105,
+    "para": 43.646,
+    "aprender": 44.021,
+    "mas": 44.562,
+    "sobre": 44.77,
+    "tesis": 45.144,
+    "y_2": 45.519,
+    "normas": 45.727,
+    "apa": 46.67,
+    "siete": 46.99
+   },
+   "words": [
+    [
+     "¡Síguenos",
+     41.44
+    ],
+    [
+     "y",
+     41.981
+    ],
+    [
+     "comparte",
+     42.189
+    ],
+    [
+     "este",
+     42.73
+    ],
+    [
+     "video",
+     43.105
+    ],
+    [
+     "para",
+     43.646
+    ],
+    [
+     "aprender",
+     44.021
+    ],
+    [
+     "más",
+     44.562
+    ],
+    [
+     "sobre",
+     44.77
+    ],
+    [
+     "tesis",
+     45.144
+    ],
+    [
+     "y",
+     45.519
+    ],
+    [
+     "normas",
+     45.727
+    ],
+    [
+     "Apa",
+     46.67
+    ],
+    [
+     "siete!",
+     46.99
+    ]
+   ]
+  },
+  {
+   "id": "s9_marca",
+   "src": "apa7_06.wav",
+   "speaker": "buho",
+   "text": "Grupo Cea. Apa siete explicado fácilmente.",
+   "sub": "GROUP CEA. APA 7 explicado fácilmente.",
+   "cut": [
+    47.63,
+    99.0
+   ],
+   "marks": {
+    "grupo": 47.9,
+    "cea": 48.197,
+    "apa": 48.89,
+    "siete": 49.15,
+    "explicado": 49.409,
+    "facilmente": 49.899
+   },
+   "words": [
+    [
+     "Grupo",
+     47.9
+    ],
+    [
+     "Cea.",
+     48.197
+    ],
+    [
+     "Apa",
+     48.89
+    ],
+    [
+     "siete",
+     49.15
+    ],
+    [
+     "explicado",
+     49.409
+    ],
+    [
+     "fácilmente.",
+     49.899
+    ]
+   ]
+  }
+ ]
+}

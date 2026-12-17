@@ -1,0 +1,677 @@
+{
+ "src": "apa7_07.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "src": "apa7_07.wav",
+   "speaker": "buho",
+   "text": "¿Entrevistaste a un especialista y quieres utilizar su declaración en tu tesis? ¡No la cites como si fuera un libro!",
+   "sub": "¿Entrevistaste a un especialista y quieres utilizar su declaración en tu tesis? ¡No la cites como si fuera un libro!",
+   "cut": [
+    0.0,
+    6.775
+   ],
+   "marks": {
+    "entrevistaste": 0.26,
+    "a": 0.945,
+    "un": 1.108,
+    "especialista": 1.271,
+    "y": 1.956,
+    "quieres": 2.119,
+    "utilizar": 2.413,
+    "su": 2.967,
+    "declaracion": 3.13,
+    "en": 3.685,
+    "tu": 3.848,
+    "tesis": 4.011,
+    "no": 4.8,
+    "la": 4.948,
+    "cites": 5.096,
+    "como": 5.363,
+    "si": 5.629,
+    "fuera": 5.777,
+    "un_2": 6.044,
+    "libro": 6.192
+   },
+   "words": [
+    [
+     "¿Entrevistaste",
+     0.26
+    ],
+    [
+     "a",
+     0.945
+    ],
+    [
+     "un",
+     1.108
+    ],
+    [
+     "especialista",
+     1.271
+    ],
+    [
+     "y",
+     1.956
+    ],
+    [
+     "quieres",
+     2.119
+    ],
+    [
+     "utilizar",
+     2.413
+    ],
+    [
+     "su",
+     2.967
+    ],
+    [
+     "declaración",
+     3.13
+    ],
+    [
+     "en",
+     3.685
+    ],
+    [
+     "tu",
+     3.848
+    ],
+    [
+     "tesis?",
+     4.011
+    ],
+    [
+     "¡No",
+     4.8
+    ],
+    [
+     "la",
+     4.948
+    ],
+    [
+     "cites",
+     5.096
+    ],
+    [
+     "como",
+     5.363
+    ],
+    [
+     "si",
+     5.629
+    ],
+    [
+     "fuera",
+     5.777
+    ],
+    [
+     "un",
+     6.044
+    ],
+    [
+     "libro!",
+     6.192
+    ]
+   ]
+  },
+  {
+   "id": "s2_intro",
+   "src": "apa7_07.wav",
+   "speaker": "buho",
+   "text": "Te explico cómo citar una comunicación personal según Apa siete.",
+   "sub": "Te explico cómo citar una comunicación personal según APA 7.",
+   "cut": [
+    6.775,
+    11.48
+   ],
+   "marks": {
+    "te": 7.05,
+    "explico": 7.217,
+    "como": 7.65,
+    "citar": 7.95,
+    "una": 8.25,
+    "comunicacion": 8.55,
+    "personal": 9.25,
+    "segun": 9.98,
+    "apa": 10.325,
+    "siete": 10.671
+   },
+   "words": [
+    [
+     "Te",
+     7.05
+    ],
+    [
+     "explico",
+     7.217
+    ],
+    [
+     "cómo",
+     7.65
+    ],
+    [
+     "citar",
+     7.95
+    ],
+    [
+     "una",
+     8.25
+    ],
+    [
+     "comunicación",
+     8.55
+    ],
+    [
+     "personal",
+     9.25
+    ],
+    [
+     "según",
+     9.98
+    ],
+    [
+     "Apa",
+     10.325
+    ],
+    [
+     "siete.",
+     10.671
+    ]
+   ]
+  },
+  {
+   "id": "s3_soloTexto",
+   "src": "apa7_07.wav",
+   "speaker": "buho",
+   "text": "Las comunicaciones personales, como entrevistas no recuperables, correos privados o conversaciones, se citan únicamente dentro del texto.",
+   "sub": "Las comunicaciones personales, como entrevistas no recuperables, correos privados o conversaciones, se citan únicamente dentro del texto.",
+   "cut": [
+    11.48,
+    20.815
+   ],
+   "marks": {
+    "las": 11.89,
+    "comunicaciones": 12.044,
+    "personales": 12.814,
+    "como": 13.64,
+    "entrevistas": 13.938,
+    "no": 14.502,
+    "recuperables": 14.668,
+    "correos": 15.77,
+    "privados": 16.24,
+    "o": 16.71,
+    "conversaciones": 16.89,
+    "se": 18.11,
+    "citan": 18.307,
+    "unicamente": 18.662,
+    "dentro": 19.489,
+    "del": 19.843,
+    "texto": 20.04
+   },
+   "words": [
+    [
+     "Las",
+     11.89
+    ],
+    [
+     "comunicaciones",
+     12.044
+    ],
+    [
+     "personales,",
+     12.814
+    ],
+    [
+     "como",
+     13.64
+    ],
+    [
+     "entrevistas",
+     13.938
+    ],
+    [
+     "no",
+     14.502
+    ],
+    [
+     "recuperables,",
+     14.668
+    ],
+    [
+     "correos",
+     15.77
+    ],
+    [
+     "privados",
+     16.24
+    ],
+    [
+     "o",
+     16.71
+    ],
+    [
+     "conversaciones,",
+     16.89
+    ],
+    [
+     "se",
+     18.11
+    ],
+    [
+     "citan",
+     18.307
+    ],
+    [
+     "únicamente",
+     18.662
+    ],
+    [
+     "dentro",
+     19.489
+    ],
+    [
+     "del",
+     19.843
+    ],
+    [
+     "texto.",
+     20.04
+    ]
+   ]
+  },
+  {
+   "id": "s4_narrativa",
+   "src": "apa7_07.wav",
+   "speaker": "buho",
+   "text": "También puedes incorporarla de manera narrativa: A. López, comunicación personal, quince de marzo de dos mil veintiséis, explicó que…",
+   "sub": "También puedes incorporarla de manera narrativa: A. López (comunicación personal, 15 de marzo de 2026) explicó que…",
+   "cut": [
+    20.815,
+    29.855
+   ],
+   "marks": {
+    "tambien": 21.18,
+    "puedes": 21.443,
+    "incorporarla": 21.705,
+    "de": 22.318,
+    "manera": 22.464,
+    "narrativa": 22.843,
+    "a": 24.13,
+    "lopez": 24.341,
+    "comunicacion": 25.14,
+    "personal": 25.745,
+    "quince": 26.61,
+    "de_2": 26.912,
+    "marzo": 27.08,
+    "de_3": 27.383,
+    "dos": 27.55,
+    "mil": 27.718,
+    "veintiseis": 27.886,
+    "explico": 28.65,
+    "que": 29.166
+   },
+   "words": [
+    [
+     "También",
+     21.18
+    ],
+    [
+     "puedes",
+     21.443
+    ],
+    [
+     "incorporarla",
+     21.705
+    ],
+    [
+     "de",
+     22.318
+    ],
+    [
+     "manera",
+     22.464
+    ],
+    [
+     "narrativa:",
+     22.843
+    ],
+    [
+     "A.",
+     24.13
+    ],
+    [
+     "López",
+     24.341
+    ],
+    [
+     "(comunicación",
+     25.14
+    ],
+    [
+     "personal,",
+     25.745
+    ],
+    [
+     "15",
+     26.61
+    ],
+    [
+     "de",
+     26.912
+    ],
+    [
+     "marzo",
+     27.08
+    ],
+    [
+     "de",
+     27.383
+    ],
+    [
+     "2026)",
+     27.55
+    ],
+    [
+     "explicó",
+     28.65
+    ],
+    [
+     "que…",
+     29.166
+    ]
+   ]
+  },
+  {
+   "id": "s5_recuerda",
+   "src": "apa7_07.wav",
+   "speaker": "buho",
+   "text": "¡Recuerda! No se incluye en la lista de referencias porque el lector no puede recuperar esa comunicación.",
+   "sub": "¡Recuerda! No se incluye en la lista de referencias porque el lector no puede recuperar esa comunicación.",
+   "cut": [
+    29.855,
+    36.51
+   ],
+   "marks": {
+    "recuerda": 30.29,
+    "no": 31.25,
+    "se": 31.401,
+    "incluye": 31.553,
+    "en": 31.946,
+    "la": 32.098,
+    "lista": 32.249,
+    "de": 32.522,
+    "referencias": 32.673,
+    "porque": 33.55,
+    "el": 33.819,
+    "lector": 33.968,
+    "no_2": 34.237,
+    "puede": 34.386,
+    "recuperar": 34.655,
+    "esa": 35.162,
+    "comunicacion": 35.431
+   },
+   "words": [
+    [
+     "¡Recuerda!",
+     30.29
+    ],
+    [
+     "No",
+     31.25
+    ],
+    [
+     "se",
+     31.401
+    ],
+    [
+     "incluye",
+     31.553
+    ],
+    [
+     "en",
+     31.946
+    ],
+    [
+     "la",
+     32.098
+    ],
+    [
+     "lista",
+     32.249
+    ],
+    [
+     "de",
+     32.522
+    ],
+    [
+     "referencias",
+     32.673
+    ],
+    [
+     "porque",
+     33.55
+    ],
+    [
+     "el",
+     33.819
+    ],
+    [
+     "lector",
+     33.968
+    ],
+    [
+     "no",
+     34.237
+    ],
+    [
+     "puede",
+     34.386
+    ],
+    [
+     "recuperar",
+     34.655
+    ],
+    [
+     "esa",
+     35.162
+    ],
+    [
+     "comunicación.",
+     35.431
+    ]
+   ]
+  },
+  {
+   "id": "s6_cierre",
+   "src": "apa7_07.wav",
+   "speaker": "buho",
+   "text": "¡Un detalle pequeño que puede evitarte una observación!",
+   "sub": "¡Un detalle pequeño que puede evitarte una observación!",
+   "cut": [
+    36.51,
+    40.21
+   ],
+   "marks": {
+    "un": 36.92,
+    "detalle": 37.078,
+    "pequeno": 37.488,
+    "que": 37.898,
+    "puede": 38.056,
+    "evitarte": 38.339,
+    "una": 38.876,
+    "observacion": 39.16
+   },
+   "words": [
+    [
+     "¡Un",
+     36.92
+    ],
+    [
+     "detalle",
+     37.078
+    ],
+    [
+     "pequeño",
+     37.488
+    ],
+    [
+     "que",
+     37.898
+    ],
+    [
+     "puede",
+     38.056
+    ],
+    [
+     "evitarte",
+     38.339
+    ],
+    [
+     "una",
+     38.876
+    ],
+    [
+     "observación!",
+     39.16
+    ]
+   ]
+  },
+  {
+   "id": "s7_cta",
+   "src": "apa7_07.wav",
+   "speaker": "buho",
+   "text": "¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!",
+   "sub": "¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!",
+   "cut": [
+    40.21,
+    45.415
+   ],
+   "marks": {
+    "siguenos": 40.68,
+    "y": 41.112,
+    "comparte": 41.279,
+    "este": 41.711,
+    "video": 42.01,
+    "para": 42.443,
+    "aprender": 42.742,
+    "mas": 43.174,
+    "sobre": 43.341,
+    "tesis": 43.64,
+    "y_2": 43.939,
+    "normas": 44.105,
+    "apa": 44.405,
+    "siete": 44.704
+   },
+   "words": [
+    [
+     "¡Síguenos",
+     40.68
+    ],
+    [
+     "y",
+     41.112
+    ],
+    [
+     "comparte",
+     41.279
+    ],
+    [
+     "este",
+     41.711
+    ],
+    [
+     "video",
+     42.01
+    ],
+    [
+     "para",
+     42.443
+    ],
+    [
+     "aprender",
+     42.742
+    ],
+    [
+     "más",
+     43.174
+    ],
+    [
+     "sobre",
+     43.341
+    ],
+    [
+     "tesis",
+     43.64
+    ],
+    [
+     "y",
+     43.939
+    ],
+    [
+     "normas",
+     44.105
+    ],
+    [
+     "Apa",
+     44.405
+    ],
+    [
+     "siete!",
+     44.704
+    ]
+   ]
+  },
+  {
+   "id": "s8_marca",
+   "src": "apa7_07.wav",
+   "speaker": "buho",
+   "text": "Grupo Cea. Metodología que marca la diferencia.",
+   "sub": "GROUP CEA. Metodología que marca la diferencia.",
+   "cut": [
+    45.415,
+    99.0
+   ],
+   "marks": {
+    "grupo": 45.78,
+    "cea": 46.082,
+    "metodologia": 46.9,
+    "que": 47.693,
+    "marca": 47.852,
+    "la": 48.138,
+    "diferencia": 48.296
+   },
+   "words": [
+    [
+     "Grupo",
+     45.78
+    ],
+    [
+     "Cea.",
+     46.082
+    ],
+    [
+     "Metodología",
+     46.9
+    ],
+    [
+     "que",
+     47.693
+    ],
+    [
+     "marca",
+     47.852
+    ],
+    [
+     "la",
+     48.138
+    ],
+    [
+     "diferencia.",
+     48.296
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,645 @@
+{
+ "src": "apa7_10.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "src": "apa7_10.wav",
+   "speaker": "buho",
+   "text": "¡Atención! Si utilizas artículos científicos en tu tesis, no olvides revisar si tienen DOI.",
+   "sub": "¡Atención! Si utilizas artículos científicos en tu tesis, no olvides revisar si tienen DOI.",
+   "cut": [
+    0.0,
+    6.695
+   ],
+   "marks": {
+    "atencion": 0.28,
+    "si": 1.47,
+    "utilizas": 1.634,
+    "articulos": 2.193,
+    "cientificos": 2.751,
+    "en": 3.31,
+    "tu": 3.474,
+    "tesis": 3.638,
+    "no": 4.29,
+    "olvides": 4.498,
+    "revisar": 5.039,
+    "si_2": 5.581,
+    "tienen": 5.789,
+    "doi": 6.164
+   },
+   "words": [
+    [
+     "¡Atención!",
+     0.28
+    ],
+    [
+     "Si",
+     1.47
+    ],
+    [
+     "utilizas",
+     1.634
+    ],
+    [
+     "artículos",
+     2.193
+    ],
+    [
+     "científicos",
+     2.751
+    ],
+    [
+     "en",
+     3.31
+    ],
+    [
+     "tu",
+     3.474
+    ],
+    [
+     "tesis,",
+     3.638
+    ],
+    [
+     "no",
+     4.29
+    ],
+    [
+     "olvides",
+     4.498
+    ],
+    [
+     "revisar",
+     5.039
+    ],
+    [
+     "si",
+     5.581
+    ],
+    [
+     "tienen",
+     5.789
+    ],
+    [
+     "DOI.",
+     6.164
+    ]
+   ]
+  },
+  {
+   "id": "s2_intro",
+   "src": "apa7_10.wav",
+   "speaker": "buho",
+   "text": "Te enseño cómo presentar correctamente el DOI en una referencia Apa siete.",
+   "sub": "Te enseño cómo presentar correctamente el DOI en una referencia APA 7.",
+   "cut": [
+    6.695,
+    11.72
+   ],
+   "marks": {
+    "te": 6.96,
+    "enseno": 7.144,
+    "como": 7.621,
+    "presentar": 7.952,
+    "correctamente": 8.43,
+    "el": 9.201,
+    "doi": 9.385,
+    "en": 9.568,
+    "una": 9.752,
+    "referencia": 10.083,
+    "apa": 10.707,
+    "siete": 11.038
+   },
+   "words": [
+    [
+     "Te",
+     6.96
+    ],
+    [
+     "enseño",
+     7.144
+    ],
+    [
+     "cómo",
+     7.621
+    ],
+    [
+     "presentar",
+     7.952
+    ],
+    [
+     "correctamente",
+     8.43
+    ],
+    [
+     "el",
+     9.201
+    ],
+    [
+     "DOI",
+     9.385
+    ],
+    [
+     "en",
+     9.568
+    ],
+    [
+     "una",
+     9.752
+    ],
+    [
+     "referencia",
+     10.083
+    ],
+    [
+     "Apa",
+     10.707
+    ],
+    [
+     "siete.",
+     11.038
+    ]
+   ]
+  },
+  {
+   "id": "s3_incorrecto",
+   "src": "apa7_10.wav",
+   "speaker": "buho",
+   "text": "En Apa siete, el DOI debe presentarse como un enlace URL, no con la etiqueta DOI.",
+   "sub": "En APA 7, el DOI debe presentarse como un enlace URL, no con la etiqueta «DOI».",
+   "cut": [
+    11.72,
+    18.185
+   ],
+   "marks": {
+    "en": 12.02,
+    "apa": 12.182,
+    "siete": 12.473,
+    "el": 13.13,
+    "doi": 13.345,
+    "debe": 13.561,
+    "presentarse": 13.949,
+    "como": 14.681,
+    "un": 15.069,
+    "enlace": 15.284,
+    "url": 15.844,
+    "no": 16.48,
+    "con": 16.661,
+    "la": 16.842,
+    "etiqueta": 17.023,
+    "doi_2": 17.638
+   },
+   "words": [
+    [
+     "En",
+     12.02
+    ],
+    [
+     "Apa",
+     12.182
+    ],
+    [
+     "siete,",
+     12.473
+    ],
+    [
+     "el",
+     13.13
+    ],
+    [
+     "DOI",
+     13.345
+    ],
+    [
+     "debe",
+     13.561
+    ],
+    [
+     "presentarse",
+     13.949
+    ],
+    [
+     "como",
+     14.681
+    ],
+    [
+     "un",
+     15.069
+    ],
+    [
+     "enlace",
+     15.284
+    ],
+    [
+     "URL,",
+     15.844
+    ],
+    [
+     "no",
+     16.48
+    ],
+    [
+     "con",
+     16.661
+    ],
+    [
+     "la",
+     16.842
+    ],
+    [
+     "etiqueta",
+     17.023
+    ],
+    [
+     "DOI.",
+     17.638
+    ]
+   ]
+  },
+  {
+   "id": "s4_impresa",
+   "src": "apa7_10.wav",
+   "speaker": "buho",
+   "text": "Además, si el artículo tiene DOI, debes incluirlo en la referencia, incluso si consultaste la versión impresa.",
+   "sub": "Además, si el artículo tiene DOI, debes incluirlo en la referencia, incluso si consultaste la versión impresa.",
+   "cut": [
+    18.185,
+    25.515
+   ],
+   "marks": {
+    "ademas": 18.5,
+    "si": 19.33,
+    "el": 19.483,
+    "articulo": 19.637,
+    "tiene": 20.158,
+    "doi": 20.434,
+    "debes": 20.96,
+    "incluirlo": 21.271,
+    "en": 21.72,
+    "la": 21.892,
+    "referencia": 22.065,
+    "incluso": 22.99,
+    "si_2": 23.449,
+    "consultaste": 23.626,
+    "la_2": 24.227,
+    "version": 24.403,
+    "impresa": 24.721
+   },
+   "words": [
+    [
+     "Además,",
+     18.5
+    ],
+    [
+     "si",
+     19.33
+    ],
+    [
+     "el",
+     19.483
+    ],
+    [
+     "artículo",
+     19.637
+    ],
+    [
+     "tiene",
+     20.158
+    ],
+    [
+     "DOI,",
+     20.434
+    ],
+    [
+     "debes",
+     20.96
+    ],
+    [
+     "incluirlo",
+     21.271
+    ],
+    [
+     "en",
+     21.72
+    ],
+    [
+     "la",
+     21.892
+    ],
+    [
+     "referencia,",
+     22.065
+    ],
+    [
+     "incluso",
+     22.99
+    ],
+    [
+     "si",
+     23.449
+    ],
+    [
+     "consultaste",
+     23.626
+    ],
+    [
+     "la",
+     24.227
+    ],
+    [
+     "versión",
+     24.403
+    ],
+    [
+     "impresa.",
+     24.721
+    ]
+   ]
+  },
+  {
+   "id": "s5_ilustrativo",
+   "src": "apa7_10.wav",
+   "speaker": "buho",
+   "text": "Y recuerda: ese enlace es solo un ejemplo ilustrativo; debes utilizar el DOI real de tu artículo.",
+   "sub": "Y recuerda: ese enlace es solo un ejemplo ilustrativo; debes utilizar el DOI real de tu artículo.",
+   "cut": [
+    25.515,
+    32.11
+   ],
+   "marks": {
+    "y": 25.8,
+    "recuerda": 25.96,
+    "ese": 26.81,
+    "enlace": 27.082,
+    "es": 27.475,
+    "solo": 27.626,
+    "un": 27.898,
+    "ejemplo": 28.05,
+    "ilustrativo": 28.443,
+    "debes": 29.49,
+    "utilizar": 29.778,
+    "el": 30.322,
+    "doi": 30.483,
+    "real": 30.643,
+    "de": 30.931,
+    "tu": 31.091,
+    "articulo": 31.251
+   },
+   "words": [
+    [
+     "Y",
+     25.8
+    ],
+    [
+     "recuerda:",
+     25.96
+    ],
+    [
+     "ese",
+     26.81
+    ],
+    [
+     "enlace",
+     27.082
+    ],
+    [
+     "es",
+     27.475
+    ],
+    [
+     "solo",
+     27.626
+    ],
+    [
+     "un",
+     27.898
+    ],
+    [
+     "ejemplo",
+     28.05
+    ],
+    [
+     "ilustrativo;",
+     28.443
+    ],
+    [
+     "debes",
+     29.49
+    ],
+    [
+     "utilizar",
+     29.778
+    ],
+    [
+     "el",
+     30.322
+    ],
+    [
+     "DOI",
+     30.483
+    ],
+    [
+     "real",
+     30.643
+    ],
+    [
+     "de",
+     30.931
+    ],
+    [
+     "tu",
+     31.091
+    ],
+    [
+     "artículo.",
+     31.251
+    ]
+   ]
+  },
+  {
+   "id": "s6_cierre",
+   "src": "apa7_10.wav",
+   "speaker": "buho",
+   "text": "¡No pierdas este detalle al elaborar tus referencias!",
+   "sub": "¡No pierdas este detalle al elaborar tus referencias!",
+   "cut": [
+    32.11,
+    35.29
+   ],
+   "marks": {
+    "no": 32.38,
+    "pierdas": 32.542,
+    "este": 32.832,
+    "detalle": 33.123,
+    "al": 33.543,
+    "elaborar": 33.705,
+    "tus": 34.254,
+    "referencias": 34.416
+   },
+   "words": [
+    [
+     "¡No",
+     32.38
+    ],
+    [
+     "pierdas",
+     32.542
+    ],
+    [
+     "este",
+     32.832
+    ],
+    [
+     "detalle",
+     33.123
+    ],
+    [
+     "al",
+     33.543
+    ],
+    [
+     "elaborar",
+     33.705
+    ],
+    [
+     "tus",
+     34.254
+    ],
+    [
+     "referencias!",
+     34.416
+    ]
+   ]
+  },
+  {
+   "id": "s7_cta",
+   "src": "apa7_10.wav",
+   "speaker": "buho",
+   "text": "¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!",
+   "sub": "¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!",
+   "cut": [
+    35.29,
+    40.19
+   ],
+   "marks": {
+    "siguenos": 35.57,
+    "y": 36.0,
+    "comparte": 36.166,
+    "este": 36.596,
+    "video": 36.894,
+    "para": 37.325,
+    "aprender": 37.623,
+    "mas": 38.053,
+    "sobre": 38.218,
+    "tesis": 38.516,
+    "y_2": 38.814,
+    "normas": 38.98,
+    "apa": 39.278,
+    "siete": 39.576
+   },
+   "words": [
+    [
+     "¡Síguenos",
+     35.57
+    ],
+    [
+     "y",
+     36.0
+    ],
+    [
+     "comparte",
+     36.166
+    ],
+    [
+     "este",
+     36.596
+    ],
+    [
+     "video",
+     36.894
+    ],
+    [
+     "para",
+     37.325
+    ],
+    [
+     "aprender",
+     37.623
+    ],
+    [
+     "más",
+     38.053
+    ],
+    [
+     "sobre",
+     38.218
+    ],
+    [
+     "tesis",
+     38.516
+    ],
+    [
+     "y",
+     38.814
+    ],
+    [
+     "normas",
+     38.98
+    ],
+    [
+     "Apa",
+     39.278
+    ],
+    [
+     "siete!",
+     39.576
+    ]
+   ]
+  },
+  {
+   "id": "s8_marca",
+   "src": "apa7_10.wav",
+   "speaker": "buho",
+   "text": "Grupo Cea. Apa siete sin complicaciones.",
+   "sub": "GROUP CEA. APA 7 sin complicaciones.",
+   "cut": [
+    40.19,
+    99.0
+   ],
+   "marks": {
+    "grupo": 40.46,
+    "cea": 40.766,
+    "apa": 41.51,
+    "siete": 41.75,
+    "sin": 41.99,
+    "complicaciones": 42.39
+   },
+   "words": [
+    [
+     "Grupo",
+     40.46
+    ],
+    [
+     "Cea.",
+     40.766
+    ],
+    [
+     "Apa",
+     41.51
+    ],
+    [
+     "siete",
+     41.75
+    ],
+    [
+     "sin",
+     41.99
+    ],
+    [
+     "complicaciones.",
+     42.39
+    ]
+   ]
+  }
+ ]
+}

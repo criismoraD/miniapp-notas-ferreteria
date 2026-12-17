@@ -1,0 +1,520 @@
+{
+ "src": "apa7_08.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "src": "apa7_08.wav",
+   "speaker": "buho",
+   "text": "¡Tu tesis puede tener muchas citas y aun así presentar errores en sus referencias!",
+   "sub": "¡Tu tesis puede tener muchas citas y aun así presentar errores en sus referencias!",
+   "cut": [
+    0.0,
+    6.26
+   ],
+   "marks": {
+    "tu": 0.28,
+    "tesis": 0.459,
+    "puede": 0.782,
+    "tener": 1.104,
+    "muchas": 1.427,
+    "citas": 1.749,
+    "y": 2.072,
+    "aun": 2.251,
+    "asi": 2.86,
+    "presentar": 3.263,
+    "errores": 3.845,
+    "en": 4.428,
+    "sus": 4.652,
+    "referencias": 4.876
+   },
+   "words": [
+    [
+     "¡Tu",
+     0.28
+    ],
+    [
+     "tesis",
+     0.459
+    ],
+    [
+     "puede",
+     0.782
+    ],
+    [
+     "tener",
+     1.104
+    ],
+    [
+     "muchas",
+     1.427
+    ],
+    [
+     "citas",
+     1.749
+    ],
+    [
+     "y",
+     2.072
+    ],
+    [
+     "aun",
+     2.251
+    ],
+    [
+     "así",
+     2.86
+    ],
+    [
+     "presentar",
+     3.263
+    ],
+    [
+     "errores",
+     3.845
+    ],
+    [
+     "en",
+     4.428
+    ],
+    [
+     "sus",
+     4.652
+    ],
+    [
+     "referencias!",
+     4.876
+    ]
+   ]
+  },
+  {
+   "id": "s2_intro",
+   "src": "apa7_08.wav",
+   "speaker": "buho",
+   "text": "Te enseño una revisión que debes hacer antes de entregar tu investigación.",
+   "sub": "Te enseño una revisión que debes hacer antes de entregar tu investigación.",
+   "cut": [
+    6.26,
+    10.605
+   ],
+   "marks": {
+    "te": 6.36,
+    "enseno": 6.527,
+    "una": 6.963,
+    "revision": 7.264,
+    "que": 7.699,
+    "debes": 7.866,
+    "hacer": 8.168,
+    "antes": 8.469,
+    "de": 8.77,
+    "entregar": 8.938,
+    "tu": 9.373,
+    "investigacion": 9.54
+   },
+   "words": [
+    [
+     "Te",
+     6.36
+    ],
+    [
+     "enseño",
+     6.527
+    ],
+    [
+     "una",
+     6.963
+    ],
+    [
+     "revisión",
+     7.264
+    ],
+    [
+     "que",
+     7.699
+    ],
+    [
+     "debes",
+     7.866
+    ],
+    [
+     "hacer",
+     8.168
+    ],
+    [
+     "antes",
+     8.469
+    ],
+    [
+     "de",
+     8.77
+    ],
+    [
+     "entregar",
+     8.938
+    ],
+    [
+     "tu",
+     9.373
+    ],
+    [
+     "investigación.",
+     9.54
+    ]
+   ]
+  },
+  {
+   "id": "s3_falta",
+   "src": "apa7_08.wav",
+   "speaker": "buho",
+   "text": "¿Te diste cuenta? ¡Falta López!",
+   "sub": "¿Te diste cuenta? ¡Falta López!",
+   "cut": [
+    10.605,
+    13.445
+   ],
+   "marks": {
+    "te": 10.92,
+    "diste": 11.065,
+    "cuenta": 11.327,
+    "falta": 12.21,
+    "lopez": 12.609
+   },
+   "words": [
+    [
+     "¿Te",
+     10.92
+    ],
+    [
+     "diste",
+     11.065
+    ],
+    [
+     "cuenta?",
+     11.327
+    ],
+    [
+     "¡Falta",
+     12.21
+    ],
+    [
+     "López!",
+     12.609
+    ]
+   ]
+  },
+  {
+   "id": "s4_excepcion",
+   "src": "apa7_08.wav",
+   "speaker": "buho",
+   "text": "Existen excepciones, como las comunicaciones personales, que se citan en el texto, pero no se incluyen en referencias.",
+   "sub": "Existen excepciones, como las comunicaciones personales, que se citan en el texto, pero no se incluyen en referencias.",
+   "cut": [
+    13.445,
+    20.8
+   ],
+   "marks": {
+    "existen": 13.82,
+    "excepciones": 14.271,
+    "como": 15.18,
+    "las": 15.442,
+    "comunicaciones": 15.587,
+    "personales": 16.315,
+    "que": 17.22,
+    "se": 17.376,
+    "citan": 17.532,
+    "en": 17.813,
+    "el": 17.969,
+    "texto": 18.125,
+    "pero": 18.73,
+    "no": 19.006,
+    "se_2": 19.16,
+    "incluyen": 19.313,
+    "en_2": 19.712,
+    "referencias": 19.865
+   },
+   "words": [
+    [
+     "Existen",
+     13.82
+    ],
+    [
+     "excepciones,",
+     14.271
+    ],
+    [
+     "como",
+     15.18
+    ],
+    [
+     "las",
+     15.442
+    ],
+    [
+     "comunicaciones",
+     15.587
+    ],
+    [
+     "personales,",
+     16.315
+    ],
+    [
+     "que",
+     17.22
+    ],
+    [
+     "se",
+     17.376
+    ],
+    [
+     "citan",
+     17.532
+    ],
+    [
+     "en",
+     17.813
+    ],
+    [
+     "el",
+     17.969
+    ],
+    [
+     "texto,",
+     18.125
+    ],
+    [
+     "pero",
+     18.73
+    ],
+    [
+     "no",
+     19.006
+    ],
+    [
+     "se",
+     19.16
+    ],
+    [
+     "incluyen",
+     19.313
+    ],
+    [
+     "en",
+     19.712
+    ],
+    [
+     "referencias.",
+     19.865
+    ]
+   ]
+  },
+  {
+   "id": "s5_cierre",
+   "src": "apa7_08.wav",
+   "speaker": "buho",
+   "text": "Antes de entregar tu tesis, compara ambas listas. ¡No dejes ninguna fuente olvidada!",
+   "sub": "Antes de entregar tu tesis, compara ambas listas. ¡No dejes ninguna fuente olvidada!",
+   "cut": [
+    20.8,
+    26.985
+   ],
+   "marks": {
+    "antes": 21.17,
+    "de": 21.457,
+    "entregar": 21.616,
+    "tu": 22.03,
+    "tesis": 22.189,
+    "compara": 22.74,
+    "ambas": 23.262,
+    "listas": 23.623,
+    "no": 24.56,
+    "dejes": 24.749,
+    "ninguna": 25.09,
+    "fuente": 25.582,
+    "olvidada": 25.923
+   },
+   "words": [
+    [
+     "Antes",
+     21.17
+    ],
+    [
+     "de",
+     21.457
+    ],
+    [
+     "entregar",
+     21.616
+    ],
+    [
+     "tu",
+     22.03
+    ],
+    [
+     "tesis,",
+     22.189
+    ],
+    [
+     "compara",
+     22.74
+    ],
+    [
+     "ambas",
+     23.262
+    ],
+    [
+     "listas.",
+     23.623
+    ],
+    [
+     "¡No",
+     24.56
+    ],
+    [
+     "dejes",
+     24.749
+    ],
+    [
+     "ninguna",
+     25.09
+    ],
+    [
+     "fuente",
+     25.582
+    ],
+    [
+     "olvidada!",
+     25.923
+    ]
+   ]
+  },
+  {
+   "id": "s6_cta",
+   "src": "apa7_08.wav",
+   "speaker": "buho",
+   "text": "¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!",
+   "sub": "¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!",
+   "cut": [
+    26.985,
+    32.21
+   ],
+   "marks": {
+    "siguenos": 27.35,
+    "y": 27.799,
+    "comparte": 27.972,
+    "este": 28.421,
+    "video": 28.732,
+    "para": 29.181,
+    "aprender": 29.492,
+    "mas": 29.941,
+    "sobre": 30.114,
+    "tesis": 30.425,
+    "y_2": 30.736,
+    "normas": 30.909,
+    "apa": 31.22,
+    "siete": 31.531
+   },
+   "words": [
+    [
+     "¡Síguenos",
+     27.35
+    ],
+    [
+     "y",
+     27.799
+    ],
+    [
+     "comparte",
+     27.972
+    ],
+    [
+     "este",
+     28.421
+    ],
+    [
+     "video",
+     28.732
+    ],
+    [
+     "para",
+     29.181
+    ],
+    [
+     "aprender",
+     29.492
+    ],
+    [
+     "más",
+     29.941
+    ],
+    [
+     "sobre",
+     30.114
+    ],
+    [
+     "tesis",
+     30.425
+    ],
+    [
+     "y",
+     30.736
+    ],
+    [
+     "normas",
+     30.909
+    ],
+    [
+     "Apa",
+     31.22
+    ],
+    [
+     "siete!",
+     31.531
+    ]
+   ]
+  },
+  {
+   "id": "s7_marca",
+   "src": "apa7_08.wav",
+   "speaker": "buho",
+   "text": "Grupo Cea. Tu investigación merece calidad.",
+   "sub": "GROUP CEA. Tu investigación merece calidad.",
+   "cut": [
+    32.21,
+    99.0
+   ],
+   "marks": {
+    "grupo": 32.53,
+    "cea": 32.864,
+    "tu": 33.71,
+    "investigacion": 33.871,
+    "merece": 34.547,
+    "calidad": 34.966
+   },
+   "words": [
+    [
+     "Grupo",
+     32.53
+    ],
+    [
+     "Cea.",
+     32.864
+    ],
+    [
+     "Tu",
+     33.71
+    ],
+    [
+     "investigación",
+     33.871
+    ],
+    [
+     "merece",
+     34.547
+    ],
+    [
+     "calidad.",
+     34.966
+    ]
+   ]
+  }
+ ]
+}

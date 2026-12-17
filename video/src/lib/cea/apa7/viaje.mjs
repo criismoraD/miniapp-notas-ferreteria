@@ -155,6 +155,7 @@ const curva = (c, u) => (c === 'entra' ? u * u * u : c === 'sale' ? 1 - (1 - u) 
 export function directorBuho(claves, { saltos = [], niega = [], base = {} } = {}) {
   const cl = claves.map(([t, d, dur = 0.45, op = {}]) => ({ t, d, dur, op })).sort((a, b) => a.t - b.t);
   const cur = { ...DEF, ...base };
+  if (cl.length && cl[0].t <= 0) Object.assign(cur, cl[0].d);   // sin «velocidad» falsa (estela) en el fotograma 0
   const ini = [], fin = [];
   function evalTramo(i, t) {
     const { t: t0, dur, op } = cl[i];

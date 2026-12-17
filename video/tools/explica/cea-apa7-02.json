@@ -1,0 +1,645 @@
+{
+ "src": "apa7_02.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "src": "apa7_02.wav",
+   "speaker": "buho",
+   "text": "¡Cuidado! No todas las citas Apa siete se escriben de la misma manera. ¿Sabes diferenciar una cita narrativa de una parentética?",
+   "sub": "¡Cuidado! No todas las citas APA 7 se escriben de la misma manera. ¿Sabes diferenciar una cita narrativa de una parentética?",
+   "cut": [
+    0.0,
+    8.75
+   ],
+   "marks": {
+    "cuidado": 0.32,
+    "no": 1.32,
+    "todas": 1.68,
+    "las": 1.95,
+    "citas": 2.11,
+    "apa": 2.38,
+    "siete": 2.65,
+    "se": 2.93,
+    "escriben": 3.08,
+    "de": 3.47,
+    "la": 3.63,
+    "misma": 3.78,
+    "manera": 4.05,
+    "sabes": 5.23,
+    "diferenciar": 5.525,
+    "una": 6.082,
+    "cita": 6.376,
+    "narrativa": 6.671,
+    "de_2": 7.228,
+    "una_2": 7.392,
+    "parentetica": 7.686
+   },
+   "words": [
+    [
+     "¡Cuidado!",
+     0.32
+    ],
+    [
+     "No",
+     1.32
+    ],
+    [
+     "todas",
+     1.68
+    ],
+    [
+     "las",
+     1.95
+    ],
+    [
+     "citas",
+     2.11
+    ],
+    [
+     "Apa",
+     2.38
+    ],
+    [
+     "siete",
+     2.65
+    ],
+    [
+     "se",
+     2.93
+    ],
+    [
+     "escriben",
+     3.08
+    ],
+    [
+     "de",
+     3.47
+    ],
+    [
+     "la",
+     3.63
+    ],
+    [
+     "misma",
+     3.78
+    ],
+    [
+     "manera.",
+     4.05
+    ],
+    [
+     "¿Sabes",
+     5.23
+    ],
+    [
+     "diferenciar",
+     5.525
+    ],
+    [
+     "una",
+     6.082
+    ],
+    [
+     "cita",
+     6.376
+    ],
+    [
+     "narrativa",
+     6.671
+    ],
+    [
+     "de",
+     7.228
+    ],
+    [
+     "una",
+     7.392
+    ],
+    [
+     "parentética?",
+     7.686
+    ]
+   ]
+  },
+  {
+   "id": "s2_intro",
+   "src": "apa7_02.wav",
+   "speaker": "buho",
+   "text": "Te lo explico con dos ejemplos sencillos para que nunca vuelvas a confundirlas.",
+   "sub": "Te lo explico con dos ejemplos sencillos para que nunca vuelvas a confundirlas.",
+   "cut": [
+    8.75,
+    13.48
+   ],
+   "marks": {
+    "te": 9.08,
+    "lo": 9.253,
+    "explico": 9.426,
+    "con": 9.876,
+    "dos": 10.049,
+    "ejemplos": 10.222,
+    "sencillos": 10.672,
+    "para": 11.122,
+    "que": 11.434,
+    "nunca": 11.607,
+    "vuelvas": 11.918,
+    "a": 12.23,
+    "confundirlas": 12.403
+   },
+   "words": [
+    [
+     "Te",
+     9.08
+    ],
+    [
+     "lo",
+     9.253
+    ],
+    [
+     "explico",
+     9.426
+    ],
+    [
+     "con",
+     9.876
+    ],
+    [
+     "dos",
+     10.049
+    ],
+    [
+     "ejemplos",
+     10.222
+    ],
+    [
+     "sencillos",
+     10.672
+    ],
+    [
+     "para",
+     11.122
+    ],
+    [
+     "que",
+     11.434
+    ],
+    [
+     "nunca",
+     11.607
+    ],
+    [
+     "vuelvas",
+     11.918
+    ],
+    [
+     "a",
+     12.23
+    ],
+    [
+     "confundirlas.",
+     12.403
+    ]
+   ]
+  },
+  {
+   "id": "s3_narrativa",
+   "src": "apa7_02.wav",
+   "speaker": "buho",
+   "text": "Aquí el apellido del autor forma parte de la redacción y el año va entre paréntesis.",
+   "sub": "Aquí el apellido del autor forma parte de la redacción y el año va entre paréntesis.",
+   "cut": [
+    13.48,
+    19.67
+   ],
+   "marks": {
+    "aqui": 13.92,
+    "el": 14.62,
+    "apellido": 14.787,
+    "del": 15.355,
+    "autor": 15.522,
+    "forma": 15.823,
+    "parte": 16.124,
+    "de": 16.425,
+    "la": 16.592,
+    "redaccion": 16.759,
+    "y": 17.65,
+    "el_2": 17.804,
+    "ano": 17.957,
+    "va": 18.234,
+    "entre": 18.388,
+    "parentesis": 18.664
+   },
+   "words": [
+    [
+     "Aquí",
+     13.92
+    ],
+    [
+     "el",
+     14.62
+    ],
+    [
+     "apellido",
+     14.787
+    ],
+    [
+     "del",
+     15.355
+    ],
+    [
+     "autor",
+     15.522
+    ],
+    [
+     "forma",
+     15.823
+    ],
+    [
+     "parte",
+     16.124
+    ],
+    [
+     "de",
+     16.425
+    ],
+    [
+     "la",
+     16.592
+    ],
+    [
+     "redacción",
+     16.759
+    ],
+    [
+     "y",
+     17.65
+    ],
+    [
+     "el",
+     17.804
+    ],
+    [
+     "año",
+     17.957
+    ],
+    [
+     "va",
+     18.234
+    ],
+    [
+     "entre",
+     18.388
+    ],
+    [
+     "paréntesis.",
+     18.664
+    ]
+   ]
+  },
+  {
+   "id": "s4_parentetica",
+   "src": "apa7_02.wav",
+   "speaker": "buho",
+   "text": "Aquí tanto el apellido como el año aparecen dentro de los paréntesis.",
+   "sub": "Aquí tanto el apellido como el año aparecen dentro de los paréntesis.",
+   "cut": [
+    19.67,
+    24.595
+   ],
+   "marks": {
+    "aqui": 20.11,
+    "tanto": 20.84,
+    "el": 21.128,
+    "apellido": 21.288,
+    "como": 21.832,
+    "el_2": 22.12,
+    "ano": 22.28,
+    "aparecen": 22.569,
+    "dentro": 23.113,
+    "de": 23.401,
+    "los": 23.561,
+    "parentesis": 23.721
+   },
+   "words": [
+    [
+     "Aquí",
+     20.11
+    ],
+    [
+     "tanto",
+     20.84
+    ],
+    [
+     "el",
+     21.128
+    ],
+    [
+     "apellido",
+     21.288
+    ],
+    [
+     "como",
+     21.832
+    ],
+    [
+     "el",
+     22.12
+    ],
+    [
+     "año",
+     22.28
+    ],
+    [
+     "aparecen",
+     22.569
+    ],
+    [
+     "dentro",
+     23.113
+    ],
+    [
+     "de",
+     23.401
+    ],
+    [
+     "los",
+     23.561
+    ],
+    [
+     "paréntesis.",
+     23.721
+    ]
+   ]
+  },
+  {
+   "id": "s5_cierre",
+   "src": "apa7_02.wav",
+   "speaker": "buho",
+   "text": "¡Así de sencillo! Ambas formas son correctas, siempre que reconozcas adecuadamente la fuente.",
+   "sub": "¡Así de sencillo! Ambas formas son correctas, siempre que reconozcas adecuadamente la fuente.",
+   "cut": [
+    24.595,
+    30.95
+   ],
+   "marks": {
+    "asi": 24.88,
+    "de": 25.168,
+    "sencillo": 25.329,
+    "ambas": 26.5,
+    "formas": 26.808,
+    "son": 27.116,
+    "correctas": 27.287,
+    "siempre": 28.25,
+    "que": 28.546,
+    "reconozcas": 28.711,
+    "adecuadamente": 29.27,
+    "la": 30.093,
+    "fuente": 30.258
+   },
+   "words": [
+    [
+     "¡Así",
+     24.88
+    ],
+    [
+     "de",
+     25.168
+    ],
+    [
+     "sencillo!",
+     25.329
+    ],
+    [
+     "Ambas",
+     26.5
+    ],
+    [
+     "formas",
+     26.808
+    ],
+    [
+     "son",
+     27.116
+    ],
+    [
+     "correctas,",
+     27.287
+    ],
+    [
+     "siempre",
+     28.25
+    ],
+    [
+     "que",
+     28.546
+    ],
+    [
+     "reconozcas",
+     28.711
+    ],
+    [
+     "adecuadamente",
+     29.27
+    ],
+    [
+     "la",
+     30.093
+    ],
+    [
+     "fuente.",
+     30.258
+    ]
+   ]
+  },
+  {
+   "id": "s6_comenta",
+   "src": "apa7_02.wav",
+   "speaker": "buho",
+   "text": "¿Y tú cuál usas más? Comenta: narrativa o parentética.",
+   "sub": "¿Y tú cuál usas más? Comenta: narrativa o parentética.",
+   "cut": [
+    30.95,
+    36.305
+   ],
+   "marks": {
+    "y": 31.3,
+    "tu": 31.427,
+    "cual": 31.97,
+    "usas": 32.127,
+    "mas": 32.409,
+    "comenta": 33.24,
+    "narrativa": 34.11,
+    "o": 35.06,
+    "parentetica": 35.202
+   },
+   "words": [
+    [
+     "¿Y",
+     31.3
+    ],
+    [
+     "tú",
+     31.427
+    ],
+    [
+     "cuál",
+     31.97
+    ],
+    [
+     "usas",
+     32.127
+    ],
+    [
+     "más?",
+     32.409
+    ],
+    [
+     "Comenta:",
+     33.24
+    ],
+    [
+     "narrativa",
+     34.11
+    ],
+    [
+     "o",
+     35.06
+    ],
+    [
+     "parentética.",
+     35.202
+    ]
+   ]
+  },
+  {
+   "id": "s7_cta",
+   "src": "apa7_02.wav",
+   "speaker": "buho",
+   "text": "¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!",
+   "sub": "¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!",
+   "cut": [
+    36.305,
+    41.3
+   ],
+   "marks": {
+    "siguenos": 36.77,
+    "y": 37.185,
+    "comparte": 37.344,
+    "este": 37.759,
+    "video": 38.045,
+    "para": 38.46,
+    "aprender": 38.747,
+    "mas": 39.162,
+    "sobre": 39.321,
+    "tesis": 39.608,
+    "y_2": 39.895,
+    "normas": 40.054,
+    "apa": 40.341,
+    "siete": 40.628
+   },
+   "words": [
+    [
+     "¡Síguenos",
+     36.77
+    ],
+    [
+     "y",
+     37.185
+    ],
+    [
+     "comparte",
+     37.344
+    ],
+    [
+     "este",
+     37.759
+    ],
+    [
+     "video",
+     38.045
+    ],
+    [
+     "para",
+     38.46
+    ],
+    [
+     "aprender",
+     38.747
+    ],
+    [
+     "más",
+     39.162
+    ],
+    [
+     "sobre",
+     39.321
+    ],
+    [
+     "tesis",
+     39.608
+    ],
+    [
+     "y",
+     39.895
+    ],
+    [
+     "normas",
+     40.054
+    ],
+    [
+     "Apa",
+     40.341
+    ],
+    [
+     "siete!",
+     40.628
+    ]
+   ]
+  },
+  {
+   "id": "s8_marca",
+   "src": "apa7_02.wav",
+   "speaker": "buho",
+   "text": "Grupo Cea. Aprende a investigar correctamente.",
+   "sub": "GROUP CEA. Aprende a investigar correctamente.",
+   "cut": [
+    41.3,
+    99.0
+   ],
+   "marks": {
+    "grupo": 41.64,
+    "cea": 41.955,
+    "aprende": 42.7,
+    "a": 43.164,
+    "investigar": 43.343,
+    "correctamente": 43.95
+   },
+   "words": [
+    [
+     "Grupo",
+     41.64
+    ],
+    [
+     "Cea.",
+     41.955
+    ],
+    [
+     "Aprende",
+     42.7
+    ],
+    [
+     "a",
+     43.164
+    ],
+    [
+     "investigar",
+     43.343
+    ],
+    [
+     "correctamente.",
+     43.95
+    ]
+   ]
+  }
+ ]
+}

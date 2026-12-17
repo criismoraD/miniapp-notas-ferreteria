@@ -153,6 +153,7 @@ function dibujarTitulo(ctx, L, x, y, size, { align = 'center', lh = 1.08, sombra
  */
 export function cabeceraError(ctx, t, o) {
   const { n, titulo, tIn, tFijo, tOut = Infinity, yG = 700, yC = 392, etiqueta = 'ERROR', color = A.rojo } = o;
+  const colD = o.colorD ?? (color === A.rojo ? A.rojoD : A.oroD);
   if (t < tIn || t > tOut + 0.3) return;
   const kOut = 1 - sstep((t - tOut) / 0.25);
   const m = eio(clamp((t - tFijo) / 0.38));
@@ -175,7 +176,7 @@ export function cabeceraError(ctx, t, o) {
     const wl = medir(lbl, 'M900', 54, 6) + 70;
     sombra(ctx, 'rgba(0,4,16,0.5)', 20, 8);
     rr(ctx, 540 - wl / 2, yy - 120 - Lg.lineas.length * 30 - 42, wl, 84, 42);
-    ctx.fillStyle = lin(ctx, 0, yy - 160, 0, yy - 80, [[0, color], [1, color === A.rojo ? A.rojoD : A.oroD]]); ctx.fill();
+    ctx.fillStyle = lin(ctx, 0, yy - 160, 0, yy - 80, [[0, color], [1, colD]]); ctx.fill();
     sinSombra(ctx);
     texto(ctx, lbl, 540, yy - 120 - Lg.lineas.length * 30 + 3, { f: 'M900', size: 54, ls: 6, color: A.blanco, align: 'center' });
     ctx.restore();
@@ -204,9 +205,9 @@ export function cabeceraError(ctx, t, o) {
     const p = pulso(t, tFijo + 0.3, 0.5);
     ctx.translate(124, yC); ctx.scale(1 + 0.2 * p, 1 + 0.2 * p);
     ctx.beginPath(); ctx.arc(0, 0, 50, 0, TAU);
-    ctx.fillStyle = lin(ctx, 0, -50, 0, 50, [[0, color], [1, color === A.rojo ? A.rojoD : A.oroD]]); ctx.fill();
+    ctx.fillStyle = lin(ctx, 0, -50, 0, 50, [[0, color], [1, colD]]); ctx.fill();
     ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.stroke();
-    texto(ctx, etiqueta, 0, -21, { f: 'M900', size: 15, ls: 2, color: 'rgba(255,255,255,0.9)', align: 'center' });
+    texto(ctx, etiqueta, 0, -21, { f: 'M900', size: etiqueta.length > 5 ? 13 : 15, ls: etiqueta.length > 5 ? 1 : 2, color: 'rgba(255,255,255,0.9)', align: 'center' });
     texto(ctx, String(n), 0, 13, { f: 'M900', size: 46, color: A.blanco, align: 'center' });
     ctx.restore();
     const paso = 38 * 1.08;

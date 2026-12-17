@@ -694,6 +694,35 @@ EXPLICA_OPTS["cea-apa7-01"] = dict(
           "s7_error5": 1.0, "s8_cierre": 0.72, "s9_marca": 0.3})
 
 
+# Videos 2–11 (una toma por video): tempo según la duración que pide cada guion y respiros donde la pantalla muestra
+# algo que el búho no lee (el ejemplo, la lista de requisitos, la comparación de listas, la regla general…). La llamada
+# final entra con un respiro corto y la firma («Grupo Cea…») casi pegada.
+APA7_SERIE = {
+    2: (1.08, {"s2_intro": 0.34, "s3_narrativa": 1.2, "s4_parentetica": 1.15, "s5_cierre": 0.65, "s6_comenta": 0.5,
+               "s7_cta": 0.45, "s8_marca": 0.3}),
+    3: (1.18, {"s2_intro": 0.34, "s3_incorrecto": 1.0, "s4_correcto": 1.05, "s5_sinpaginas": 0.5, "s6_cierre": 0.7,
+               "s7_comenta": 0.5, "s8_cta": 0.45, "s9_marca": 0.3}),
+    4: (1.02, {"s2_intro": 0.34, "s3_error": 1.3, "s4_puntuacion": 5.2, "s5_cierre": 0.8, "s6_cta": 0.5, "s7_marca": 0.3}),
+    5: (1.15, {"s2_intro": 0.34, "s3_original": 1.3, "s4_incorrecto": 1.5, "s5_correcto": 1.5, "s6_cierre": 0.7,
+               "s7_cta": 0.45, "s8_marca": 0.3}),
+    6: (1.2, {"s2_intro": 0.34, "s3_regla": 1.05, "s4_importante": 1.0, "s5_ambiguedad": 0.4, "s6_cierre": 0.6,
+              "s7_comenta": 0.4, "s8_cta": 0.45, "s9_marca": 0.3}),
+    7: (1.08, {"s2_intro": 0.34, "s3_soloTexto": 1.7, "s4_narrativa": 1.4, "s5_recuerda": 0.5, "s6_cierre": 0.7,
+               "s7_cta": 0.45, "s8_marca": 0.3}),
+    8: (1.0, {"s2_intro": 0.34, "s3_falta": 3.6, "s4_excepcion": 3.8, "s5_cierre": 0.8, "s6_cta": 0.5, "s7_marca": 0.3}),
+    9: (1.12, {"s2_intro": 0.34, "s3_ejemplo": 1.5, "s4_elementos": 1.3, "s5_ciudad": 0.6, "s6_cierre": 0.6,
+               "s7_comenta": 0.5, "s8_cta": 0.45, "s9_marca": 0.3}),
+    10: (1.1, {"s2_intro": 0.34, "s3_incorrecto": 1.1, "s4_impresa": 1.3, "s5_ilustrativo": 0.5, "s6_cierre": 0.7,
+                "s7_cta": 0.45, "s8_marca": 0.3}),
+    11: (1.24, {"s2_intro": 0.3, "s3_numero": 0.9, "s4_titulo": 0.45, "s5_contenido": 0.45, "s6_nota": 0.45,
+                "s7_figura": 0.7, "s8_orden": 0.5, "s9_cierre": 0.6, "s10_comenta": 0.45, "s11_cta": 0.45, "s12_marca": 0.3}),
+}
+for _n, (_tempo, _gaps) in APA7_SERIE.items():
+    EXPLICA_TEMPO[f"cea-apa7-{_n:02d}"] = _tempo
+    EXPLICA_OPTS[f"cea-apa7-{_n:02d}"] = dict(at=0.22, max_inner_pause=0.17 if _n == 11 else 0.2, outro_tail=1.9,
+                                              max_pause={"s1_gancho": 0.3}, gaps=dict(_gaps))
+
+
 def explica_project(name):
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explica", f"{EXPLICA_ALIAS.get(name, name)}.json")
     with open(path, encoding="utf-8") as f:
