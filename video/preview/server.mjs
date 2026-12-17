@@ -13,7 +13,7 @@
 //   /icono.png                ícono de la app (res/drawable-xxxhdpi/ic_launcher_foreground.png)
 //   /cea-isotipo.webp         isotipo de GROUP CEA (assets/cea/isotipo.webp)
 //   /avimax-am.png            logo «AM» de AviMax (preview/avimax-am.png, dibujado con src/lib/avimax/marca.mjs)
-//   <video> = apa7-01 … apa7-06 | jurado3-01 … jurado3-10 | jurado2-01 … jurado2-10 | cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | tut-tesista-h | tut-tesista-v | tut-asesor-h | tut-asesor-v | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
+//   <video> = apa7-01 … apa7-07 | jurado3-01 … jurado3-10 | jurado2-01 … jurado2-10 | cea-marco-teorico | cea-tema-tesis | cea-metodologia | cea-resultados | cea-sustentacion | cea-problema | portal-motion | portal-celular | portal-celular-buho | tut-tesista-h | tut-tesista-v | tut-asesor-h | tut-asesor-v | curso-ia | cea2-problema | cea2-objetivos | cea2-metodologia | cea2-encuesta | cea2-jurado | anuncio | tutorial | anuncio-negocios | tutorial-negocios
 //
 // Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
 // ffmpeg (FFMPEG, imageio-ffmpeg vía PYTHON/python3, o ffmpeg del PATH), se genera al arrancar.
@@ -102,6 +102,11 @@ const VIDEOS = [
     slug: 'apa7-06', grupo: 'apa7', tipo: 'Video 6 · semana 2', titulo: '¿Cómo utilizar correctamente et al. en APA 7?', portada: 5.35,
     archivo: 'group-cea_apa7-06_como-usar-et-al_45s_9x16.mp4',
     desc: 'Gancho desde el primer instante: una cita gigante «(Pérez, López, García, Torres, Ramírez, Flores, Rojas y Vargas, 2023)» que no cabe en la pantalla; los apellidos entran al compás, cada vez más rápido, y el contador de AUTORES sube hasta 8. En «citas» la cámara se aleja para mostrar lo larguísima que es (cota roja y «¡8 APELLIDOS EN UNA CITA!»), tiembla y cae el sello ¡ERROR!. Intro, ¡LA SOLUCIÓN!: la misma tira se pliega como un acordeón, apellido por apellido, hasta quedar «(Pérez et al., 2023)» con «et al.» en dorado, borde verde y APA 7. Parte 1, 3 o más autores: la ficha de una obra con 4 autores y la cita INCORRECTA con todos los apellidos; se resalta el primer autor (1.º), se tachan los demás, sus fichas se funden en «et al.» y la tarjeta gira a CORRECTO → DESDE LA 1.ª CITA. Parte 2, ¡importante!: «et al.» en cursiva ✗ frente a normal ✓; la buena crece, el punto cae en su sitio después de «al» y se explica que es una abreviatura (et al. = et alii, «y otros»). Parte 3, si hay ambigüedad: dos obras distintas quedan iguales al abreviar → ¿CUÁL ES CUÁL?; se agregan apellidos, «(Pérez, López, García, et al., 2023)» y «(Pérez, López, Ramos, et al., 2023)» → ¡YA SE DIFERENCIAN!. Cierre «¡AHORA YA SABES!» con el resumen y confeti, y la encuesta ¡COMENTA! «¿LO SABÍAS?» SÍ / NO (cada barra se llena al decir la opción). SÍGUENOS → SIGUIENDO, COMPARTE y la tarjeta de GROUP CEA con «APA 7 explicado fácilmente». Ejemplos ilustrativos.',
+  },
+  {
+    slug: 'apa7-07', grupo: 'apa7', tipo: 'Video 7 · semana 3', titulo: '¿Cómo citar una comunicación personal en APA 7?', portada: 2.0,
+    archivo: 'group-cea_apa7-07_comunicacion-personal_47s_9x16.mp4',
+    desc: 'Gancho STORYTIME con micrófono: una entrevista no se cita como un libro. El búho explica las comunicaciones no recuperables, presenta citas parentética y narrativa ilustrativas y recuerda que no van en la lista de referencias. Cierre con SÍGUENOS, COMPARTE y GROUP CEA.',
   },
   {
     slug: 'avimax-promo', grupo: 'avimax', tipo: 'Promoción + demo · horizontal', titulo: 'AviMax: el lote te dice cómo va antes de que sea tarde', portada: 18.7, horizontal: true,
