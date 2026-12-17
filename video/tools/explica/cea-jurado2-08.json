@@ -1,0 +1,650 @@
+{
+ "src": "jurado2_08.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡Tus resultados no coinciden con otros estudios! ¿Eso significa que investigaste mal?",
+   "sub": "¡Tus resultados no coinciden con otros estudios! ¿Eso significa que investigaste mal?",
+   "cut": [
+    0.0,
+    6.31
+   ],
+   "marks": {
+    "tus": 0.27,
+    "resultados": 0.502,
+    "no": 1.29,
+    "coinciden": 1.521,
+    "con": 2.124,
+    "otros": 2.356,
+    "estudios": 2.773,
+    "eso": 4.02,
+    "significa": 4.324,
+    "que": 4.897,
+    "investigaste": 5.066,
+    "mal": 5.774
+   },
+   "words": [
+    [
+     "¡Tus",
+     0.27
+    ],
+    [
+     "resultados",
+     0.502
+    ],
+    [
+     "no",
+     1.29
+    ],
+    [
+     "coinciden",
+     1.521
+    ],
+    [
+     "con",
+     2.124
+    ],
+    [
+     "otros",
+     2.356
+    ],
+    [
+     "estudios!",
+     2.773
+    ],
+    [
+     "¿Eso",
+     4.02
+    ],
+    [
+     "significa",
+     4.324
+    ],
+    [
+     "que",
+     4.897
+    ],
+    [
+     "investigaste",
+     5.066
+    ],
+    [
+     "mal?",
+     5.774
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_intro",
+   "text": "Quédate y aprende cómo defender las diferencias entre investigaciones.",
+   "sub": "Quédate y aprende cómo defender las diferencias entre investigaciones.",
+   "cut": [
+    6.31,
+    10.94
+   ],
+   "marks": {
+    "quedate": 6.63,
+    "y": 7.093,
+    "aprende": 7.271,
+    "como": 7.734,
+    "defender": 8.054,
+    "las": 8.517,
+    "diferencias": 8.695,
+    "entre": 9.3,
+    "investigaciones": 9.62
+   },
+   "words": [
+    [
+     "Quédate",
+     6.63
+    ],
+    [
+     "y",
+     7.093
+    ],
+    [
+     "aprende",
+     7.271
+    ],
+    [
+     "cómo",
+     7.734
+    ],
+    [
+     "defender",
+     8.054
+    ],
+    [
+     "las",
+     8.517
+    ],
+    [
+     "diferencias",
+     8.695
+    ],
+    [
+     "entre",
+     9.3
+    ],
+    [
+     "investigaciones.",
+     9.62
+    ]
+   ]
+  },
+  {
+   "id": "s3_info",
+   "text": "Los resultados pueden variar por las características de la población, el contexto, o las decisiones metodológicas.",
+   "sub": "Los resultados pueden variar por las características de la población, el contexto, o las decisiones metodológicas.",
+   "cut": [
+    10.94,
+    18.61
+   ],
+   "marks": {
+    "los": 11.32,
+    "resultados": 11.502,
+    "pueden": 12.119,
+    "variar": 12.446,
+    "por": 12.773,
+    "las": 12.954,
+    "caracteristicas": 13.136,
+    "de": 14.044,
+    "la": 14.225,
+    "poblacion": 14.407,
+    "el": 15.29,
+    "contexto": 15.53,
+    "o": 16.43,
+    "las_2": 16.603,
+    "decisiones": 16.776,
+    "metodologicas": 17.365
+   },
+   "words": [
+    [
+     "Los",
+     11.32
+    ],
+    [
+     "resultados",
+     11.502
+    ],
+    [
+     "pueden",
+     12.119
+    ],
+    [
+     "variar",
+     12.446
+    ],
+    [
+     "por",
+     12.773
+    ],
+    [
+     "las",
+     12.954
+    ],
+    [
+     "características",
+     13.136
+    ],
+    [
+     "de",
+     14.044
+    ],
+    [
+     "la",
+     14.225
+    ],
+    [
+     "población,",
+     14.407
+    ],
+    [
+     "el",
+     15.29
+    ],
+    [
+     "contexto,",
+     15.53
+    ],
+    [
+     "o",
+     16.43
+    ],
+    [
+     "las",
+     16.603
+    ],
+    [
+     "decisiones",
+     16.776
+    ],
+    [
+     "metodológicas.",
+     17.365
+    ]
+   ]
+  },
+  {
+   "id": "s4_pregunta",
+   "text": "¿Qué dirías si el jurado encuentra resultados contradictorios?",
+   "sub": "¿Qué dirías si el jurado encuentra resultados contradictorios?",
+   "cut": [
+    18.61,
+    22.59
+   ],
+   "marks": {
+    "que": 18.94,
+    "dirias": 19.115,
+    "si": 19.568,
+    "el": 19.743,
+    "jurado": 19.917,
+    "encuentra": 20.371,
+    "resultados": 20.825,
+    "contradictorios": 21.418
+   },
+   "words": [
+    [
+     "¿Qué",
+     18.94
+    ],
+    [
+     "dirías",
+     19.115
+    ],
+    [
+     "si",
+     19.568
+    ],
+    [
+     "el",
+     19.743
+    ],
+    [
+     "jurado",
+     19.917
+    ],
+    [
+     "encuentra",
+     20.371
+    ],
+    [
+     "resultados",
+     20.825
+    ],
+    [
+     "contradictorios?",
+     21.418
+    ]
+   ]
+  },
+  {
+   "id": "s5_respuesta",
+   "text": "Puedes decir: Las diferencias pueden explicarse por las características de las muestras y los contextos analizados, por lo que deben interpretarse considerando esas condiciones.",
+   "sub": "Puedes decir: Las diferencias pueden explicarse por las características de las muestras y los contextos analizados, por lo que deben interpretarse considerando esas condiciones.",
+   "cut": [
+    22.59,
+    33.705
+   ],
+   "marks": {
+    "puedes": 22.98,
+    "decir": 23.351,
+    "las": 24.29,
+    "diferencias": 24.474,
+    "pueden": 25.099,
+    "explicarse": 25.43,
+    "por": 26.055,
+    "las_2": 26.239,
+    "caracteristicas": 26.423,
+    "de": 27.342,
+    "las_3": 27.526,
+    "muestras": 27.71,
+    "y": 28.041,
+    "los": 28.224,
+    "contextos": 28.408,
+    "analizados": 28.886,
+    "por_2": 30.0,
+    "lo": 30.18,
+    "que": 30.361,
+    "deben": 30.541,
+    "interpretarse": 30.866,
+    "considerando": 31.624,
+    "esas": 32.381,
+    "condiciones": 32.706
+   },
+   "words": [
+    [
+     "Puedes",
+     22.98
+    ],
+    [
+     "decir:",
+     23.351
+    ],
+    [
+     "Las",
+     24.29
+    ],
+    [
+     "diferencias",
+     24.474
+    ],
+    [
+     "pueden",
+     25.099
+    ],
+    [
+     "explicarse",
+     25.43
+    ],
+    [
+     "por",
+     26.055
+    ],
+    [
+     "las",
+     26.239
+    ],
+    [
+     "características",
+     26.423
+    ],
+    [
+     "de",
+     27.342
+    ],
+    [
+     "las",
+     27.526
+    ],
+    [
+     "muestras",
+     27.71
+    ],
+    [
+     "y",
+     28.041
+    ],
+    [
+     "los",
+     28.224
+    ],
+    [
+     "contextos",
+     28.408
+    ],
+    [
+     "analizados,",
+     28.886
+    ],
+    [
+     "por",
+     30.0
+    ],
+    [
+     "lo",
+     30.18
+    ],
+    [
+     "que",
+     30.361
+    ],
+    [
+     "deben",
+     30.541
+    ],
+    [
+     "interpretarse",
+     30.866
+    ],
+    [
+     "considerando",
+     31.624
+    ],
+    [
+     "esas",
+     32.381
+    ],
+    [
+     "condiciones.",
+     32.706
+    ]
+   ]
+  },
+  {
+   "id": "s6_pregunta2",
+   "text": "¿Y cómo demuestras que tu resultado es válido?",
+   "sub": "¿Y cómo demuestras que tu resultado es válido?",
+   "cut": [
+    33.705,
+    36.81
+   ],
+   "marks": {
+    "y": 34.04,
+    "como": 34.206,
+    "demuestras": 34.505,
+    "que": 34.938,
+    "tu": 35.104,
+    "resultado": 35.27,
+    "es": 35.835,
+    "valido": 36.001
+   },
+   "words": [
+    [
+     "¿Y",
+     34.04
+    ],
+    [
+     "cómo",
+     34.206
+    ],
+    [
+     "demuestras",
+     34.505
+    ],
+    [
+     "que",
+     34.938
+    ],
+    [
+     "tu",
+     35.104
+    ],
+    [
+     "resultado",
+     35.27
+    ],
+    [
+     "es",
+     35.835
+    ],
+    [
+     "válido?",
+     36.001
+    ]
+   ]
+  },
+  {
+   "id": "s7_respuesta2",
+   "text": "Responde: Sustento mis resultados en el procedimiento aplicado, la calidad de los datos, y el análisis realizado.",
+   "sub": "Responde: Sustento mis resultados en el procedimiento aplicado, la calidad de los datos, y el análisis realizado.",
+   "cut": [
+    36.81,
+    44.815
+   ],
+   "marks": {
+    "responde": 37.14,
+    "sustento": 38.4,
+    "mis": 38.834,
+    "resultados": 39.001,
+    "en": 39.569,
+    "el": 39.736,
+    "procedimiento": 39.904,
+    "aplicado": 40.605,
+    "la": 41.45,
+    "calidad": 41.609,
+    "de": 42.022,
+    "los": 42.181,
+    "datos": 42.34,
+    "y": 43.0,
+    "el_2": 43.149,
+    "analisis": 43.298,
+    "realizado": 43.803
+   },
+   "words": [
+    [
+     "Responde:",
+     37.14
+    ],
+    [
+     "Sustento",
+     38.4
+    ],
+    [
+     "mis",
+     38.834
+    ],
+    [
+     "resultados",
+     39.001
+    ],
+    [
+     "en",
+     39.569
+    ],
+    [
+     "el",
+     39.736
+    ],
+    [
+     "procedimiento",
+     39.904
+    ],
+    [
+     "aplicado,",
+     40.605
+    ],
+    [
+     "la",
+     41.45
+    ],
+    [
+     "calidad",
+     41.609
+    ],
+    [
+     "de",
+     42.022
+    ],
+    [
+     "los",
+     42.181
+    ],
+    [
+     "datos,",
+     42.34
+    ],
+    [
+     "y",
+     43.0
+    ],
+    [
+     "el",
+     43.149
+    ],
+    [
+     "análisis",
+     43.298
+    ],
+    [
+     "realizado.",
+     43.803
+    ]
+   ]
+  },
+  {
+   "id": "s8_cta",
+   "text": "Aprende a discutir tus resultados, no solo a presentarlos. Guarda este video. Cea Explica.",
+   "sub": "Aprende a discutir tus resultados, no solo a presentarlos. Guarda este video. CEA EXPLICA.",
+   "cut": [
+    44.815,
+    99.0
+   ],
+   "marks": {
+    "aprende": 45.16,
+    "a": 45.609,
+    "discutir": 45.782,
+    "tus": 46.231,
+    "resultados": 46.404,
+    "no": 47.42,
+    "solo": 47.603,
+    "a_2": 47.933,
+    "presentarlos": 48.116,
+    "guarda": 49.45,
+    "este": 49.742,
+    "video": 50.033,
+    "cea": 51.05,
+    "explica": 51.373
+   },
+   "words": [
+    [
+     "Aprende",
+     45.16
+    ],
+    [
+     "a",
+     45.609
+    ],
+    [
+     "discutir",
+     45.782
+    ],
+    [
+     "tus",
+     46.231
+    ],
+    [
+     "resultados,",
+     46.404
+    ],
+    [
+     "no",
+     47.42
+    ],
+    [
+     "solo",
+     47.603
+    ],
+    [
+     "a",
+     47.933
+    ],
+    [
+     "presentarlos.",
+     48.116
+    ],
+    [
+     "Guarda",
+     49.45
+    ],
+    [
+     "este",
+     49.742
+    ],
+    [
+     "video.",
+     50.033
+    ],
+    [
+     "CEA",
+     51.05
+    ],
+    [
+     "EXPLICA.",
+     51.373
+    ]
+   ]
+  }
+ ]
+}

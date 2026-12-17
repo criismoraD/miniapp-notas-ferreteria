@@ -622,6 +622,67 @@ EXPLICA_TEMPO.update({"cea-app-instalar": 1.0, "cea-app-notificaciones": 1.0})
 EXPLICA_OPTS["cea-app-instalar"] = {**_APP, "outro_tail": 4.6, "gaps": {"s2_qr": 1.0, "s3_instalar": 1.0, "s5_avisos": 1.0}}
 EXPLICA_OPTS["cea-app-notificaciones"] = {**_APP, "gaps": {"s3_cliente": 1.0, "s4_asesor": 0.9, "s5_abrir": 0.9}}
 
+# «EL JURADO PREGUNTA – NIVEL 2» (estética 3D): voz ágil en el gancho, las preguntas y el cierre, y algo más pausada en
+# las dos respuestas modelo (lo pide el cliente: «la respuesta modelo debe tener un ritmo más pausado»). Un respiro
+# antes de cada respuesta (la pregunta queda en el aire) y otro después (la tarjeta completa queda a la vista).
+# Tempo general y tempo de las respuestas por video (≈ 45 s: el guion completo no entra en 30 s sin apurar la voz).
+JURADO2_TEMPO = {1: (1.12, 1.04), 2: (1.12, 1.04), **{n: (1.12, 1.04) for n in range(3, 11)}}
+for _n, (_tempo, _resp) in JURADO2_TEMPO.items():
+    EXPLICA_TEMPO[f"cea-jurado2-{_n:02d}"] = _tempo
+    EXPLICA_OPTS[f"cea-jurado2-{_n:02d}"] = dict(
+        at=0.30, max_inner_pause=0.2, outro_tail=2.7,
+        max_pause={"s5_respuesta": 0.32, "s7_respuesta2": 0.32},
+        tempos={"s5_respuesta": _resp, "s7_respuesta2": _resp},
+        gaps={"s2_intro": 0.3, "s3_info": 0.32, "s4_pregunta": 0.34, "s5_respuesta": 0.58, "s6_pregunta2": 0.58,
+              "s7_respuesta2": 0.5, "s8_cta": 0.62})
+# videos con guion más largo: tempo algo mayor y pausas más cortas para no pasar de 45 s (pedido del cliente)
+JURADO2_AJUSTE = {7: dict(tempo=1.16, resp=1.08, gaps=0.6, tail=2.2), 8: dict(tempo=1.17, resp=1.09, gaps=0.55, tail=2.2)}
+for _n, _a in JURADO2_AJUSTE.items():
+    _k = f"cea-jurado2-{_n:02d}"
+    EXPLICA_TEMPO[_k] = _a["tempo"]
+    _o = EXPLICA_OPTS[_k]
+    _o["tempos"] = {k: _a["resp"] for k in _o["tempos"]}
+    _o["gaps"] = {k: round(v * _a["gaps"], 3) for k, v in _o["gaps"].items()}
+    _o["outro_tail"] = _a["tail"]
+    _o["max_inner_pause"] = 0.16
+
+# «EL JURADO PREGUNTA – NIVEL 3» (tercera tanda): diálogo con varias voces (tools/explica_seg.py · JURADO3, una toma por
+# personaje). Pausas «dramáticas» entre réplicas, que son el remate de cada momento: el golpe tras la pregunta del
+# jurado, el silencio incómodo tras la respuesta floja (grillos), la pausa del búho que congela la escena y el rebobinado
+# antes de la respuesta correcta. Voz del búho algo ágil (como en el Nivel 2); el jurado pregunta sin apuro y la
+# respuesta correcta del tesista va clara y segura. 35–40 s, como pide el PDF.
+# s0_alerta: «¡Atención!» / «¡Cuidado!» desde el primer instante (sin acelerar) y la pregunta medio segundo después
+JURADO3_OPTS = dict(at=0.14, max_inner_pause=0.24, outro_tail=2.5,
+                    max_pause={"s1_pregunta": 0.36, "s2_reaccion": 0.45},
+                    tempos={"s0_alerta": 1.0, "s1_pregunta": 1.04, "s2_reaccion": 1.04, "s4_respuesta": 1.07},
+                    gaps={"s1_pregunta": 0.5, "s2_reaccion": 1.05, "s3_alto": 1.45, "s4_respuesta": 1.0, "s5_leccion": 0.75,
+                          "s6_cta": 0.45})
+for _n in range(1, 11):
+    EXPLICA_TEMPO[f"cea-jurado3-{_n:02d}"] = 1.12
+    EXPLICA_OPTS[f"cea-jurado3-{_n:02d}"] = json.loads(json.dumps(JURADO3_OPTS))
+# el 1 tiene el guion más largo: búho y respuesta apenas más ágiles para quedar en ~40 s
+EXPLICA_TEMPO["cea-jurado3-01"] = 1.15
+EXPLICA_OPTS["cea-jurado3-01"]["tempos"].update({"s1_pregunta": 1.06, "s4_respuesta": 1.1})
+EXPLICA_OPTS["cea-jurado3-01"]["outro_tail"] = 2.4
+# 2, 5, 7, 8 y 9: las aperturas más largas («¿Tu problema existe… o es un fantasma?», «Si el jurado te pregunta esto…
+# no respondas así.», «¡Por esta respuesta te pueden desaprobar!», «¡Cuidado, tesista! Esta pregunta tiene trampa.»,
+# «La pregunta del millón: ¿la sabrías responder?») van un poco más ágiles y la pregunta entra antes, hacia el segundo 3
+for _p in ("cea-jurado3-02", "cea-jurado3-05", "cea-jurado3-07", "cea-jurado3-08", "cea-jurado3-09"):
+    EXPLICA_OPTS[_p]["tempos"]["s0_alerta"] = 1.1
+    EXPLICA_OPTS[_p]["gaps"]["s1_pregunta"] = 0.4
+
+# AVIMAX · promoción + demo horizontal (~60 s): la narradora algo ágil (tono de anuncio) y Julio a su ritmo natural
+# (sus frases son la emoción de la historia). Respiros donde la imagen lo pide: el «drop» con la marca, la entrada a la
+# demo, el cambio al panel, los beneficios y la llamada final; la última frase de Julio continúa la de la narradora.
+EXPLICA_TEMPO["avimax-promo"] = 1.12
+EXPLICA_OPTS["avimax-promo"] = dict(
+    at=0.45, max_inner_pause=0.22, outro_tail=3.4,
+    tempos={"s1_gancho": 1.0, "s7_atiempo": 1.0, "s10_familia": 1.02},
+    max_pause={"s1_gancho": 0.3},
+    gaps={"s2_problema": 0.45, "s3_marca": 0.75, "s4_registro": 0.7, "s5_indicadores": 0.45, "s6_alerta": 0.4,
+          "s7_atiempo": 0.35, "s8_panel": 0.65, "s9_beneficios": 0.6, "s10_familia": 0.12, "s11_cta": 0.7})
+
+
 def explica_project(name):
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explica", f"{EXPLICA_ALIAS.get(name, name)}.json")
     with open(path, encoding="utf-8") as f:
@@ -630,12 +691,16 @@ def explica_project(name):
     gaps, max_pause = opts.get("gaps", {}), opts.get("max_pause", {})
     segs = []
     for s in d["segments"]:
-        seg = dict(id=s["id"], src=d["src"], speaker="narradora", text=s["text"], sub=s.get("sub", s["text"]),
+        # (Nivel 3: cada escena trae su archivo y su hablante)
+        seg = dict(id=s["id"], src=s.get("src", d["src"]), speaker=s.get("speaker", "narradora"), text=s["text"],
+                   sub=s.get("sub", s["text"]),
                    cut=tuple(s["cut"]), marks=s["marks"], words=s["words"])
         if s["id"] in max_pause:
             seg["max_pause"] = max_pause[s["id"]]
         elif "max_pause" in s:
             seg["max_pause"] = s["max_pause"]
+        if s["id"] in opts.get("tempos", {}):      # tempo propio de la escena (p. ej. respuestas más pausadas)
+            seg["tempo"] = opts["tempos"][s["id"]]
         segs.append(seg)
     sched = {segs[0]["id"]: dict(at=opts.get("at", 0.35))}   # «at»: cuándo empieza la voz (apertura más larga)
     gap = opts.get("gap")              # separación general entre escenas (por defecto 0.36 s; 0.40 s antes del cierre)
@@ -644,7 +709,7 @@ def explica_project(name):
     sched[segs[-1]["id"]] = dict(gap=gaps.get(segs[-1]["id"], gap or 0.40), grid=GRID / 4)
     return dict(narr_tempo=EXPLICA_TEMPO[name], max_inner_pause=opts.get("max_inner_pause", 0.2),
                 outro_tail=opts.get("outro_tail", 1.9),
-                sources={d["src"]: "narr"}, segments=segs, schedule=sched)
+                sources={src: "narr" for src in dict.fromkeys(s["src"] for s in segs)}, segments=segs, schedule=sched)
 
 
 PROJECT = "anuncio"
@@ -838,12 +903,27 @@ def main():
             sources[name] = (load_wav(path), 1.0)
     sil_cache = {k: find_silences(v[0], min_len=0.06) for k, v in sources.items()}
 
+    def variante(name, tempo):
+        """La misma toma con otro tempo (escenas con «tempo» propio)."""
+        key = f"{name}@{tempo:.3f}"
+        if key not in sources:
+            path = os.path.join(RAW, name)
+            if abs(tempo - 1.0) > 1e-6:
+                fast = os.path.join(BUILD, name.replace(".wav", f"_tempo{tempo:.3f}.wav"))
+                stretch(path, fast, tempo)
+                sources[key] = (load_wav(fast), 1.0 / tempo)
+            else:
+                sources[key] = (load_wav(path), 1.0)
+            sil_cache[key] = find_silences(sources[key][0], min_len=0.06)
+        return key
+
     placed = []
     prev_end = 0.0
     for seg in SEGMENTS:
-        x, k = sources[seg["src"]]
+        key = variante(seg["src"], seg["tempo"]) if "tempo" in seg else seg["src"]
+        x, k = sources[key]
         total = len(x) / SR
-        sils = sil_cache[seg["src"]]
+        sils = sil_cache[key]
         ca, cb = seg["cut"][0] * k, seg["cut"][1] * k
         sa = snap_cut(sils, ca, total)
         sb = snap_cut(sils, cb, total)
@@ -882,6 +962,8 @@ def main():
         i0 = int(round(p["start"] * SR))
         a = p["audio"][: max(0, n - i0)]
         voice[i0: i0 + len(a)] += a
+        if p["speaker"] not in tracks:          # otros hablantes (Nivel 3: jurado, tesista, búho)
+            tracks[p["speaker"]] = np.zeros(n, dtype=np.float32)
         tracks[p["speaker"]][i0: i0 + len(a)] += a
     wavfile.write(os.path.join(BUILD, "voice.wav"), SR, voice)
 

@@ -1,0 +1,585 @@
+{
+ "src": "jurado2_02.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡No confundas tus hipótesis! El jurado puede preguntarte esto en plena sustentación.",
+   "sub": "¡No confundas tus hipótesis! El jurado puede preguntarte esto en plena sustentación.",
+   "cut": [
+    0.0,
+    5.89
+   ],
+   "marks": {
+    "no": 0.26,
+    "confundas": 0.505,
+    "tus": 1.143,
+    "hipotesis": 1.388,
+    "el": 2.6,
+    "jurado": 2.776,
+    "puede": 3.232,
+    "preguntarte": 3.548,
+    "esto": 4.146,
+    "en": 4.462,
+    "plena": 4.637,
+    "sustentacion": 4.954
+   },
+   "words": [
+    [
+     "¡No",
+     0.26
+    ],
+    [
+     "confundas",
+     0.505
+    ],
+    [
+     "tus",
+     1.143
+    ],
+    [
+     "hipótesis!",
+     1.388
+    ],
+    [
+     "El",
+     2.6
+    ],
+    [
+     "jurado",
+     2.776
+    ],
+    [
+     "puede",
+     3.232
+    ],
+    [
+     "preguntarte",
+     3.548
+    ],
+    [
+     "esto",
+     4.146
+    ],
+    [
+     "en",
+     4.462
+    ],
+    [
+     "plena",
+     4.637
+    ],
+    [
+     "sustentación.",
+     4.954
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_intro",
+   "text": "Quédate y aprende a diferenciarlas con un ejemplo sencillo.",
+   "sub": "Quédate y aprende a diferenciarlas con un ejemplo sencillo.",
+   "cut": [
+    5.89,
+    9.63
+   ],
+   "marks": {
+    "quedate": 6.18,
+    "y": 6.608,
+    "aprende": 6.773,
+    "a": 7.201,
+    "diferenciarlas": 7.366,
+    "con": 8.058,
+    "un": 8.223,
+    "ejemplo": 8.387,
+    "sencillo": 8.816
+   },
+   "words": [
+    [
+     "Quédate",
+     6.18
+    ],
+    [
+     "y",
+     6.608
+    ],
+    [
+     "aprende",
+     6.773
+    ],
+    [
+     "a",
+     7.201
+    ],
+    [
+     "diferenciarlas",
+     7.366
+    ],
+    [
+     "con",
+     8.058
+    ],
+    [
+     "un",
+     8.223
+    ],
+    [
+     "ejemplo",
+     8.387
+    ],
+    [
+     "sencillo.",
+     8.816
+    ]
+   ]
+  },
+  {
+   "id": "s3_info",
+   "text": "La hipótesis general responde al problema general; las específicas corresponden a los problemas específicos.",
+   "sub": "La hipótesis general responde al problema general; las específicas corresponden a los problemas específicos.",
+   "cut": [
+    9.63,
+    16.965
+   ],
+   "marks": {
+    "la": 9.97,
+    "hipotesis": 10.148,
+    "general": 10.755,
+    "responde": 11.219,
+    "al": 11.683,
+    "problema": 11.862,
+    "general_2": 12.326,
+    "las": 13.32,
+    "especificas": 13.503,
+    "corresponden": 14.273,
+    "a": 14.896,
+    "los": 15.079,
+    "problemas": 15.263,
+    "especificos": 15.739
+   },
+   "words": [
+    [
+     "La",
+     9.97
+    ],
+    [
+     "hipótesis",
+     10.148
+    ],
+    [
+     "general",
+     10.755
+    ],
+    [
+     "responde",
+     11.219
+    ],
+    [
+     "al",
+     11.683
+    ],
+    [
+     "problema",
+     11.862
+    ],
+    [
+     "general;",
+     12.326
+    ],
+    [
+     "las",
+     13.32
+    ],
+    [
+     "específicas",
+     13.503
+    ],
+    [
+     "corresponden",
+     14.273
+    ],
+    [
+     "a",
+     14.896
+    ],
+    [
+     "los",
+     15.079
+    ],
+    [
+     "problemas",
+     15.263
+    ],
+    [
+     "específicos.",
+     15.739
+    ]
+   ]
+  },
+  {
+   "id": "s4_pregunta",
+   "text": "¿Cómo explicarías la hipótesis general ante el jurado?",
+   "sub": "¿Cómo explicarías la hipótesis general ante el jurado?",
+   "cut": [
+    16.965,
+    20.33
+   ],
+   "marks": {
+    "como": 17.37,
+    "explicarias": 17.623,
+    "la": 18.215,
+    "hipotesis": 18.356,
+    "general": 18.834,
+    "ante": 19.2,
+    "el": 19.454,
+    "jurado": 19.595
+   },
+   "words": [
+    [
+     "¿Cómo",
+     17.37
+    ],
+    [
+     "explicarías",
+     17.623
+    ],
+    [
+     "la",
+     18.215
+    ],
+    [
+     "hipótesis",
+     18.356
+    ],
+    [
+     "general",
+     18.834
+    ],
+    [
+     "ante",
+     19.2
+    ],
+    [
+     "el",
+     19.454
+    ],
+    [
+     "jurado?",
+     19.595
+    ]
+   ]
+  },
+  {
+   "id": "s5_respuesta",
+   "text": "Puedes decir: Mi hipótesis general plantea que existe una relación significativa entre la calidad del servicio y la satisfacción del cliente.",
+   "sub": "Puedes decir: Mi hipótesis general plantea que existe una relación significativa entre la calidad del servicio y la satisfacción del cliente.",
+   "cut": [
+    20.33,
+    29.29
+   ],
+   "marks": {
+    "puedes": 20.66,
+    "decir": 20.929,
+    "mi": 21.83,
+    "hipotesis": 22.006,
+    "general": 22.605,
+    "plantea": 23.063,
+    "que": 23.521,
+    "existe": 23.697,
+    "una": 24.155,
+    "relacion": 24.472,
+    "significativa": 24.93,
+    "entre": 25.811,
+    "la": 26.128,
+    "calidad": 26.304,
+    "del": 26.762,
+    "servicio": 26.938,
+    "y": 27.396,
+    "la_2": 27.572,
+    "satisfaccion": 27.749,
+    "del_2": 28.347,
+    "cliente": 28.524
+   },
+   "words": [
+    [
+     "Puedes",
+     20.66
+    ],
+    [
+     "decir:",
+     20.929
+    ],
+    [
+     "Mi",
+     21.83
+    ],
+    [
+     "hipótesis",
+     22.006
+    ],
+    [
+     "general",
+     22.605
+    ],
+    [
+     "plantea",
+     23.063
+    ],
+    [
+     "que",
+     23.521
+    ],
+    [
+     "existe",
+     23.697
+    ],
+    [
+     "una",
+     24.155
+    ],
+    [
+     "relación",
+     24.472
+    ],
+    [
+     "significativa",
+     24.93
+    ],
+    [
+     "entre",
+     25.811
+    ],
+    [
+     "la",
+     26.128
+    ],
+    [
+     "calidad",
+     26.304
+    ],
+    [
+     "del",
+     26.762
+    ],
+    [
+     "servicio",
+     26.938
+    ],
+    [
+     "y",
+     27.396
+    ],
+    [
+     "la",
+     27.572
+    ],
+    [
+     "satisfacción",
+     27.749
+    ],
+    [
+     "del",
+     28.347
+    ],
+    [
+     "cliente.",
+     28.524
+    ]
+   ]
+  },
+  {
+   "id": "s6_pregunta2",
+   "text": "¿Y qué diferencia a las hipótesis específicas?",
+   "sub": "¿Y qué diferencia a las hipótesis específicas?",
+   "cut": [
+    29.29,
+    32.365
+   ],
+   "marks": {
+    "y": 29.69,
+    "que": 29.842,
+    "diferencia": 29.995,
+    "a": 30.513,
+    "las": 30.666,
+    "hipotesis": 30.818,
+    "especificas": 31.337
+   },
+   "words": [
+    [
+     "¿Y",
+     29.69
+    ],
+    [
+     "qué",
+     29.842
+    ],
+    [
+     "diferencia",
+     29.995
+    ],
+    [
+     "a",
+     30.513
+    ],
+    [
+     "las",
+     30.666
+    ],
+    [
+     "hipótesis",
+     30.818
+    ],
+    [
+     "específicas?",
+     31.337
+    ]
+   ]
+  },
+  {
+   "id": "s7_respuesta2",
+   "text": "Responde: Las específicas plantean relaciones más concretas, vinculadas con cada problema específico de mi investigación.",
+   "sub": "Responde: Las específicas plantean relaciones más concretas, vinculadas con cada problema específico de mi investigación.",
+   "cut": [
+    32.365,
+    40.63
+   ],
+   "marks": {
+    "responde": 32.71,
+    "las": 33.82,
+    "especificas": 34.028,
+    "plantean": 34.903,
+    "relaciones": 35.444,
+    "mas": 36.152,
+    "concretas": 36.36,
+    "vinculadas": 37.25,
+    "con": 37.774,
+    "cada": 37.928,
+    "problema": 38.205,
+    "especifico": 38.605,
+    "de": 39.252,
+    "mi": 39.406,
+    "investigacion": 39.56
+   },
+   "words": [
+    [
+     "Responde:",
+     32.71
+    ],
+    [
+     "Las",
+     33.82
+    ],
+    [
+     "específicas",
+     34.028
+    ],
+    [
+     "plantean",
+     34.903
+    ],
+    [
+     "relaciones",
+     35.444
+    ],
+    [
+     "más",
+     36.152
+    ],
+    [
+     "concretas,",
+     36.36
+    ],
+    [
+     "vinculadas",
+     37.25
+    ],
+    [
+     "con",
+     37.774
+    ],
+    [
+     "cada",
+     37.928
+    ],
+    [
+     "problema",
+     38.205
+    ],
+    [
+     "específico",
+     38.605
+    ],
+    [
+     "de",
+     39.252
+    ],
+    [
+     "mi",
+     39.406
+    ],
+    [
+     "investigación.",
+     39.56
+    ]
+   ]
+  },
+  {
+   "id": "s8_cta",
+   "text": "Guarda este consejo y sigue aprendiendo con Cea Explica.",
+   "sub": "Guarda este consejo y sigue aprendiendo con CEA EXPLICA.",
+   "cut": [
+    40.63,
+    99.0
+   ],
+   "marks": {
+    "guarda": 41.01,
+    "este": 41.346,
+    "consejo": 41.681,
+    "y": 42.166,
+    "sigue": 42.352,
+    "aprendiendo": 42.688,
+    "con": 43.321,
+    "cea": 43.508,
+    "explica": 43.843
+   },
+   "words": [
+    [
+     "Guarda",
+     41.01
+    ],
+    [
+     "este",
+     41.346
+    ],
+    [
+     "consejo",
+     41.681
+    ],
+    [
+     "y",
+     42.166
+    ],
+    [
+     "sigue",
+     42.352
+    ],
+    [
+     "aprendiendo",
+     42.688
+    ],
+    [
+     "con",
+     43.321
+    ],
+    [
+     "CEA",
+     43.508
+    ],
+    [
+     "EXPLICA.",
+     43.843
+    ]
+   ]
+  }
+ ]
+}

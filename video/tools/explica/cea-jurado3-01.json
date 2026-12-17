@@ -1,0 +1,535 @@
+{
+ "src": "jurado3_01_alerta.wav",
+ "segments": [
+  {
+   "id": "s0_alerta",
+   "src": "jurado3_01_alerta.wav",
+   "speaker": "buho",
+   "text": "¡Atención!",
+   "sub": "¡Atención!",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "atencion": 0.26
+   },
+   "words": [
+    [
+     "¡Atención!",
+     0.26
+    ]
+   ]
+  },
+  {
+   "id": "s1_pregunta",
+   "src": "jurado3_01_presidente.wav",
+   "speaker": "presidente",
+   "text": "¿Por qué decidió realizar su investigación precisamente en esta institución y no en otra?",
+   "sub": "¿Por qué decidió realizar su investigación precisamente en esta institución y no en otra?",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "por": 0.22,
+    "que": 0.414,
+    "decidio": 0.607,
+    "realizar": 1.11,
+    "su": 1.768,
+    "investigacion": 1.962,
+    "precisamente": 2.774,
+    "en": 3.587,
+    "esta": 3.781,
+    "institucion": 4.129,
+    "y": 4.787,
+    "no": 4.98,
+    "en_2": 5.174,
+    "otra": 5.367
+   },
+   "words": [
+    [
+     "¿Por",
+     0.22
+    ],
+    [
+     "qué",
+     0.414
+    ],
+    [
+     "decidió",
+     0.607
+    ],
+    [
+     "realizar",
+     1.11
+    ],
+    [
+     "su",
+     1.768
+    ],
+    [
+     "investigación",
+     1.962
+    ],
+    [
+     "precisamente",
+     2.774
+    ],
+    [
+     "en",
+     3.587
+    ],
+    [
+     "esta",
+     3.781
+    ],
+    [
+     "institución",
+     4.129
+    ],
+    [
+     "y",
+     4.787
+    ],
+    [
+     "no",
+     4.98
+    ],
+    [
+     "en",
+     5.174
+    ],
+    [
+     "otra?",
+     5.367
+    ]
+   ]
+  },
+  {
+   "id": "s2_reaccion",
+   "src": "jurado3_01_tesista.wav",
+   "speaker": "tesista",
+   "text": "Bueno… porque allí me permitieron realizar las encuestas.",
+   "sub": "Bueno… porque allí me permitieron realizar las encuestas.",
+   "cut": [
+    0.0,
+    3.88
+   ],
+   "marks": {
+    "bueno": 0.25,
+    "porque": 0.91,
+    "alli": 1.219,
+    "me": 1.527,
+    "permitieron": 1.699,
+    "realizar": 2.282,
+    "las": 2.865,
+    "encuestas": 3.036
+   },
+   "words": [
+    [
+     "Bueno…",
+     0.25
+    ],
+    [
+     "porque",
+     0.91
+    ],
+    [
+     "allí",
+     1.219
+    ],
+    [
+     "me",
+     1.527
+    ],
+    [
+     "permitieron",
+     1.699
+    ],
+    [
+     "realizar",
+     2.282
+    ],
+    [
+     "las",
+     2.865
+    ],
+    [
+     "encuestas.",
+     3.036
+    ]
+   ]
+  },
+  {
+   "id": "s3_alto",
+   "src": "jurado3_01_buho.wav",
+   "speaker": "buho",
+   "text": "¡Cuidado! El acceso no es la única justificación. Debes explicar por qué ese contexto es pertinente para tu problema de investigación.",
+   "sub": "¡Cuidado! El acceso no es la única justificación. Debes explicar por qué ese contexto es pertinente para tu problema de investigación.",
+   "cut": [
+    0.0,
+    9.72
+   ],
+   "marks": {
+    "cuidado": 0.28,
+    "el": 1.33,
+    "acceso": 1.516,
+    "no": 2.001,
+    "es": 2.187,
+    "la": 2.374,
+    "unica": 2.56,
+    "justificacion": 3.045,
+    "debes": 4.33,
+    "explicar": 4.681,
+    "por": 5.187,
+    "que": 5.382,
+    "ese": 5.577,
+    "contexto": 5.927,
+    "es_2": 6.434,
+    "pertinente": 6.628,
+    "para": 7.291,
+    "tu": 7.641,
+    "problema": 7.836,
+    "de": 8.343,
+    "investigacion": 8.537
+   },
+   "words": [
+    [
+     "¡Cuidado!",
+     0.28
+    ],
+    [
+     "El",
+     1.33
+    ],
+    [
+     "acceso",
+     1.516
+    ],
+    [
+     "no",
+     2.001
+    ],
+    [
+     "es",
+     2.187
+    ],
+    [
+     "la",
+     2.374
+    ],
+    [
+     "única",
+     2.56
+    ],
+    [
+     "justificación.",
+     3.045
+    ],
+    [
+     "Debes",
+     4.33
+    ],
+    [
+     "explicar",
+     4.681
+    ],
+    [
+     "por",
+     5.187
+    ],
+    [
+     "qué",
+     5.382
+    ],
+    [
+     "ese",
+     5.577
+    ],
+    [
+     "contexto",
+     5.927
+    ],
+    [
+     "es",
+     6.434
+    ],
+    [
+     "pertinente",
+     6.628
+    ],
+    [
+     "para",
+     7.291
+    ],
+    [
+     "tu",
+     7.641
+    ],
+    [
+     "problema",
+     7.836
+    ],
+    [
+     "de",
+     8.343
+    ],
+    [
+     "investigación.",
+     8.537
+    ]
+   ]
+  },
+  {
+   "id": "s4_respuesta",
+   "src": "jurado3_01_tesista.wav",
+   "speaker": "tesista",
+   "text": "Elegí esta institución porque presenta las características relacionadas con el problema que deseo estudiar y constituye un contexto pertinente para alcanzar mis objetivos.",
+   "sub": "Elegí esta institución porque presenta las características relacionadas con el problema que deseo estudiar y constituye un contexto pertinente para alcanzar mis objetivos.",
+   "cut": [
+    3.88,
+    99.0
+   ],
+   "marks": {
+    "elegi": 4.23,
+    "esta": 4.761,
+    "institucion": 5.129,
+    "porque": 5.824,
+    "presenta": 6.192,
+    "las": 6.723,
+    "caracteristicas": 6.928,
+    "relacionadas": 7.95,
+    "con": 8.808,
+    "el": 9.013,
+    "problema": 9.217,
+    "que": 9.748,
+    "deseo": 10.21,
+    "estudiar": 10.596,
+    "y": 10.981,
+    "constituye": 11.13,
+    "un": 11.634,
+    "contexto": 11.783,
+    "pertinente": 12.168,
+    "para": 12.673,
+    "alcanzar": 12.94,
+    "mis": 13.326,
+    "objetivos": 13.474
+   },
+   "words": [
+    [
+     "Elegí",
+     4.23
+    ],
+    [
+     "esta",
+     4.761
+    ],
+    [
+     "institución",
+     5.129
+    ],
+    [
+     "porque",
+     5.824
+    ],
+    [
+     "presenta",
+     6.192
+    ],
+    [
+     "las",
+     6.723
+    ],
+    [
+     "características",
+     6.928
+    ],
+    [
+     "relacionadas",
+     7.95
+    ],
+    [
+     "con",
+     8.808
+    ],
+    [
+     "el",
+     9.013
+    ],
+    [
+     "problema",
+     9.217
+    ],
+    [
+     "que",
+     9.748
+    ],
+    [
+     "deseo",
+     10.21
+    ],
+    [
+     "estudiar",
+     10.596
+    ],
+    [
+     "y",
+     10.981
+    ],
+    [
+     "constituye",
+     11.13
+    ],
+    [
+     "un",
+     11.634
+    ],
+    [
+     "contexto",
+     11.783
+    ],
+    [
+     "pertinente",
+     12.168
+    ],
+    [
+     "para",
+     12.673
+    ],
+    [
+     "alcanzar",
+     12.94
+    ],
+    [
+     "mis",
+     13.326
+    ],
+    [
+     "objetivos.",
+     13.474
+    ]
+   ]
+  },
+  {
+   "id": "s5_leccion",
+   "src": "jurado3_01_buho.wav",
+   "speaker": "buho",
+   "text": "Recuerda: no confundas facilidad de acceso con justificación científica.",
+   "sub": "Recuerda: no confundas facilidad de acceso con justificación científica.",
+   "cut": [
+    9.72,
+    15.59
+   ],
+   "marks": {
+    "recuerda": 10.03,
+    "no": 11.02,
+    "confundas": 11.235,
+    "facilidad": 11.794,
+    "de": 12.526,
+    "acceso": 12.741,
+    "con": 13.3,
+    "justificacion": 13.515,
+    "cientifica": 14.418
+   },
+   "words": [
+    [
+     "Recuerda:",
+     10.03
+    ],
+    [
+     "no",
+     11.02
+    ],
+    [
+     "confundas",
+     11.235
+    ],
+    [
+     "facilidad",
+     11.794
+    ],
+    [
+     "de",
+     12.526
+    ],
+    [
+     "acceso",
+     12.741
+    ],
+    [
+     "con",
+     13.3
+    ],
+    [
+     "justificación",
+     13.515
+    ],
+    [
+     "científica.",
+     14.418
+    ]
+   ]
+  },
+  {
+   "id": "s6_cta",
+   "src": "jurado3_01_buho.wav",
+   "speaker": "buho",
+   "text": "¿Tu jurado también te preguntaría esto? Síguenos para prepararte.",
+   "sub": "¿Tu jurado también te preguntaría esto? Síguenos para prepararte.",
+   "cut": [
+    15.59,
+    99.0
+   ],
+   "marks": {
+    "tu": 15.97,
+    "jurado": 16.125,
+    "tambien": 16.529,
+    "te": 16.809,
+    "preguntaria": 16.964,
+    "esto": 17.617,
+    "siguenos": 18.64,
+    "para": 19.036,
+    "prepararte": 19.31
+   },
+   "words": [
+    [
+     "¿Tu",
+     15.97
+    ],
+    [
+     "jurado",
+     16.125
+    ],
+    [
+     "también",
+     16.529
+    ],
+    [
+     "te",
+     16.809
+    ],
+    [
+     "preguntaría",
+     16.964
+    ],
+    [
+     "esto?",
+     17.617
+    ],
+    [
+     "Síguenos",
+     18.64
+    ],
+    [
+     "para",
+     19.036
+    ],
+    [
+     "prepararte.",
+     19.31
+    ]
+   ]
+  }
+ ]
+}

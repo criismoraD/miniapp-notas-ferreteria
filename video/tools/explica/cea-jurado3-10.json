@@ -1,0 +1,620 @@
+{
+ "src": "jurado3_10_buho.wav",
+ "segments": [
+  {
+   "id": "s0_alerta",
+   "src": "jurado3_10_buho.wav",
+   "speaker": "buho",
+   "text": "Nunca digas esto en tu sustentación.",
+   "sub": "Nunca digas esto en tu sustentación.",
+   "cut": [
+    0.0,
+    2.91
+   ],
+   "marks": {
+    "nunca": 0.48,
+    "digas": 0.81,
+    "esto": 1.14,
+    "en": 1.469,
+    "tu": 1.653,
+    "sustentacion": 1.836
+   },
+   "words": [
+    [
+     "Nunca",
+     0.48
+    ],
+    [
+     "digas",
+     0.81
+    ],
+    [
+     "esto",
+     1.14
+    ],
+    [
+     "en",
+     1.469
+    ],
+    [
+     "tu",
+     1.653
+    ],
+    [
+     "sustentación.",
+     1.836
+    ]
+   ]
+  },
+  {
+   "id": "s1_pregunta",
+   "src": "jurado3_10_secretaria.wav",
+   "speaker": "secretaria",
+   "text": "Toda investigación tiene limitaciones. ¿Cuál considera que fue la principal limitación de su estudio?",
+   "sub": "Toda investigación tiene limitaciones. ¿Cuál considera que fue la principal limitación de su estudio?",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "toda": 0.49,
+    "investigacion": 0.683,
+    "tiene": 1.132,
+    "limitaciones": 1.325,
+    "cual": 1.774,
+    "considera": 1.881,
+    "que": 2.245,
+    "fue": 2.352,
+    "la": 2.459,
+    "principal": 2.566,
+    "limitacion": 2.844,
+    "de": 3.208,
+    "su": 3.315,
+    "estudio": 3.422
+   },
+   "words": [
+    [
+     "Toda",
+     0.49
+    ],
+    [
+     "investigación",
+     0.683
+    ],
+    [
+     "tiene",
+     1.132
+    ],
+    [
+     "limitaciones.",
+     1.325
+    ],
+    [
+     "¿Cuál",
+     1.774
+    ],
+    [
+     "considera",
+     1.881
+    ],
+    [
+     "que",
+     2.245
+    ],
+    [
+     "fue",
+     2.352
+    ],
+    [
+     "la",
+     2.459
+    ],
+    [
+     "principal",
+     2.566
+    ],
+    [
+     "limitación",
+     2.844
+    ],
+    [
+     "de",
+     3.208
+    ],
+    [
+     "su",
+     3.315
+    ],
+    [
+     "estudio?",
+     3.422
+    ]
+   ]
+  },
+  {
+   "id": "s2_reaccion",
+   "src": "jurado3_10_tesista.wav",
+   "speaker": "tesista",
+   "text": "Ninguna, profesora. Mi investigación se desarrolló correctamente.",
+   "sub": "Ninguna, profesora. Mi investigación se desarrolló correctamente.",
+   "cut": [
+    0.0,
+    4.54
+   ],
+   "marks": {
+    "ninguna": 0.51,
+    "profesora": 0.895,
+    "mi": 1.86,
+    "investigacion": 2.013,
+    "se": 2.654,
+    "desarrollo": 2.807,
+    "correctamente": 3.326
+   },
+   "words": [
+    [
+     "Ninguna,",
+     0.51
+    ],
+    [
+     "profesora.",
+     0.895
+    ],
+    [
+     "Mi",
+     1.86
+    ],
+    [
+     "investigación",
+     2.013
+    ],
+    [
+     "se",
+     2.654
+    ],
+    [
+     "desarrolló",
+     2.807
+    ],
+    [
+     "correctamente.",
+     3.326
+    ]
+   ]
+  },
+  {
+   "id": "s3_alto",
+   "src": "jurado3_10_buho.wav",
+   "speaker": "buho",
+   "text": "¡Cuidado! Reconocer una limitación no significa que tu investigación sea deficiente.",
+   "sub": "¡Cuidado! Reconocer una limitación no significa que tu investigación sea deficiente.",
+   "cut": [
+    2.91,
+    9.06
+   ],
+   "marks": {
+    "cuidado": 3.31,
+    "reconocer": 3.81,
+    "una": 4.465,
+    "limitacion": 4.811,
+    "no": 5.465,
+    "significa": 5.658,
+    "que": 6.312,
+    "tu": 6.505,
+    "investigacion": 6.697,
+    "sea": 7.505,
+    "deficiente": 7.852
+   },
+   "words": [
+    [
+     "¡Cuidado!",
+     3.31
+    ],
+    [
+     "Reconocer",
+     3.81
+    ],
+    [
+     "una",
+     4.465
+    ],
+    [
+     "limitación",
+     4.811
+    ],
+    [
+     "no",
+     5.465
+    ],
+    [
+     "significa",
+     5.658
+    ],
+    [
+     "que",
+     6.312
+    ],
+    [
+     "tu",
+     6.505
+    ],
+    [
+     "investigación",
+     6.697
+    ],
+    [
+     "sea",
+     7.505
+    ],
+    [
+     "deficiente.",
+     7.852
+    ]
+   ]
+  },
+  {
+   "id": "s4_respuesta",
+   "src": "jurado3_10_tesista.wav",
+   "speaker": "tesista",
+   "text": "Una de las limitaciones fue el acceso restringido a determinados participantes, lo que exigió ajustar el proceso de recolección de información. Sin embargo, se respetaron los criterios metodológicos establecidos y se consideró esta condición al interpretar los resultados.",
+   "sub": "Una de las limitaciones fue el acceso restringido a determinados participantes, lo que exigió ajustar el proceso de recolección de información. Sin embargo, se respetaron los criterios metodológicos establecidos y se consideró esta condición al interpretar los resultados.",
+   "cut": [
+    4.54,
+    99.0
+   ],
+   "marks": {
+    "una": 5.07,
+    "de": 5.355,
+    "las": 5.513,
+    "limitaciones": 5.671,
+    "fue": 6.335,
+    "el": 6.493,
+    "acceso": 6.651,
+    "restringido": 7.062,
+    "a": 7.6,
+    "determinados": 7.758,
+    "participantes": 8.422,
+    "lo": 9.51,
+    "que": 9.663,
+    "exigio": 9.816,
+    "ajustar": 10.213,
+    "el_2": 10.611,
+    "proceso": 10.764,
+    "de_2": 11.162,
+    "recoleccion": 11.314,
+    "de_3": 11.834,
+    "informacion": 11.987,
+    "sin": 13.29,
+    "embargo": 13.434,
+    "se": 14.18,
+    "respetaron": 14.323,
+    "los": 14.808,
+    "criterios": 14.951,
+    "metodologicos": 15.322,
+    "establecidos": 16.035,
+    "y": 16.635,
+    "se_2": 16.777,
+    "considero": 17.28,
+    "esta": 17.882,
+    "condicion": 18.201,
+    "al": 18.662,
+    "interpretar": 18.839,
+    "los_2": 19.441,
+    "resultados": 19.618
+   },
+   "words": [
+    [
+     "Una",
+     5.07
+    ],
+    [
+     "de",
+     5.355
+    ],
+    [
+     "las",
+     5.513
+    ],
+    [
+     "limitaciones",
+     5.671
+    ],
+    [
+     "fue",
+     6.335
+    ],
+    [
+     "el",
+     6.493
+    ],
+    [
+     "acceso",
+     6.651
+    ],
+    [
+     "restringido",
+     7.062
+    ],
+    [
+     "a",
+     7.6
+    ],
+    [
+     "determinados",
+     7.758
+    ],
+    [
+     "participantes,",
+     8.422
+    ],
+    [
+     "lo",
+     9.51
+    ],
+    [
+     "que",
+     9.663
+    ],
+    [
+     "exigió",
+     9.816
+    ],
+    [
+     "ajustar",
+     10.213
+    ],
+    [
+     "el",
+     10.611
+    ],
+    [
+     "proceso",
+     10.764
+    ],
+    [
+     "de",
+     11.162
+    ],
+    [
+     "recolección",
+     11.314
+    ],
+    [
+     "de",
+     11.834
+    ],
+    [
+     "información.",
+     11.987
+    ],
+    [
+     "Sin",
+     13.29
+    ],
+    [
+     "embargo,",
+     13.434
+    ],
+    [
+     "se",
+     14.18
+    ],
+    [
+     "respetaron",
+     14.323
+    ],
+    [
+     "los",
+     14.808
+    ],
+    [
+     "criterios",
+     14.951
+    ],
+    [
+     "metodológicos",
+     15.322
+    ],
+    [
+     "establecidos",
+     16.035
+    ],
+    [
+     "y",
+     16.635
+    ],
+    [
+     "se",
+     16.777
+    ],
+    [
+     "consideró",
+     17.28
+    ],
+    [
+     "esta",
+     17.882
+    ],
+    [
+     "condición",
+     18.201
+    ],
+    [
+     "al",
+     18.662
+    ],
+    [
+     "interpretar",
+     18.839
+    ],
+    [
+     "los",
+     19.441
+    ],
+    [
+     "resultados.",
+     19.618
+    ]
+   ]
+  },
+  {
+   "id": "s5_leccion",
+   "src": "jurado3_10_buho.wav",
+   "speaker": "buho",
+   "text": "Un buen investigador reconoce hasta dónde llegan sus resultados y evita afirmar más de lo que sus datos permiten.",
+   "sub": "Un buen investigador reconoce hasta dónde llegan sus resultados y evita afirmar más de lo que sus datos permiten.",
+   "cut": [
+    9.06,
+    16.225
+   ],
+   "marks": {
+    "un": 9.18,
+    "buen": 9.368,
+    "investigador": 9.556,
+    "reconoce": 10.347,
+    "hasta": 10.987,
+    "donde": 11.326,
+    "llegan": 11.664,
+    "sus": 12.003,
+    "resultados": 12.191,
+    "y": 12.831,
+    "evita": 13.019,
+    "afirmar": 13.509,
+    "mas": 13.998,
+    "de": 14.186,
+    "lo": 14.375,
+    "que": 14.563,
+    "sus_2": 14.751,
+    "datos": 14.939,
+    "permiten": 15.278
+   },
+   "words": [
+    [
+     "Un",
+     9.18
+    ],
+    [
+     "buen",
+     9.368
+    ],
+    [
+     "investigador",
+     9.556
+    ],
+    [
+     "reconoce",
+     10.347
+    ],
+    [
+     "hasta",
+     10.987
+    ],
+    [
+     "dónde",
+     11.326
+    ],
+    [
+     "llegan",
+     11.664
+    ],
+    [
+     "sus",
+     12.003
+    ],
+    [
+     "resultados",
+     12.191
+    ],
+    [
+     "y",
+     12.831
+    ],
+    [
+     "evita",
+     13.019
+    ],
+    [
+     "afirmar",
+     13.509
+    ],
+    [
+     "más",
+     13.998
+    ],
+    [
+     "de",
+     14.186
+    ],
+    [
+     "lo",
+     14.375
+    ],
+    [
+     "que",
+     14.563
+    ],
+    [
+     "sus",
+     14.751
+    ],
+    [
+     "datos",
+     14.939
+    ],
+    [
+     "permiten.",
+     15.278
+    ]
+   ]
+  },
+  {
+   "id": "s6_cta",
+   "src": "jurado3_10_buho.wav",
+   "speaker": "buho",
+   "text": "Prepárate para las preguntas difíciles. Grupo Cea.",
+   "sub": "Prepárate para las preguntas difíciles. GROUP CEA.",
+   "cut": [
+    16.225,
+    99.0
+   ],
+   "marks": {
+    "preparate": 16.63,
+    "para": 17.164,
+    "las": 17.447,
+    "preguntas": 17.604,
+    "dificiles": 18.012,
+    "grupo": 19.19,
+    "cea": 19.496
+   },
+   "words": [
+    [
+     "Prepárate",
+     16.63
+    ],
+    [
+     "para",
+     17.164
+    ],
+    [
+     "las",
+     17.447
+    ],
+    [
+     "preguntas",
+     17.604
+    ],
+    [
+     "difíciles.",
+     18.012
+    ],
+    [
+     "Grupo",
+     19.19
+    ],
+    [
+     "Cea.",
+     19.496
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,645 @@
+{
+ "src": "jurado2_10.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡Cuidado! No todos los resultados pueden generalizarse a cualquier población.",
+   "sub": "¡Cuidado! No todos los resultados pueden generalizarse a cualquier población.",
+   "cut": [
+    0.0,
+    5.335
+   ],
+   "marks": {
+    "cuidado": 0.0,
+    "no": 1.33,
+    "todos": 1.52,
+    "los": 1.861,
+    "resultados": 2.05,
+    "pueden": 2.695,
+    "generalizarse": 3.036,
+    "a": 3.983,
+    "cualquier": 4.173,
+    "poblacion": 4.514
+   },
+   "words": [
+    [
+     "¡Cuidado!",
+     0.0
+    ],
+    [
+     "No",
+     1.33
+    ],
+    [
+     "todos",
+     1.52
+    ],
+    [
+     "los",
+     1.861
+    ],
+    [
+     "resultados",
+     2.05
+    ],
+    [
+     "pueden",
+     2.695
+    ],
+    [
+     "generalizarse",
+     3.036
+    ],
+    [
+     "a",
+     3.983
+    ],
+    [
+     "cualquier",
+     4.173
+    ],
+    [
+     "población.",
+     4.514
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_intro",
+   "text": "Quédate y aprende cómo responder esta pregunta del jurado.",
+   "sub": "Quédate y aprende cómo responder esta pregunta del jurado.",
+   "cut": [
+    5.335,
+    9.0
+   ],
+   "marks": {
+    "quedate": 5.61,
+    "y": 6.03,
+    "aprende": 6.192,
+    "como": 6.612,
+    "responder": 6.902,
+    "esta": 7.322,
+    "pregunta": 7.613,
+    "del": 8.033,
+    "jurado": 8.195
+   },
+   "words": [
+    [
+     "Quédate",
+     5.61
+    ],
+    [
+     "y",
+     6.03
+    ],
+    [
+     "aprende",
+     6.192
+    ],
+    [
+     "cómo",
+     6.612
+    ],
+    [
+     "responder",
+     6.902
+    ],
+    [
+     "esta",
+     7.322
+    ],
+    [
+     "pregunta",
+     7.613
+    ],
+    [
+     "del",
+     8.033
+    ],
+    [
+     "jurado.",
+     8.195
+    ]
+   ]
+  },
+  {
+   "id": "s3_info",
+   "text": "La generalización depende del diseño, el muestreo, y las características de los participantes.",
+   "sub": "La generalización depende del diseño, el muestreo, y las características de los participantes.",
+   "cut": [
+    9.0,
+    15.285
+   ],
+   "marks": {
+    "la": 9.34,
+    "generalizacion": 9.529,
+    "depende": 10.475,
+    "del": 10.967,
+    "diseno": 11.156,
+    "el": 11.648,
+    "muestreo": 11.838,
+    "y": 12.329,
+    "las": 12.519,
+    "caracteristicas": 12.708,
+    "de": 13.654,
+    "los": 13.843,
+    "participantes": 14.032
+   },
+   "words": [
+    [
+     "La",
+     9.34
+    ],
+    [
+     "generalización",
+     9.529
+    ],
+    [
+     "depende",
+     10.475
+    ],
+    [
+     "del",
+     10.967
+    ],
+    [
+     "diseño,",
+     11.156
+    ],
+    [
+     "el",
+     11.648
+    ],
+    [
+     "muestreo,",
+     11.838
+    ],
+    [
+     "y",
+     12.329
+    ],
+    [
+     "las",
+     12.519
+    ],
+    [
+     "características",
+     12.708
+    ],
+    [
+     "de",
+     13.654
+    ],
+    [
+     "los",
+     13.843
+    ],
+    [
+     "participantes.",
+     14.032
+    ]
+   ]
+  },
+  {
+   "id": "s4_pregunta",
+   "text": "¿Qué responderías si te preguntan si tus resultados sirven para otras poblaciones?",
+   "sub": "¿Qué responderías si te preguntan si tus resultados sirven para otras poblaciones?",
+   "cut": [
+    15.285,
+    20.3
+   ],
+   "marks": {
+    "que": 15.69,
+    "responderias": 15.865,
+    "si": 16.6,
+    "te": 16.775,
+    "preguntan": 16.95,
+    "si_2": 17.405,
+    "tus": 17.58,
+    "resultados": 17.755,
+    "sirven": 18.351,
+    "para": 18.666,
+    "otras": 18.981,
+    "poblaciones": 19.296
+   },
+   "words": [
+    [
+     "¿Qué",
+     15.69
+    ],
+    [
+     "responderías",
+     15.865
+    ],
+    [
+     "si",
+     16.6
+    ],
+    [
+     "te",
+     16.775
+    ],
+    [
+     "preguntan",
+     16.95
+    ],
+    [
+     "si",
+     17.405
+    ],
+    [
+     "tus",
+     17.58
+    ],
+    [
+     "resultados",
+     17.755
+    ],
+    [
+     "sirven",
+     18.351
+    ],
+    [
+     "para",
+     18.666
+    ],
+    [
+     "otras",
+     18.981
+    ],
+    [
+     "poblaciones?",
+     19.296
+    ]
+   ]
+  },
+  {
+   "id": "s5_respuesta",
+   "text": "Puedes decir: Mis resultados se interpretan dentro de la población y las condiciones estudiadas, considerando el alcance de mi diseño y muestreo.",
+   "sub": "Puedes decir: Mis resultados se interpretan dentro de la población y las condiciones estudiadas, considerando el alcance de mi diseño y muestreo.",
+   "cut": [
+    20.3,
+    29.42
+   ],
+   "marks": {
+    "puedes": 20.66,
+    "decir": 20.962,
+    "mis": 21.9,
+    "resultados": 22.069,
+    "se": 22.643,
+    "interpretan": 22.812,
+    "dentro": 23.386,
+    "de": 23.69,
+    "la": 23.859,
+    "poblacion": 24.028,
+    "y": 24.467,
+    "las": 24.636,
+    "condiciones": 24.804,
+    "estudiadas": 25.379,
+    "considerando": 26.46,
+    "el": 27.131,
+    "alcance": 27.29,
+    "de_2": 27.706,
+    "mi": 27.865,
+    "diseno": 28.025,
+    "y_2": 28.44,
+    "muestreo": 28.6
+   },
+   "words": [
+    [
+     "Puedes",
+     20.66
+    ],
+    [
+     "decir:",
+     20.962
+    ],
+    [
+     "Mis",
+     21.9
+    ],
+    [
+     "resultados",
+     22.069
+    ],
+    [
+     "se",
+     22.643
+    ],
+    [
+     "interpretan",
+     22.812
+    ],
+    [
+     "dentro",
+     23.386
+    ],
+    [
+     "de",
+     23.69
+    ],
+    [
+     "la",
+     23.859
+    ],
+    [
+     "población",
+     24.028
+    ],
+    [
+     "y",
+     24.467
+    ],
+    [
+     "las",
+     24.636
+    ],
+    [
+     "condiciones",
+     24.804
+    ],
+    [
+     "estudiadas,",
+     25.379
+    ],
+    [
+     "considerando",
+     26.46
+    ],
+    [
+     "el",
+     27.131
+    ],
+    [
+     "alcance",
+     27.29
+    ],
+    [
+     "de",
+     27.706
+    ],
+    [
+     "mi",
+     27.865
+    ],
+    [
+     "diseño",
+     28.025
+    ],
+    [
+     "y",
+     28.44
+    ],
+    [
+     "muestreo.",
+     28.6
+    ]
+   ]
+  },
+  {
+   "id": "s6_pregunta2",
+   "text": "¿Y qué pasa si otra institución quiere aplicar tus hallazgos?",
+   "sub": "¿Y qué pasa si otra institución quiere aplicar tus hallazgos?",
+   "cut": [
+    29.42,
+    33.42
+   ],
+   "marks": {
+    "y": 29.78,
+    "que": 29.961,
+    "pasa": 30.142,
+    "si": 30.468,
+    "otra": 30.649,
+    "institucion": 30.975,
+    "quiere": 31.591,
+    "aplicar": 31.917,
+    "tus": 32.387,
+    "hallazgos": 32.569
+   },
+   "words": [
+    [
+     "¿Y",
+     29.78
+    ],
+    [
+     "qué",
+     29.961
+    ],
+    [
+     "pasa",
+     30.142
+    ],
+    [
+     "si",
+     30.468
+    ],
+    [
+     "otra",
+     30.649
+    ],
+    [
+     "institución",
+     30.975
+    ],
+    [
+     "quiere",
+     31.591
+    ],
+    [
+     "aplicar",
+     31.917
+    ],
+    [
+     "tus",
+     32.387
+    ],
+    [
+     "hallazgos?",
+     32.569
+    ]
+   ]
+  },
+  {
+   "id": "s7_respuesta2",
+   "text": "Responde: Puede tomar mis hallazgos como referencia, pero debe evaluar si las condiciones de su contexto son comparables.",
+   "sub": "Responde: Puede tomar mis hallazgos como referencia, pero debe evaluar si las condiciones de su contexto son comparables.",
+   "cut": [
+    33.42,
+    41.255
+   ],
+   "marks": {
+    "responde": 33.75,
+    "puede": 34.96,
+    "tomar": 35.248,
+    "mis": 35.536,
+    "hallazgos": 35.696,
+    "como": 36.113,
+    "referencia": 36.401,
+    "pero": 37.37,
+    "debe": 37.67,
+    "evaluar": 37.97,
+    "si": 38.403,
+    "las": 38.57,
+    "condiciones": 38.737,
+    "de": 39.303,
+    "su": 39.47,
+    "contexto": 39.637,
+    "son": 40.07,
+    "comparables": 40.237
+   },
+   "words": [
+    [
+     "Responde:",
+     33.75
+    ],
+    [
+     "Puede",
+     34.96
+    ],
+    [
+     "tomar",
+     35.248
+    ],
+    [
+     "mis",
+     35.536
+    ],
+    [
+     "hallazgos",
+     35.696
+    ],
+    [
+     "como",
+     36.113
+    ],
+    [
+     "referencia,",
+     36.401
+    ],
+    [
+     "pero",
+     37.37
+    ],
+    [
+     "debe",
+     37.67
+    ],
+    [
+     "evaluar",
+     37.97
+    ],
+    [
+     "si",
+     38.403
+    ],
+    [
+     "las",
+     38.57
+    ],
+    [
+     "condiciones",
+     38.737
+    ],
+    [
+     "de",
+     39.303
+    ],
+    [
+     "su",
+     39.47
+    ],
+    [
+     "contexto",
+     39.637
+    ],
+    [
+     "son",
+     40.07
+    ],
+    [
+     "comparables.",
+     40.237
+    ]
+   ]
+  },
+  {
+   "id": "s8_cta",
+   "text": "Defiende tus resultados con criterio. Síguenos para más consejos de sustentación. Cea Explica.",
+   "sub": "Defiende tus resultados con criterio. Síguenos para más consejos de sustentación. CEA EXPLICA.",
+   "cut": [
+    41.255,
+    99.0
+   ],
+   "marks": {
+    "defiende": 41.66,
+    "tus": 42.116,
+    "resultados": 42.292,
+    "con": 42.889,
+    "criterio": 43.064,
+    "siguenos": 44.13,
+    "para": 44.554,
+    "mas": 44.848,
+    "consejos": 45.012,
+    "de": 45.436,
+    "sustentacion": 45.599,
+    "cea": 46.87,
+    "explica": 47.193
+   },
+   "words": [
+    [
+     "Defiende",
+     41.66
+    ],
+    [
+     "tus",
+     42.116
+    ],
+    [
+     "resultados",
+     42.292
+    ],
+    [
+     "con",
+     42.889
+    ],
+    [
+     "criterio.",
+     43.064
+    ],
+    [
+     "Síguenos",
+     44.13
+    ],
+    [
+     "para",
+     44.554
+    ],
+    [
+     "más",
+     44.848
+    ],
+    [
+     "consejos",
+     45.012
+    ],
+    [
+     "de",
+     45.436
+    ],
+    [
+     "sustentación.",
+     45.599
+    ],
+    [
+     "CEA",
+     46.87
+    ],
+    [
+     "EXPLICA.",
+     47.193
+    ]
+   ]
+  }
+ ]
+}

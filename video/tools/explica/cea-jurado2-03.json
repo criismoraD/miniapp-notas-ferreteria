@@ -1,0 +1,585 @@
+{
+ "src": "jurado2_03.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡Esta pregunta puede revelar si realmente sabes cómo mediste tus variables!",
+   "sub": "¡Esta pregunta puede revelar si realmente sabes cómo mediste tus variables!",
+   "cut": [
+    0.0,
+    5.285
+   ],
+   "marks": {
+    "esta": 0.27,
+    "pregunta": 0.631,
+    "puede": 1.153,
+    "revelar": 1.514,
+    "si": 2.035,
+    "realmente": 2.236,
+    "sabes": 2.918,
+    "como": 3.279,
+    "mediste": 3.64,
+    "tus": 4.162,
+    "variables": 4.362
+   },
+   "words": [
+    [
+     "¡Esta",
+     0.27
+    ],
+    [
+     "pregunta",
+     0.631
+    ],
+    [
+     "puede",
+     1.153
+    ],
+    [
+     "revelar",
+     1.514
+    ],
+    [
+     "si",
+     2.035
+    ],
+    [
+     "realmente",
+     2.236
+    ],
+    [
+     "sabes",
+     2.918
+    ],
+    [
+     "cómo",
+     3.279
+    ],
+    [
+     "mediste",
+     3.64
+    ],
+    [
+     "tus",
+     4.162
+    ],
+    [
+     "variables!",
+     4.362
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_intro",
+   "text": "Quédate y aprende cómo explicar tu matriz de operacionalización.",
+   "sub": "Quédate y aprende cómo explicar tu matriz de operacionalización.",
+   "cut": [
+    5.285,
+    9.565
+   ],
+   "marks": {
+    "quedate": 5.63,
+    "y": 6.069,
+    "aprende": 6.237,
+    "como": 6.676,
+    "explicar": 6.98,
+    "tu": 7.418,
+    "matriz": 7.587,
+    "de": 7.891,
+    "operacionalizacion": 8.059
+   },
+   "words": [
+    [
+     "Quédate",
+     5.63
+    ],
+    [
+     "y",
+     6.069
+    ],
+    [
+     "aprende",
+     6.237
+    ],
+    [
+     "cómo",
+     6.676
+    ],
+    [
+     "explicar",
+     6.98
+    ],
+    [
+     "tu",
+     7.418
+    ],
+    [
+     "matriz",
+     7.587
+    ],
+    [
+     "de",
+     7.891
+    ],
+    [
+     "operacionalización.",
+     8.059
+    ]
+   ]
+  },
+  {
+   "id": "s3_info",
+   "text": "Operacionalizar significa transformar conceptos en elementos que pueden medirse u observarse.",
+   "sub": "Operacionalizar significa transformar conceptos en elementos que pueden medirse u observarse.",
+   "cut": [
+    9.565,
+    16.015
+   ],
+   "marks": {
+    "operacionalizar": 9.91,
+    "significa": 11.045,
+    "transformar": 11.71,
+    "conceptos": 12.219,
+    "en": 12.727,
+    "elementos": 12.923,
+    "que": 13.588,
+    "pueden": 13.784,
+    "medirse": 14.136,
+    "u": 14.644,
+    "observarse": 14.84
+   },
+   "words": [
+    [
+     "Operacionalizar",
+     9.91
+    ],
+    [
+     "significa",
+     11.045
+    ],
+    [
+     "transformar",
+     11.71
+    ],
+    [
+     "conceptos",
+     12.219
+    ],
+    [
+     "en",
+     12.727
+    ],
+    [
+     "elementos",
+     12.923
+    ],
+    [
+     "que",
+     13.588
+    ],
+    [
+     "pueden",
+     13.784
+    ],
+    [
+     "medirse",
+     14.136
+    ],
+    [
+     "u",
+     14.644
+    ],
+    [
+     "observarse.",
+     14.84
+    ]
+   ]
+  },
+  {
+   "id": "s4_pregunta",
+   "text": "¿Qué responderías si te preguntan cómo identificaste sus dimensiones?",
+   "sub": "¿Qué responderías si te preguntan cómo identificaste sus dimensiones?",
+   "cut": [
+    16.015,
+    20.57
+   ],
+   "marks": {
+    "que": 16.47,
+    "responderias": 16.629,
+    "si": 17.295,
+    "te": 17.454,
+    "preguntan": 17.613,
+    "como": 18.4,
+    "identificaste": 18.674,
+    "sus": 19.437,
+    "dimensiones": 19.589
+   },
+   "words": [
+    [
+     "¿Qué",
+     16.47
+    ],
+    [
+     "responderías",
+     16.629
+    ],
+    [
+     "si",
+     17.295
+    ],
+    [
+     "te",
+     17.454
+    ],
+    [
+     "preguntan",
+     17.613
+    ],
+    [
+     "cómo",
+     18.4
+    ],
+    [
+     "identificaste",
+     18.674
+    ],
+    [
+     "sus",
+     19.437
+    ],
+    [
+     "dimensiones?",
+     19.589
+    ]
+   ]
+  },
+  {
+   "id": "s5_respuesta",
+   "text": "Puedes decir: Identifiqué las dimensiones considerando la definición conceptual de la variable, y los fundamentos teóricos utilizados en mi investigación.",
+   "sub": "Puedes decir: Identifiqué las dimensiones considerando la definición conceptual de la variable, y los fundamentos teóricos utilizados en mi investigación.",
+   "cut": [
+    20.57,
+    30.21
+   ],
+   "marks": {
+    "puedes": 20.99,
+    "decir": 21.245,
+    "identifique": 22.32,
+    "las": 23.011,
+    "dimensiones": 23.175,
+    "considerando": 23.735,
+    "la": 24.426,
+    "definicion": 24.59,
+    "conceptual": 25.149,
+    "de": 25.577,
+    "la_2": 25.742,
+    "variable": 25.906,
+    "y": 26.79,
+    "los": 26.939,
+    "fundamentos": 27.088,
+    "teoricos": 27.594,
+    "utilizados": 28.1,
+    "en": 28.725,
+    "mi": 28.874,
+    "investigacion": 29.023
+   },
+   "words": [
+    [
+     "Puedes",
+     20.99
+    ],
+    [
+     "decir:",
+     21.245
+    ],
+    [
+     "Identifiqué",
+     22.32
+    ],
+    [
+     "las",
+     23.011
+    ],
+    [
+     "dimensiones",
+     23.175
+    ],
+    [
+     "considerando",
+     23.735
+    ],
+    [
+     "la",
+     24.426
+    ],
+    [
+     "definición",
+     24.59
+    ],
+    [
+     "conceptual",
+     25.149
+    ],
+    [
+     "de",
+     25.577
+    ],
+    [
+     "la",
+     25.742
+    ],
+    [
+     "variable,",
+     25.906
+    ],
+    [
+     "y",
+     26.79
+    ],
+    [
+     "los",
+     26.939
+    ],
+    [
+     "fundamentos",
+     27.088
+    ],
+    [
+     "teóricos",
+     27.594
+    ],
+    [
+     "utilizados",
+     28.1
+    ],
+    [
+     "en",
+     28.725
+    ],
+    [
+     "mi",
+     28.874
+    ],
+    [
+     "investigación.",
+     29.023
+    ]
+   ]
+  },
+  {
+   "id": "s6_pregunta2",
+   "text": "¿Y cómo se relacionan los indicadores con tu instrumento?",
+   "sub": "¿Y cómo se relacionan los indicadores con tu instrumento?",
+   "cut": [
+    30.21,
+    33.85
+   ],
+   "marks": {
+    "y": 30.73,
+    "como": 30.883,
+    "se": 31.157,
+    "relacionan": 31.31,
+    "los": 31.829,
+    "indicadores": 31.982,
+    "con": 32.623,
+    "tu": 32.776,
+    "instrumento": 32.928
+   },
+   "words": [
+    [
+     "¿Y",
+     30.73
+    ],
+    [
+     "cómo",
+     30.883
+    ],
+    [
+     "se",
+     31.157
+    ],
+    [
+     "relacionan",
+     31.31
+    ],
+    [
+     "los",
+     31.829
+    ],
+    [
+     "indicadores",
+     31.982
+    ],
+    [
+     "con",
+     32.623
+    ],
+    [
+     "tu",
+     32.776
+    ],
+    [
+     "instrumento?",
+     32.928
+    ]
+   ]
+  },
+  {
+   "id": "s7_respuesta2",
+   "text": "Responde: Los indicadores permitieron establecer los aspectos que se medirían, mediante los ítems del instrumento.",
+   "sub": "Responde: Los indicadores permitieron establecer los aspectos que se medirían, mediante los ítems del instrumento.",
+   "cut": [
+    33.85,
+    41.16
+   ],
+   "marks": {
+    "responde": 34.21,
+    "los": 35.44,
+    "indicadores": 35.596,
+    "permitieron": 36.249,
+    "establecer": 36.778,
+    "los_2": 37.307,
+    "aspectos": 37.462,
+    "que": 37.867,
+    "se": 38.022,
+    "medirian": 38.178,
+    "mediante": 39.09,
+    "los_3": 39.518,
+    "items": 39.683,
+    "del": 39.979,
+    "instrumento": 40.144
+   },
+   "words": [
+    [
+     "Responde:",
+     34.21
+    ],
+    [
+     "Los",
+     35.44
+    ],
+    [
+     "indicadores",
+     35.596
+    ],
+    [
+     "permitieron",
+     36.249
+    ],
+    [
+     "establecer",
+     36.778
+    ],
+    [
+     "los",
+     37.307
+    ],
+    [
+     "aspectos",
+     37.462
+    ],
+    [
+     "que",
+     37.867
+    ],
+    [
+     "se",
+     38.022
+    ],
+    [
+     "medirían,",
+     38.178
+    ],
+    [
+     "mediante",
+     39.09
+    ],
+    [
+     "los",
+     39.518
+    ],
+    [
+     "ítems",
+     39.683
+    ],
+    [
+     "del",
+     39.979
+    ],
+    [
+     "instrumento.",
+     40.144
+    ]
+   ]
+  },
+  {
+   "id": "s8_cta",
+   "text": "Guarda este video. Tu matriz también debe saber defenderse. Cea Explica.",
+   "sub": "Guarda este video. Tu matriz también debe saber defenderse. CEA EXPLICA.",
+   "cut": [
+    41.16,
+    99.0
+   ],
+   "marks": {
+    "guarda": 41.57,
+    "este": 41.834,
+    "video": 42.098,
+    "tu": 42.96,
+    "matriz": 43.135,
+    "tambien": 43.45,
+    "debe": 43.765,
+    "saber": 44.081,
+    "defenderse": 44.396,
+    "cea": 45.77,
+    "explica": 46.051
+   },
+   "words": [
+    [
+     "Guarda",
+     41.57
+    ],
+    [
+     "este",
+     41.834
+    ],
+    [
+     "video.",
+     42.098
+    ],
+    [
+     "Tu",
+     42.96
+    ],
+    [
+     "matriz",
+     43.135
+    ],
+    [
+     "también",
+     43.45
+    ],
+    [
+     "debe",
+     43.765
+    ],
+    [
+     "saber",
+     44.081
+    ],
+    [
+     "defenderse.",
+     44.396
+    ],
+    [
+     "CEA",
+     45.77
+    ],
+    [
+     "EXPLICA.",
+     46.051
+    ]
+   ]
+  }
+ ]
+}

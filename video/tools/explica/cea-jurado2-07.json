@@ -1,0 +1,691 @@
+{
+ "src": "jurado2_07.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡Si el jurado te pregunta qué significa el valor pe, no respondas solamente que es significativo!",
+   "sub": "¡Si el jurado te pregunta qué significa el valor p, no respondas solamente que es significativo!",
+   "cut": [
+    0.0,
+    6.345
+   ],
+   "marks": {
+    "si": 0.0,
+    "el": 0.37,
+    "jurado": 0.554,
+    "te": 1.031,
+    "pregunta": 1.215,
+    "que": 1.692,
+    "significa": 1.876,
+    "el_2": 2.501,
+    "valor": 2.684,
+    "pe": 3.015,
+    "no": 3.63,
+    "respondas": 3.802,
+    "solamente": 4.248,
+    "que_2": 4.831,
+    "es": 5.003,
+    "significativo": 5.174
+   },
+   "words": [
+    [
+     "¡Si",
+     0.0
+    ],
+    [
+     "el",
+     0.37
+    ],
+    [
+     "jurado",
+     0.554
+    ],
+    [
+     "te",
+     1.031
+    ],
+    [
+     "pregunta",
+     1.215
+    ],
+    [
+     "qué",
+     1.692
+    ],
+    [
+     "significa",
+     1.876
+    ],
+    [
+     "el",
+     2.501
+    ],
+    [
+     "valor",
+     2.684
+    ],
+    [
+     "p,",
+     3.015
+    ],
+    [
+     "no",
+     3.63
+    ],
+    [
+     "respondas",
+     3.802
+    ],
+    [
+     "solamente",
+     4.248
+    ],
+    [
+     "que",
+     4.831
+    ],
+    [
+     "es",
+     5.003
+    ],
+    [
+     "significativo!",
+     5.174
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_intro",
+   "text": "Quédate y aprende a interpretar este resultado correctamente.",
+   "sub": "Quédate y aprende a interpretar este resultado correctamente.",
+   "cut": [
+    6.345,
+    10.195
+   ],
+   "marks": {
+    "quedate": 6.61,
+    "y": 7.023,
+    "aprende": 7.182,
+    "a": 7.594,
+    "interpretar": 7.753,
+    "este": 8.293,
+    "resultado": 8.579,
+    "correctamente": 9.119
+   },
+   "words": [
+    [
+     "Quédate",
+     6.61
+    ],
+    [
+     "y",
+     7.023
+    ],
+    [
+     "aprende",
+     7.182
+    ],
+    [
+     "a",
+     7.594
+    ],
+    [
+     "interpretar",
+     7.753
+    ],
+    [
+     "este",
+     8.293
+    ],
+    [
+     "resultado",
+     8.579
+    ],
+    [
+     "correctamente.",
+     9.119
+    ]
+   ]
+  },
+  {
+   "id": "s3_info",
+   "text": "El valor pe ayuda a evaluar la evidencia estadística frente a la hipótesis nula.",
+   "sub": "El valor p ayuda a evaluar la evidencia estadística frente a la hipótesis nula.",
+   "cut": [
+    10.195,
+    15.45
+   ],
+   "marks": {
+    "el": 10.56,
+    "valor": 10.724,
+    "pe": 11.018,
+    "ayuda": 11.182,
+    "a": 11.607,
+    "evaluar": 11.77,
+    "la": 12.196,
+    "evidencia": 12.359,
+    "estadistica": 12.915,
+    "frente": 13.602,
+    "a_2": 13.897,
+    "la_2": 14.06,
+    "hipotesis": 14.224,
+    "nula": 14.78
+   },
+   "words": [
+    [
+     "El",
+     10.56
+    ],
+    [
+     "valor",
+     10.724
+    ],
+    [
+     "p",
+     11.018
+    ],
+    [
+     "ayuda",
+     11.182
+    ],
+    [
+     "a",
+     11.607
+    ],
+    [
+     "evaluar",
+     11.77
+    ],
+    [
+     "la",
+     12.196
+    ],
+    [
+     "evidencia",
+     12.359
+    ],
+    [
+     "estadística",
+     12.915
+    ],
+    [
+     "frente",
+     13.602
+    ],
+    [
+     "a",
+     13.897
+    ],
+    [
+     "la",
+     14.06
+    ],
+    [
+     "hipótesis",
+     14.224
+    ],
+    [
+     "nula.",
+     14.78
+    ]
+   ]
+  },
+  {
+   "id": "s4_pregunta",
+   "text": "¿Qué significa si obtienes un valor pe de cero punto cero tres?",
+   "sub": "¿Qué significa si obtienes un valor p de 0.03?",
+   "cut": [
+    15.45,
+    19.715
+   ],
+   "marks": {
+    "que": 15.78,
+    "significa": 15.962,
+    "si": 16.58,
+    "obtienes": 16.761,
+    "un": 17.234,
+    "valor": 17.416,
+    "pe": 17.743,
+    "de": 17.924,
+    "cero": 18.106,
+    "punto": 18.433,
+    "cero_2": 18.76,
+    "tres": 19.087
+   },
+   "words": [
+    [
+     "¿Qué",
+     15.78
+    ],
+    [
+     "significa",
+     15.962
+    ],
+    [
+     "si",
+     16.58
+    ],
+    [
+     "obtienes",
+     16.761
+    ],
+    [
+     "un",
+     17.234
+    ],
+    [
+     "valor",
+     17.416
+    ],
+    [
+     "p",
+     17.743
+    ],
+    [
+     "de",
+     17.924
+    ],
+    [
+     "0.03?",
+     18.106
+    ]
+   ]
+  },
+  {
+   "id": "s5_respuesta",
+   "text": "Puedes responder: Como el valor pe es menor que cero punto cero cinco, existe evidencia estadística para rechazar la hipótesis nula, considerando ese nivel de significancia.",
+   "sub": "Puedes responder: Como el valor p es menor que 0.05, existe evidencia estadística para rechazar la hipótesis nula, considerando ese nivel de significancia.",
+   "cut": [
+    19.715,
+    31.055
+   ],
+   "marks": {
+    "puedes": 20.11,
+    "responder": 20.41,
+    "como": 21.56,
+    "el": 21.884,
+    "valor": 22.064,
+    "pe": 22.388,
+    "es": 22.569,
+    "menor": 22.749,
+    "que": 23.073,
+    "cero": 23.253,
+    "punto": 23.577,
+    "cero_2": 23.901,
+    "cinco": 24.225,
+    "existe": 24.92,
+    "evidencia": 25.346,
+    "estadistica": 25.902,
+    "para": 26.589,
+    "rechazar": 26.884,
+    "la": 27.309,
+    "hipotesis": 27.473,
+    "nula": 28.03,
+    "considerando": 28.68,
+    "ese": 29.328,
+    "nivel": 29.606,
+    "de": 29.884,
+    "significancia": 30.038
+   },
+   "words": [
+    [
+     "Puedes",
+     20.11
+    ],
+    [
+     "responder:",
+     20.41
+    ],
+    [
+     "Como",
+     21.56
+    ],
+    [
+     "el",
+     21.884
+    ],
+    [
+     "valor",
+     22.064
+    ],
+    [
+     "p",
+     22.388
+    ],
+    [
+     "es",
+     22.569
+    ],
+    [
+     "menor",
+     22.749
+    ],
+    [
+     "que",
+     23.073
+    ],
+    [
+     "0.05,",
+     23.253
+    ],
+    [
+     "existe",
+     24.92
+    ],
+    [
+     "evidencia",
+     25.346
+    ],
+    [
+     "estadística",
+     25.902
+    ],
+    [
+     "para",
+     26.589
+    ],
+    [
+     "rechazar",
+     26.884
+    ],
+    [
+     "la",
+     27.309
+    ],
+    [
+     "hipótesis",
+     27.473
+    ],
+    [
+     "nula,",
+     28.03
+    ],
+    [
+     "considerando",
+     28.68
+    ],
+    [
+     "ese",
+     29.328
+    ],
+    [
+     "nivel",
+     29.606
+    ],
+    [
+     "de",
+     29.884
+    ],
+    [
+     "significancia.",
+     30.038
+    ]
+   ]
+  },
+  {
+   "id": "s6_pregunta2",
+   "text": "¿Eso significa que tu hipótesis está demostrada al cien por ciento?",
+   "sub": "¿Eso significa que tu hipótesis está demostrada al cien por ciento?",
+   "cut": [
+    31.055,
+    35.12
+   ],
+   "marks": {
+    "eso": 31.38,
+    "significa": 31.682,
+    "que": 32.252,
+    "tu": 32.419,
+    "hipotesis": 32.587,
+    "esta": 33.157,
+    "demostrada": 33.459,
+    "al": 34.028,
+    "cien": 34.196,
+    "por": 34.364,
+    "ciento": 34.531
+   },
+   "words": [
+    [
+     "¿Eso",
+     31.38
+    ],
+    [
+     "significa",
+     31.682
+    ],
+    [
+     "que",
+     32.252
+    ],
+    [
+     "tu",
+     32.419
+    ],
+    [
+     "hipótesis",
+     32.587
+    ],
+    [
+     "está",
+     33.157
+    ],
+    [
+     "demostrada",
+     33.459
+    ],
+    [
+     "al",
+     34.028
+    ],
+    [
+     "cien",
+     34.196
+    ],
+    [
+     "por",
+     34.364
+    ],
+    [
+     "ciento?",
+     34.531
+    ]
+   ]
+  },
+  {
+   "id": "s7_respuesta2",
+   "text": "No. Responde: El resultado aporta evidencia estadística, pero no demuestra una certeza absoluta, ni mide por sí solo la importancia del efecto.",
+   "sub": "No. Responde: El resultado aporta evidencia estadística, pero no demuestra una certeza absoluta, ni mide por sí solo la importancia del efecto.",
+   "cut": [
+    35.12,
+    45.055
+   ],
+   "marks": {
+    "no": 35.36,
+    "responde": 36.13,
+    "el": 37.2,
+    "resultado": 37.355,
+    "aporta": 37.88,
+    "evidencia": 38.282,
+    "estadistica": 38.808,
+    "pero": 39.79,
+    "no_2": 40.078,
+    "demuestra": 40.239,
+    "una": 40.655,
+    "certeza": 40.944,
+    "absoluta": 41.36,
+    "ni": 42.22,
+    "mide": 42.389,
+    "por": 42.692,
+    "si": 42.861,
+    "solo": 43.03,
+    "la": 43.333,
+    "importancia": 43.502,
+    "del": 44.076,
+    "efecto": 44.244
+   },
+   "words": [
+    [
+     "No.",
+     35.36
+    ],
+    [
+     "Responde:",
+     36.13
+    ],
+    [
+     "El",
+     37.2
+    ],
+    [
+     "resultado",
+     37.355
+    ],
+    [
+     "aporta",
+     37.88
+    ],
+    [
+     "evidencia",
+     38.282
+    ],
+    [
+     "estadística,",
+     38.808
+    ],
+    [
+     "pero",
+     39.79
+    ],
+    [
+     "no",
+     40.078
+    ],
+    [
+     "demuestra",
+     40.239
+    ],
+    [
+     "una",
+     40.655
+    ],
+    [
+     "certeza",
+     40.944
+    ],
+    [
+     "absoluta,",
+     41.36
+    ],
+    [
+     "ni",
+     42.22
+    ],
+    [
+     "mide",
+     42.389
+    ],
+    [
+     "por",
+     42.692
+    ],
+    [
+     "sí",
+     42.861
+    ],
+    [
+     "solo",
+     43.03
+    ],
+    [
+     "la",
+     43.333
+    ],
+    [
+     "importancia",
+     43.502
+    ],
+    [
+     "del",
+     44.076
+    ],
+    [
+     "efecto.",
+     44.244
+    ]
+   ]
+  },
+  {
+   "id": "s8_cta",
+   "text": "Comparte este video con alguien que esté preparando su sustentación. Cea Explica.",
+   "sub": "Comparte este video con alguien que esté preparando su sustentación. CEA EXPLICA.",
+   "cut": [
+    45.055,
+    99.0
+   ],
+   "marks": {
+    "comparte": 45.38,
+    "este": 45.79,
+    "video": 46.074,
+    "con": 46.483,
+    "alguien": 46.641,
+    "que": 46.925,
+    "este_2": 47.083,
+    "preparando": 47.366,
+    "su": 47.902,
+    "sustentacion": 48.06,
+    "cea": 49.26,
+    "explica": 49.572
+   },
+   "words": [
+    [
+     "Comparte",
+     45.38
+    ],
+    [
+     "este",
+     45.79
+    ],
+    [
+     "video",
+     46.074
+    ],
+    [
+     "con",
+     46.483
+    ],
+    [
+     "alguien",
+     46.641
+    ],
+    [
+     "que",
+     46.925
+    ],
+    [
+     "esté",
+     47.083
+    ],
+    [
+     "preparando",
+     47.366
+    ],
+    [
+     "su",
+     47.902
+    ],
+    [
+     "sustentación.",
+     48.06
+    ],
+    [
+     "CEA",
+     49.26
+    ],
+    [
+     "EXPLICA.",
+     49.572
+    ]
+   ]
+  }
+ ]
+}

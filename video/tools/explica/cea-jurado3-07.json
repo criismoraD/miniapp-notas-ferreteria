@@ -1,0 +1,535 @@
+{
+ "src": "jurado3_07_alerta.wav",
+ "segments": [
+  {
+   "id": "s0_alerta",
+   "src": "jurado3_07_alerta.wav",
+   "speaker": "buho",
+   "text": "¡Por esta respuesta te pueden desaprobar!",
+   "sub": "¡Por esta respuesta te pueden desaprobar!",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "por": 0.27,
+    "esta": 0.509,
+    "respuesta": 0.939,
+    "te": 1.561,
+    "pueden": 1.8,
+    "desaprobar": 2.23
+   },
+   "words": [
+    [
+     "¡Por",
+     0.27
+    ],
+    [
+     "esta",
+     0.509
+    ],
+    [
+     "respuesta",
+     0.939
+    ],
+    [
+     "te",
+     1.561
+    ],
+    [
+     "pueden",
+     1.8
+    ],
+    [
+     "desaprobar!",
+     2.23
+    ]
+   ]
+  },
+  {
+   "id": "s1_pregunta",
+   "src": "jurado3_07_presidente.wav",
+   "speaker": "presidente",
+   "text": "¿Cómo garantizó que los participantes de su investigación no fueran perjudicados?",
+   "sub": "¿Cómo garantizó que los participantes de su investigación no fueran perjudicados?",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "como": 0.25,
+    "garantizo": 0.595,
+    "que": 1.247,
+    "los": 1.439,
+    "participantes": 1.63,
+    "de": 2.436,
+    "su": 2.627,
+    "investigacion": 2.819,
+    "no": 3.624,
+    "fueran": 3.816,
+    "perjudicados": 4.161
+   },
+   "words": [
+    [
+     "¿Cómo",
+     0.25
+    ],
+    [
+     "garantizó",
+     0.595
+    ],
+    [
+     "que",
+     1.247
+    ],
+    [
+     "los",
+     1.439
+    ],
+    [
+     "participantes",
+     1.63
+    ],
+    [
+     "de",
+     2.436
+    ],
+    [
+     "su",
+     2.627
+    ],
+    [
+     "investigación",
+     2.819
+    ],
+    [
+     "no",
+     3.624
+    ],
+    [
+     "fueran",
+     3.816
+    ],
+    [
+     "perjudicados?",
+     4.161
+    ]
+   ]
+  },
+  {
+   "id": "s2_reaccion",
+   "src": "jurado3_07_tesista.wav",
+   "speaker": "tesista",
+   "text": "Solamente les pedí que respondieran las encuestas.",
+   "sub": "Solamente les pedí que respondieran las encuestas.",
+   "cut": [
+    0.0,
+    3.16
+   ],
+   "marks": {
+    "solamente": 0.3,
+    "les": 0.885,
+    "pedi": 1.057,
+    "que": 1.366,
+    "respondieran": 1.538,
+    "las": 2.123,
+    "encuestas": 2.295
+   },
+   "words": [
+    [
+     "Solamente",
+     0.3
+    ],
+    [
+     "les",
+     0.885
+    ],
+    [
+     "pedí",
+     1.057
+    ],
+    [
+     "que",
+     1.366
+    ],
+    [
+     "respondieran",
+     1.538
+    ],
+    [
+     "las",
+     2.123
+    ],
+    [
+     "encuestas.",
+     2.295
+    ]
+   ]
+  },
+  {
+   "id": "s3_alto",
+   "src": "jurado3_07_buho.wav",
+   "speaker": "buho",
+   "text": "¡Debes explicar cómo protegiste sus derechos y su información!",
+   "sub": "¡Debes explicar cómo protegiste sus derechos y su información!",
+   "cut": [
+    0.0,
+    4.31
+   ],
+   "marks": {
+    "debes": 0.53,
+    "explicar": 0.842,
+    "como": 1.292,
+    "protegiste": 1.604,
+    "sus": 2.193,
+    "derechos": 2.366,
+    "y": 2.816,
+    "su": 2.989,
+    "informacion": 3.163
+   },
+   "words": [
+    [
+     "¡Debes",
+     0.53
+    ],
+    [
+     "explicar",
+     0.842
+    ],
+    [
+     "cómo",
+     1.292
+    ],
+    [
+     "protegiste",
+     1.604
+    ],
+    [
+     "sus",
+     2.193
+    ],
+    [
+     "derechos",
+     2.366
+    ],
+    [
+     "y",
+     2.816
+    ],
+    [
+     "su",
+     2.989
+    ],
+    [
+     "información!",
+     3.163
+    ]
+   ]
+  },
+  {
+   "id": "s4_respuesta",
+   "src": "jurado3_07_tesista.wav",
+   "speaker": "tesista",
+   "text": "Se informó a los participantes sobre el propósito del estudio, se respetó su participación voluntaria y se protegió la confidencialidad de la información recopilada, de acuerdo con las disposiciones éticas aplicables.",
+   "sub": "Se informó a los participantes sobre el propósito del estudio, se respetó su participación voluntaria y se protegió la confidencialidad de la información recopilada, de acuerdo con las disposiciones éticas aplicables.",
+   "cut": [
+    3.16,
+    99.0
+   ],
+   "marks": {
+    "se": 3.53,
+    "informo": 3.691,
+    "a": 4.111,
+    "los": 4.273,
+    "participantes": 4.434,
+    "sobre": 5.112,
+    "el": 5.403,
+    "proposito": 5.565,
+    "del": 6.114,
+    "estudio": 6.275,
+    "se_2": 7.16,
+    "respeto": 7.317,
+    "su": 7.726,
+    "participacion": 7.883,
+    "voluntaria": 8.544,
+    "y": 9.079,
+    "se_3": 9.62,
+    "protegio": 9.778,
+    "la": 10.189,
+    "confidencialidad": 10.347,
+    "de": 11.138,
+    "la_2": 11.296,
+    "informacion": 11.454,
+    "recopilada": 11.992,
+    "de_2": 13.13,
+    "acuerdo": 13.33,
+    "con": 13.849,
+    "las": 14.048,
+    "disposiciones": 14.248,
+    "eticas": 15.086,
+    "aplicables": 15.605
+   },
+   "words": [
+    [
+     "Se",
+     3.53
+    ],
+    [
+     "informó",
+     3.691
+    ],
+    [
+     "a",
+     4.111
+    ],
+    [
+     "los",
+     4.273
+    ],
+    [
+     "participantes",
+     4.434
+    ],
+    [
+     "sobre",
+     5.112
+    ],
+    [
+     "el",
+     5.403
+    ],
+    [
+     "propósito",
+     5.565
+    ],
+    [
+     "del",
+     6.114
+    ],
+    [
+     "estudio,",
+     6.275
+    ],
+    [
+     "se",
+     7.16
+    ],
+    [
+     "respetó",
+     7.317
+    ],
+    [
+     "su",
+     7.726
+    ],
+    [
+     "participación",
+     7.883
+    ],
+    [
+     "voluntaria",
+     8.544
+    ],
+    [
+     "y",
+     9.079
+    ],
+    [
+     "se",
+     9.62
+    ],
+    [
+     "protegió",
+     9.778
+    ],
+    [
+     "la",
+     10.189
+    ],
+    [
+     "confidencialidad",
+     10.347
+    ],
+    [
+     "de",
+     11.138
+    ],
+    [
+     "la",
+     11.296
+    ],
+    [
+     "información",
+     11.454
+    ],
+    [
+     "recopilada,",
+     11.992
+    ],
+    [
+     "de",
+     13.13
+    ],
+    [
+     "acuerdo",
+     13.33
+    ],
+    [
+     "con",
+     13.849
+    ],
+    [
+     "las",
+     14.048
+    ],
+    [
+     "disposiciones",
+     14.248
+    ],
+    [
+     "éticas",
+     15.086
+    ],
+    [
+     "aplicables.",
+     15.605
+    ]
+   ]
+  },
+  {
+   "id": "s5_leccion",
+   "src": "jurado3_07_buho.wav",
+   "speaker": "buho",
+   "text": "Investigar no significa solamente obtener datos. También significa respetar a quienes los proporcionan.",
+   "sub": "Investigar no significa solamente obtener datos. También significa respetar a quienes los proporcionan.",
+   "cut": [
+    4.31,
+    11.15
+   ],
+   "marks": {
+    "investigar": 4.82,
+    "no": 5.407,
+    "significa": 5.579,
+    "solamente": 6.166,
+    "obtener": 6.752,
+    "datos": 7.201,
+    "tambien": 8.11,
+    "significa_2": 8.414,
+    "respetar": 8.988,
+    "a": 9.427,
+    "quienes": 9.596,
+    "los": 9.9,
+    "proporcionan": 10.069
+   },
+   "words": [
+    [
+     "Investigar",
+     4.82
+    ],
+    [
+     "no",
+     5.407
+    ],
+    [
+     "significa",
+     5.579
+    ],
+    [
+     "solamente",
+     6.166
+    ],
+    [
+     "obtener",
+     6.752
+    ],
+    [
+     "datos.",
+     7.201
+    ],
+    [
+     "También",
+     8.11
+    ],
+    [
+     "significa",
+     8.414
+    ],
+    [
+     "respetar",
+     8.988
+    ],
+    [
+     "a",
+     9.427
+    ],
+    [
+     "quienes",
+     9.596
+    ],
+    [
+     "los",
+     9.9
+    ],
+    [
+     "proporcionan.",
+     10.069
+    ]
+   ]
+  },
+  {
+   "id": "s6_cta",
+   "src": "jurado3_07_buho.wav",
+   "speaker": "buho",
+   "text": "La ética también forma parte de tu tesis.",
+   "sub": "La ética también forma parte de tu tesis.",
+   "cut": [
+    11.15,
+    99.0
+   ],
+   "marks": {
+    "la": 11.61,
+    "etica": 11.79,
+    "tambien": 12.257,
+    "forma": 12.58,
+    "parte": 12.904,
+    "de": 13.227,
+    "tu": 13.407,
+    "tesis": 13.586
+   },
+   "words": [
+    [
+     "La",
+     11.61
+    ],
+    [
+     "ética",
+     11.79
+    ],
+    [
+     "también",
+     12.257
+    ],
+    [
+     "forma",
+     12.58
+    ],
+    [
+     "parte",
+     12.904
+    ],
+    [
+     "de",
+     13.227
+    ],
+    [
+     "tu",
+     13.407
+    ],
+    [
+     "tesis.",
+     13.586
+    ]
+   ]
+  }
+ ]
+}

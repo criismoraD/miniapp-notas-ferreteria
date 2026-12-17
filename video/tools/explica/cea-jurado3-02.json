@@ -1,0 +1,525 @@
+{
+ "src": "jurado3_02_alerta.wav",
+ "segments": [
+  {
+   "id": "s0_alerta",
+   "src": "jurado3_02_alerta.wav",
+   "speaker": "buho",
+   "text": "¿Tu problema existe… o es un fantasma?",
+   "sub": "¿Tu problema existe… o es un fantasma?",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "tu": 0.32,
+    "problema": 0.496,
+    "existe": 0.955,
+    "o": 1.414,
+    "es": 2.18,
+    "un": 2.399,
+    "fantasma": 2.619
+   },
+   "words": [
+    [
+     "¿Tu",
+     0.32
+    ],
+    [
+     "problema",
+     0.496
+    ],
+    [
+     "existe…",
+     0.955
+    ],
+    [
+     "o",
+     1.414
+    ],
+    [
+     "es",
+     2.18
+    ],
+    [
+     "un",
+     2.399
+    ],
+    [
+     "fantasma?",
+     2.619
+    ]
+   ]
+  },
+  {
+   "id": "s1_pregunta",
+   "src": "jurado3_02_secretaria.wav",
+   "speaker": "secretaria",
+   "text": "Usted afirma que existe un problema en esta institución. ¿Qué evidencia tiene para demostrarlo?",
+   "sub": "Usted afirma que existe un problema en esta institución. ¿Qué evidencia tiene para demostrarlo?",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "usted": 0.24,
+    "afirma": 0.59,
+    "que": 1.097,
+    "existe": 1.291,
+    "un": 1.798,
+    "problema": 1.992,
+    "en": 2.498,
+    "esta": 2.693,
+    "institucion": 3.044,
+    "que_2": 4.37,
+    "evidencia": 4.545,
+    "tiene": 5.138,
+    "para": 5.453,
+    "demostrarlo": 5.767
+   },
+   "words": [
+    [
+     "Usted",
+     0.24
+    ],
+    [
+     "afirma",
+     0.59
+    ],
+    [
+     "que",
+     1.097
+    ],
+    [
+     "existe",
+     1.291
+    ],
+    [
+     "un",
+     1.798
+    ],
+    [
+     "problema",
+     1.992
+    ],
+    [
+     "en",
+     2.498
+    ],
+    [
+     "esta",
+     2.693
+    ],
+    [
+     "institución.",
+     3.044
+    ],
+    [
+     "¿Qué",
+     4.37
+    ],
+    [
+     "evidencia",
+     4.545
+    ],
+    [
+     "tiene",
+     5.138
+    ],
+    [
+     "para",
+     5.453
+    ],
+    [
+     "demostrarlo?",
+     5.767
+    ]
+   ]
+  },
+  {
+   "id": "s2_reaccion",
+   "src": "jurado3_02_tesista.wav",
+   "speaker": "tesista",
+   "text": "Porque observé que muchas personas tienen dificultades con esa situación.",
+   "sub": "Porque observé que muchas personas tienen dificultades con esa situación.",
+   "cut": [
+    0.0,
+    4.9
+   ],
+   "marks": {
+    "porque": 0.28,
+    "observe": 0.633,
+    "que": 1.142,
+    "muchas": 1.338,
+    "personas": 1.691,
+    "tienen": 2.201,
+    "dificultades": 2.554,
+    "con": 3.377,
+    "esa": 3.573,
+    "situacion": 3.926
+   },
+   "words": [
+    [
+     "Porque",
+     0.28
+    ],
+    [
+     "observé",
+     0.633
+    ],
+    [
+     "que",
+     1.142
+    ],
+    [
+     "muchas",
+     1.338
+    ],
+    [
+     "personas",
+     1.691
+    ],
+    [
+     "tienen",
+     2.201
+    ],
+    [
+     "dificultades",
+     2.554
+    ],
+    [
+     "con",
+     3.377
+    ],
+    [
+     "esa",
+     3.573
+    ],
+    [
+     "situación.",
+     3.926
+    ]
+   ]
+  },
+  {
+   "id": "s3_alto",
+   "src": "jurado3_02_buho.wav",
+   "speaker": "buho",
+   "text": "¡Necesitas sustentar esa afirmación con evidencias!",
+   "sub": "¡Necesitas sustentar esa afirmación con evidencias!",
+   "cut": [
+    0.0,
+    3.595
+   ],
+   "marks": {
+    "necesitas": 0.26,
+    "sustentar": 0.909,
+    "esa": 1.405,
+    "afirmacion": 1.748,
+    "con": 2.397,
+    "evidencias": 2.588
+   },
+   "words": [
+    [
+     "¡Necesitas",
+     0.26
+    ],
+    [
+     "sustentar",
+     0.909
+    ],
+    [
+     "esa",
+     1.405
+    ],
+    [
+     "afirmación",
+     1.748
+    ],
+    [
+     "con",
+     2.397
+    ],
+    [
+     "evidencias!",
+     2.588
+    ]
+   ]
+  },
+  {
+   "id": "s4_respuesta",
+   "src": "jurado3_02_tesista.wav",
+   "speaker": "tesista",
+   "text": "La problemática se identificó mediante antecedentes documentales, información del contexto y evidencias relacionadas con la situación estudiada, lo que permitió justificar la necesidad de investigar.",
+   "sub": "La problemática se identificó mediante antecedentes documentales, información del contexto y evidencias relacionadas con la situación estudiada, lo que permitió justificar la necesidad de investigar.",
+   "cut": [
+    4.9,
+    99.0
+   ],
+   "marks": {
+    "la": 5.31,
+    "problematica": 5.503,
+    "se": 6.311,
+    "identifico": 6.504,
+    "mediante": 7.313,
+    "antecedentes": 7.814,
+    "documentales": 8.622,
+    "informacion": 9.431,
+    "del": 10.086,
+    "contexto": 10.279,
+    "y": 10.779,
+    "evidencias": 10.972,
+    "relacionadas": 11.627,
+    "con": 12.435,
+    "la_2": 12.628,
+    "situacion": 12.821,
+    "estudiada": 13.321,
+    "lo": 14.54,
+    "que": 14.71,
+    "permitio": 14.881,
+    "justificar": 15.324,
+    "la_3": 15.903,
+    "necesidad": 16.073,
+    "de": 16.653,
+    "investigar": 16.823
+   },
+   "words": [
+    [
+     "La",
+     5.31
+    ],
+    [
+     "problemática",
+     5.503
+    ],
+    [
+     "se",
+     6.311
+    ],
+    [
+     "identificó",
+     6.504
+    ],
+    [
+     "mediante",
+     7.313
+    ],
+    [
+     "antecedentes",
+     7.814
+    ],
+    [
+     "documentales,",
+     8.622
+    ],
+    [
+     "información",
+     9.431
+    ],
+    [
+     "del",
+     10.086
+    ],
+    [
+     "contexto",
+     10.279
+    ],
+    [
+     "y",
+     10.779
+    ],
+    [
+     "evidencias",
+     10.972
+    ],
+    [
+     "relacionadas",
+     11.627
+    ],
+    [
+     "con",
+     12.435
+    ],
+    [
+     "la",
+     12.628
+    ],
+    [
+     "situación",
+     12.821
+    ],
+    [
+     "estudiada,",
+     13.321
+    ],
+    [
+     "lo",
+     14.54
+    ],
+    [
+     "que",
+     14.71
+    ],
+    [
+     "permitió",
+     14.881
+    ],
+    [
+     "justificar",
+     15.324
+    ],
+    [
+     "la",
+     15.903
+    ],
+    [
+     "necesidad",
+     16.073
+    ],
+    [
+     "de",
+     16.653
+    ],
+    [
+     "investigar.",
+     16.823
+    ]
+   ]
+  },
+  {
+   "id": "s5_leccion",
+   "src": "jurado3_02_buho.wav",
+   "speaker": "buho",
+   "text": "Una investigación no debe partir únicamente de una percepción personal. Debe tener un problema fundamentado.",
+   "sub": "Una investigación no debe partir únicamente de una percepción personal. Debe tener un problema fundamentado.",
+   "cut": [
+    3.595,
+    10.8
+   ],
+   "marks": {
+    "una": 3.9,
+    "investigacion": 4.212,
+    "no": 4.94,
+    "debe": 5.113,
+    "partir": 5.425,
+    "unicamente": 5.737,
+    "de": 6.465,
+    "una_2": 6.638,
+    "percepcion": 6.95,
+    "personal": 7.401,
+    "debe_2": 8.46,
+    "tener": 8.764,
+    "un": 9.067,
+    "problema": 9.236,
+    "fundamentado": 9.674
+   },
+   "words": [
+    [
+     "Una",
+     3.9
+    ],
+    [
+     "investigación",
+     4.212
+    ],
+    [
+     "no",
+     4.94
+    ],
+    [
+     "debe",
+     5.113
+    ],
+    [
+     "partir",
+     5.425
+    ],
+    [
+     "únicamente",
+     5.737
+    ],
+    [
+     "de",
+     6.465
+    ],
+    [
+     "una",
+     6.638
+    ],
+    [
+     "percepción",
+     6.95
+    ],
+    [
+     "personal.",
+     7.401
+    ],
+    [
+     "Debe",
+     8.46
+    ],
+    [
+     "tener",
+     8.764
+    ],
+    [
+     "un",
+     9.067
+    ],
+    [
+     "problema",
+     9.236
+    ],
+    [
+     "fundamentado.",
+     9.674
+    ]
+   ]
+  },
+  {
+   "id": "s6_cta",
+   "src": "jurado3_02_buho.wav",
+   "speaker": "buho",
+   "text": "Guarda este video para tu sustentación.",
+   "sub": "Guarda este video para tu sustentación.",
+   "cut": [
+    10.8,
+    99.0
+   ],
+   "marks": {
+    "guarda": 11.17,
+    "este": 11.464,
+    "video": 11.758,
+    "para": 12.182,
+    "tu": 12.476,
+    "sustentacion": 12.639
+   },
+   "words": [
+    [
+     "Guarda",
+     11.17
+    ],
+    [
+     "este",
+     11.464
+    ],
+    [
+     "video",
+     11.758
+    ],
+    [
+     "para",
+     12.182
+    ],
+    [
+     "tu",
+     12.476
+    ],
+    [
+     "sustentación.",
+     12.639
+    ]
+   ]
+  }
+ ]
+}

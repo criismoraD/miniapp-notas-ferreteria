@@ -36,7 +36,14 @@ def load(path):
     return sr, x
 
 
+# siglas sin vocales que la voz deletrea («SPSS» → «ese pe ese ese»): sílabas del nombre de cada letra
+LETRAS = dict(b=1, c=1, d=1, f=2, g=1, h=2, j=2, k=1, l=2, m=2, n=2, p=1, q=1, r=2, s=2, t=1, v=1, w=3, x=2, z=2)
+
+
 def silabas(palabra):
+    sigla = re.sub(r"[^A-Za-z]", "", palabra)
+    if len(sigla) > 1 and sigla.isupper() and not re.search(r"[AEIOU]", sigla):
+        return sum(LETRAS.get(ch, 1) for ch in sigla.lower())
     w = re.sub(r"[^a-záéíóúüñ]", "", palabra.lower())
     if not w:
         return 0

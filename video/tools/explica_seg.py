@@ -253,6 +253,158 @@ EXPLICA['cea-app-notificaciones'] = ('app_notificaciones.wav', [
     ('s7_cierre', 'Grupo Cea: expertos en tu crecimiento profesional.', 'GROUP CEA: expertos en tu crecimiento profesional.'),
 ])
 
+# GROUP CEA · «EL JURADO PREGUNTA: ¿QUÉ RESPONDERÍAS? – NIVEL 2» (INSTRUCIONES_NUEVAS.pdf), estética 3D (three.js).
+# Ocho bloques por video: gancho, introducción, información útil, pregunta al aire, respuesta, segunda pregunta,
+# segunda respuesta y llamado a la acción. La voz dice «Cea Explica» y los subtítulos muestran CEA EXPLICA.
+JURADO2 = {
+    1: [
+        ('s1_gancho', '¡Cuidado! El jurado puede descubrir si realmente dominas las teorías de tu tesis.', None),
+        ('s2_intro', 'Quédate y aprende cómo defender el sustento teórico de tu investigación.', None),
+        ('s3_info', 'No basta con mencionar autores. Debes explicar qué teoría respalda tus variables.', None),
+        ('s4_pregunta', 'Pero, ¿qué debes responder si te preguntan por qué elegiste esa teoría?', None),
+        ('s5_respuesta', 'Puedes decir: Elegí esta teoría porque permite explicar los fundamentos de la variable que '
+                         'estudio, y proporciona el respaldo conceptual para analizar mi problemática.', None),
+        ('s6_pregunta2', '¿Y si el jurado te pregunta por qué utilizaste ese autor?', None),
+        ('s7_respuesta2', 'Responde: Porque sus planteamientos son pertinentes para mi variable, y se relacionan con '
+                          'el enfoque de mi investigación.', None),
+        ('s8_cta', 'Guarda este video y prepárate para defender tu tesis. Cea Explica.',
+         'Guarda este video y prepárate para defender tu tesis. CEA EXPLICA.'),
+    ],
+    2: [
+        ('s1_gancho', '¡No confundas tus hipótesis! El jurado puede preguntarte esto en plena sustentación.', None),
+        ('s2_intro', 'Quédate y aprende a diferenciarlas con un ejemplo sencillo.', None),
+        ('s3_info', 'La hipótesis general responde al problema general; las específicas corresponden a los '
+                    'problemas específicos.', None),
+        ('s4_pregunta', '¿Cómo explicarías la hipótesis general ante el jurado?', None),
+        ('s5_respuesta', 'Puedes decir: Mi hipótesis general plantea que existe una relación significativa entre '
+                         'la calidad del servicio y la satisfacción del cliente.', None),
+        ('s6_pregunta2', '¿Y qué diferencia a las hipótesis específicas?', None),
+        ('s7_respuesta2', 'Responde: Las específicas plantean relaciones más concretas, vinculadas con cada '
+                          'problema específico de mi investigación.', None),
+        ('s8_cta', 'Guarda este consejo y sigue aprendiendo con Cea Explica.',
+         'Guarda este consejo y sigue aprendiendo con CEA EXPLICA.'),
+    ],
+    3: [   # ¿Cómo operacionalizaste tus variables?
+        ('s1_gancho', '¡Esta pregunta puede revelar si realmente sabes cómo mediste tus variables!', None),
+        ('s2_intro', 'Quédate y aprende cómo explicar tu matriz de operacionalización.', None),
+        ('s3_info', 'Operacionalizar significa transformar conceptos en elementos que pueden medirse u observarse.', None),
+        ('s4_pregunta', '¿Qué responderías si te preguntan cómo identificaste sus dimensiones?', None),
+        ('s5_respuesta', 'Puedes decir: Identifiqué las dimensiones considerando la definición conceptual de la variable, '
+                         'y los fundamentos teóricos utilizados en mi investigación.', None),
+        ('s6_pregunta2', '¿Y cómo se relacionan los indicadores con tu instrumento?', None),
+        ('s7_respuesta2', 'Responde: Los indicadores permitieron establecer los aspectos que se medirían, mediante los '
+                          'ítems del instrumento.', None),
+        ('s8_cta', 'Guarda este video. Tu matriz también debe saber defenderse. Cea Explica.',
+         'Guarda este video. Tu matriz también debe saber defenderse. CEA EXPLICA.'),
+    ],
+    4: [   # ¿Qué criterios utilizaste para seleccionar a tus participantes?
+        ('s1_gancho', '¡No todos podían participar en tu investigación! ¿Sabes explicar por qué?', None),
+        ('s2_intro', 'Quédate y aprende a defender tus criterios de selección.', None),
+        ('s3_info', 'Los criterios de inclusión definen quiénes pueden participar; los de exclusión, quiénes no '
+                    'cumplen las condiciones establecidas.', None),
+        ('s4_pregunta', '¿Qué dirías si te preguntan por qué seleccionaste esos participantes?', None),
+        ('s5_respuesta', 'Puedes responder: Seleccioné a los participantes que cumplían las características necesarias, '
+                         'para proporcionar información relacionada con los objetivos de mi investigación.', None),
+        ('s6_pregunta2', '¿Y por qué excluiste a determinadas personas?', None),
+        ('s7_respuesta2', 'Responde: Porque no cumplían los criterios establecidos para participar, y su inclusión no '
+                          'correspondía a las condiciones del estudio.', None),
+        ('s8_cta', 'Guarda este video y domina cada decisión de tu metodología. Cea Explica.',
+         'Guarda este video y domina cada decisión de tu metodología. CEA EXPLICA.'),
+    ],
+    5: [   # ¿Cómo garantizaste la ética en tu investigación?
+        ('s1_gancho', '¡El jurado no solo evalúa tus resultados! También puede cuestionar tu ética.', None),
+        ('s2_intro', 'Quédate y aprende cómo explicar las medidas éticas de tu estudio.', None),
+        ('s3_info', 'Debes considerar la participación voluntaria, el consentimiento informado, y la protección de '
+                    'los datos.', None),
+        ('s4_pregunta', '¿Qué responderías si te preguntan cómo obtuviste el consentimiento?', None),
+        ('s5_respuesta', 'Puedes decir: Informé a los participantes sobre el propósito del estudio, y solicité su '
+                         'consentimiento antes de recolectar la información.', None),
+        ('s6_pregunta2', '¿Y cómo protegiste la información que te proporcionaron?', None),
+        ('s7_respuesta2', 'Responde: Protegí la información recopilada, y evité divulgar datos personales de los '
+                          'participantes.', None),
+        ('s8_cta', 'Una buena investigación también demuestra responsabilidad. Comparte este video. Cea Explica.',
+         'Una buena investigación también demuestra responsabilidad. Comparte este video. CEA EXPLICA.'),
+    ],
+    6: [   # ¿Por qué utilizaste esa prueba estadística? (la voz dice «Spírman» y «Pírson»)
+        ('s1_gancho', '¡No elijas una prueba estadística al azar! El jurado puede preguntarte por qué la utilizaste.', None),
+        ('s2_intro', 'Quédate y aprende cómo justificar tu elección estadística.', None),
+        ('s3_info', 'La prueba depende de tus objetivos, tipo de variables, y supuestos estadísticos.', None),
+        ('s4_pregunta', '¿Por qué podrías utilizar Spírman en lugar de Pírson?',
+         cifras('¿Por qué podrías utilizar Spírman en lugar de Pírson?', {'spírman': 'Spearman', 'pírson': 'Pearson'})),
+        ('s5_respuesta', 'Puedes decir: Utilicé Spírman porque mi análisis requería evaluar una asociación monotónica '
+                         'mediante rangos, de acuerdo con las características de mis datos.',
+         cifras('Puedes decir: Utilicé Spírman porque mi análisis requería evaluar una asociación monotónica '
+                'mediante rangos, de acuerdo con las características de mis datos.', {'spírman': 'Spearman'})),
+        ('s6_pregunta2', '¿Y qué debes revisar antes de elegir una prueba?', None),
+        ('s7_respuesta2', 'Responde: Debo considerar el nivel de medición, la distribución, y los supuestos que exige '
+                          'cada prueba.', None),
+        ('s8_cta', 'Guarda este video. La estadística también se defiende. Cea Explica.',
+         'Guarda este video. La estadística también se defiende. CEA EXPLICA.'),
+    ],
+    7: [   # ¿Qué significa el valor p en tus resultados? (la voz dice «valor pe» y «cero punto cero tres»)
+        ('s1_gancho', '¡Si el jurado te pregunta qué significa el valor pe, no respondas solamente que es significativo!',
+         cifras('¡Si el jurado te pregunta qué significa el valor pe, no respondas solamente que es significativo!',
+                {'pe': 'p'})),
+        ('s2_intro', 'Quédate y aprende a interpretar este resultado correctamente.', None),
+        ('s3_info', 'El valor pe ayuda a evaluar la evidencia estadística frente a la hipótesis nula.',
+         cifras('El valor pe ayuda a evaluar la evidencia estadística frente a la hipótesis nula.', {'pe': 'p'})),
+        ('s4_pregunta', '¿Qué significa si obtienes un valor pe de cero punto cero tres?',
+         cifras('¿Qué significa si obtienes un valor pe de cero punto cero tres?', {'pe': 'p', 'cero punto cero tres': '0.03'})),
+        ('s5_respuesta', 'Puedes responder: Como el valor pe es menor que cero punto cero cinco, existe evidencia '
+                         'estadística para rechazar la hipótesis nula, considerando ese nivel de significancia.',
+         cifras('Puedes responder: Como el valor pe es menor que cero punto cero cinco, existe evidencia '
+                'estadística para rechazar la hipótesis nula, considerando ese nivel de significancia.',
+                {'pe': 'p', 'cero punto cero cinco': '0.05'})),
+        ('s6_pregunta2', '¿Eso significa que tu hipótesis está demostrada al cien por ciento?', None),
+        ('s7_respuesta2', 'No. Responde: El resultado aporta evidencia estadística, pero no demuestra una certeza '
+                          'absoluta, ni mide por sí solo la importancia del efecto.', None),
+        ('s8_cta', 'Comparte este video con alguien que esté preparando su sustentación. Cea Explica.',
+         'Comparte este video con alguien que esté preparando su sustentación. CEA EXPLICA.'),
+    ],
+    8: [   # ¿Por qué tus resultados son diferentes a los de otros autores?
+        ('s1_gancho', '¡Tus resultados no coinciden con otros estudios! ¿Eso significa que investigaste mal?', None),
+        ('s2_intro', 'Quédate y aprende cómo defender las diferencias entre investigaciones.', None),
+        ('s3_info', 'Los resultados pueden variar por las características de la población, el contexto, o las '
+                    'decisiones metodológicas.', None),
+        ('s4_pregunta', '¿Qué dirías si el jurado encuentra resultados contradictorios?', None),
+        ('s5_respuesta', 'Puedes decir: Las diferencias pueden explicarse por las características de las muestras y '
+                         'los contextos analizados, por lo que deben interpretarse considerando esas condiciones.', None),
+        ('s6_pregunta2', '¿Y cómo demuestras que tu resultado es válido?', None),
+        ('s7_respuesta2', 'Responde: Sustento mis resultados en el procedimiento aplicado, la calidad de los datos, y '
+                          'el análisis realizado.', None),
+        ('s8_cta', 'Aprende a discutir tus resultados, no solo a presentarlos. Guarda este video. Cea Explica.',
+         'Aprende a discutir tus resultados, no solo a presentarlos. Guarda este video. CEA EXPLICA.'),
+    ],
+    9: [   # ¿Por qué tus conclusiones deben responder a tus objetivos?
+        ('s1_gancho', '¡Puedes tener buenos resultados, y aun así cometer un error en tus conclusiones!', None),
+        ('s2_intro', 'Quédate y aprende cómo defender la coherencia de tus conclusiones.', None),
+        ('s3_info', 'Cada conclusión debe responder a un objetivo, y estar respaldada por tus resultados.', None),
+        ('s4_pregunta', '¿Qué responderías si te preguntan cómo elaboraste tu conclusión general?', None),
+        ('s5_respuesta', 'Puedes decir: Elaboré mi conclusión general considerando el resultado principal obtenido, y '
+                         'su relación directa con el objetivo general.', None),
+        ('s6_pregunta2', '¿Y por qué no debes copiar tus resultados en las conclusiones?', None),
+        ('s7_respuesta2', 'Responde: Porque las conclusiones sintetizan e interpretan los hallazgos, destacando qué '
+                          'permiten responder respecto a los objetivos.', None),
+        ('s8_cta', 'Guarda este video y revisa la coherencia de tu tesis. Cea Explica.',
+         'Guarda este video y revisa la coherencia de tu tesis. CEA EXPLICA.'),
+    ],
+    10: [   # ¿Hasta dónde puedes generalizar los resultados de tu investigación?
+        ('s1_gancho', '¡Cuidado! No todos los resultados pueden generalizarse a cualquier población.', None),
+        ('s2_intro', 'Quédate y aprende cómo responder esta pregunta del jurado.', None),
+        ('s3_info', 'La generalización depende del diseño, el muestreo, y las características de los participantes.', None),
+        ('s4_pregunta', '¿Qué responderías si te preguntan si tus resultados sirven para otras poblaciones?', None),
+        ('s5_respuesta', 'Puedes decir: Mis resultados se interpretan dentro de la población y las condiciones '
+                         'estudiadas, considerando el alcance de mi diseño y muestreo.', None),
+        ('s6_pregunta2', '¿Y qué pasa si otra institución quiere aplicar tus hallazgos?', None),
+        ('s7_respuesta2', 'Responde: Puede tomar mis hallazgos como referencia, pero debe evaluar si las condiciones '
+                          'de su contexto son comparables.', None),
+        ('s8_cta', 'Defiende tus resultados con criterio. Síguenos para más consejos de sustentación. Cea Explica.',
+         'Defiende tus resultados con criterio. Síguenos para más consejos de sustentación. CEA EXPLICA.'),
+    ],
+}
+for _n, _esc in JURADO2.items():
+    EXPLICA[f'cea-jurado2-{_n:02d}'] = (f'jurado2_{_n:02d}.wav', _esc)
+
 # escenas que se alinean (para no descuadrar el resto de la toma) pero no van en el video
 OMITIR = {}
 
@@ -277,6 +429,10 @@ FIX = {
         's9_fecha': {'en': 42.80, 'modalidad': 42.90},
         's10_cta': {'te': 45.67, 'quedes': 45.80, 'atras': 46.06, 'grupo': 48.72},
     },
+    # AviMax: el DTW pega «Prueba» a la cola de «desperdiciado…» (51,80 s); la frase empieza tras la pausa de 52,10–52,97 s
+    # y sus palabras se reparten por sílabas hasta la pausa siguiente (54,97 s)
+    'avimax-promo': {'s11_cta': {'prueba': 52.97, 'la': 53.29, 'demo': 53.47, 'de': 53.79, 'avimax': 53.97, 'hoy': 54.43,
+                                 'mismo': 54.61}},
     # tutorial de la tesista: «inicia» y «sesión» por sus sibilantes (ini[c]ia, [s]e[s]ión); «archivos» por la «ch»
     'cea-tutorial-tesista': {
         's2_ingreso': {'al': 4.36, 'portal': 4.46, 'e': 5.05, 'inicia': 5.27, 'sesion': 5.80, 'con': 6.10, 'tu': 6.22,
@@ -286,11 +442,242 @@ FIX = {
 }
 
 
+def repartir(r, min_pausa=0.2):
+    """Reparte las palabras por sílabas dentro de cada tramo con voz (entre pausas ≥ min_pausa).
+
+    El DTW acierta el tramo de cada palabra (las pausas largas son inequívocas) pero a veces junta dos o tres palabras
+    en el mismo instante («sus planteamientos», «y si el»); dentro de una frase el ritmo silábico es casi parejo, así
+    que cada palabra empieza en la fracción de sílabas acumuladas del tramo (la última se alarga un poco, como al
+    hablar antes de una pausa). Así los subtítulos palabra por palabra no saltan de a varias."""
+    v0, v1 = r['voz']
+    cortes = [(a, b) for a, b in r['pausas'] if b - a >= min_pausa and v0 < a and b < v1]
+    tramos, ini = [], v0
+    for a, b in cortes:
+        tramos.append((ini, a))
+        ini = b
+    tramos.append((ini, v1))
+
+    def tramo_de(t):
+        for k, (a, b) in enumerate(tramos):
+            if t < b:
+                return k if t >= a - 0.05 or k == 0 else (k if a - t < t - tramos[k - 1][1] else k - 1)
+        return len(tramos) - 1
+
+    grupos = {}
+    for i, t in enumerate(r['inicios']):
+        grupos.setdefault(tramo_de(t), []).append(i)
+    nuevos = list(r['inicios'])
+    for k, idx in grupos.items():
+        a, b = tramos[k]
+        pesos = [max(1, r['sil'][i]) + 0.25 for i in idx]
+        pesos[-1] += 0.35
+        tot, acc = sum(pesos), 0.0
+        for i, w in zip(idx, pesos):
+            nuevos[i] = round(a + (b - a) * acc / tot, 3)
+            acc += w
+    return nuevos
+
+
+# proyectos cuyos tiempos por palabra se reparten por sílabas dentro de cada frase (ver repartir)
+REPARTO = ('cea-jurado2-', 'cea-jurado3-')
+
+# «EL JURADO PREGUNTA – NIVEL 3» (tercera tanda, guiones_tanda3/10_Guiones_El_Jurado_Pregunta_CEA_Group.pdf): diálogos
+# con varias voces (un miembro del jurado, el tesista y el búho). Cada personaje graba sus líneas de un video en una sola
+# toma; build3 alinea cada toma, la reparte en sus líneas y deja las escenas en el orden del guion, cada una con su
+# archivo y su hablante (audio_prep.py las ubica en la línea de tiempo y arma una pista de voz por hablante).
+#   escena: (id, archivo, hablante, texto)
+JURADO3 = {
+    # s0_alerta: la palabra de alerta del inicio (pedido del cliente: «¡ATENCIÓN!» o «¡CUIDADO!» y luego lo demás); la
+    # dice el búho fuera de cuadro. En el 1 va «¡Atención!» porque el búho ya dice «¡Cuidado!» al detener la escena.
+    'cea-jurado3-01': [
+        ('s0_alerta', 'jurado3_01_alerta.wav', 'buho', '¡Atención!'),
+        ('s1_pregunta', 'jurado3_01_presidente.wav', 'presidente',
+         '¿Por qué decidió realizar su investigación precisamente en esta institución y no en otra?'),
+        ('s2_reaccion', 'jurado3_01_tesista.wav', 'tesista', 'Bueno… porque allí me permitieron realizar las encuestas.'),
+        ('s3_alto', 'jurado3_01_buho.wav', 'buho',
+         '¡Cuidado! El acceso no es la única justificación. Debes explicar por qué ese contexto es pertinente para tu '
+         'problema de investigación.'),
+        ('s4_respuesta', 'jurado3_01_tesista.wav', 'tesista',
+         'Elegí esta institución porque presenta las características relacionadas con el problema que deseo estudiar y '
+         'constituye un contexto pertinente para alcanzar mis objetivos.'),
+        ('s5_leccion', 'jurado3_01_buho.wav', 'buho',
+         'Recuerda: no confundas facilidad de acceso con justificación científica.'),
+        ('s6_cta', 'jurado3_01_buho.wav', 'buho', '¿Tu jurado también te preguntaría esto? Síguenos para prepararte.'),
+    ],
+    'cea-jurado3-02': [
+        # apertura rehecha (el cliente pidió que no se pareciera a la del 1): ya no «¡Cuidado!» con la cinta
+        ('s0_alerta', 'jurado3_02_alerta.wav', 'buho', '¿Tu problema existe… o es un fantasma?'),
+        ('s1_pregunta', 'jurado3_02_secretaria.wav', 'secretaria',
+         'Usted afirma que existe un problema en esta institución. ¿Qué evidencia tiene para demostrarlo?'),
+        ('s2_reaccion', 'jurado3_02_tesista.wav', 'tesista',
+         'Porque observé que muchas personas tienen dificultades con esa situación.'),
+        ('s3_alto', 'jurado3_02_buho.wav', 'buho', '¡Necesitas sustentar esa afirmación con evidencias!'),
+        ('s4_respuesta', 'jurado3_02_tesista.wav', 'tesista',
+         'La problemática se identificó mediante antecedentes documentales, información del contexto y evidencias '
+         'relacionadas con la situación estudiada, lo que permitió justificar la necesidad de investigar.'),
+        ('s5_leccion', 'jurado3_02_buho.wav', 'buho',
+         'Una investigación no debe partir únicamente de una percepción personal. Debe tener un problema fundamentado.'),
+        ('s6_cta', 'jurado3_02_buho.wav', 'buho', 'Guarda este video para tu sustentación.'),
+    ],
+
+    # Videos 3–10: cada uno con otra apertura (pedido del cliente: «varía las intros, que diga CUIDADO TESIS, o … PERO, o
+    # CUIDADO CUANDO SUSTENTES … y añade otras opciones, textos extensos»; después: «en lugar de jalar usa otra palabra,
+    # desaprobar, etc.»). La dice el búho, salvo en el 6 («Desaprobé la tesis, pero…», en primera persona: la dice el
+    # tesista). Nunca con una palabra que el búho repite después. En el 6 y el 7 la apertura va en su propia toma
+    # (jurado3_NN_alerta.wav): la frase anterior se recortó del inicio de la toma del tesista (6) y del búho (7).
+    'cea-jurado3-03': [
+        ('s0_alerta', 'jurado3_03_buho.wav', 'buho', '¡Cuidado! Tesis sin hipótesis.'),
+        ('s1_pregunta', 'jurado3_03_vocal.wav', 'vocal', 'He revisado su tesis y no encuentro hipótesis. ¿Por qué no las formuló?'),
+        ('s2_reaccion', 'jurado3_03_tesista.wav', 'tesista', 'Pensé que todas las investigaciones debían tener hipótesis.'),
+        ('s3_alto', 'jurado3_03_buho.wav', 'buho',
+         '¡No necesariamente! La formulación de hipótesis depende del enfoque, alcance, diseño y criterios metodológicos '
+         'de tu estudio.'),
+        ('s4_respuesta', 'jurado3_03_tesista.wav', 'tesista',
+         'En mi investigación, por sus características metodológicas, no corresponde formular hipótesis. Por ello, '
+         'desarrollé los objetivos y las preguntas de investigación conforme al diseño seleccionado.'),
+        ('s5_leccion', 'jurado3_03_buho.wav', 'buho',
+         'No inventes hipótesis solamente para completar un capítulo. Justifica metodológicamente tu decisión.'),
+        ('s6_cta', 'jurado3_03_buho.wav', 'buho', '¿Tu tesis necesita hipótesis? Coméntanos.'),
+    ],
+    'cea-jurado3-04': [
+        ('s0_alerta', 'jurado3_04_buho.wav', 'buho', '¡Cuidado cuando sustentes!'),
+        ('s1_pregunta', 'jurado3_04_presidente.wav', 'presidente',
+         'Usted habla de variables muy generales. ¿Cómo logró convertirlas en indicadores medibles?'),
+        ('s2_reaccion', 'jurado3_04_tesista.wav', 'tesista', 'Simplemente elaboré algunas preguntas para mi cuestionario.'),
+        ('s3_alto', 'jurado3_04_buho.wav', 'buho', '¡Te faltó explicar el proceso!'),
+        ('s4_respuesta', 'jurado3_04_tesista.wav', 'tesista',
+         'Primero identifiqué las dimensiones de cada variable, después establecí los indicadores correspondientes y '
+         'finalmente los traduje en ítems que permiten recoger información de acuerdo con la definición operacional.'),
+        ('s5_leccion', 'jurado3_04_buho.wav', 'buho',
+         '¡Así demuestras que tus variables no están solamente escritas, sino que tienen una forma de medición!'),
+        ('s6_cta', 'jurado3_04_buho.wav', 'buho', 'Síguenos para aprender metodología de investigación.'),
+    ],
+    'cea-jurado3-05': [
+        ('s0_alerta', 'jurado3_05_buho.wav', 'buho', 'Si el jurado te pregunta esto… no respondas así.'),
+        ('s1_pregunta', 'jurado3_05_secretaria.wav', 'secretaria',
+         '¿Cómo demuestra que su cuestionario realmente mide las variables que pretende investigar?'),
+        ('s2_reaccion', 'jurado3_05_tesista.wav', 'tesista', 'Porque elaboré las preguntas de acuerdo con mi tema.'),
+        ('s3_alto', 'jurado3_05_buho.wav', 'buho',
+         '¡Eso no es suficiente! Debes explicar cómo verificaste la validez del instrumento.'),
+        ('s4_respuesta', 'jurado3_05_tesista.wav', 'tesista',
+         'El instrumento fue sometido a un proceso de validación mediante juicio de expertos, quienes evaluaron la '
+         'pertinencia, claridad y coherencia de los ítems, conforme al procedimiento establecido en mi investigación.'),
+        ('s5_leccion', 'jurado3_05_buho.wav', 'buho',
+         'Recuerda: validez no significa simplemente que tu cuestionario esté bien redactado.'),
+        ('s6_cta', 'jurado3_05_buho.wav', 'buho', '¿Ya validaste tu instrumento?'),
+    ],
+    'cea-jurado3-06': [
+        ('s0_alerta', 'jurado3_06_alerta.wav', 'tesista', 'Desaprobé la tesis, pero…'),
+        ('s1_pregunta', 'jurado3_06_vocal.wav', 'vocal',
+         '¿Por qué utilizó Spearman y no Pearson para analizar la relación entre sus variables?'),
+        ('s2_reaccion', 'jurado3_06_tesista.wav', 'tesista', 'Porque el programa estadístico me dio ese resultado.'),
+        ('s3_alto', 'jurado3_06_buho.wav', 'buho', '¡El software calcula, pero tú debes justificar la decisión!'),
+        ('s4_respuesta', 'jurado3_06_tesista.wav', 'tesista',
+         'Seleccioné el coeficiente de Spearman considerando las características de los datos, su nivel de medición y '
+         'los supuestos estadísticos evaluados, por lo que resultó adecuado para el análisis planteado.'),
+        ('s5_leccion', 'jurado3_06_buho.wav', 'buho',
+         'Nunca respondas que utilizaste una prueba solamente porque SPSS te la mostró.'),
+        ('s6_cta', 'jurado3_06_buho.wav', 'buho', 'La estadística también se defiende.'),
+    ],
+    'cea-jurado3-07': [
+        ('s0_alerta', 'jurado3_07_alerta.wav', 'buho', '¡Por esta respuesta te pueden desaprobar!'),
+        ('s1_pregunta', 'jurado3_07_presidente.wav', 'presidente',
+         '¿Cómo garantizó que los participantes de su investigación no fueran perjudicados?'),
+        ('s2_reaccion', 'jurado3_07_tesista.wav', 'tesista', 'Solamente les pedí que respondieran las encuestas.'),
+        ('s3_alto', 'jurado3_07_buho.wav', 'buho', '¡Debes explicar cómo protegiste sus derechos y su información!'),
+        ('s4_respuesta', 'jurado3_07_tesista.wav', 'tesista',
+         'Se informó a los participantes sobre el propósito del estudio, se respetó su participación voluntaria y se '
+         'protegió la confidencialidad de la información recopilada, de acuerdo con las disposiciones éticas aplicables.'),
+        ('s5_leccion', 'jurado3_07_buho.wav', 'buho',
+         'Investigar no significa solamente obtener datos. También significa respetar a quienes los proporcionan.'),
+        ('s6_cta', 'jurado3_07_buho.wav', 'buho', 'La ética también forma parte de tu tesis.'),
+    ],
+    'cea-jurado3-08': [
+        ('s0_alerta', 'jurado3_08_buho.wav', 'buho', '¡Cuidado, tesista! Esta pregunta tiene trampa.'),
+        ('s1_pregunta', 'jurado3_08_vocal.wav', 'vocal',
+         'Si otro investigador realiza un estudio similar y obtiene resultados distintos, ¿significa que su '
+         'investigación está equivocada?'),
+        ('s2_reaccion', 'jurado3_08_tesista.wav', 'tesista', 'Creo que sí, porque los resultados deberían ser iguales.'),
+        ('s3_alto', 'jurado3_08_buho.wav', 'buho',
+         '¡No necesariamente! Los resultados pueden variar por diferencias en las muestras, contextos, procedimientos o '
+         'condiciones estudiadas.'),
+        ('s4_respuesta', 'jurado3_08_tesista.wav', 'tesista',
+         'Las diferencias deben analizarse considerando las características metodológicas y contextuales de cada '
+         'investigación, sin asumir automáticamente que una de ellas es incorrecta.'),
+        ('s5_leccion', 'jurado3_08_buho.wav', 'buho',
+         'La ciencia no consiste en conseguir siempre los mismos resultados, sino en interpretarlos con rigor.'),
+        ('s6_cta', 'jurado3_08_buho.wav', 'buho', '¿Te han preguntado algo parecido?'),
+    ],
+    'cea-jurado3-09': [
+        ('s0_alerta', 'jurado3_09_buho.wav', 'buho', 'La pregunta del millón: ¿la sabrías responder?'),
+        ('s1_pregunta', 'jurado3_09_presidente.wav', 'presidente',
+         'Explíqueme algo: ¿qué aporta realmente su investigación? ¿Qué cambia después de realizarla?'),
+        ('s2_reaccion', 'jurado3_09_tesista.wav', 'tesista', 'Bueno, aporta más conocimiento sobre el tema.'),
+        ('s3_alto', 'jurado3_09_buho.wav', 'buho',
+         '¡Debes explicar qué conocimiento, utilidad o contribución concreta ofrece tu estudio!'),
+        ('s4_respuesta', 'jurado3_09_tesista.wav', 'tesista',
+         'Mi investigación aporta evidencia sobre la problemática estudiada, permite comprender mejor el comportamiento '
+         'de las variables y puede servir como referencia para orientar futuras decisiones o investigaciones en este '
+         'contexto.'),
+        ('s5_leccion', 'jurado3_09_buho.wav', 'buho',
+         'No confundas investigar un tema con generar un aporte. ¡Debes explicar para qué sirve tu investigación!'),
+        ('s6_cta', 'jurado3_09_buho.wav', 'buho', '¿Cuál es el aporte de tu tesis?'),
+    ],
+    'cea-jurado3-10': [
+        ('s0_alerta', 'jurado3_10_buho.wav', 'buho', 'Nunca digas esto en tu sustentación.'),
+        ('s1_pregunta', 'jurado3_10_secretaria.wav', 'secretaria',
+         'Toda investigación tiene limitaciones. ¿Cuál considera que fue la principal limitación de su estudio?'),
+        ('s2_reaccion', 'jurado3_10_tesista.wav', 'tesista', 'Ninguna, profesora. Mi investigación se desarrolló correctamente.'),
+        ('s3_alto', 'jurado3_10_buho.wav', 'buho',
+         '¡Cuidado! Reconocer una limitación no significa que tu investigación sea deficiente.'),
+        ('s4_respuesta', 'jurado3_10_tesista.wav', 'tesista',
+         'Una de las limitaciones fue el acceso restringido a determinados participantes, lo que exigió ajustar el '
+         'proceso de recolección de información. Sin embargo, se respetaron los criterios metodológicos establecidos y '
+         'se consideró esta condición al interpretar los resultados.'),
+        ('s5_leccion', 'jurado3_10_buho.wav', 'buho',
+         'Un buen investigador reconoce hasta dónde llegan sus resultados y evita afirmar más de lo que sus datos '
+         'permiten.'),
+        ('s6_cta', 'jurado3_10_buho.wav', 'buho', 'Prepárate para las preguntas difíciles. Grupo Cea.',
+         'Prepárate para las preguntas difíciles. GROUP CEA.'),
+    ],
+}
+
+# AVIMAX (avimax-by-dc.web.app): promoción + demo horizontal de ~60 s con historia. Dos voces: la narradora (voice-07,
+# una sola toma) y Julio, el avicultor de la historia (voice-08, una toma por frase para darle su emoción a cada una:
+# la sorpresa del gancho, el alivio cuando ve la alerta a tiempo y la alegría del final).
+AVIMAX = {
+    'avimax-promo': [
+        ('s1_gancho', 'avimax_julio_1.wav', 'julio', '¿Ciento cincuenta y cuatro bajas… y recién me entero?'),
+        ('s2_problema', 'avimax_narradora.wav', 'narradora',
+         'A Julio le pasaba lo que a muchos avicultores: anotaba todo en el cuaderno, pasaba las planillas a Excel los '
+         'domingos… y cuando veía el problema, el ciclo ya había cerrado.'),
+        ('s3_marca', 'avimax_narradora.wav', 'narradora', 'Con AviMax, el lote te dice cómo va… antes de que sea tarde.'),
+        ('s4_registro', 'avimax_narradora.wav', 'narradora',
+         'Ahora Julio crea su lote de engorde y, cada día, registra desde el celular las bajas, el alimento y el peso. '
+         'En menos de dos minutos.'),
+        ('s5_indicadores', 'avimax_narradora.wav', 'narradora',
+         'Al guardar, AviMax calcula la mortalidad, la conversión y el índice de eficiencia, y los compara con la meta.'),
+        ('s6_alerta', 'avimax_narradora.wav', 'narradora', 'Si algo se sale del rango, lo marca en rojo ese mismo día.'),
+        ('s7_atiempo', 'avimax_julio_2.wav', 'julio', '¡Ahora sí lo veo a tiempo!'),
+        ('s8_panel', 'avimax_narradora.wav', 'narradora',
+         'Engorde y ponedoras en un solo sistema: postura, huevo apto, alimento en bodega… y todo se exporta a Excel.'),
+        ('s9_beneficios', 'avimax_narradora.wav', 'narradora', 'Menos bajas evitables, menos alimento desperdiciado…'),
+        ('s10_familia', 'avimax_julio_3.wav', 'julio', '¡Y mis domingos vuelven a ser para la familia!'),
+        ('s11_cta', 'avimax_narradora.wav', 'narradora',
+         'Prueba la demo de AviMax hoy mismo, o escríbenos por WhatsApp y la vemos con los números de tu granja.'),
+    ],
+}
+# videos con diálogo de varias voces (una toma por personaje o por frase): build3
+DIALOGOS = {**JURADO3, **AVIMAX}
+
+
 def build(project):
     src, scenes = EXPLICA[project]
     path = RAW / src
     full = ' '.join(s[1] for s in scenes)
     r = alinear(str(path), full)
+    if project.startswith(REPARTO):
+        r['inicios'] = repartir(r)
     words, starts, pauses = r['palabras'], r['inicios'], r['pausas']
     segs, i = [], 0
     for idx, (sid, text, sub) in enumerate(scenes):
@@ -341,6 +728,58 @@ def build(project):
               + '  '.join(f'{k}={v:.2f}' for k, v in s['marks'].items()))
 
 
+def build3(project):
+    """Nivel 3: varias tomas (una por personaje) → escenas en el orden del guion, cada una con src y speaker."""
+    lineas = DIALOGOS[project]
+    por_src = {}
+    for sid, src, quien, text, *resto in lineas:          # 5.º campo opcional: subtítulo (mismas palabras)
+        por_src.setdefault(src, []).append((sid, quien, text, resto[0] if resto else text))
+    hechas = {}
+    for src, escenas in por_src.items():
+        r = alinear(str(RAW / src), ' '.join(e[2] for e in escenas))
+        r['inicios'] = repartir(r)
+        words, starts, pauses = r['palabras'], r['inicios'], r['pausas']
+        lst, i = [], 0
+        for sid, quien, text, sub in escenas:
+            toks = TOKEN.findall(text)
+            n = len(toks)
+            w, t = words[i:i + n], starts[i:i + n]
+            seen, marks, claves = {}, {}, []
+            for p, tt in zip(w, t):
+                k = clave(p)
+                seen[k] = seen.get(k, 0) + 1
+                kk = k if seen[k] == 1 else f'{k}_{seen[k]}'
+                marks[kk] = tt
+                claves.append(kk)
+            marks.update(FIX.get(project, {}).get(sid, {}))
+            # (first: la marca de la primera palabra ya corregida, para que el corte entre escenas use el tiempo bueno)
+            lst.append(dict(id=sid, src=src, speaker=quien, text=text, sub=sub, first=marks[claves[0]], marks=marks,
+                            words=[[v, marks[k]] for v, k in zip(toks, claves)]))
+            i += n
+        if i != len(words):
+            raise SystemExit(f'{project}/{src}: {len(words)} palabras alineadas, {i} repartidas')
+        for a, b in zip(lst, lst[1:]):
+            tb = b['first']
+            prev = [(pa, pb) for pa, pb in pauses if pb <= tb + 0.06 and pb >= tb - 0.8]
+            cut = (prev[-1][0] + prev[-1][1]) / 2 if prev else tb - 0.08
+            a['cut_b'] = b['cut_a'] = round(cut, 3)
+        lst[0]['cut_a'], lst[-1]['cut_b'] = 0.0, 99.0
+        print(f'{project} · {src}: {r["dur"]:.2f} s · voz {r["voz"][0]:.2f}–{r["voz"][1]:.2f} · pausas '
+              + ', '.join(f'{a:.2f}–{b:.2f}' for a, b in pauses if b - a >= 0.25))
+        for s in lst:
+            hechas[s['id']] = s
+    out = dict(src=lineas[0][1], segments=[])
+    for sid, *_ in lineas:
+        s = hechas[sid]
+        out['segments'].append(dict(id=sid, src=s['src'], speaker=s['speaker'], text=s['text'], sub=s['sub'],
+                                    cut=[s['cut_a'], s['cut_b']], marks=s['marks'], words=s['words']))
+    OUT.mkdir(exist_ok=True)
+    (OUT / f'{project}.json').write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    for s in out['segments']:
+        print(f'  {s["id"]:<13} {s["speaker"]:<10} cut {s["cut"][0]:6.2f}–{s["cut"][1]:6.2f} · '
+              + '  '.join(f'{k}={v:.2f}' for k, v in s['marks'].items()))
+
+
 if __name__ == '__main__':
     for p in (sys.argv[1:] or list(EXPLICA)):
-        build(p)
+        build3(p) if p in DIALOGOS else build(p)

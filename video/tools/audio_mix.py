@@ -954,11 +954,946 @@ def build_music_cea(dur, marks):
     return mix[: int(dur * SR)]
 
 
-# Música por tipo de video: los proyectos *-negocios usan la misma que su par; cea-* la de GROUP CEA.
-KIND = 'cea' if PROJECT.startswith('cea') else 'tutorial' if PROJECT.startswith('tutorial') else 'anuncio'
+def build_music_jurado2(dur, marks):
+    """Música de «EL JURADO PREGUNTA – NIVEL 2» (nueva, distinta de las demás series): pulso tecnológico y
+    misterioso en Re menor (Dm–B♭–F–C) a 120 bpm con ostinato de pizzicato.
+      · gancho: golpe grave con «¡Cuidado!», tic-tac de reloj y bajo en corcheas (tensión); con «teorías», B♭ y destello;
+      · introducción e información: groove a medio tiempo (bombo sincopado, caja suave), bajo y ostinato;
+      · cada pregunta del jurado: suspenso sin batería (latido + reloj), Gm → A (dominante) y motivo de campana que
+        queda «en pregunta» (no resuelve);
+      · cada respuesta modelo: luminoso en F–C–Dm–B♭, e-piano y poca percusión (la voz manda; ritmo más pausado);
+      · llamado a la acción: subida B♭ → C con redoble; logo: groove completo y resolución en Fa mayor con campanas.
+    Marcas: sw (cambios de bloque), preguntas, respuestas, fin (tarjeta de cierre), cea («CEA EXPLICA»),
+    cuidado y brillo (opcionales)."""
+    n = int(dur * SR) + SR
+    drums, bass, harm, lead = Bus(n), Bus(n), Bus(n), Bus(n)
+    B = 0.5
+    S = B / 4
+    BAR = 2.0
+    sw = list(marks['sw'])
+    preg = marks.get('preguntas') or []
+    resp = marks.get('respuestas') or []
+    fin = marks['fin']
+    final = marks.get('cea', fin + 1.6) - 0.02
+    hit = marks.get('cuidado', 0.3)
+    brillo = marks.get('brillo')
+    K = {'Dm': ([57, 62, 65, 69], 38), 'Bb': ([58, 62, 65, 70], 34), 'F': ([57, 60, 65, 69], 41),
+         'C': ([55, 60, 64, 67], 36), 'Gm': ([55, 58, 62, 67], 43), 'A': ([57, 61, 64, 69], 45)}
+
+    def tick(f=2600, g=1.0):
+        t = tvec(0.04)
+        return np.sin(2 * np.pi * f * t) * np.exp(-t / 0.005) * 0.3 * g
+
+    def epiano(nn, d=1.4):
+        f = midi(nn)
+        t = tvec(d)
+        y = np.sin(2 * np.pi * f * t + 1.4 * np.exp(-t * 4.5) * np.sin(2 * np.pi * f * t)) * np.exp(-t * 1.9)
+        y += 0.18 * np.sin(2 * np.pi * f * 4.0 * t) * np.exp(-t * 12)
+        return y * np.minimum(t / 0.003, 1) * 0.22
+
+    def acorde(name, a, b, cutoff=1500, g=0.4):
+        notes, root = K[name]
+        if b - a > 0.05:
+            harm.add(pad_chord(notes, b - a + 0.35, cutoff), a, g)
+        return notes, root
+
+    def ostinato(notes, a, b, step=S, g=0.16):
+        seq = [notes[1] + 12, notes[2] + 12, notes[0] + 12, notes[2] + 12, notes[3] + 12, notes[2] + 12, notes[1] + 12, notes[2]]
+        k = 0
+        while a + k * step < b - 1e-6:
+            lead.add(pizz(seq[k % len(seq)]), a + k * step, g * (1.15 if k % 4 == 0 else 1.0), pan=0.3 if k % 2 else -0.3)
+            k += 1
+
+    def ciclo(cyc, a, b, fn, bar=BAR):
+        t, i = a, 0
+        while t < b - 1e-6:
+            fn(cyc[i % len(cyc)], t, min(t + bar, b), i)
+            t += bar
+            i += 1
+
+    pumps = []
+
+    # --- tipo de cada bloque
+    tipos = []
+    for k in range(len(sw) - 1):
+        a = sw[k]
+        if k == 0:
+            tipos.append('gancho')
+        elif k == len(sw) - 2:
+            tipos.append('cta')
+        elif any(a - 0.05 <= x <= a + 0.4 for x in preg):
+            tipos.append('preg')
+        elif any(a - 0.05 <= x <= a + 0.4 for x in resp):
+            tipos.append('resp')
+        else:
+            tipos.append('info')
+
+    def gancho(a, b):
+        drums.add(kick(1.0), hit, 0.95)
+        drums.add(crash(2.0), hit, 0.28)
+        bass.add(bass_note(26, 1.8, 0.5), hit, 0.85)
+        b1 = brillo if brillo is not None and hit + 1 < brillo < b - 0.3 else b
+        acorde('Dm', hit, b1, 850, 0.42)
+        tt, k = hit + B, 0
+        while tt < b - 1e-6:
+            drums.add(tick(2600 if k % 2 == 0 else 2050), tt, 0.14 if k % 2 == 0 else 0.09, pan=0.15)
+            if tt < b1:
+                bass.add(bass_note(38, S * 1.2, 0.45), tt, 0.4)
+            tt += B / 2
+            k += 1
+        if b1 < b:
+            acorde('Bb', b1, b, 1500, 0.45)
+            bass.add(bass_note(34, b - b1, 0.5), b1, 0.6)
+            for j, nn in enumerate([86, 89, 93, 98]):
+                lead.add(bell(nn, 1.6, 1.4, 3.5, 3.0), b1 + j * 0.07, 0.13, pan=(-0.3, -0.1, 0.1, 0.3)[j])
+        tt = max(a, b - 0.75)
+        while tt < b - 1e-6:   # redoble corto hacia la introducción
+            drums.add(snare(), tt, 0.08 + 0.3 * (tt - (b - 0.75)) / 0.75)
+            tt += S
+
+    def info(a, b, i0):
+        def bar(name, x, y, i):
+            notes, root = acorde(name, x, y, 1300, 0.3)
+            for st, iv, ln in [(0, 0, 6), (6, 0, 2), (10, 7, 2), (14, 12, 2)]:
+                if x + st * S < y - 1e-6:
+                    bass.add(bass_note(root + iv, S * ln, 0.7), x + st * S, 0.78)
+            for st in range(16):
+                tt = x + st * S
+                if tt >= y - 1e-6:
+                    break
+                if st in (0, 10):
+                    drums.add(kick(0.85), tt, 0.72)
+                    pumps.append(tt)
+                if st == 8:
+                    drums.add(snare(), tt, 0.26)
+                if st % 2 == 0:
+                    drums.add(hat(False), tt + (0.018 if st % 4 == 2 else 0), 0.14, pan=-0.2)
+                drums.add(shaker(), tt, 0.07 if st % 2 else 0.04, pan=0.4)
+            ostinato(notes, x, y, S, 0.15)
+        ciclo(['Dm', 'Bb', 'F', 'C'][i0 % 4:] + ['Dm', 'Bb', 'F', 'C'][:i0 % 4], a, b, bar)
+        drums.add(crash(2.0), a, 0.42)
+
+    def pregunta(a, b):
+        mid = a + (b - a) * 0.55
+        acorde('Gm', a, mid, 1000, 0.42)
+        acorde('A', mid, b, 1100, 0.42)
+        bass.add(bass_note(31, mid - a, 0.45), a, 0.6)
+        bass.add(bass_note(33, b - mid, 0.45), mid, 0.6)
+        tt, k = a + 0.12, 0
+        while tt < b - 0.2:
+            drums.add(kick(0.55), tt, 0.5)            # latido
+            drums.add(kick(0.4), tt + 0.2, 0.32)
+            tt += 1.0
+        tt, k = a, 0
+        while tt < b - 1e-6:
+            drums.add(tick(2600 if k % 2 == 0 else 2050), tt, 0.12 if k % 2 == 0 else 0.08, pan=-0.15)
+            tt += B / 2
+            k += 1
+        for dt, nn in [(0.3, 74), (0.8, 77), (1.3, 81), (2.3, 79), (2.8, 76)]:
+            if a + dt < b - 0.3:
+                lead.add(bell(nn, 1.5, 1.6, 3.5, 2.8), a + dt, 0.12, pan=-0.2)
+                lead.add(bell(nn, 1.2, 1.2, 3.5, 3.2), a + dt + 0.375, 0.05, pan=0.3)   # eco
+
+    def respuesta(a, b, extra=False):
+        def bar(name, x, y, i):
+            notes, root = acorde(name, x, y, 1600, 0.3)
+            bass.add(bass_note(root, min(y - x, BAR) * 0.92, 0.5), x, 0.7)
+            if x + 12 * S < y - 1e-6:
+                bass.add(bass_note(root + 7, S * 2, 0.5), x + 12 * S, 0.55)
+            for j, nn in enumerate(notes[:3]):
+                harm.add(epiano(nn + 12, 1.7), x, 0.17, pan=(-0.25, 0.0, 0.25)[j])
+                if x + 10 * S < y - 1e-6:
+                    harm.add(epiano(nn + 12, 0.6), x + 10 * S, 0.09, pan=(-0.25, 0.0, 0.25)[j])
+            for st in range(0, 16, 2):
+                tt = x + st * S
+                if tt >= y - 1e-6:
+                    break
+                if st in (0, 8):
+                    drums.add(kick(0.7), tt, 0.48)
+                    pumps.append(tt)
+                if st in (4, 12):
+                    drums.add(woodblock(1500), tt, 0.1, pan=0.2)
+                drums.add(hat(False), tt, 0.09, pan=-0.25)
+            ostinato(notes, x, y, B / 2, 0.11)
+            if extra:
+                lead.add(bell(notes[2] + 24, 1.4, 1.2, 3.5, 3.0), x + 0.02, 0.07, pan=0.25)
+        ciclo(['F', 'C', 'Dm', 'Bb'], a, b, bar)
+        drums.add(crash(1.8), a, 0.3)
+
+    def cta(a, b):
+        mid = a + (b - a) / 2
+        for name, x, y in [('Bb', a, mid), ('C', mid, b)]:
+            notes, root = acorde(name, x, y, 2000, 0.4)
+            tt = x
+            while tt < y - 1e-6:
+                bass.add(bass_note(root, B * 0.45, 0.8), tt, 0.7)
+                tt += B / 2
+            ostinato(notes, x, y, S, 0.17)
+        tt = a
+        while tt < b - 1e-6:
+            drums.add(kick(0.8), tt, 0.66)
+            tt += B
+        tt = a
+        while tt < b - 1e-6:
+            drums.add(snare(), tt, 0.12 + 0.4 * (tt - a) / max(0.1, b - a))
+            tt += S if tt > b - 0.6 else S * 2
+
+    def marca(a, b):
+        def bar(name, x, y, i):
+            notes, root = acorde(name, x, y, 1900, 0.36)
+            for st, iv in [(0, 0), (6, 0), (8, 7), (12, 12)]:
+                if x + st * S < y - 1e-6:
+                    bass.add(bass_note(root + iv, S * 2.2, 0.7), x + st * S, 0.8)
+            for st in range(8):
+                tt = x + st * S
+                if tt >= y - 1e-6:
+                    break
+                if st in (0, 4):
+                    drums.add(kick(0.9), tt, 0.8)
+                    pumps.append(tt)
+                if st == 4:
+                    drums.add(clap(), tt, 0.38)
+                if st % 2 == 0:
+                    drums.add(hat(False), tt, 0.2, pan=-0.2)
+                drums.add(shaker(), tt, 0.1, pan=0.4)
+            ostinato(notes, x, y, S, 0.18)
+        ciclo(['Dm', 'Bb', 'F', 'C'], a, b, bar, bar=1.0)
+        drums.add(crash(2.4), a, 0.6)
+
+    for k, tp in enumerate(tipos):
+        a, b = sw[k], sw[k + 1]
+        if tp == 'gancho':
+            gancho(a, b)
+        elif tp == 'info':
+            prev = sum(1 for x in tipos[:k] if x == 'info')
+            info(a, b, 0 if prev == 0 else 2)
+        elif tp == 'preg':
+            pregunta(a, b)
+        elif tp == 'resp':
+            respuesta(a, b, extra=sum(1 for x in tipos[:k] if x == 'resp') > 0)
+        elif tp == 'cta':
+            cta(a, fin)
+    marca(fin, final)
+
+    # resolución en Fa mayor con el logo
+    harm.add(pad_chord([60, 65, 69, 72, 79], dur - final + 0.6, 2100), final, 0.55)
+    bass.add(bass_note(29, 1.6, 0.7), final, 1.0)
+    drums.add(kick(1.0), final, 0.9)
+    drums.add(crash(2.6), final, 0.55)
+    for j, nn in enumerate([77, 81, 84, 89]):
+        lead.add(bell(nn, 2.2, 1.6), final + j * 0.07, 0.3, pan=(-0.3, -0.1, 0.1, 0.3)[j])
+    for j, nn in enumerate([84, 81, 77, 72, 69]):
+        lead.add(pizz(nn), final + 1.0 + j * S * 2, 0.16 * (1 - j * 0.12), pan=(-0.3, 0.3)[j % 2])
+
+    # bombeo suave en los bombos de los grooves
+    pump = np.ones(n)
+    for bt in pumps:
+        i0 = int(bt * SR)
+        if i0 >= n:
+            continue
+        k = int(0.3 * SR)
+        seg = 1 - 0.3 * np.exp(-np.arange(min(k, n - i0)) / (0.07 * SR))
+        pump[i0:i0 + len(seg)] = np.minimum(pump[i0:i0 + len(seg)], seg)
+    bass.x *= pump[:, None]
+    harm.x *= pump[:, None] ** 0.8
+    mix = drums.x * 0.76 + bass.x * 0.88 + harm.x * 0.82 + lead.x * 0.9
+    mix = mix + reverb(mix, 1.6, 0.22)
+    fade_n = int(1.3 * SR)
+    end_i = int(dur * SR)
+    mix[end_i - fade_n:end_i] *= np.linspace(1, 0, fade_n)[:, None] ** 1.5
+    mix[end_i:] = 0
+    return mix[: int(dur * SR)]
+
+
+# ------------------------------------------------------------ Nivel 3 (meme)
+# Efectos de la tercera tanda de «EL JURADO PREGUNTA» (gancho tipo meme y más drama): golpe grave tipo «vine boom»,
+# chicharra de respuesta incorrecta, grillos del silencio incómodo, rayón de disco, rebobinado de cinta, pausa del búho
+# (tiempo detenido), latidos, silbato del «¡ALTO!», «¡ding!» de respuesta correcta y error suave. Todo sintetizado.
+def sfx_boom(c):
+    d = c.get('dur', 1.3)
+    t = tvec(d)
+    f = 42 + 70 * np.exp(-t / 0.09)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.42)
+    sub = np.sin(2 * np.pi * np.cumsum(f * 0.5) / SR) * np.exp(-t / 0.6) * 0.5
+    click = sos_filter(noise(len(t)), 'lowpass', 2500) * np.exp(-t / 0.012) * 0.6
+    y = np.tanh((body + sub + click) * 1.6)
+    return sos_filter(y, 'lowpass', 1800) * 0.85
+
+
+def sfx_buzzer(c):
+    d = c.get('dur', 0.62)
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    y = saw_blep(116, n) + saw_blep(123.5, n, 0.3) + 0.5 * saw_blep(58, n, 0.6)
+    y *= 1 + 0.18 * np.sin(2 * np.pi * 21 * t)
+    y = sos_filter(y, 'bandpass', [150, 2600])
+    env = np.minimum(t / 0.01, 1) * np.clip((d - t) / 0.06, 0, 1)
+    return np.tanh(y * env * 1.4) * 0.42
+
+
+def sfx_crickets(c):
+    d = c.get('dur', 1.4)
+    n = int(d * SR)
+    out = np.zeros(n)
+    t = np.arange(n) / SR
+    for f, off, per in [(4400, 0.0, 0.52), (4720, 0.26, 0.61)]:
+        k = off
+        while k < d - 0.2:
+            i0 = int(k * SR)
+            for p in range(3):        # tres pulsos por chirrido
+                j0 = i0 + int(p * 0.034 * SR)
+                m = int(0.022 * SR)
+                if j0 + m >= n:
+                    break
+                tt = np.arange(m) / SR
+                out[j0:j0 + m] += np.sin(2 * np.pi * f * tt) * np.sin(np.pi * tt / 0.022) ** 2
+            k += per
+    out = sos_filter(out, 'highpass', 2500)
+    out += sos_filter(noise(n), 'bandpass', [300, 1500]) * 0.01
+    fade = np.minimum(t / 0.05, 1) * np.clip((d - t) / 0.2, 0, 1)
+    return out * fade * 0.25
+
+
+def sfx_scratch(c):
+    d = 0.42
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    v = np.interp(t, [0, 0.08, 0.16, 0.26, 0.42], [0.2, 1.6, -1.2, 1.0, 0.1])    # velocidad del plato
+    ph = np.cumsum(np.abs(v)) / SR
+    tono = np.sin(2 * np.pi * 1080 * ph) + 0.5 * np.sign(np.sin(2 * np.pi * 720 * ph))
+    nz = sos_filter(noise(n), 'bandpass', [800, 4000])
+    y = (tono * 0.5 + nz * 0.6) * np.abs(v) / 1.6
+    return np.tanh(y * 1.5) * 0.35 * np.clip((d - t) / 0.05, 0, 1)
+
+
+def sfx_rewind(c):
+    d = max(0.3, c.get('dur', 0.9))
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    rate = 9 + 26 * (t / d) ** 1.4
+    ph = np.cumsum(rate) / SR
+    gate = 0.5 + 0.5 * np.sin(2 * np.pi * ph)
+    f = 600 + 2600 * (t / d) ** 1.2
+    tono = np.sin(2 * np.pi * np.cumsum(f * (1 + 0.25 * np.sin(2 * np.pi * ph * 0.5))) / SR)
+    nz = sos_filter(noise(n), 'bandpass', [1500, 7000]) * 0.5
+    y = (tono * 0.5 + nz) * gate * np.minimum(t / 0.03, 1)
+    m = int(0.012 * SR)
+    clic = np.zeros(n)
+    clic[n - m - 1:n - 1] = noise(m) * np.exp(-np.arange(m) / (0.002 * SR))
+    return y * 0.6 + clic * 0.3      # el chirrido de la cinta se oye claro; el clic final, suave
+
+
+def sfx_sirena(c):
+    """Sirena de alerta «tipo meme» (la apertura «¡ATENCIÓN!»): sube y baja n veces (wiu-wiu) con timbre de bocina y se
+    agacha bajo la voz (duck = [desde, hasta] en s desde el inicio de la señal)."""
+    d = max(0.4, c.get('dur', 0.95))
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    fase = (t / d * c.get('n', 2)) % 1.0
+    f = 640 + 720 * np.sin(np.pi * fase) ** 1.5
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = sum(np.sin(k * ph) / k for k in range(1, 8))
+    y = np.tanh(sos_filter(y, 'bandpass', [380, 4200]) * 1.4)
+    env = np.minimum(t / 0.012, 1) * np.clip((d - t) / 0.14, 0, 1)
+    a, b = c.get('duck', (99.0, 99.0))
+    g = c.get('duck_g', 0.4)
+    r_in, r_out = np.clip((t - a) / 0.05, 0, 1), np.clip((t - b) / 0.08, 0, 1)
+    return y * env * (1 - (1 - g) * r_in * (1 - r_out)) * 0.35
+
+
+def sfx_freeze(c):
+    pre = 0.3                          # el «ting» cae 0,3 s después de la señal
+    n = int(1.6 * SR)
+    out = np.zeros(n)
+    tr = np.arange(int(pre * SR)) / SR
+    out[:len(tr)] += sos_filter(noise(len(tr)), 'highpass', 1800) * (tr / pre) ** 3 * 0.6
+    i = len(tr)
+    b = bell(96, 1.3, 2.6, 3.5, 3.0)
+    out[i:i + len(b)] += b[:n - i] * 0.9
+    tt = np.arange(n - i) / SR
+    out[i:] += np.sin(2 * np.pi * np.cumsum(40 + 50 * np.exp(-tt / 0.06)) / SR) * np.exp(-tt / 0.35) * 0.7
+    return np.tanh(out * 1.2) * 0.6
+
+
+def sfx_heartbeat(c):
+    nb, per = int(c.get('n', 2)), c.get('per', 0.62)
+    n = int((nb * per + 0.6) * SR)
+    out = np.zeros(n)
+    tt = np.arange(int(0.25 * SR)) / SR
+    for k in range(nb):
+        for dt, g in [(0.0, 1.0), (0.16, 0.7)]:
+            i = int((k * per + dt) * SR)
+            th = np.sin(2 * np.pi * np.cumsum(48 + 30 * np.exp(-tt / 0.03)) / SR) * np.exp(-tt / 0.07) * g
+            out[i:i + len(th)] += th[:n - i]
+    return np.tanh(out * 1.5) * 0.7
+
+
+def sfx_whistle(c):
+    d = c.get('dur', 0.42)
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    y = np.sin(2 * np.pi * np.cumsum(2950 * (1 + 0.035 * np.sin(2 * np.pi * 38 * t))) / SR)
+    y *= 0.75 + 0.25 * np.sin(2 * np.pi * 38 * t + 1)
+    y += sos_filter(noise(n), 'bandpass', [2000, 6000]) * 0.25
+    return y * np.minimum(t / 0.02, 1) * np.clip((d - t) / 0.05, 0, 1) * 0.32
+
+
+def sfx_ding(c):
+    out = np.zeros(int(1.8 * SR))
+    for j, nn in enumerate([88, 95]):
+        b = bell(nn, 1.6, 1.8, 2.0, 2.6)
+        i = int(j * 0.09 * SR)
+        out[i:i + len(b)] += b[:len(out) - i] * (1.0 if j == 0 else 0.8)
+    return out * 0.6
+
+
+def sfx_error(c):
+    out = np.zeros(int(0.6 * SR))
+    for j, nn in enumerate([64, 59]):
+        n = int(0.18 * SR)
+        t = np.arange(n) / SR
+        f = midi(nn)
+        y = np.sign(np.sin(2 * np.pi * f * t)) * 0.6 + np.sin(2 * np.pi * f * t) * 0.4
+        y = sos_filter(y, 'lowpass', 1800) * np.minimum(t / 0.005, 1) * np.exp(-t / 0.12)
+        i = int(j * 0.16 * SR)
+        out[i:i + n] += y[:len(out) - i]
+    return out * 0.32
+
+
+# Aperturas de los videos 2 a 10 (src/lib/cea/jurado3/aperturas.mjs): TV que se apaga, cortina de noticiero, mecha
+# encendida, ratonera que se dispara, fanfarria de concurso y fantasma. Las que suenan bajo la voz se agachan con duck=[a, b].
+def _agachar(y, c, n_rampa=(0.05, 0.08)):
+    """Agacha una señal entre duck=[desde, hasta] (s desde el inicio de la señal) a duck_g de su nivel."""
+    a, b = c.get('duck', (99.0, 99.0))
+    g = c.get('duck_g', 0.4)
+    t = np.arange(len(y)) / SR
+    r_in, r_out = np.clip((t - a) / n_rampa[0], 0, 1), np.clip((t - b) / n_rampa[1], 0, 1)
+    return y * (1 - (1 - g) * r_in * (1 - r_out))
+
+
+def sfx_tv_off(c):
+    """Televisor de tubo que se apaga: zumbido agudo que cae, ráfaga de estática y un «tuc» final."""
+    d = 0.5
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    f = 3800 * np.exp(-t / 0.09) + 180
+    zum = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.16)
+    est = sos_filter(noise(n), 'bandpass', [1200, 7000]) * np.exp(-t / 0.05) * 0.7
+    tuc = np.sin(2 * np.pi * np.cumsum(90 + 120 * np.exp(-t / 0.02)) / SR) * np.exp(-np.maximum(t - 0.22, 0) / 0.05) * (t > 0.22)
+    y = zum * 0.45 + est + tuc * 0.6
+    return np.tanh(y * 1.3) * np.clip((d - t) / 0.04, 0, 1) * 0.42
+
+
+def sfx_noticia(c):
+    """Cortina de «ÚLTIMA HORA»: dos golpes de metales sintéticos (ta-TAAN) con timbal, cortos para no tapar la voz."""
+    d = 1.3
+    n = int(d * SR)
+    out = np.zeros(n)
+    for t0, notas, g, dec in [(0.0, [50, 57, 62, 66], 0.7, 0.12), (0.16, [53, 60, 65, 69], 1.0, 0.32)]:
+        i = int(t0 * SR)
+        m = n - i
+        tt = np.arange(m) / SR
+        acorde = sum(saw_blep(midi(k), m, 0.17 * j) for j, k in enumerate(notas))
+        acorde = sos_filter(acorde, 'lowpass', 2600) * np.minimum(tt / 0.008, 1) * np.exp(-tt / dec)
+        timbal = np.sin(2 * np.pi * np.cumsum(70 + 60 * np.exp(-tt / 0.03)) / SR) * np.exp(-tt / (dec + 0.08))
+        out[i:] += (acorde * 0.22 + timbal * 0.8) * g
+    t = np.arange(n) / SR
+    out += sos_filter(noise(n), 'highpass', 5000) * np.exp(-np.abs(t - 0.16) / 0.02) * 0.3     # platillo corto
+    return _agachar(np.tanh(out * 1.2) * 0.5, c)
+
+
+def sfx_mecha(c):
+    """Mecha encendida: siseo continuo con chispazos al azar durante dur s; se agacha bajo la voz."""
+    d = max(0.5, c.get('dur', 2.0))
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    r = np.random.default_rng(11)
+    sis = sos_filter(noise(n), 'bandpass', [2500, 9000]) * (0.55 + 0.25 * np.sin(2 * np.pi * 6.3 * t + 1) * np.sin(2 * np.pi * 2.1 * t))
+    chis = np.zeros(n)
+    for _ in range(int(d * 22)):
+        i = int(r.random() * (n - 400))
+        m = int((0.002 + r.random() * 0.006) * SR)
+        chis[i:i + m] += noise(m) * (0.6 + r.random()) * np.exp(-np.arange(m) / (0.0015 * SR))
+    chis = sos_filter(chis, 'highpass', 1500)
+    y = np.tanh((sis * 0.5 + chis) * 1.2) * np.minimum(t / 0.03, 1) * np.clip((d - t) / 0.06, 0, 1)
+    return _agachar(y * 0.45, c)
+
+
+def sfx_snap(c):
+    """Ratonera que se dispara: chasquido metálico seco, resorte que vibra y golpe de madera."""
+    d = 0.42
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    clic = sos_filter(noise(n), 'highpass', 2500) * np.exp(-t / 0.004)
+    metal = sum(np.sin(2 * np.pi * f * t) * np.exp(-t / dd) for f, dd in [(2210, 0.05), (3470, 0.035), (5130, 0.02)])
+    resorte = np.sin(2 * np.pi * np.cumsum(420 + 60 * np.sin(2 * np.pi * 31 * t)) / SR) * np.exp(-t / 0.09) * 0.4
+    madera = np.sin(2 * np.pi * np.cumsum(160 + 90 * np.exp(-t / 0.01)) / SR) * np.exp(-t / 0.035)
+    y = clic * 1.1 + metal * 0.35 + resorte + madera * 0.9
+    return np.tanh(y * 1.6) * 0.5
+
+
+def sfx_millon(c):
+    """Fanfarria de concurso («la pregunta del millón»): barrido brillante hacia arriba, acorde mayor con brillo y timbal;
+    la cola queda suave bajo la voz."""
+    d = 1.6
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    out = np.zeros(n)
+    m = int(0.22 * SR)
+    tt = np.arange(m) / SR
+    glis = np.sin(2 * np.pi * np.cumsum(500 * 2 ** (tt / 0.22 * 2)) / SR) * np.minimum(tt / 0.01, 1) * 0.35
+    out[:m] += glis
+    i = int(0.2 * SR)
+    tt = np.arange(n - i) / SR
+    acorde = sum(saw_blep(midi(k), n - i, 0.13 * j) for j, k in enumerate([60, 64, 67, 72, 76]))
+    acorde = sos_filter(acorde, 'lowpass', 3200) * np.minimum(tt / 0.01, 1) * np.exp(-tt / 0.5) * 0.16
+    timbal = np.sin(2 * np.pi * np.cumsum(62 + 50 * np.exp(-tt / 0.03)) / SR) * np.exp(-tt / 0.35) * 0.8
+    brillo = sum(np.sin(2 * np.pi * midi(k) * tt) * np.exp(-tt / 0.7) for k in (84, 88, 91)) * 0.05 * (1 + np.sin(2 * np.pi * 9 * tt)) / 2
+    out[i:] += acorde + timbal + brillo
+    return _agachar(np.tanh(out * 1.2) * 0.55 * np.clip((d - t) / 0.2, 0, 1), c)
+
+
+def sfx_fantasma(c):
+    """Fantasma de caricatura (apertura del video 2, «¿tu problema existe… o es un fantasma?»): «uuuuh» tipo theremin
+    que ondula y cae, con aire y eco; se agacha bajo la voz (duck)."""
+    d = max(0.8, c.get('dur', 2.2))
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    f = 330 + 190 * np.exp(-t / 0.9) + 26 * np.sin(2 * np.pi * 5.2 * t) * np.minimum(t / 0.3, 1)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    y = np.sin(ph) + 0.28 * np.sin(2 * ph + 0.4) + 0.1 * np.sin(3 * ph)
+    aire = sos_filter(noise(n), 'bandpass', [600, 2600]) * (0.35 + 0.25 * np.sin(2 * np.pi * 0.9 * t))
+    y = (y * 0.8 + aire * 0.22) * np.minimum(t / 0.12, 1) * np.clip((d - t) / 0.3, 0, 1)
+    out = y.copy()
+    for dt, g in ((0.11, 0.42), (0.23, 0.28), (0.37, 0.16)):     # eco
+        k = int(dt * SR)
+        out[k:] += y[:-k] * g
+    out = sos_filter(out, 'lowpass', 3200)
+    return _agachar(np.tanh(out * 0.9) * 0.4, c)
+
+
+def build_music_jurado3(dur, marks):
+    """Música de «EL JURADO PREGUNTA – NIVEL 3» (tercera tanda: dramática, con remates de meme), Re menor → Fa mayor.
+      · pregunta del jurado: dron grave, reloj y latido suave; «dun… dun… ¡DUUUN!» con el zoom dramático y el corte;
+      · pánico: cuerdas tensas que se apagan bajo la respuesta floja; con la chicharra, silencio (suenan los grillos);
+      · pausa del búho: colchón «congelado» (agudo, sin ritmo) con campanitas; rebobinado: silencio (la cinta);
+      · «así sí se responde»: groove luminoso en Fa (e-piano, bombo suave, palmas) que sigue con la lección;
+      · llamado a la acción: subida B♭ → C y resolución en Fa mayor con el logo.
+    Marcas: inicio (empieza el suspenso; antes, la alerta: solo sirena y voz), dun [3], panico, habla2, buzz, freeze,
+    rew [2], resp, aprueba, lec, cta, fin, cea."""
+    n = int(dur * SR) + SR
+    drums, bass, harm, lead = Bus(n), Bus(n), Bus(n), Bus(n)
+    B = 0.5
+    S = B / 4
+    dun = list(marks.get('dun') or [])
+    panico = marks.get('panico', 5.0)
+    habla2 = marks.get('habla2', panico + 1.0)
+    buzz = marks.get('buzz', habla2 + 3.0)
+    freeze = marks.get('freeze', buzz + 1.2)
+    rew0, rew1 = (marks.get('rew') or [freeze + 7.0, freeze + 8.0])
+    resp = marks.get('resp', rew1)
+    aprueba = marks.get('aprueba', resp + 9.0)
+    lec = marks.get('lec', aprueba + 0.8)
+    cta = marks.get('cta', lec + 4.5)
+    fin = marks['fin']
+    final = marks.get('cea', fin + 1.2) - 0.02
+    K = {'Dm': ([57, 62, 65, 69], 38), 'Bb': ([58, 62, 65, 70], 34), 'F': ([57, 60, 65, 69], 41),
+         'C': ([55, 60, 64, 67], 36), 'Gm': ([55, 58, 62, 67], 43), 'A': ([57, 61, 64, 69], 45)}
+    pumps = []
+
+    def tick(f=2600):
+        t = tvec(0.04)
+        return np.sin(2 * np.pi * f * t) * np.exp(-t / 0.005) * 0.3
+
+    def epiano(nn, d=1.4):
+        f = midi(nn)
+        t = tvec(d)
+        y = np.sin(2 * np.pi * f * t + 1.4 * np.exp(-t * 4.5) * np.sin(2 * np.pi * f * t)) * np.exp(-t * 1.9)
+        y += 0.18 * np.sin(2 * np.pi * f * 4.0 * t) * np.exp(-t * 12)
+        return y * np.minimum(t / 0.003, 1) * 0.22
+
+    def acorde(name, a, b, cutoff=1500, g=0.4):
+        notes, root = K[name]
+        if b - a > 0.05:
+            harm.add(pad_chord(notes, b - a + 0.35, cutoff), a, g)
+        return notes, root
+
+    def stab(t0, notes, d, g, timbal=True, largo=False):
+        m = int(d * SR)
+        t = np.arange(m) / SR
+        y = sum(saw_blep(midi(nn), m, 0.17 * j) for j, nn in enumerate(notes))
+        env = np.minimum(t / 0.008, 1) * (np.exp(-t / (0.9 if largo else 0.16)))
+        y = sos_filter(y * env, 'lowpass', 2400 if largo else 1900)
+        harm.add(np.tanh(y * 0.7), t0, g)
+        if timbal:
+            tt = tvec(1.6 if largo else 0.7)
+            tb = np.sin(2 * np.pi * np.cumsum(73.4 + 25 * np.exp(-tt / 0.05)) / SR) * np.exp(-tt / (0.6 if largo else 0.25))
+            drums.add(tb, t0, 0.9 if largo else 0.7)
+            drums.add(kick(1.0), t0, 0.6)
+
+    # 1 · suspenso con la pregunta (hasta el corte al pánico)
+    t0 = marks.get('inicio', 0.0)
+    acorde('Dm', t0, panico, 650, 0.36)
+    bass.add(bass_note(26, panico - t0 + 0.2, 0.35), t0, 0.6)
+    tt, k = t0 + 0.25, 0
+    while tt < panico - 0.3:
+        drums.add(tick(2600 if k % 2 == 0 else 2050), tt, 0.1 if k % 2 == 0 else 0.07, pan=0.15)
+        if k % 2 == 0:
+            drums.add(kick(0.4), tt, 0.25)
+        tt += B
+        k += 1
+    if len(dun) >= 3:
+        stab(dun[0], [50, 57, 62, 65], 0.32, 0.5)
+        stab(dun[1], [50, 57, 62, 65], 0.32, 0.55)
+        stab(dun[2], [50, 51, 57, 62, 63], 1.6, 0.62, largo=True)      # ¡DUUUN! (disonante)
+        drums.add(crash(2.4), dun[2], 0.5)
+    # 2 · pánico: cuerdas tensas (trémolo lento) que se apagan bajo la respuesta floja
+    a, b = panico + 0.05, min(buzz, habla2 + 1.2)
+    if b - a > 0.2:
+        notes, _ = K['A']
+        p = pad_chord([nn + 12 for nn in notes], b - a + 0.4, 2600)
+        tm = np.arange(len(p)) / SR
+        trem = (0.78 + 0.22 * np.sin(2 * np.pi * 6.5 * tm)) * np.clip(1 - (tm - (habla2 - a)) / 1.0, 0.25, 1)
+        harm.add(p * (trem[:, None] if p.ndim > 1 else trem), a, 0.32)
+        bass.add(bass_note(33, b - a, 0.4), a, 0.42)
+    if buzz - habla2 > 0.5:   # bajo la respuesta floja: apenas un dron
+        bass.add(bass_note(33, buzz - habla2, 0.3), habla2, 0.25)
+    # 3 · con la chicharra: silencio (grillos) · 4 · pausa del búho: colchón congelado y campanitas
+    if rew0 - freeze > 0.5:
+        harm.add(pad_chord([62, 69, 72, 76, 81], rew0 - freeze + 0.3, 3000), freeze, 0.3)
+        seq = [86, 89, 93, 88, 84, 89]
+        tt, k = freeze + 0.4, 0
+        while tt < rew0 - 0.3:
+            lead.add(bell(seq[k % len(seq)], 1.4, 1.2, 3.5, 3.0), tt, 0.09, pan=(-0.3, 0.3)[k % 2])
+            tt += 0.75
+            k += 1
+    # 5 · «así sí se responde» + lección: groove luminoso en Fa
+    def groove(a, b, extra=False):
+        cyc = ['F', 'C', 'Dm', 'Bb']
+        tt, i = a, 0
+        while tt < b - 1e-6:
+            y = min(tt + 2.0, b)
+            notes, root = acorde(cyc[i % 4], tt, y, 1700, 0.3)
+            bass.add(bass_note(root, (y - tt) * 0.92, 0.55), tt, 0.7)
+            if tt + 12 * S < y:
+                bass.add(bass_note(root + 7, S * 2, 0.5), tt + 12 * S, 0.5)
+            for j, nn in enumerate(notes[:3]):
+                harm.add(epiano(nn + 12, 1.7), tt, 0.16, pan=(-0.25, 0.0, 0.25)[j])
+            for st in range(0, 16, 2):
+                x = tt + st * S
+                if x >= y - 1e-6:
+                    break
+                if st in (0, 8):
+                    drums.add(kick(0.75), x, 0.55)
+                    pumps.append(x)
+                if st in (4, 12):
+                    drums.add(clap(), x, 0.2 if extra else 0.14)
+                drums.add(hat(False), x, 0.1, pan=-0.25)
+                if extra:
+                    drums.add(shaker(), x + S, 0.06, pan=0.35)
+            for st in range(8):       # pizzicato
+                x = tt + st * B / 2
+                if x >= y - 1e-6:
+                    break
+                lead.add(pizz([notes[1], notes[2], notes[3], notes[2]][st % 4] + 12), x, 0.11, pan=(-0.3, 0.3)[st % 2])
+            tt += 2.0
+            i += 1
+    drums.add(crash(1.8), resp, 0.35)
+    for j, nn in enumerate([77, 81, 84]):
+        lead.add(bell(nn, 1.6, 1.4), resp + j * 0.06, 0.12, pan=(-0.2, 0.0, 0.2)[j])
+    groove(resp, lec)
+    drums.add(crash(1.6), aprueba, 0.3)
+    groove(lec, cta, extra=True)
+    # 6 · llamado a la acción: subida B♭ → C con redoble
+    mid = cta + (fin - cta) / 2
+    for name, x, y in [('Bb', cta, mid), ('C', mid, fin)]:
+        notes, root = acorde(name, x, y, 2000, 0.4)
+        tt = x
+        while tt < y - 1e-6:
+            bass.add(bass_note(root, B * 0.45, 0.8), tt, 0.66)
+            tt += B / 2
+    tt = cta
+    while tt < fin - 1e-6:
+        drums.add(kick(0.8), tt, 0.6)
+        drums.add(snare(), tt, 0.1 + 0.35 * (tt - cta) / max(0.1, fin - cta))
+        tt += B if tt < fin - 0.6 else S
+    # 7 · logo: groove completo y resolución en Fa mayor
+    tt = fin
+    while tt < final - 1e-6:
+        drums.add(kick(0.9), tt, 0.75)
+        drums.add(clap(), tt + B, 0.3)
+        drums.add(hat(False), tt + B / 2, 0.16)
+        pumps.append(tt)
+        tt += 2 * B
+    acorde('F', fin, final, 1900, 0.34)
+    harm.add(pad_chord([60, 65, 69, 72, 79], dur - final + 0.6, 2100), final, 0.55)
+    bass.add(bass_note(29, 1.6, 0.7), final, 1.0)
+    drums.add(kick(1.0), final, 0.9)
+    drums.add(crash(2.6), final, 0.55)
+    for j, nn in enumerate([77, 81, 84, 89]):
+        lead.add(bell(nn, 2.2, 1.6), final + j * 0.07, 0.3, pan=(-0.3, -0.1, 0.1, 0.3)[j])
+
+    pump = np.ones(n)
+    for bt in pumps:
+        i0 = int(bt * SR)
+        if i0 >= n:
+            continue
+        k = int(0.3 * SR)
+        seg = 1 - 0.3 * np.exp(-np.arange(min(k, n - i0)) / (0.07 * SR))
+        pump[i0:i0 + len(seg)] = np.minimum(pump[i0:i0 + len(seg)], seg)
+    bass.x *= pump[:, None]
+    harm.x *= pump[:, None] ** 0.8
+    mix = drums.x * 0.76 + bass.x * 0.88 + harm.x * 0.82 + lead.x * 0.9
+    mix = mix + reverb(mix, 1.6, 0.22)
+    # silencio total con la chicharra (el remate del meme) y durante el rebobinado
+    for a, b in [(buzz + 0.05, freeze), (rew0, rew1)]:
+        i0, i1 = int(a * SR), int(b * SR)
+        if i1 > i0:
+            r = np.ones(i1 - i0)
+            f = min(int(0.04 * SR), len(r))
+            r[:] = 0.0
+            mix[i0:i1] *= r[:, None]
+            mix[i0 - f:i0] *= np.linspace(1, 0, f)[:, None]
+            mix[i1:i1 + f] *= np.linspace(0, 1, f)[:, None]
+    fade_n = int(1.3 * SR)
+    end_i = int(dur * SR)
+    mix[end_i - fade_n:end_i] *= np.linspace(1, 0, fade_n)[:, None] ** 1.5
+    mix[end_i:] = 0
+    return mix[: int(dur * SR)]
+
+
+# ------------------------------------------------------------------- AviMax (promoción + demo, 16:9)
+AV_CHORDS = {
+    'F': ([57, 60, 65], 41), 'C': ([55, 60, 64], 36), 'Dm': ([57, 62, 65], 38), 'Bb': ([58, 62, 65], 34),
+    'Gm': ([58, 62, 67], 43), 'A7': ([57, 61, 64, 67], 45), 'Am': ([57, 60, 64], 45),
+}
+
+
+def build_music_avimax(dur, marks):
+    """Música original de la promo de AviMax (120 BPM, compases de 2 s).
+
+    Problema en Re menor (tic-tac de reloj, pizzicato, pulso grave) que se corta en seco con el sello «CICLO CERRADO»;
+    platillo al revés hacia el «drop» de la marca (campanas en Fa mayor); groove optimista Fa–Do–Rem–Sib con marimba en
+    la demo; tensión a medio tiempo y «sirena» suave en la alerta; vuelve el groove con «¡A tiempo!», crece en los
+    beneficios, se entibia en la escena familiar (sin bombo) y cierra con un acorde de Fa y campanas.
+    """
+    n = int(dur * SR) + SR
+    drums, bass, harm, lead, fx = Bus(n), Bus(n), Bus(n), Bus(n), Bus(n)
+    B = 0.5
+    S = B / 4
+    g = lambda k, d=None: float(marks.get(k, d))
+    golpe, cerrado, negro, drop = g('golpe'), g('cerrado'), g('negro'), g('drop')
+    demo, alerta, rojo, atiempo = g('demo'), g('alerta'), g('rojo'), g('atiempo')
+    panel, benef, familia, cta, fin = g('panel'), g('benef'), g('familia'), g('cta'), g('fin')
+    final = fin + 0.25
+    prob = 4.4
+
+    def bloques(a, b, seq, paso=2.0):
+        out, t, i = [], a, 0
+        while t < b - 1e-6:
+            out.append((seq[i % len(seq)], t, min(t + paso, b)))
+            t += paso
+            i += 1
+        return out
+
+    # ---- 1. el problema (Re menor)
+    intro = bloques(0.0, cerrado + 0.12, ['Dm', 'Bb', 'Gm', 'A7'], 4.0)
+    for name, a, b in intro:
+        notes, root = AV_CHORDS[name]
+        harm.add(pad_chord(notes, b - a + 0.15, 1000), a, 0.5)
+    for i in range(int(cerrado / B)):
+        fx.add(woodblock(1300 if i % 2 else 950), i * B + 0.02, 0.34, pan=0.35 if i % 2 else -0.35)
+    pat = [0, 2, 1, 2, 0, 2, 1, 3]
+    for name, a, b in bloques(prob, cerrado, ['Dm', 'Bb', 'Gm', 'A7'], 2.0):
+        notes, root = AV_CHORDS[name]
+        t, k = a, 0
+        while t < b - 1e-6:
+            harm.add(pizz(notes[pat[k % 8] % len(notes)] + 12, 0.28), t, 0.62, pan=0.28 if k % 2 else -0.28)
+            t += B / 2
+            k += 1
+        bass.add(bass_note(root, 1.6, 0.6), a, 0.75)
+    bass.add(bass_note(26, 1.4, 0.4), golpe - 0.02, 1.0)        # golpe grave en «bajas»
+    t = 9.0
+    while t < cerrado - 1e-6:                                     # pulso que crece hacia el cierre del ciclo
+        drums.add(kick(0.55 + 0.35 * (t - 9.0) / (cerrado - 9.0)), t, 0.7)
+        t += B
+    # silencio tras el sello y platillo al revés hacia el drop
+    rev = crash(1.4)[::-1]
+    fx.add(rev, drop - len(rev) / SR + 0.02, 0.55)
+
+    # ---- 2. la marca: drop con campanas en Fa
+    drums.add(crash(2.8), drop, 0.85)
+    bass.add(kick(1.15), drop, 1.0)
+    bass.add(bass_note(29, 1.8, 0.8), drop, 1.0)
+    for j, nn in enumerate([77, 81, 84, 89]):
+        lead.add(bell(nn, 1.8, 1.7), drop + j * 0.12, 0.42, pan=(-0.3, -0.1, 0.1, 0.3)[j])
+    marca = bloques(drop, demo, ['F', 'C', 'Dm', 'Bb'])
+    for name, a, b in marca:
+        notes, root = AV_CHORDS[name]
+        harm.add(pad_chord(notes + [notes[0] + 12], b - a + 0.2, 1900), a, 0.5)
+        for st in (0, 6, 8, 14):
+            tt = a + st * S
+            if tt < b - 1e-6:
+                bass.add(bass_note(root + (12 if st == 6 else 0), S * 1.6, 0.8), tt, 0.7)
+    t, i = drop + 1.0, 0
+    while t < demo - 1e-6:
+        drums.add(shaker(), t, 0.4 if i % 2 else 0.22, pan=0.4)
+        t += S
+        i += 1
+
+    # ---- groove (demo, «a tiempo», panel, beneficios, cierre)
+    def groove(a, b, full=True, kick_g=0.95):
+        i = 0
+        while a + i * S < b - 1e-6:
+            tt = a + i * S
+            st = i % 16
+            if st % 4 == 0:
+                drums.add(kick(), tt, kick_g)
+            if st in (4, 12):
+                drums.add(clap(), tt, 0.8)
+            if st in (2, 6, 10, 14):
+                drums.add(hat(True), tt, 0.62, pan=0.2)
+            elif full:
+                drums.add(hat(False), tt, 0.42, pan=-0.2)
+            drums.add(shaker(), tt + (0.012 if i % 2 else 0), 0.4 if i % 2 else 0.2, pan=0.4)
+            i += 1
+
+    def armonia(a, b, seq, stabs=True, bajo=True, corte=2100, pad_g=0.42):
+        for name, x0, x1 in bloques(a, b, seq):
+            notes, root = AV_CHORDS[name]
+            harm.add(pad_chord(notes, x1 - x0 + 0.2, corte), x0, pad_g)
+            if bajo:
+                for st, iv in [(0, 0), (3, 0), (6, 7), (8, 0), (10, 12), (11, 0), (14, 7)]:
+                    tt = x0 + st * S
+                    if tt < x1 - 1e-6:
+                        bass.add(bass_note(root + iv, S * (2 if st in (0, 8) else 1.4) + 0.05), tt, 0.9)
+            if stabs:
+                for st in (2, 6, 10, 14):
+                    tt = x0 + st * S
+                    if tt < x1 - 1e-6:
+                        for j, nn in enumerate(notes):
+                            harm.add(pluck(nn + 12, 0.3, 0.85), tt, 0.3, pan=(-0.35, 0.0, 0.35, 0.2)[j % 4])
+
+    def arps(a, b, seq, gain=0.36):
+        bl = bloques(a, b, seq)
+        t, k = a, 0
+        while t < b - 1e-6:
+            name = next((nm for nm, x0, x1 in bl if x0 <= t < x1), seq[0])
+            notes, _ = AV_CHORDS[name]
+            sq = [notes[0] + 12, notes[1] + 12, notes[2] + 12, notes[1] + 24]
+            lead.add(marimba(sq[k % 4]), t, gain, pan=0.45 if k % 2 else -0.45)
+            t += S
+            k += 1
+
+    PROG = ['F', 'C', 'Dm', 'Bb']
+    groove(demo, alerta - 0.02)
+    armonia(demo, alerta, PROG)
+    arps(demo + 8.0, alerta - 0.02, PROG, 0.3)
+    for k in range(4):                                            # relleno de caja antes de la alerta
+        drums.add(snare(), alerta - 0.5 + k * S, 0.3 + 0.12 * k)
+
+    # ---- 3. alerta: medio tiempo, Re menor filtrado y «sirena» suave en «rojo»
+    for name, a, b in bloques(alerta, atiempo, ['Dm', 'Bb', 'Gm', 'A7']):
+        notes, root = AV_CHORDS[name]
+        harm.add(pad_chord(notes, b - a + 0.2, 900), a, 0.55)
+        bass.add(bass_note(root, 1.0, 0.5), a, 0.85)
+    t, i = alerta, 0
+    while t < atiempo - 0.6 - 1e-6:
+        if i % 8 == 0:
+            drums.add(kick(0.9), t, 0.85)
+        drums.add(hat(False), t + B / 2, 0.3, pan=-0.2)
+        t += B / 2
+        i += 1
+    for j in range(3):
+        for dt, nn in ((0.0, 81), (0.14, 82)):
+            lead.add(pluck(nn, 0.16, 1.0), rojo + j * 0.32 + dt, 0.3, pan=0.15)
+    t = atiempo - 0.6
+    while t < atiempo - 1e-6:
+        drums.add(snare(), t, 0.22 + 0.6 * (t - (atiempo - 0.6)))
+        t += S / 2
+
+    # ---- 4. «¡A tiempo!» y el panel
+    drums.add(crash(2.4), atiempo, 0.75)
+    for j, nn in enumerate([72, 77, 81, 84]):
+        lead.add(bell(nn, 1.4, 1.6), atiempo + j * 0.07, 0.36, pan=(-0.25, -0.08, 0.08, 0.25)[j])
+    groove(atiempo, benef)
+    armonia(atiempo, benef, PROG)
+    arps(panel, benef, PROG, 0.34)
+
+    # ---- 5. beneficios: crece hacia la familia
+    groove(benef, familia)
+    armonia(benef, familia, ['Bb', 'C'])
+    t = familia - 1.0
+    while t < familia - 1e-6:
+        drums.add(snare(), t, 0.25 + 0.55 * (t - (familia - 1.0)))
+        t += S / 2
+
+    # ---- 6. familia: cálido, sin bombo
+    drums.add(crash(2.2), familia, 0.55)
+    armonia(familia, cta, ['F', 'Bb', 'F', 'C'], stabs=False, bajo=False, corte=2300, pad_g=0.5)
+    for name, a, b in bloques(familia, cta, ['F', 'Bb', 'F', 'C']):
+        notes, root = AV_CHORDS[name]
+        bass.add(bass_note(root, 1.8, 0.6), a, 0.7)
+        t, k = a, 0
+        while t < b - 1e-6:
+            lead.add(pluck([notes[0] + 12, notes[1] + 12, notes[2] + 12, notes[1] + 24][k % 4], 0.5, 0.7), t, 0.32, pan=0.3 if k % 2 else -0.3)
+            t += B / 2
+            k += 1
+    t = familia
+    while t < cta - 1e-6:
+        drums.add(clap(), t + B, 0.32)
+        drums.add(shaker(), t + B / 2, 0.25, pan=0.35)
+        t += 2 * B
+
+    # ---- 7. cierre
+    groove(cta, final)
+    armonia(cta, final, PROG)
+    arps(cta + 2.0, final, PROG, 0.3)
+    drums.add(crash(2.6), cta, 0.7)
+    notes, root = AV_CHORDS['F']
+    harm.add(pad_chord(notes + [72, 77], dur - final + 0.6, 2300), final, 0.66)
+    bass.add(bass_note(root, 1.4, 0.8), final, 1.0)
+    bass.add(kick(1.1), final, 1.0)
+    drums.add(crash(3.0), final, 0.8)
+    for j, nn in enumerate([77, 81, 84, 89]):
+        lead.add(bell(nn, 2.4, 1.8), final + j * 0.06, 0.4, pan=(-0.3, -0.1, 0.1, 0.3)[j])
+
+    # bombeo (sidechain) en los tramos con bombo
+    pump = np.ones(n)
+    for a, b in ((demo, alerta), (atiempo, familia), (cta, final)):
+        for bt in np.arange(a, b - 1e-6, B):
+            i = int(bt * SR)
+            k = int(0.35 * SR)
+            seg = 1 - 0.5 * np.exp(-np.arange(min(k, n - i)) / (0.07 * SR))
+            pump[i:i + len(seg)] = np.minimum(pump[i:i + len(seg)], seg)
+    bass.x *= pump[:, None]
+    harm.x *= pump[:, None] ** 0.8
+
+    # corte seco con el sello (todo lo del problema se apaga en ~60 ms)
+    i0, i1 = int(cerrado * SR), int((cerrado + 0.06) * SR)
+    for bus in (harm, bass, fx, drums):
+        bus.x[i0:i1] *= np.linspace(1, 0, i1 - i0)[:, None]
+        j1 = int((drop - 1.45) * SR)
+        bus.x[i1:max(i1, j1)] *= 0.0
+    mix = drums.x * 0.9 + bass.x * 0.95 + harm.x * 0.85 + lead.x * 0.8 + fx.x * 0.8
+    mix = mix + reverb(mix, 1.2, 0.16)
+    fade_n = int(1.4 * SR)
+    end_i = int(dur * SR)
+    mix[end_i - fade_n:end_i] *= np.linspace(1, 0, fade_n)[:, None] ** 1.5
+    mix[end_i:] = 0
+    return mix[: int(dur * SR)]
+
+
+# Música por tipo de video: los proyectos *-negocios usan la misma que su par; cea-jurado2-* la de «El jurado pregunta – Nivel 2»;
+# el resto de cea-* la de GROUP CEA.
+KIND = ('avimax' if PROJECT.startswith('avimax') else 'cea-jurado3' if PROJECT.startswith('cea-jurado3') else 'cea-jurado2' if PROJECT.startswith('cea-jurado2') else 'cea' if PROJECT.startswith('cea')
+        else 'tutorial' if PROJECT.startswith('tutorial') else 'anuncio')
 MUSIC = {'anuncio': lambda dur, marks: build_music(dur, marks),
          'tutorial': lambda dur, marks: build_music_tutorial(dur, marks),
-         'cea': lambda dur, marks: build_music_cea(dur, marks)}
+         'cea': lambda dur, marks: build_music_cea(dur, marks),
+         'cea-jurado2': lambda dur, marks: build_music_jurado2(dur, marks),
+         'cea-jurado3': lambda dur, marks: build_music_jurado3(dur, marks),
+         'avimax': lambda dur, marks: build_music_avimax(dur, marks)}
 
 SFX = {
     'whoosh': sfx_whoosh, 'swoosh_up': sfx_swoosh_up, 'swipe': sfx_swipe, 'pop': sfx_pop,
@@ -968,6 +1903,13 @@ SFX = {
     'ticks': sfx_ticks, 'paper': sfx_paper, 'focus': sfx_focus, 'shutter': sfx_shutter, 'scan': sfx_scan,
     'typing': sfx_typing, 'coins': sfx_coins, 'blip': sfx_blip, 'logo': sfx_logo,
     'step': lambda c: sfx_step(c),
+    # Nivel 3 (meme)
+    'boom': sfx_boom, 'buzzer': sfx_buzzer, 'crickets': sfx_crickets, 'scratch': sfx_scratch, 'rewind': sfx_rewind,
+    'freeze': sfx_freeze, 'heartbeat': sfx_heartbeat, 'whistle': sfx_whistle, 'ding': sfx_ding, 'error': sfx_error,
+    'sirena': sfx_sirena,
+    # aperturas de los videos 3 a 10
+    'tv_off': sfx_tv_off, 'noticia': sfx_noticia, 'mecha': sfx_mecha, 'snap': sfx_snap, 'millon': sfx_millon,
+    'fantasma': sfx_fantasma,
 }
 
 
@@ -1082,7 +2024,7 @@ def main():
     duck_m = 10 ** (-9.5 * act / 20)
     duck_s = 10 ** (-4 * act / 20)
 
-    music_gain = {'anuncio': 0.42, 'tutorial': 0.70, 'cea': 0.60}[KIND]
+    music_gain = {'anuncio': 0.42, 'tutorial': 0.70, 'cea': 0.60, 'cea-jurado2': 0.62, 'cea-jurado3': 0.62, 'avimax': 0.38}[KIND]
     if marks.get('soft'):
         music_gain *= 0.85          # música aún más por debajo de la voz
     music_gain *= float(marks.get('musicGain', 1.0))   # ajuste por proyecto (p. ej. promo más enérgica)

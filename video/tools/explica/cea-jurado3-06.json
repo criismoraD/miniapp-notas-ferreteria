@@ -1,0 +1,515 @@
+{
+ "src": "jurado3_06_alerta.wav",
+ "segments": [
+  {
+   "id": "s0_alerta",
+   "src": "jurado3_06_alerta.wav",
+   "speaker": "tesista",
+   "text": "Desaprobé la tesis, pero…",
+   "sub": "Desaprobé la tesis, pero…",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "desaprobe": 0.38,
+    "la": 1.148,
+    "tesis": 1.374,
+    "pero": 1.78
+   },
+   "words": [
+    [
+     "Desaprobé",
+     0.38
+    ],
+    [
+     "la",
+     1.148
+    ],
+    [
+     "tesis,",
+     1.374
+    ],
+    [
+     "pero…",
+     1.78
+    ]
+   ]
+  },
+  {
+   "id": "s1_pregunta",
+   "src": "jurado3_06_vocal.wav",
+   "speaker": "vocal",
+   "text": "¿Por qué utilizó Spearman y no Pearson para analizar la relación entre sus variables?",
+   "sub": "¿Por qué utilizó Spearman y no Pearson para analizar la relación entre sus variables?",
+   "cut": [
+    0.0,
+    99.0
+   ],
+   "marks": {
+    "por": 0.0,
+    "que": 0.31,
+    "utilizo": 0.487,
+    "spearman": 1.088,
+    "y": 1.547,
+    "no": 1.724,
+    "pearson": 1.901,
+    "para": 2.36,
+    "analizar": 2.679,
+    "la": 3.28,
+    "relacion": 3.456,
+    "entre": 3.916,
+    "sus": 4.234,
+    "variables": 4.411
+   },
+   "words": [
+    [
+     "¿Por",
+     0.0
+    ],
+    [
+     "qué",
+     0.31
+    ],
+    [
+     "utilizó",
+     0.487
+    ],
+    [
+     "Spearman",
+     1.088
+    ],
+    [
+     "y",
+     1.547
+    ],
+    [
+     "no",
+     1.724
+    ],
+    [
+     "Pearson",
+     1.901
+    ],
+    [
+     "para",
+     2.36
+    ],
+    [
+     "analizar",
+     2.679
+    ],
+    [
+     "la",
+     3.28
+    ],
+    [
+     "relación",
+     3.456
+    ],
+    [
+     "entre",
+     3.916
+    ],
+    [
+     "sus",
+     4.234
+    ],
+    [
+     "variables?",
+     4.411
+    ]
+   ]
+  },
+  {
+   "id": "s2_reaccion",
+   "src": "jurado3_06_tesista.wav",
+   "speaker": "tesista",
+   "text": "Porque el programa estadístico me dio ese resultado.",
+   "sub": "Porque el programa estadístico me dio ese resultado.",
+   "cut": [
+    0.0,
+    3.805
+   ],
+   "marks": {
+    "porque": 0.28,
+    "el": 0.563,
+    "programa": 0.721,
+    "estadistico": 1.13,
+    "me": 1.792,
+    "dio": 1.949,
+    "ese": 2.107,
+    "resultado": 2.39
+   },
+   "words": [
+    [
+     "Porque",
+     0.28
+    ],
+    [
+     "el",
+     0.563
+    ],
+    [
+     "programa",
+     0.721
+    ],
+    [
+     "estadístico",
+     1.13
+    ],
+    [
+     "me",
+     1.792
+    ],
+    [
+     "dio",
+     1.949
+    ],
+    [
+     "ese",
+     2.107
+    ],
+    [
+     "resultado.",
+     2.39
+    ]
+   ]
+  },
+  {
+   "id": "s3_alto",
+   "src": "jurado3_06_buho.wav",
+   "speaker": "buho",
+   "text": "¡El software calcula, pero tú debes justificar la decisión!",
+   "sub": "¡El software calcula, pero tú debes justificar la decisión!",
+   "cut": [
+    0.0,
+    4.22
+   ],
+   "marks": {
+    "el": 0.24,
+    "software": 0.442,
+    "calcula": 0.968,
+    "pero": 1.81,
+    "tu": 2.151,
+    "debes": 2.34,
+    "justificar": 2.681,
+    "la": 3.325,
+    "decision": 3.515
+   },
+   "words": [
+    [
+     "¡El",
+     0.24
+    ],
+    [
+     "software",
+     0.442
+    ],
+    [
+     "calcula,",
+     0.968
+    ],
+    [
+     "pero",
+     1.81
+    ],
+    [
+     "tú",
+     2.151
+    ],
+    [
+     "debes",
+     2.34
+    ],
+    [
+     "justificar",
+     2.681
+    ],
+    [
+     "la",
+     3.325
+    ],
+    [
+     "decisión!",
+     3.515
+    ]
+   ]
+  },
+  {
+   "id": "s4_respuesta",
+   "src": "jurado3_06_tesista.wav",
+   "speaker": "tesista",
+   "text": "Seleccioné el coeficiente de Spearman considerando las características de los datos, su nivel de medición y los supuestos estadísticos evaluados, por lo que resultó adecuado para el análisis planteado.",
+   "sub": "Seleccioné el coeficiente de Spearman considerando las características de los datos, su nivel de medición y los supuestos estadísticos evaluados, por lo que resultó adecuado para el análisis planteado.",
+   "cut": [
+    3.805,
+    99.0
+   ],
+   "marks": {
+    "seleccione": 3.97,
+    "el": 4.529,
+    "coeficiente": 4.693,
+    "de": 5.384,
+    "spearman": 5.548,
+    "considerando": 5.976,
+    "las": 6.666,
+    "caracteristicas": 6.831,
+    "de_2": 7.653,
+    "los": 7.817,
+    "datos": 7.982,
+    "su": 8.278,
+    "nivel": 8.442,
+    "de_3": 8.738,
+    "medicion": 8.902,
+    "y": 9.33,
+    "los_2": 9.494,
+    "supuestos": 9.659,
+    "estadisticos": 10.086,
+    "evaluados": 10.777,
+    "por": 11.336,
+    "lo": 11.5,
+    "que": 11.665,
+    "resulto": 11.829,
+    "adecuado": 12.257,
+    "para": 12.816,
+    "el_2": 13.112,
+    "analisis": 13.276,
+    "planteado": 13.835
+   },
+   "words": [
+    [
+     "Seleccioné",
+     3.97
+    ],
+    [
+     "el",
+     4.529
+    ],
+    [
+     "coeficiente",
+     4.693
+    ],
+    [
+     "de",
+     5.384
+    ],
+    [
+     "Spearman",
+     5.548
+    ],
+    [
+     "considerando",
+     5.976
+    ],
+    [
+     "las",
+     6.666
+    ],
+    [
+     "características",
+     6.831
+    ],
+    [
+     "de",
+     7.653
+    ],
+    [
+     "los",
+     7.817
+    ],
+    [
+     "datos,",
+     7.982
+    ],
+    [
+     "su",
+     8.278
+    ],
+    [
+     "nivel",
+     8.442
+    ],
+    [
+     "de",
+     8.738
+    ],
+    [
+     "medición",
+     8.902
+    ],
+    [
+     "y",
+     9.33
+    ],
+    [
+     "los",
+     9.494
+    ],
+    [
+     "supuestos",
+     9.659
+    ],
+    [
+     "estadísticos",
+     10.086
+    ],
+    [
+     "evaluados,",
+     10.777
+    ],
+    [
+     "por",
+     11.336
+    ],
+    [
+     "lo",
+     11.5
+    ],
+    [
+     "que",
+     11.665
+    ],
+    [
+     "resultó",
+     11.829
+    ],
+    [
+     "adecuado",
+     12.257
+    ],
+    [
+     "para",
+     12.816
+    ],
+    [
+     "el",
+     13.112
+    ],
+    [
+     "análisis",
+     13.276
+    ],
+    [
+     "planteado.",
+     13.835
+    ]
+   ]
+  },
+  {
+   "id": "s5_leccion",
+   "src": "jurado3_06_buho.wav",
+   "speaker": "buho",
+   "text": "Nunca respondas que utilizaste una prueba solamente porque SPSS te la mostró.",
+   "sub": "Nunca respondas que utilizaste una prueba solamente porque SPSS te la mostró.",
+   "cut": [
+    4.22,
+    10.04
+   ],
+   "marks": {
+    "nunca": 4.38,
+    "respondas": 4.723,
+    "que": 5.219,
+    "utilizaste": 5.409,
+    "una": 6.21,
+    "prueba": 6.553,
+    "solamente": 6.896,
+    "porque": 7.544,
+    "spss": 7.887,
+    "te": 8.992,
+    "la": 9.183,
+    "mostro": 9.374
+   },
+   "words": [
+    [
+     "Nunca",
+     4.38
+    ],
+    [
+     "respondas",
+     4.723
+    ],
+    [
+     "que",
+     5.219
+    ],
+    [
+     "utilizaste",
+     5.409
+    ],
+    [
+     "una",
+     6.21
+    ],
+    [
+     "prueba",
+     6.553
+    ],
+    [
+     "solamente",
+     6.896
+    ],
+    [
+     "porque",
+     7.544
+    ],
+    [
+     "SPSS",
+     7.887
+    ],
+    [
+     "te",
+     8.992
+    ],
+    [
+     "la",
+     9.183
+    ],
+    [
+     "mostró.",
+     9.374
+    ]
+   ]
+  },
+  {
+   "id": "s6_cta",
+   "src": "jurado3_06_buho.wav",
+   "speaker": "buho",
+   "text": "La estadística también se defiende.",
+   "sub": "La estadística también se defiende.",
+   "cut": [
+    10.04,
+    99.0
+   ],
+   "marks": {
+    "la": 10.31,
+    "estadistica": 10.52,
+    "tambien": 11.404,
+    "se": 11.783,
+    "defiende": 11.994
+   },
+   "words": [
+    [
+     "La",
+     10.31
+    ],
+    [
+     "estadística",
+     10.52
+    ],
+    [
+     "también",
+     11.404
+    ],
+    [
+     "se",
+     11.783
+    ],
+    [
+     "defiende.",
+     11.994
+    ]
+   ]
+  }
+ ]
+}

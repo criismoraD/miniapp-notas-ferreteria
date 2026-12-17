@@ -1,0 +1,615 @@
+{
+ "src": "jurado2_06.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡No elijas una prueba estadística al azar! El jurado puede preguntarte por qué la utilizaste.",
+   "sub": "¡No elijas una prueba estadística al azar! El jurado puede preguntarte por qué la utilizaste.",
+   "cut": [
+    0.0,
+    6.16
+   ],
+   "marks": {
+    "no": 0.29,
+    "elijas": 0.456,
+    "una": 0.887,
+    "prueba": 1.185,
+    "estadistica": 1.483,
+    "al": 2.18,
+    "azar": 2.345,
+    "el": 3.18,
+    "jurado": 3.341,
+    "puede": 3.759,
+    "preguntarte": 4.049,
+    "por": 4.596,
+    "que": 4.757,
+    "la": 4.918,
+    "utilizaste": 5.079
+   },
+   "words": [
+    [
+     "¡No",
+     0.29
+    ],
+    [
+     "elijas",
+     0.456
+    ],
+    [
+     "una",
+     0.887
+    ],
+    [
+     "prueba",
+     1.185
+    ],
+    [
+     "estadística",
+     1.483
+    ],
+    [
+     "al",
+     2.18
+    ],
+    [
+     "azar!",
+     2.345
+    ],
+    [
+     "El",
+     3.18
+    ],
+    [
+     "jurado",
+     3.341
+    ],
+    [
+     "puede",
+     3.759
+    ],
+    [
+     "preguntarte",
+     4.049
+    ],
+    [
+     "por",
+     4.596
+    ],
+    [
+     "qué",
+     4.757
+    ],
+    [
+     "la",
+     4.918
+    ],
+    [
+     "utilizaste.",
+     5.079
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_intro",
+   "text": "Quédate y aprende cómo justificar tu elección estadística.",
+   "sub": "Quédate y aprende cómo justificar tu elección estadística.",
+   "cut": [
+    6.16,
+    10.005
+   ],
+   "marks": {
+    "quedate": 6.52,
+    "y": 6.928,
+    "aprende": 7.086,
+    "como": 7.494,
+    "justificar": 7.777,
+    "tu": 8.311,
+    "eleccion": 8.468,
+    "estadistica": 8.876
+   },
+   "words": [
+    [
+     "Quédate",
+     6.52
+    ],
+    [
+     "y",
+     6.928
+    ],
+    [
+     "aprende",
+     7.086
+    ],
+    [
+     "cómo",
+     7.494
+    ],
+    [
+     "justificar",
+     7.777
+    ],
+    [
+     "tu",
+     8.311
+    ],
+    [
+     "elección",
+     8.468
+    ],
+    [
+     "estadística.",
+     8.876
+    ]
+   ]
+  },
+  {
+   "id": "s3_info",
+   "text": "La prueba depende de tus objetivos, tipo de variables, y supuestos estadísticos.",
+   "sub": "La prueba depende de tus objetivos, tipo de variables, y supuestos estadísticos.",
+   "cut": [
+    10.005,
+    15.5
+   ],
+   "marks": {
+    "la": 10.43,
+    "prueba": 10.589,
+    "depende": 10.875,
+    "de": 11.288,
+    "tus": 11.447,
+    "objetivos": 11.605,
+    "tipo": 12.58,
+    "de_2": 12.849,
+    "variables": 12.999,
+    "y": 13.67,
+    "supuestos": 13.83,
+    "estadisticos": 14.245
+   },
+   "words": [
+    [
+     "La",
+     10.43
+    ],
+    [
+     "prueba",
+     10.589
+    ],
+    [
+     "depende",
+     10.875
+    ],
+    [
+     "de",
+     11.288
+    ],
+    [
+     "tus",
+     11.447
+    ],
+    [
+     "objetivos,",
+     11.605
+    ],
+    [
+     "tipo",
+     12.58
+    ],
+    [
+     "de",
+     12.849
+    ],
+    [
+     "variables,",
+     12.999
+    ],
+    [
+     "y",
+     13.67
+    ],
+    [
+     "supuestos",
+     13.83
+    ],
+    [
+     "estadísticos.",
+     14.245
+    ]
+   ]
+  },
+  {
+   "id": "s4_pregunta",
+   "text": "¿Por qué podrías utilizar Spírman en lugar de Pírson?",
+   "sub": "¿Por qué podrías utilizar Spearman en lugar de Pearson?",
+   "cut": [
+    15.5,
+    19.215
+   ],
+   "marks": {
+    "por": 16.04,
+    "que": 16.217,
+    "podrias": 16.393,
+    "utilizar": 16.853,
+    "spirman": 17.453,
+    "en": 17.771,
+    "lugar": 17.948,
+    "de": 18.266,
+    "pirson": 18.443
+   },
+   "words": [
+    [
+     "¿Por",
+     16.04
+    ],
+    [
+     "qué",
+     16.217
+    ],
+    [
+     "podrías",
+     16.393
+    ],
+    [
+     "utilizar",
+     16.853
+    ],
+    [
+     "Spearman",
+     17.453
+    ],
+    [
+     "en",
+     17.771
+    ],
+    [
+     "lugar",
+     17.948
+    ],
+    [
+     "de",
+     18.266
+    ],
+    [
+     "Pearson?",
+     18.443
+    ]
+   ]
+  },
+  {
+   "id": "s5_respuesta",
+   "text": "Puedes decir: Utilicé Spírman porque mi análisis requería evaluar una asociación monotónica mediante rangos, de acuerdo con las características de mis datos.",
+   "sub": "Puedes decir: Utilicé Spearman porque mi análisis requería evaluar una asociación monotónica mediante rangos, de acuerdo con las características de mis datos.",
+   "cut": [
+    19.215,
+    29.345
+   ],
+   "marks": {
+    "puedes": 19.62,
+    "decir": 19.903,
+    "utilice": 21.01,
+    "spirman": 21.594,
+    "porque": 21.904,
+    "mi": 22.213,
+    "analisis": 22.385,
+    "requeria": 22.969,
+    "evaluar": 23.553,
+    "una": 24.0,
+    "asociacion": 24.31,
+    "monotonica": 24.894,
+    "mediante": 25.616,
+    "rangos": 26.063,
+    "de": 26.8,
+    "acuerdo": 26.936,
+    "con": 27.29,
+    "las": 27.427,
+    "caracteristicas": 27.563,
+    "de_2": 28.244,
+    "mis": 28.38,
+    "datos": 28.517
+   },
+   "words": [
+    [
+     "Puedes",
+     19.62
+    ],
+    [
+     "decir:",
+     19.903
+    ],
+    [
+     "Utilicé",
+     21.01
+    ],
+    [
+     "Spearman",
+     21.594
+    ],
+    [
+     "porque",
+     21.904
+    ],
+    [
+     "mi",
+     22.213
+    ],
+    [
+     "análisis",
+     22.385
+    ],
+    [
+     "requería",
+     22.969
+    ],
+    [
+     "evaluar",
+     23.553
+    ],
+    [
+     "una",
+     24.0
+    ],
+    [
+     "asociación",
+     24.31
+    ],
+    [
+     "monotónica",
+     24.894
+    ],
+    [
+     "mediante",
+     25.616
+    ],
+    [
+     "rangos,",
+     26.063
+    ],
+    [
+     "de",
+     26.8
+    ],
+    [
+     "acuerdo",
+     26.936
+    ],
+    [
+     "con",
+     27.29
+    ],
+    [
+     "las",
+     27.427
+    ],
+    [
+     "características",
+     27.563
+    ],
+    [
+     "de",
+     28.244
+    ],
+    [
+     "mis",
+     28.38
+    ],
+    [
+     "datos.",
+     28.517
+    ]
+   ]
+  },
+  {
+   "id": "s6_pregunta2",
+   "text": "¿Y qué debes revisar antes de elegir una prueba?",
+   "sub": "¿Y qué debes revisar antes de elegir una prueba?",
+   "cut": [
+    29.345,
+    32.54
+   ],
+   "marks": {
+    "y": 29.89,
+    "que": 30.037,
+    "debes": 30.183,
+    "revisar": 30.447,
+    "antes": 30.829,
+    "de": 31.093,
+    "elegir": 31.239,
+    "una": 31.621,
+    "prueba": 31.885
+   },
+   "words": [
+    [
+     "¿Y",
+     29.89
+    ],
+    [
+     "qué",
+     30.037
+    ],
+    [
+     "debes",
+     30.183
+    ],
+    [
+     "revisar",
+     30.447
+    ],
+    [
+     "antes",
+     30.829
+    ],
+    [
+     "de",
+     31.093
+    ],
+    [
+     "elegir",
+     31.239
+    ],
+    [
+     "una",
+     31.621
+    ],
+    [
+     "prueba?",
+     31.885
+    ]
+   ]
+  },
+  {
+   "id": "s7_respuesta2",
+   "text": "Responde: Debo considerar el nivel de medición, la distribución, y los supuestos que exige cada prueba.",
+   "sub": "Responde: Debo considerar el nivel de medición, la distribución, y los supuestos que exige cada prueba.",
+   "cut": [
+    32.54,
+    39.8
+   ],
+   "marks": {
+    "responde": 32.89,
+    "debo": 34.16,
+    "considerar": 34.451,
+    "el": 35.0,
+    "nivel": 35.162,
+    "de": 35.453,
+    "medicion": 35.615,
+    "la": 36.29,
+    "distribucion": 36.48,
+    "y": 37.47,
+    "los": 37.631,
+    "supuestos": 37.793,
+    "que": 38.213,
+    "exige": 38.374,
+    "cada": 38.794,
+    "prueba": 39.084
+   },
+   "words": [
+    [
+     "Responde:",
+     32.89
+    ],
+    [
+     "Debo",
+     34.16
+    ],
+    [
+     "considerar",
+     34.451
+    ],
+    [
+     "el",
+     35.0
+    ],
+    [
+     "nivel",
+     35.162
+    ],
+    [
+     "de",
+     35.453
+    ],
+    [
+     "medición,",
+     35.615
+    ],
+    [
+     "la",
+     36.29
+    ],
+    [
+     "distribución,",
+     36.48
+    ],
+    [
+     "y",
+     37.47
+    ],
+    [
+     "los",
+     37.631
+    ],
+    [
+     "supuestos",
+     37.793
+    ],
+    [
+     "que",
+     38.213
+    ],
+    [
+     "exige",
+     38.374
+    ],
+    [
+     "cada",
+     38.794
+    ],
+    [
+     "prueba.",
+     39.084
+    ]
+   ]
+  },
+  {
+   "id": "s8_cta",
+   "text": "Guarda este video. La estadística también se defiende. Cea Explica.",
+   "sub": "Guarda este video. La estadística también se defiende. CEA EXPLICA.",
+   "cut": [
+    39.8,
+    99.0
+   ],
+   "marks": {
+    "guarda": 40.18,
+    "este": 40.427,
+    "video": 40.674,
+    "la": 41.61,
+    "estadistica": 41.792,
+    "tambien": 42.556,
+    "se": 42.884,
+    "defiende": 43.066,
+    "cea": 44.36,
+    "explica": 44.625
+   },
+   "words": [
+    [
+     "Guarda",
+     40.18
+    ],
+    [
+     "este",
+     40.427
+    ],
+    [
+     "video.",
+     40.674
+    ],
+    [
+     "La",
+     41.61
+    ],
+    [
+     "estadística",
+     41.792
+    ],
+    [
+     "también",
+     42.556
+    ],
+    [
+     "se",
+     42.884
+    ],
+    [
+     "defiende.",
+     43.066
+    ],
+    [
+     "CEA",
+     44.36
+    ],
+    [
+     "EXPLICA.",
+     44.625
+    ]
+   ]
+  }
+ ]
+}

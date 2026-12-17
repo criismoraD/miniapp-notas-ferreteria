@@ -1,0 +1,640 @@
+{
+ "src": "jurado2_04.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "text": "¡No todos podían participar en tu investigación! ¿Sabes explicar por qué?",
+   "sub": "¡No todos podían participar en tu investigación! ¿Sabes explicar por qué?",
+   "cut": [
+    0.0,
+    5.065
+   ],
+   "marks": {
+    "no": 0.25,
+    "todos": 0.424,
+    "podian": 0.737,
+    "participar": 1.19,
+    "en": 1.782,
+    "tu": 1.956,
+    "investigacion": 2.13,
+    "sabes": 3.55,
+    "explicar": 3.863,
+    "por": 4.314,
+    "que": 4.488
+   },
+   "words": [
+    [
+     "¡No",
+     0.25
+    ],
+    [
+     "todos",
+     0.424
+    ],
+    [
+     "podían",
+     0.737
+    ],
+    [
+     "participar",
+     1.19
+    ],
+    [
+     "en",
+     1.782
+    ],
+    [
+     "tu",
+     1.956
+    ],
+    [
+     "investigación!",
+     2.13
+    ],
+    [
+     "¿Sabes",
+     3.55
+    ],
+    [
+     "explicar",
+     3.863
+    ],
+    [
+     "por",
+     4.314
+    ],
+    [
+     "qué?",
+     4.488
+    ]
+   ],
+   "max_pause": 0.3
+  },
+  {
+   "id": "s2_intro",
+   "text": "Quédate y aprende a defender tus criterios de selección.",
+   "sub": "Quédate y aprende a defender tus criterios de selección.",
+   "cut": [
+    5.065,
+    8.86
+   ],
+   "marks": {
+    "quedate": 5.42,
+    "y": 5.873,
+    "aprende": 6.047,
+    "a": 6.5,
+    "defender": 6.674,
+    "tus": 7.127,
+    "criterios": 7.301,
+    "de": 7.754,
+    "seleccion": 7.928
+   },
+   "words": [
+    [
+     "Quédate",
+     5.42
+    ],
+    [
+     "y",
+     5.873
+    ],
+    [
+     "aprende",
+     6.047
+    ],
+    [
+     "a",
+     6.5
+    ],
+    [
+     "defender",
+     6.674
+    ],
+    [
+     "tus",
+     7.127
+    ],
+    [
+     "criterios",
+     7.301
+    ],
+    [
+     "de",
+     7.754
+    ],
+    [
+     "selección.",
+     7.928
+    ]
+   ]
+  },
+  {
+   "id": "s3_info",
+   "text": "Los criterios de inclusión definen quiénes pueden participar; los de exclusión, quiénes no cumplen las condiciones establecidas.",
+   "sub": "Los criterios de inclusión definen quiénes pueden participar; los de exclusión, quiénes no cumplen las condiciones establecidas.",
+   "cut": [
+    8.86,
+    17.37
+   ],
+   "marks": {
+    "los": 9.29,
+    "criterios": 9.484,
+    "de": 9.988,
+    "inclusion": 10.181,
+    "definen": 10.685,
+    "quienes": 11.189,
+    "pueden": 11.538,
+    "participar": 11.887,
+    "los_2": 13.12,
+    "de_2": 13.323,
+    "exclusion": 13.526,
+    "quienes_2": 14.45,
+    "no": 14.781,
+    "cumplen": 14.965,
+    "las": 15.296,
+    "condiciones": 15.48,
+    "establecidas": 16.106
+   },
+   "words": [
+    [
+     "Los",
+     9.29
+    ],
+    [
+     "criterios",
+     9.484
+    ],
+    [
+     "de",
+     9.988
+    ],
+    [
+     "inclusión",
+     10.181
+    ],
+    [
+     "definen",
+     10.685
+    ],
+    [
+     "quiénes",
+     11.189
+    ],
+    [
+     "pueden",
+     11.538
+    ],
+    [
+     "participar;",
+     11.887
+    ],
+    [
+     "los",
+     13.12
+    ],
+    [
+     "de",
+     13.323
+    ],
+    [
+     "exclusión,",
+     13.526
+    ],
+    [
+     "quiénes",
+     14.45
+    ],
+    [
+     "no",
+     14.781
+    ],
+    [
+     "cumplen",
+     14.965
+    ],
+    [
+     "las",
+     15.296
+    ],
+    [
+     "condiciones",
+     15.48
+    ],
+    [
+     "establecidas.",
+     16.106
+    ]
+   ]
+  },
+  {
+   "id": "s4_pregunta",
+   "text": "¿Qué dirías si te preguntan por qué seleccionaste esos participantes?",
+   "sub": "¿Qué dirías si te preguntan por qué seleccionaste esos participantes?",
+   "cut": [
+    17.37,
+    21.855
+   ],
+   "marks": {
+    "que": 17.81,
+    "dirias": 17.985,
+    "si": 18.438,
+    "te": 18.613,
+    "preguntan": 18.788,
+    "por": 19.241,
+    "que_2": 19.416,
+    "seleccionaste": 19.591,
+    "esos": 20.324,
+    "participantes": 20.638
+   },
+   "words": [
+    [
+     "¿Qué",
+     17.81
+    ],
+    [
+     "dirías",
+     17.985
+    ],
+    [
+     "si",
+     18.438
+    ],
+    [
+     "te",
+     18.613
+    ],
+    [
+     "preguntan",
+     18.788
+    ],
+    [
+     "por",
+     19.241
+    ],
+    [
+     "qué",
+     19.416
+    ],
+    [
+     "seleccionaste",
+     19.591
+    ],
+    [
+     "esos",
+     20.324
+    ],
+    [
+     "participantes?",
+     20.638
+    ]
+   ]
+  },
+  {
+   "id": "s5_respuesta",
+   "text": "Puedes responder: Seleccioné a los participantes que cumplían las características necesarias, para proporcionar información relacionada con los objetivos de mi investigación.",
+   "sub": "Puedes responder: Seleccioné a los participantes que cumplían las características necesarias, para proporcionar información relacionada con los objetivos de mi investigación.",
+   "cut": [
+    21.855,
+    32.16
+   ],
+   "marks": {
+    "puedes": 22.29,
+    "responder": 22.563,
+    "seleccione": 23.78,
+    "a": 24.35,
+    "los": 24.517,
+    "participantes": 24.685,
+    "que": 25.388,
+    "cumplian": 25.556,
+    "las": 25.991,
+    "caracteristicas": 26.159,
+    "necesarias": 26.996,
+    "para": 27.566,
+    "proporcionar": 27.867,
+    "informacion": 28.437,
+    "relacionada": 29.006,
+    "con": 29.71,
+    "los_2": 29.877,
+    "objetivos": 30.045,
+    "de": 30.615,
+    "mi": 30.782,
+    "investigacion": 30.95
+   },
+   "words": [
+    [
+     "Puedes",
+     22.29
+    ],
+    [
+     "responder:",
+     22.563
+    ],
+    [
+     "Seleccioné",
+     23.78
+    ],
+    [
+     "a",
+     24.35
+    ],
+    [
+     "los",
+     24.517
+    ],
+    [
+     "participantes",
+     24.685
+    ],
+    [
+     "que",
+     25.388
+    ],
+    [
+     "cumplían",
+     25.556
+    ],
+    [
+     "las",
+     25.991
+    ],
+    [
+     "características",
+     26.159
+    ],
+    [
+     "necesarias,",
+     26.996
+    ],
+    [
+     "para",
+     27.566
+    ],
+    [
+     "proporcionar",
+     27.867
+    ],
+    [
+     "información",
+     28.437
+    ],
+    [
+     "relacionada",
+     29.006
+    ],
+    [
+     "con",
+     29.71
+    ],
+    [
+     "los",
+     29.877
+    ],
+    [
+     "objetivos",
+     30.045
+    ],
+    [
+     "de",
+     30.615
+    ],
+    [
+     "mi",
+     30.782
+    ],
+    [
+     "investigación.",
+     30.95
+    ]
+   ]
+  },
+  {
+   "id": "s6_pregunta2",
+   "text": "¿Y por qué excluiste a determinadas personas?",
+   "sub": "¿Y por qué excluiste a determinadas personas?",
+   "cut": [
+    32.16,
+    35.435
+   ],
+   "marks": {
+    "y": 32.62,
+    "por": 32.796,
+    "que": 32.972,
+    "excluiste": 33.149,
+    "a": 33.607,
+    "determinadas": 33.783,
+    "personas": 34.523
+   },
+   "words": [
+    [
+     "¿Y",
+     32.62
+    ],
+    [
+     "por",
+     32.796
+    ],
+    [
+     "qué",
+     32.972
+    ],
+    [
+     "excluiste",
+     33.149
+    ],
+    [
+     "a",
+     33.607
+    ],
+    [
+     "determinadas",
+     33.783
+    ],
+    [
+     "personas?",
+     34.523
+    ]
+   ]
+  },
+  {
+   "id": "s7_respuesta2",
+   "text": "Responde: Porque no cumplían los criterios establecidos para participar, y su inclusión no correspondía a las condiciones del estudio.",
+   "sub": "Responde: Porque no cumplían los criterios establecidos para participar, y su inclusión no correspondía a las condiciones del estudio.",
+   "cut": [
+    35.435,
+    43.945
+   ],
+   "marks": {
+    "responde": 35.84,
+    "porque": 37.1,
+    "no": 37.39,
+    "cumplian": 37.551,
+    "los": 37.97,
+    "criterios": 38.131,
+    "establecidos": 38.55,
+    "para": 39.227,
+    "participar": 39.517,
+    "y": 40.51,
+    "su": 40.668,
+    "inclusion": 40.826,
+    "no_2": 41.236,
+    "correspondia": 41.393,
+    "a": 42.056,
+    "las": 42.214,
+    "condiciones": 42.372,
+    "del": 42.908,
+    "estudio": 43.066
+   },
+   "words": [
+    [
+     "Responde:",
+     35.84
+    ],
+    [
+     "Porque",
+     37.1
+    ],
+    [
+     "no",
+     37.39
+    ],
+    [
+     "cumplían",
+     37.551
+    ],
+    [
+     "los",
+     37.97
+    ],
+    [
+     "criterios",
+     38.131
+    ],
+    [
+     "establecidos",
+     38.55
+    ],
+    [
+     "para",
+     39.227
+    ],
+    [
+     "participar,",
+     39.517
+    ],
+    [
+     "y",
+     40.51
+    ],
+    [
+     "su",
+     40.668
+    ],
+    [
+     "inclusión",
+     40.826
+    ],
+    [
+     "no",
+     41.236
+    ],
+    [
+     "correspondía",
+     41.393
+    ],
+    [
+     "a",
+     42.056
+    ],
+    [
+     "las",
+     42.214
+    ],
+    [
+     "condiciones",
+     42.372
+    ],
+    [
+     "del",
+     42.908
+    ],
+    [
+     "estudio.",
+     43.066
+    ]
+   ]
+  },
+  {
+   "id": "s8_cta",
+   "text": "Guarda este video y domina cada decisión de tu metodología. Cea Explica.",
+   "sub": "Guarda este video y domina cada decisión de tu metodología. CEA EXPLICA.",
+   "cut": [
+    43.945,
+    99.0
+   ],
+   "marks": {
+    "guarda": 44.37,
+    "este": 44.658,
+    "video": 44.947,
+    "y": 45.363,
+    "domina": 45.523,
+    "cada": 45.939,
+    "decision": 46.228,
+    "de": 46.644,
+    "tu": 46.804,
+    "metodologia": 46.964,
+    "cea": 48.46,
+    "explica": 48.764
+   },
+   "words": [
+    [
+     "Guarda",
+     44.37
+    ],
+    [
+     "este",
+     44.658
+    ],
+    [
+     "video",
+     44.947
+    ],
+    [
+     "y",
+     45.363
+    ],
+    [
+     "domina",
+     45.523
+    ],
+    [
+     "cada",
+     45.939
+    ],
+    [
+     "decisión",
+     46.228
+    ],
+    [
+     "de",
+     46.644
+    ],
+    [
+     "tu",
+     46.804
+    ],
+    [
+     "metodología.",
+     46.964
+    ],
+    [
+     "CEA",
+     48.46
+    ],
+    [
+     "EXPLICA.",
+     48.764
+    ]
+   ]
+  }
+ ]
+}
