@@ -1,0 +1,760 @@
+{
+ "src": "apa7_09.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "src": "apa7_09.wav",
+   "speaker": "buho",
+   "text": "¿Tienes libros en tu marco teórico, pero no sabes cómo colocarlos en las referencias? ¡Aprende esta estructura!",
+   "sub": "¿Tienes libros en tu marco teórico, pero no sabes cómo colocarlos en las referencias? ¡Aprende esta estructura!",
+   "cut": [
+    0.0,
+    6.42
+   ],
+   "marks": {
+    "tienes": 0.27,
+    "libros": 0.553,
+    "en": 0.836,
+    "tu": 0.993,
+    "marco": 1.15,
+    "teorico": 1.433,
+    "pero": 1.967,
+    "no": 2.25,
+    "sabes": 2.407,
+    "como": 2.69,
+    "colocarlos": 2.973,
+    "en_2": 3.507,
+    "las": 3.665,
+    "referencias": 3.822,
+    "aprende": 4.84,
+    "esta": 5.258,
+    "estructura": 5.548
+   },
+   "words": [
+    [
+     "¿Tienes",
+     0.27
+    ],
+    [
+     "libros",
+     0.553
+    ],
+    [
+     "en",
+     0.836
+    ],
+    [
+     "tu",
+     0.993
+    ],
+    [
+     "marco",
+     1.15
+    ],
+    [
+     "teórico,",
+     1.433
+    ],
+    [
+     "pero",
+     1.967
+    ],
+    [
+     "no",
+     2.25
+    ],
+    [
+     "sabes",
+     2.407
+    ],
+    [
+     "cómo",
+     2.69
+    ],
+    [
+     "colocarlos",
+     2.973
+    ],
+    [
+     "en",
+     3.507
+    ],
+    [
+     "las",
+     3.665
+    ],
+    [
+     "referencias?",
+     3.822
+    ],
+    [
+     "¡Aprende",
+     4.84
+    ],
+    [
+     "esta",
+     5.258
+    ],
+    [
+     "estructura!",
+     5.548
+    ]
+   ]
+  },
+  {
+   "id": "s2_intro",
+   "src": "apa7_09.wav",
+   "speaker": "buho",
+   "text": "En unos segundos aprenderás cómo elaborar la referencia de un libro con Apa siete.",
+   "sub": "En unos segundos aprenderás cómo elaborar la referencia de un libro con APA 7.",
+   "cut": [
+    6.42,
+    11.275
+   ],
+   "marks": {
+    "en": 6.7,
+    "unos": 6.859,
+    "segundos": 7.145,
+    "aprenderas": 7.557,
+    "como": 8.097,
+    "elaborar": 8.383,
+    "la": 8.923,
+    "referencia": 9.082,
+    "de": 9.622,
+    "un": 9.781,
+    "libro": 9.939,
+    "con": 10.225,
+    "apa": 10.384,
+    "siete": 10.67
+   },
+   "words": [
+    [
+     "En",
+     6.7
+    ],
+    [
+     "unos",
+     6.859
+    ],
+    [
+     "segundos",
+     7.145
+    ],
+    [
+     "aprenderás",
+     7.557
+    ],
+    [
+     "cómo",
+     8.097
+    ],
+    [
+     "elaborar",
+     8.383
+    ],
+    [
+     "la",
+     8.923
+    ],
+    [
+     "referencia",
+     9.082
+    ],
+    [
+     "de",
+     9.622
+    ],
+    [
+     "un",
+     9.781
+    ],
+    [
+     "libro",
+     9.939
+    ],
+    [
+     "con",
+     10.225
+    ],
+    [
+     "Apa",
+     10.384
+    ],
+    [
+     "siete.",
+     10.67
+    ]
+   ]
+  },
+  {
+   "id": "s3_ejemplo",
+   "src": "apa7_09.wav",
+   "speaker": "buho",
+   "text": "Vamos con un ejemplo ilustrativo.",
+   "sub": "Vamos con un ejemplo ilustrativo.",
+   "cut": [
+    11.275,
+    13.34
+   ],
+   "marks": {
+    "vamos": 11.55,
+    "con": 11.8,
+    "un": 11.939,
+    "ejemplo": 12.077,
+    "ilustrativo": 12.438
+   },
+   "words": [
+    [
+     "Vamos",
+     11.55
+    ],
+    [
+     "con",
+     11.8
+    ],
+    [
+     "un",
+     11.939
+    ],
+    [
+     "ejemplo",
+     12.077
+    ],
+    [
+     "ilustrativo.",
+     12.438
+    ]
+   ]
+  },
+  {
+   "id": "s4_elementos",
+   "src": "apa7_09.wav",
+   "speaker": "buho",
+   "text": "Observa los elementos: Primero, apellido e inicial del autor. Segundo, año de publicación entre paréntesis. Tercero, título del libro en cursiva y con mayúscula solo donde corresponde. Cuarto, nombre de la editorial.",
+   "sub": "Observa los elementos: Primero, apellido e inicial del autor. Segundo, año de publicación entre paréntesis. Tercero, título del libro en cursiva y con mayúscula solo donde corresponde. Cuarto, nombre de la editorial.",
+   "cut": [
+    13.34,
+    29.525
+   ],
+   "marks": {
+    "observa": 13.62,
+    "los": 13.981,
+    "elementos": 14.119,
+    "primero": 15.29,
+    "apellido": 16.18,
+    "e": 16.767,
+    "inicial": 16.94,
+    "del": 17.388,
+    "autor": 17.561,
+    "segundo": 18.51,
+    "ano": 19.4,
+    "de": 19.707,
+    "publicacion": 19.877,
+    "entre": 20.456,
+    "parentesis": 20.763,
+    "tercero": 22.02,
+    "titulo": 22.99,
+    "del_2": 23.425,
+    "libro": 23.593,
+    "en": 23.894,
+    "cursiva": 24.062,
+    "y": 24.497,
+    "con": 24.664,
+    "mayuscula": 24.832,
+    "solo": 25.401,
+    "donde": 25.702,
+    "corresponde": 26.004,
+    "cuarto": 27.34,
+    "nombre": 28.14,
+    "de_2": 28.402,
+    "la": 28.548,
+    "editorial": 28.694
+   },
+   "words": [
+    [
+     "Observa",
+     13.62
+    ],
+    [
+     "los",
+     13.981
+    ],
+    [
+     "elementos:",
+     14.119
+    ],
+    [
+     "Primero,",
+     15.29
+    ],
+    [
+     "apellido",
+     16.18
+    ],
+    [
+     "e",
+     16.767
+    ],
+    [
+     "inicial",
+     16.94
+    ],
+    [
+     "del",
+     17.388
+    ],
+    [
+     "autor.",
+     17.561
+    ],
+    [
+     "Segundo,",
+     18.51
+    ],
+    [
+     "año",
+     19.4
+    ],
+    [
+     "de",
+     19.707
+    ],
+    [
+     "publicación",
+     19.877
+    ],
+    [
+     "entre",
+     20.456
+    ],
+    [
+     "paréntesis.",
+     20.763
+    ],
+    [
+     "Tercero,",
+     22.02
+    ],
+    [
+     "título",
+     22.99
+    ],
+    [
+     "del",
+     23.425
+    ],
+    [
+     "libro",
+     23.593
+    ],
+    [
+     "en",
+     23.894
+    ],
+    [
+     "cursiva",
+     24.062
+    ],
+    [
+     "y",
+     24.497
+    ],
+    [
+     "con",
+     24.664
+    ],
+    [
+     "mayúscula",
+     24.832
+    ],
+    [
+     "solo",
+     25.401
+    ],
+    [
+     "donde",
+     25.702
+    ],
+    [
+     "corresponde.",
+     26.004
+    ],
+    [
+     "Cuarto,",
+     27.34
+    ],
+    [
+     "nombre",
+     28.14
+    ],
+    [
+     "de",
+     28.402
+    ],
+    [
+     "la",
+     28.548
+    ],
+    [
+     "editorial.",
+     28.694
+    ]
+   ]
+  },
+  {
+   "id": "s5_ciudad",
+   "src": "apa7_09.wav",
+   "speaker": "buho",
+   "text": "¡Y atención! En Apa siete ya no se coloca la ciudad de publicación.",
+   "sub": "¡Y atención! En APA 7 ya no se coloca la ciudad de publicación.",
+   "cut": [
+    29.525,
+    34.115
+   ],
+   "marks": {
+    "y": 29.82,
+    "atencion": 29.964,
+    "en": 30.86,
+    "apa": 31.022,
+    "siete": 31.315,
+    "ya": 31.607,
+    "no": 31.769,
+    "se": 31.931,
+    "coloca": 32.094,
+    "la": 32.516,
+    "ciudad": 32.678,
+    "de": 32.97,
+    "publicacion": 33.133
+   },
+   "words": [
+    [
+     "¡Y",
+     29.82
+    ],
+    [
+     "atención!",
+     29.964
+    ],
+    [
+     "En",
+     30.86
+    ],
+    [
+     "Apa",
+     31.022
+    ],
+    [
+     "siete",
+     31.315
+    ],
+    [
+     "ya",
+     31.607
+    ],
+    [
+     "no",
+     31.769
+    ],
+    [
+     "se",
+     31.931
+    ],
+    [
+     "coloca",
+     32.094
+    ],
+    [
+     "la",
+     32.516
+    ],
+    [
+     "ciudad",
+     32.678
+    ],
+    [
+     "de",
+     32.97
+    ],
+    [
+     "publicación.",
+     33.133
+    ]
+   ]
+  },
+  {
+   "id": "s6_cierre",
+   "src": "apa7_09.wav",
+   "speaker": "buho",
+   "text": "¡Así se estructura una referencia de libro!",
+   "sub": "¡Así se estructura una referencia de libro!",
+   "cut": [
+    34.115,
+    36.86
+   ],
+   "marks": {
+    "asi": 34.5,
+    "se": 34.754,
+    "estructura": 34.894,
+    "una": 35.373,
+    "referencia": 35.627,
+    "de": 36.106,
+    "libro": 36.247
+   },
+   "words": [
+    [
+     "¡Así",
+     34.5
+    ],
+    [
+     "se",
+     34.754
+    ],
+    [
+     "estructura",
+     34.894
+    ],
+    [
+     "una",
+     35.373
+    ],
+    [
+     "referencia",
+     35.627
+    ],
+    [
+     "de",
+     36.106
+    ],
+    [
+     "libro!",
+     36.247
+    ]
+   ]
+  },
+  {
+   "id": "s7_comenta",
+   "src": "apa7_09.wav",
+   "speaker": "buho",
+   "text": "¿Qué referencia quieres aprender ahora: artículo, tesis o página web? Déjalo en los comentarios.",
+   "sub": "¿Qué referencia quieres aprender ahora: artículo, tesis o página web? Déjalo en los comentarios.",
+   "cut": [
+    36.86,
+    43.595
+   ],
+   "marks": {
+    "que": 37.18,
+    "referencia": 37.312,
+    "quieres": 37.76,
+    "aprender": 37.997,
+    "ahora": 38.34,
+    "articulo": 39.2,
+    "tesis": 40.15,
+    "o": 40.79,
+    "pagina": 40.917,
+    "web": 41.247,
+    "dejalo": 42.13,
+    "en": 42.466,
+    "los": 42.595,
+    "comentarios": 42.724
+   },
+   "words": [
+    [
+     "¿Qué",
+     37.18
+    ],
+    [
+     "referencia",
+     37.312
+    ],
+    [
+     "quieres",
+     37.76
+    ],
+    [
+     "aprender",
+     37.997
+    ],
+    [
+     "ahora:",
+     38.34
+    ],
+    [
+     "artículo,",
+     39.2
+    ],
+    [
+     "tesis",
+     40.15
+    ],
+    [
+     "o",
+     40.79
+    ],
+    [
+     "página",
+     40.917
+    ],
+    [
+     "web?",
+     41.247
+    ],
+    [
+     "Déjalo",
+     42.13
+    ],
+    [
+     "en",
+     42.466
+    ],
+    [
+     "los",
+     42.595
+    ],
+    [
+     "comentarios.",
+     42.724
+    ]
+   ]
+  },
+  {
+   "id": "s8_cta",
+   "src": "apa7_09.wav",
+   "speaker": "buho",
+   "text": "¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!",
+   "sub": "¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!",
+   "cut": [
+    43.595,
+    48.585
+   ],
+   "marks": {
+    "siguenos": 43.99,
+    "y": 44.407,
+    "comparte": 44.567,
+    "este": 44.983,
+    "video": 45.272,
+    "para": 45.688,
+    "aprender": 45.976,
+    "mas": 46.393,
+    "sobre": 46.553,
+    "tesis": 46.842,
+    "y_2": 47.13,
+    "normas": 47.29,
+    "apa": 47.578,
+    "siete": 47.867
+   },
+   "words": [
+    [
+     "¡Síguenos",
+     43.99
+    ],
+    [
+     "y",
+     44.407
+    ],
+    [
+     "comparte",
+     44.567
+    ],
+    [
+     "este",
+     44.983
+    ],
+    [
+     "video",
+     45.272
+    ],
+    [
+     "para",
+     45.688
+    ],
+    [
+     "aprender",
+     45.976
+    ],
+    [
+     "más",
+     46.393
+    ],
+    [
+     "sobre",
+     46.553
+    ],
+    [
+     "tesis",
+     46.842
+    ],
+    [
+     "y",
+     47.13
+    ],
+    [
+     "normas",
+     47.29
+    ],
+    [
+     "Apa",
+     47.578
+    ],
+    [
+     "siete!",
+     47.867
+    ]
+   ]
+  },
+  {
+   "id": "s9_marca",
+   "src": "apa7_09.wav",
+   "speaker": "buho",
+   "text": "Grupo Cea. Aprende Apa siete paso a paso.",
+   "sub": "GROUP CEA. Aprende APA 7 paso a paso.",
+   "cut": [
+    48.585,
+    99.0
+   ],
+   "marks": {
+    "grupo": 48.97,
+    "cea": 49.258,
+    "aprende": 50.15,
+    "apa": 50.53,
+    "siete": 50.793,
+    "paso": 51.056,
+    "a": 51.32,
+    "paso_2": 51.466
+   },
+   "words": [
+    [
+     "Grupo",
+     48.97
+    ],
+    [
+     "Cea.",
+     49.258
+    ],
+    [
+     "Aprende",
+     50.15
+    ],
+    [
+     "Apa",
+     50.53
+    ],
+    [
+     "siete",
+     50.793
+    ],
+    [
+     "paso",
+     51.056
+    ],
+    [
+     "a",
+     51.32
+    ],
+    [
+     "paso.",
+     51.466
+    ]
+   ]
+  }
+ ]
+}

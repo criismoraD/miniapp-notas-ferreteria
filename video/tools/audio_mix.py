@@ -9,6 +9,7 @@ Todo se sintetiza aquí (sin samples externos) a 48 kHz estéreo:
 Uso:  python tools/audio_mix.py      (requiere build/voice.wav, timeline.json, cues.json)
 """
 import json
+import re
 import os
 import subprocess
 import sys
@@ -1884,16 +1885,404 @@ def build_music_avimax(dur, marks):
     return mix[: int(dur * SR)]
 
 
+# =================================================================== música con SoundFont (serie APA 7)
+# «Búho CEA te enseña – Normas APA 7» usa instrumentos muestreados reales (piano eléctrico, marimba, kalimba, cuerdas,
+# metales, batería) de la SoundFont GeneralUser GS v2.0.3 (S. Christian Collins; uso libre, también comercial), tocados
+# con TinySoundFont. La SoundFont no se versiona: se descarga en build/sf2/ (ver README).
+SF2 = os.path.join(VIDEO, 'build', 'sf2', 'GeneralUser-GS.sf2')
+
+
+class Banda:
+    """Secuenciador mínimo sobre TinySoundFont: notas con tiempos en segundos y render offline a 48 kHz estéreo."""
+
+    def __init__(self, transp=0):
+        self.canales = {}
+        self.ev = []
+        self.transp = transp            # semitonos (la batería no se transpone)
+
+    def canal(self, ch, banco, preset, vol=100, pan=64, drums=False):
+        self.canales[ch] = (banco, preset, vol, pan, drums)
+
+    def nota(self, ch, t, key, vel, dur):
+        if dur <= 0.005:
+            return
+        if self.transp and not self.canales.get(ch, (0, 0, 0, 0, False))[4]:
+            key += self.transp
+        vel = int(max(1, min(127, round(vel))))
+        self.ev.append((max(0.0, t), 1, ch, int(key), vel))
+        self.ev.append((max(0.0, t) + dur, 0, ch, int(key), 0))
+
+    def acorde(self, ch, t, keys, vel, dur, strum=0.0):
+        for j, k in enumerate(keys):
+            self.nota(ch, t + j * strum, k, vel, dur - j * strum)
+
+    def render(self, dur):
+        import tinysoundfont
+        if not os.path.exists(SF2):
+            raise SystemExit(f'Falta la SoundFont {SF2} (ver README: «Música de la serie APA 7»).')
+        syn = tinysoundfont.Synth(samplerate=SR)
+        sf = syn.sfload(SF2)
+        for ch, (banco, preset, vol, pan, drums) in self.canales.items():
+            syn.program_select(ch, sf, banco, preset, is_drums=drums)
+            syn.control_change(ch, 7, vol)
+            syn.control_change(ch, 10, pan)
+        n = int(dur * SR)
+        out = np.zeros((n, 2), dtype=np.float64)
+        pos = 0
+        for t, kind, ch, key, vel in sorted(self.ev, key=lambda e: (e[0], e[1])):
+            i = min(n, int(round(t * SR)))
+            if i > pos:
+                out[pos:i] = np.frombuffer(syn.generate(i - pos), dtype=np.float32).reshape(-1, 2)
+                pos = i
+            if kind:
+                syn.noteon(ch, key, vel)
+            else:
+                syn.noteoff(ch, key)
+        if pos < n:
+            out[pos:] = np.frombuffer(syn.generate(n - pos), dtype=np.float32).reshape(-1, 2)
+        return out
+
+
+def _rms_db(x, a=0.0, b=None):
+    i0, i1 = int(a * SR), int((b if b is not None else len(x) / SR) * SR)
+    seg = x[i0:i1]
+    return 20 * np.log10(np.sqrt(np.mean(seg ** 2)) + 1e-12)
+
+
+# acordes: (raíz del bajo, voicing de piano en la octava central)
+APA_ACORDES = {
+    'F': (41, [57, 60, 65, 69]), 'C': (36, [55, 60, 64, 67]), 'Dm': (38, [57, 62, 65, 69]), 'Bb': (34, [58, 62, 65, 70]),
+    'Am': (45, [57, 60, 64, 69]), 'Gm': (43, [58, 62, 67, 70]), 'A': (45, [57, 61, 64, 69]),
+}
+# motivo de kalimba (un compás de 4 tiempos por acorde): (tiempo, nota, duración en tiempos)
+APA_MOTIVO = {
+    'F': [(0, 69, .5), (.5, 72, .5), (1, 77, 1), (2, 76, .5), (2.5, 72, .5), (3, 69, 1)],
+    'C': [(0, 67, .5), (.5, 72, .5), (1, 76, 1), (2, 74, .5), (2.5, 72, .5), (3, 67, 1)],
+    'Dm': [(0, 69, .5), (.5, 74, .5), (1, 77, 1), (2, 76, .5), (2.5, 74, .5), (3, 69, 1)],
+    'Bb': [(0, 70, .5), (.5, 74, .5), (1, 77, 1), (2, 74, .5), (2.5, 72, .5), (3, 70, 1)],
+}
+
+
+def build_music_apa7(dur, marks):
+    """Música de «Búho CEA te enseña – Normas APA 7» (120 BPM) con instrumentos reales de la SoundFont GeneralUser GS.
+
+    Marcas (cues.json → marks): drop, intro, e1…eN (cada sección), cierre, confeti, logo; opcionales: alto (golpe
+    orquestal del gancho), stop (corte seco antes de la primera sección), comenta + cta (respiro de la invitación a
+    comentar: la batería baja y vuelve con platillo en la llamada final), tono (transposición en semitonos) y lead
+    (programa GM del motivo). Cada video de la serie usa la misma canción con su propio tono y su propio instrumento
+    para el motivo: identidad de serie, color propio.
+
+    Gancho en Re menor: cuerdas, pizzicato que crece, golpe orquestal en «¡Alto!», pulso de bombo y redoble de timbal;
+    platillo al revés y «drop» en Fa mayor con el «5 errores» (batería pop, bajo sintetizado, piano eléctrico a
+    contratiempo, marimba y el motivo de kalimba). Corte seco en «el quinto error» (timbal) y vuelta a la base. Bajo la
+    explicación de cada error, una base liviana (Fa–Do–Rem–Sib) con un color distinto por error y redoble de toms +
+    platillo en cada cambio. Estribillo con palmas, metales y glockenspiel en el cierre; acorde final de Fa con piano,
+    cuerdas y glockenspiel en el logo.
+    """
+    B = 0.5
+    S16 = B / 4
+    g = lambda k: float(marks[k])
+    drop = g('drop')
+    g0 = drop                                       # el compás arranca con el «drop» del gancho
+    q = lambda t: g0 + round((t - g0) / B) * B      # tiempo de pulso más cercano
+    alto = g('alto') if 'alto' in marks else None
+    intro = g('intro')
+    stop = q(g('stop')) if 'stop' in marks else None
+    fin_drop = stop if stop is not None else q(intro)
+    retoma = stop + B if stop is not None else fin_drop
+    claves_e = sorted((k for k in marks if re.fullmatch(r'e\d+', k)), key=lambda k: int(k[1:]))
+    errores = [q(g(k)) for k in claves_e]
+    coro = q(g('cierre'))
+    confeti = q(g('confeti'))
+    final = q(g('logo'))
+    comenta = q(g('comenta')) if 'comenta' in marks else None
+    cta = q(g('cta')) if 'cta' in marks else None
+    tono, lead = int(marks.get('tono', 0)), int(marks.get('lead', 108))
+
+    bat, grav, tecl, mel, fx = Banda(), Banda(tono), Banda(tono), Banda(tono), Banda(tono)
+    bat.canal(9, 128, 0, 110, 64, drums=True)                      # Standard kit
+    grav.canal(0, 0, 38, 110, 64)                                   # Synth Bass 1
+    tecl.canal(0, 0, 4, 105, 50)                                    # Tine EP
+    tecl.canal(1, 0, 89, 80, 64)                                    # Warm Pad
+    tecl.canal(2, 0, 48, 92, 64)                                    # Strings
+    tecl.canal(3, 0, 0, 100, 64)                                    # Grand Piano (final)
+    mel.canal(0, 0, 12, 96, 84)                                     # Marimba
+    mel.canal(1, 0, lead, 100, 72)                                  # Kalimba (o el motivo propio del video)
+    mel.canal(2, 0, 45, 100, 44)                                    # Pizzicato
+    mel.canal(3, 0, 9, 80, 70)                                      # Glockenspiel
+    mel.canal(4, 0, 61, 96, 60)                                     # Brass Section
+    fx.canal(0, 0, 55, 110, 64)                                     # Orchestra Hit
+    fx.canal(1, 0, 47, 110, 64)                                     # Timpani
+
+    def acordes(a, b, prog, paso, origen):
+        out, i = [], int(np.floor((a - origen) / paso + 1e-9))
+        while True:
+            t0 = origen + i * paso
+            s0, s1 = max(a, t0), min(b, t0 + paso)
+            if s0 >= b - 1e-9:
+                return out
+            if s1 > s0 + 1e-6:
+                out.append((s0, s1, prog[i % len(prog)], t0))
+            i += 1
+
+    def pasos(a, b):
+        k0 = int(np.ceil((a - g0) / S16 - 1e-6))
+        k1 = int(np.ceil((b - g0) / S16 - 1e-6))
+        for k in range(k0, k1):
+            yield k, g0 + k * S16, k % 16
+
+    PROG = ['F', 'C', 'Dm', 'Bb']
+    CORO = ['Bb', 'C', 'F', 'C', 'Dm', 'Bb', 'Gm', 'C']
+
+    # ---------------------------------------------------------------- partes
+    def bateria(a, b, estilo):
+        for k, t, p in pasos(a, b):
+            compas = (k // 16) % 2
+            if estilo == 'full':
+                if p % 4 == 0:
+                    bat.nota(9, t, 36, (112, 100, 108, 100)[p // 4], 0.2)
+                if p in (4, 12):
+                    bat.nota(9, t, 38, 86, 0.2); bat.nota(9, t, 39, 98, 0.2)
+                if p == 14:
+                    bat.nota(9, t, 46, 74, 0.25)
+                elif p % 2 == 0:
+                    bat.nota(9, t, 42, 84 if p % 4 == 2 else 66, 0.1)
+                bat.nota(9, t, 82, 50 if p % 2 else 34, 0.1)
+            elif estilo == 'medio':
+                if p % 4 == 0:
+                    bat.nota(9, t, 36, 96 if p in (0, 8) else 82, 0.2)
+                if p in (4, 12):
+                    bat.nota(9, t, 39, 82, 0.2)
+                if p % 2 == 0:
+                    bat.nota(9, t, 42, 70 if p % 4 == 2 else 52, 0.1)
+                bat.nota(9, t, 82, 42 if p % 2 else 28, 0.1)
+            elif estilo == 'verso':
+                if p == 0 or p == 8 or (p == 10 and compas):
+                    bat.nota(9, t, 36, 100 if p == 0 else 84 if p == 8 else 66, 0.2)
+                if p in (4, 12):
+                    bat.nota(9, t, 37, 72, 0.15)
+                if p == 12:
+                    bat.nota(9, t, 39, 56, 0.2)
+                if p % 2 == 0:
+                    bat.nota(9, t, 42, 60 if p % 4 == 2 else 44, 0.1)
+                bat.nota(9, t, 82, 38 if p % 2 else 24, 0.1)
+
+    def bajo(a, b, prog, paso, origen, estilo):
+        for s0, s1, name, _ in acordes(a, b, prog, paso, origen):
+            root = APA_ACORDES[name][0]
+            for k, t, p in pasos(s0, s1):
+                if estilo == 'ochos' and p % 2 == 0:
+                    up = p in (6, 14)
+                    grav.nota(0, t, root + (12 if up else 0), 96 if p % 4 == 0 else 80 if up else 74, S16 * 1.7)
+                elif estilo == 'negras' and (p % 4 == 0 or p == 14):
+                    grav.nota(0, t, root + (12 if p == 14 else 0), 88 if p % 4 == 0 else 64, B * (0.85 if p != 14 else 0.4))
+
+    def piano_e(a, b, prog, paso, origen, estilo, vel=70):
+        for s0, s1, name, _ in acordes(a, b, prog, paso, origen):
+            v = APA_ACORDES[name][1]
+            if estilo == 'stabs':
+                for k, t, p in pasos(s0, s1):
+                    if p % 4 == 2:
+                        tecl.acorde(0, t, v, vel, 0.17)
+            else:
+                tecl.acorde(0, s0, v, vel, s1 - s0 - 0.04, strum=0.012)
+                if s1 - s0 >= 1.9:
+                    tecl.acorde(0, s0 + (s1 - s0) / 2, v[1:], vel * 0.78, (s1 - s0) / 2 - 0.04, strum=0.012)
+
+    def pad(a, b, prog, paso, origen, vel=46, ch=1, banda=None):
+        for s0, s1, name, _ in acordes(a, b, prog, paso, origen):
+            root, v = APA_ACORDES[name]
+            (banda or tecl).acorde(ch, s0, [root + 12] + v[:3], vel, s1 - s0 + 0.05)
+
+    def arpegio(a, b, prog, paso, origen, ch=0, vel=74, ochos=False, banda=None):
+        orden = [0, 1, 2, 3, 2, 1, 0, 1]
+        for s0, s1, name, _ in acordes(a, b, prog, paso, origen):
+            v = APA_ACORDES[name][1]
+            tonos = [v[1] + 12, v[2] + 12, v[3] + 12, v[1] + 24] if ch == 0 else [v[0] + 12, v[1] + 12, v[2] + 12, v[3] + 12]
+            for k, t, p in pasos(s0, s1):
+                if ochos and p % 2:
+                    continue
+                (banda or mel).nota(ch, t, tonos[orden[p % 8]], vel + (8 if p % 4 == 0 else 0), S16 * (2.2 if ochos else 1.4))
+
+    def motivo(a, b, prog, paso, origen, vel=84, ch=1, octava=0):
+        for s0, s1, name, t0 in acordes(a, b, prog, paso, origen):
+            for bt, nn, bd in APA_MOTIVO[name]:
+                t = t0 + bt * B
+                if s0 - 1e-6 <= t < s1 - 1e-6:
+                    mel.nota(ch, t, nn + octava, vel + (6 if bt in (0, 1) else 0), min(bd * B * 0.95, s1 - t))
+
+    def fill(t_cambio, vel=88):
+        for j, nn in enumerate([50, 48, 47, 45]):
+            bat.nota(9, t_cambio - (4 - j) * S16, nn, vel + j * 4, 0.2)
+
+    def platillo(t, vel=104):
+        bat.nota(9, t, 49, vel, 1.5)
+        bat.nota(9, t, 36, 112, 0.2)
+
+    # ---------------------------------------------------------------- 1) gancho en Re menor
+    hook = ([(0.12, drop - 2.0, 'Dm'), (drop - 2.0, drop - 1.0, 'Bb'), (drop - 1.0, drop - 0.03, 'A')] if drop >= 2.4
+            else [(0.12, drop - 0.8, 'Bb'), (drop - 0.8, drop - 0.03, 'A')])
+    cuerdas = {'Dm': [50, 57, 62, 65], 'Bb': [46, 58, 62, 65], 'A': [45, 57, 61, 64]}
+    pz = {'Dm': [50, 62, 57, 62, 53, 62, 57, 62], 'Bb': [46, 58, 53, 58], 'A': [45, 57, 52, 57]}
+    for a, b, name in hook:
+        tecl.acorde(2, a, cuerdas[name], {'Dm': 68, 'Bb': 80, 'A': 96}[name], b - a)
+        grav.nota(0, a, APA_ACORDES[name][0], 70, b - a - 0.05)
+    m = 1
+    while drop - m * 0.25 > 0.3:
+        t = drop - m * 0.25
+        name = next(nm for a, b, nm in hook if a - 1e-6 <= t < b + 0.03)
+        seq = pz[name]
+        i = int(round((t - g0) / 0.25)) % len(seq)
+        mel.nota(2, t, seq[i], 52 + 50 * (t / drop), 0.22)
+        m += 1
+    if alto is not None:
+        fx.acorde(0, alto - 0.01, [50, 62, 65, 69], 122, 0.7)      # golpe orquestal en la alerta del gancho
+    for j in range(4):
+        if drop - 2.0 + j * B > 0.1:
+            bat.nota(9, drop - 2.0 + j * B, 36, 72 + j * 9, 0.2)    # pulso de bombo hacia el «drop»
+    tt = drop - 1.25
+    while tt < drop - 0.05:
+        fx.nota(1, tt, 45, 30 + 80 * (1 - (drop - tt) / 1.25), 0.1)   # redoble de timbal
+        tt += 0.0625
+
+    # ---------------------------------------------------------------- 2) «drop» en Fa con el «5 errores»
+    platillo(drop, 116)
+    fx.acorde(0, drop, [53, 65, 69, 72], 112, 0.8)
+    bateria(drop, fin_drop, 'full')
+    bajo(drop, fin_drop, PROG, 2.0, g0, 'ochos')
+    piano_e(drop, fin_drop, PROG, 2.0, g0, 'stabs', 74)
+    pad(drop, fin_drop, PROG, 2.0, g0, 44)
+    arpegio(drop, intro, PROG, 2.0, g0, vel=70)
+    motivo(drop, min(q(intro) + 2.0, errores[0]), PROG, 2.0, g0, vel=88)
+    # ---- corte seco (si el video lo pide) y vuelta a la base
+    if stop is not None:
+        fx.nota(1, stop, 41, 118, 0.6)
+        tecl.acorde(2, stop, [34, 46, 53, 58], 104, 0.42)
+        grav.nota(0, stop, 34, 110, 0.4)
+    bateria(retoma, errores[0], 'medio')
+    bajo(retoma, errores[0], PROG, 2.0, g0, 'ochos')
+    piano_e(retoma, errores[0], PROG, 2.0, g0, 'stabs', 66)
+    pad(retoma, errores[0], PROG, 2.0, g0, 42)
+    arpegio(retoma, errores[0], PROG, 2.0, g0, vel=58, ochos=True)
+
+    # ---------------------------------------------------------------- 3) los cinco errores (base liviana)
+    lim = errores + [coro]
+    ult = len(errores) - 1
+    for i in range(len(errores)):
+        a, b = lim[i], lim[i + 1]
+        if b - a < 0.2:
+            continue
+        fill(a, 84)
+        platillo(a, 92)
+        bateria(a, b, 'verso')
+        bajo(a, b, PROG, 2.0, g0, 'negras')
+        piano_e(a, b, PROG, 2.0, g0, 'sostenido', 58)
+        pad(a, b, PROG, 2.0, g0, 40)
+        if i == ult and ult >= 1:
+            motivo(a, b, PROG, 2.0, g0, vel=60)
+            pad(a, b, PROG, 2.0, g0, 46, ch=2)
+            continue
+        if i % 4 in (1, 3):
+            arpegio(a, b, PROG, 2.0, g0, vel=56, ochos=True)
+        if i % 4 in (2, 3):
+            arpegio(a, b, PROG, 2.0, g0, ch=2, vel=58, ochos=True)
+
+    # ---------------------------------------------------------------- 4) estribillo del cierre
+    fill(coro, 96)
+    platillo(coro, 108)
+    platillo(confeti, 112)
+    if comenta is not None and cta is not None and cta > comenta + 1.0:
+        # invitación a comentar: la batería baja (sin bombo a negras) y vuelve con todo en la llamada final
+        bateria(coro, comenta, 'full')
+        bateria(comenta, cta, 'medio')
+        fill(cta, 96)
+        platillo(cta, 104)
+        bateria(cta, final, 'full')
+    else:
+        bateria(coro, final, 'full')
+    bajo(coro, final, CORO, 1.0, coro, 'ochos')
+    piano_e(coro, final, CORO, 1.0, coro, 'stabs', 76)
+    pad(coro, final, CORO, 1.0, coro, 48)
+    arpegio(coro, final, CORO, 1.0, coro, vel=70)
+    for s0, s1, name, _ in acordes(coro, final, CORO, 1.0, coro):
+        root, v = APA_ACORDES[name]
+        mel.acorde(4, s0, [root + 24] + v[:3], 90, 0.3)
+        mel.acorde(4, s0 + 0.75, [root + 24] + v[:3], 72, 0.18)
+        tonos = [v[1] + 12, v[2] + 12, v[3] + 12, v[2] + 12]
+        for j in range(4):
+            if s0 + j * B < s1 - 1e-6:
+                mel.nota(1, s0 + j * B, tonos[j], 86 if j == 0 else 76, B * 0.9)
+                mel.nota(3, s0 + j * B, tonos[j] + 12, 46, B * 0.6)
+
+    # ---------------------------------------------------------------- 5) acorde final con el logo
+    larga = dur - final + 0.5
+    platillo(final, 108)
+    fx.acorde(0, final, [53, 65, 69, 72], 96, 0.9)
+    tecl.acorde(3, final, [41, 53, 60, 65, 69, 72], 96, larga, strum=0.015)
+    tecl.acorde(2, final, [53, 60, 65, 69], 80, larga)
+    tecl.acorde(1, final, [53, 60, 65, 69], 52, larga)
+    grav.nota(0, final, 41, 104, 2.6)
+    for j, nn in enumerate([77, 81, 84, 89, 93]):
+        mel.nota(3, final + 0.05 + j * 0.09, nn, 86 - j * 4, 2.2)
+    for j, nn in enumerate([65, 69, 72, 77]):
+        mel.nota(1, final + 0.6 + j * 0.18, nn, 70, 1.6)
+
+    # ---------------------------------------------------------------- render, balance y mezcla
+    n = int(dur * SR) + SR
+    D, G, K, M, X = (b.render(n / SR) for b in (bat, grav, tecl, mel, fx))
+    # balance automático de cada grupo (RMS en la parte con base)
+    for x, objetivo in ((D, -21.0), (G, -22.5), (K, -24.0), (M, -24.5)):
+        x *= 10 ** ((objetivo - _rms_db(x, drop, final)) / 20)
+    X *= 10 ** ((-5.0 - 20 * np.log10(np.max(np.abs(X)) + 1e-9)) / 20)
+    # platillo al revés hacia el «drop» y hacia el estribillo (sintetizado, para que termine justo en el golpe)
+    rev = crash(1.6)[::-1]
+    for t_hit, gn in ((drop, 0.6), (coro, 0.45)):
+        i0 = int((t_hit - len(rev) / SR + 0.02) * SR)
+        if i0 > 0:
+            st = np.stack([rev, rev], axis=1)
+            X[i0:i0 + len(rev)] += st[: max(0, min(len(rev), len(X) - i0))] * gn
+    # bombeo (sidechain) suave en los tramos con bombo a negras
+    pump = np.ones(n)
+    for a, b in ((drop, fin_drop), (retoma, errores[0]), (coro, final)):
+        for bt in np.arange(a, b - 1e-6, B):
+            i = int(bt * SR)
+            k = int(0.36 * SR)
+            seg = 1 - 0.42 * np.exp(-np.arange(min(k, n - i)) / (0.08 * SR))
+            pump[i:i + len(seg)] = np.minimum(pump[i:i + len(seg)], seg)
+    G *= pump[:, None]
+    K *= pump[:, None] ** 0.7
+    # intensidad por sección (la base baja bajo la explicación de los errores)
+    env = np.ones(n)
+    tt = np.arange(n) / SR
+    def tramo(a, b, v, r=0.35):
+        w = np.clip(np.minimum((tt - a) / r + 1, (b - tt) / r + 1), 0, 1)
+        env[:] = env * (1 - w) + v * w
+    tramo(intro + 0.3, errores[0], 0.86)
+    tramo(errores[0] + 0.4, coro - 0.1, 0.74)
+    K = K + reverb(K, 1.7, 0.2)
+    M = M + reverb(M, 1.5, 0.2)
+    D = D + reverb(D, 0.8, 0.06)
+    X = X + reverb(X, 2.2, 0.24)
+    mix = (D + G * 0.95 + K * 0.9 + M * 0.9) * env[:, None] + X * 0.8
+    mix *= 10 ** ((-19.0 - _rms_db(mix, drop, final)) / 20)
+    fade_n = int(1.5 * SR)
+    end_i = int(dur * SR)
+    mix[end_i - fade_n:end_i] *= np.linspace(1, 0, fade_n)[:, None] ** 1.6
+    mix[end_i:] = 0
+    return mix[: int(dur * SR)]
+
+
 # Música por tipo de video: los proyectos *-negocios usan la misma que su par; cea-jurado2-* la de «El jurado pregunta – Nivel 2»;
 # el resto de cea-* la de GROUP CEA.
-KIND = ('avimax' if PROJECT.startswith('avimax') else 'cea-jurado3' if PROJECT.startswith('cea-jurado3') else 'cea-jurado2' if PROJECT.startswith('cea-jurado2') else 'cea' if PROJECT.startswith('cea')
+KIND = ('avimax' if PROJECT.startswith('avimax') else 'cea-jurado3' if PROJECT.startswith('cea-jurado3') else 'cea-jurado2' if PROJECT.startswith('cea-jurado2') else 'cea-apa7' if PROJECT.startswith('cea-apa7') else 'cea' if PROJECT.startswith('cea')
         else 'tutorial' if PROJECT.startswith('tutorial') else 'anuncio')
 MUSIC = {'anuncio': lambda dur, marks: build_music(dur, marks),
          'tutorial': lambda dur, marks: build_music_tutorial(dur, marks),
          'cea': lambda dur, marks: build_music_cea(dur, marks),
          'cea-jurado2': lambda dur, marks: build_music_jurado2(dur, marks),
          'cea-jurado3': lambda dur, marks: build_music_jurado3(dur, marks),
-         'avimax': lambda dur, marks: build_music_avimax(dur, marks)}
+         'avimax': lambda dur, marks: build_music_avimax(dur, marks),
+         'cea-apa7': lambda dur, marks: build_music_apa7(dur, marks)}
 
 SFX = {
     'whoosh': sfx_whoosh, 'swoosh_up': sfx_swoosh_up, 'swipe': sfx_swipe, 'pop': sfx_pop,
@@ -2024,7 +2413,8 @@ def main():
     duck_m = 10 ** (-9.5 * act / 20)
     duck_s = 10 ** (-4 * act / 20)
 
-    music_gain = {'anuncio': 0.42, 'tutorial': 0.70, 'cea': 0.60, 'cea-jurado2': 0.62, 'cea-jurado3': 0.62, 'avimax': 0.38}[KIND]
+    music_gain = {'anuncio': 0.42, 'tutorial': 0.70, 'cea': 0.60, 'cea-jurado2': 0.62, 'cea-jurado3': 0.62, 'avimax': 0.38,
+                  'cea-apa7': 0.6}[KIND]
     if marks.get('soft'):
         music_gain *= 0.85          # música aún más por debajo de la voz
     music_gain *= float(marks.get('musicGain', 1.0))   # ajuste por proyecto (p. ej. promo más enérgica)

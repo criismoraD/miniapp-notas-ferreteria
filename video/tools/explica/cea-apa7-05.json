@@ -1,0 +1,670 @@
+{
+ "src": "apa7_05.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "src": "apa7_05.wav",
+   "speaker": "buho",
+   "text": "¡Ojo! Cambiar algunas palabras de un autor no significa que la idea ya sea tuya.",
+   "sub": "¡Ojo! Cambiar algunas palabras de un autor no significa que la idea ya sea tuya.",
+   "cut": [
+    0.0,
+    5.905
+   ],
+   "marks": {
+    "ojo": 0.45,
+    "cambiar": 1.13,
+    "algunas": 1.465,
+    "palabras": 1.95,
+    "de": 2.435,
+    "un": 2.621,
+    "autor": 2.807,
+    "no": 3.143,
+    "significa": 3.329,
+    "que": 3.963,
+    "la": 4.149,
+    "idea": 4.336,
+    "ya": 4.82,
+    "sea": 5.007,
+    "tuya": 5.342
+   },
+   "words": [
+    [
+     "¡Ojo!",
+     0.45
+    ],
+    [
+     "Cambiar",
+     1.13
+    ],
+    [
+     "algunas",
+     1.465
+    ],
+    [
+     "palabras",
+     1.95
+    ],
+    [
+     "de",
+     2.435
+    ],
+    [
+     "un",
+     2.621
+    ],
+    [
+     "autor",
+     2.807
+    ],
+    [
+     "no",
+     3.143
+    ],
+    [
+     "significa",
+     3.329
+    ],
+    [
+     "que",
+     3.963
+    ],
+    [
+     "la",
+     4.149
+    ],
+    [
+     "idea",
+     4.336
+    ],
+    [
+     "ya",
+     4.82
+    ],
+    [
+     "sea",
+     5.007
+    ],
+    [
+     "tuya.",
+     5.342
+    ]
+   ]
+  },
+  {
+   "id": "s2_intro",
+   "src": "apa7_05.wav",
+   "speaker": "buho",
+   "text": "Te enseño cómo parafrasear correctamente sin olvidar la cita.",
+   "sub": "Te enseño cómo parafrasear correctamente sin olvidar la cita.",
+   "cut": [
+    5.905,
+    10.38
+   ],
+   "marks": {
+    "te": 6.08,
+    "enseno": 6.276,
+    "como": 6.786,
+    "parafrasear": 7.139,
+    "correctamente": 7.962,
+    "sin": 9.08,
+    "olvidar": 9.24,
+    "la": 9.657,
+    "cita": 9.817
+   },
+   "words": [
+    [
+     "Te",
+     6.08
+    ],
+    [
+     "enseño",
+     6.276
+    ],
+    [
+     "cómo",
+     6.786
+    ],
+    [
+     "parafrasear",
+     7.139
+    ],
+    [
+     "correctamente",
+     7.962
+    ],
+    [
+     "sin",
+     9.08
+    ],
+    [
+     "olvidar",
+     9.24
+    ],
+    [
+     "la",
+     9.657
+    ],
+    [
+     "cita.",
+     9.817
+    ]
+   ]
+  },
+  {
+   "id": "s3_original",
+   "src": "apa7_05.wav",
+   "speaker": "buho",
+   "text": "Imagina que esa idea pertenece a un autor. No debes limitarte a cambiar dos o tres palabras.",
+   "sub": "Imagina que esa idea pertenece a un autor. No debes limitarte a cambiar dos o tres palabras.",
+   "cut": [
+    10.38,
+    16.41
+   ],
+   "marks": {
+    "imagina": 10.61,
+    "que": 11.149,
+    "esa": 11.307,
+    "idea": 11.593,
+    "pertenece": 12.005,
+    "a": 12.543,
+    "un": 12.702,
+    "autor": 12.86,
+    "no": 13.71,
+    "debes": 13.88,
+    "limitarte": 14.186,
+    "a_2": 14.764,
+    "cambiar": 14.934,
+    "dos": 15.24,
+    "o": 15.41,
+    "tres": 15.58,
+    "palabras": 15.75
+   },
+   "words": [
+    [
+     "Imagina",
+     10.61
+    ],
+    [
+     "que",
+     11.149
+    ],
+    [
+     "esa",
+     11.307
+    ],
+    [
+     "idea",
+     11.593
+    ],
+    [
+     "pertenece",
+     12.005
+    ],
+    [
+     "a",
+     12.543
+    ],
+    [
+     "un",
+     12.702
+    ],
+    [
+     "autor.",
+     12.86
+    ],
+    [
+     "No",
+     13.71
+    ],
+    [
+     "debes",
+     13.88
+    ],
+    [
+     "limitarte",
+     14.186
+    ],
+    [
+     "a",
+     14.764
+    ],
+    [
+     "cambiar",
+     14.934
+    ],
+    [
+     "dos",
+     15.24
+    ],
+    [
+     "o",
+     15.41
+    ],
+    [
+     "tres",
+     15.58
+    ],
+    [
+     "palabras.",
+     15.75
+    ]
+   ]
+  },
+  {
+   "id": "s4_incorrecto",
+   "src": "apa7_05.wav",
+   "speaker": "buho",
+   "text": "Si esa idea procede de otro autor, debes reconocer su autoría.",
+   "sub": "Si esa idea procede de otro autor, debes reconocer su autoría.",
+   "cut": [
+    16.41,
+    21.085
+   ],
+   "marks": {
+    "si": 16.58,
+    "esa": 16.756,
+    "idea": 17.073,
+    "procede": 17.532,
+    "de": 17.99,
+    "otro": 18.166,
+    "autor": 18.483,
+    "debes": 19.13,
+    "reconocer": 19.445,
+    "su": 20.041,
+    "autoria": 20.216
+   },
+   "words": [
+    [
+     "Si",
+     16.58
+    ],
+    [
+     "esa",
+     16.756
+    ],
+    [
+     "idea",
+     17.073
+    ],
+    [
+     "procede",
+     17.532
+    ],
+    [
+     "de",
+     17.99
+    ],
+    [
+     "otro",
+     18.166
+    ],
+    [
+     "autor,",
+     18.483
+    ],
+    [
+     "debes",
+     19.13
+    ],
+    [
+     "reconocer",
+     19.445
+    ],
+    [
+     "su",
+     20.041
+    ],
+    [
+     "autoría.",
+     20.216
+    ]
+   ]
+  },
+  {
+   "id": "s5_correcto",
+   "src": "apa7_05.wav",
+   "speaker": "buho",
+   "text": "Una paráfrasis debe expresar la idea con una redacción propia, sin alterar su significado, e incluir autor y año. La página es opcional, aunque puede ayudar a localizar la idea.",
+   "sub": "Una paráfrasis debe expresar la idea con una redacción propia, sin alterar su significado, e incluir autor y año. La página es opcional, aunque puede ayudar a localizar la idea.",
+   "cut": [
+    21.085,
+    32.935
+   ],
+   "marks": {
+    "una": 21.31,
+    "parafrasis": 21.631,
+    "debe": 22.238,
+    "expresar": 22.559,
+    "la": 23.023,
+    "idea": 23.201,
+    "con": 23.665,
+    "una_2": 23.844,
+    "redaccion": 24.165,
+    "propia": 24.629,
+    "sin": 25.36,
+    "alterar": 25.505,
+    "su": 25.883,
+    "significado": 26.029,
+    "e": 27.05,
+    "incluir": 27.198,
+    "autor": 27.466,
+    "y": 27.733,
+    "ano": 27.881,
+    "la_2": 29.27,
+    "pagina": 29.446,
+    "es": 29.905,
+    "opcional": 30.082,
+    "aunque": 30.91,
+    "puede": 31.135,
+    "ayudar": 31.36,
+    "a": 31.685,
+    "localizar": 31.81,
+    "la_3": 32.235,
+    "idea_2": 32.36
+   },
+   "words": [
+    [
+     "Una",
+     21.31
+    ],
+    [
+     "paráfrasis",
+     21.631
+    ],
+    [
+     "debe",
+     22.238
+    ],
+    [
+     "expresar",
+     22.559
+    ],
+    [
+     "la",
+     23.023
+    ],
+    [
+     "idea",
+     23.201
+    ],
+    [
+     "con",
+     23.665
+    ],
+    [
+     "una",
+     23.844
+    ],
+    [
+     "redacción",
+     24.165
+    ],
+    [
+     "propia,",
+     24.629
+    ],
+    [
+     "sin",
+     25.36
+    ],
+    [
+     "alterar",
+     25.505
+    ],
+    [
+     "su",
+     25.883
+    ],
+    [
+     "significado,",
+     26.029
+    ],
+    [
+     "e",
+     27.05
+    ],
+    [
+     "incluir",
+     27.198
+    ],
+    [
+     "autor",
+     27.466
+    ],
+    [
+     "y",
+     27.733
+    ],
+    [
+     "año.",
+     27.881
+    ],
+    [
+     "La",
+     29.27
+    ],
+    [
+     "página",
+     29.446
+    ],
+    [
+     "es",
+     29.905
+    ],
+    [
+     "opcional,",
+     30.082
+    ],
+    [
+     "aunque",
+     30.91
+    ],
+    [
+     "puede",
+     31.135
+    ],
+    [
+     "ayudar",
+     31.36
+    ],
+    [
+     "a",
+     31.685
+    ],
+    [
+     "localizar",
+     31.81
+    ],
+    [
+     "la",
+     32.235
+    ],
+    [
+     "idea.",
+     32.36
+    ]
+   ]
+  },
+  {
+   "id": "s6_cierre",
+   "src": "apa7_05.wav",
+   "speaker": "buho",
+   "text": "¡No confundas parafrasear con apropiarte de una idea!",
+   "sub": "¡No confundas parafrasear con apropiarte de una idea!",
+   "cut": [
+    32.935,
+    36.605
+   ],
+   "marks": {
+    "no": 33.15,
+    "confundas": 33.332,
+    "parafrasear": 33.806,
+    "con": 34.572,
+    "apropiarte": 34.754,
+    "de": 35.374,
+    "una": 35.557,
+    "idea": 35.885
+   },
+   "words": [
+    [
+     "¡No",
+     33.15
+    ],
+    [
+     "confundas",
+     33.332
+    ],
+    [
+     "parafrasear",
+     33.806
+    ],
+    [
+     "con",
+     34.572
+    ],
+    [
+     "apropiarte",
+     34.754
+    ],
+    [
+     "de",
+     35.374
+    ],
+    [
+     "una",
+     35.557
+    ],
+    [
+     "idea!",
+     35.885
+    ]
+   ]
+  },
+  {
+   "id": "s7_cta",
+   "src": "apa7_05.wav",
+   "speaker": "buho",
+   "text": "¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!",
+   "sub": "¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!",
+   "cut": [
+    36.605,
+    41.85
+   ],
+   "marks": {
+    "siguenos": 36.8,
+    "y": 37.269,
+    "comparte": 37.449,
+    "este": 37.918,
+    "video": 38.243,
+    "para": 38.712,
+    "aprender": 39.037,
+    "mas": 39.505,
+    "sobre": 39.686,
+    "tesis": 40.011,
+    "y_2": 40.335,
+    "normas": 40.516,
+    "apa": 40.84,
+    "siete": 41.165
+   },
+   "words": [
+    [
+     "¡Síguenos",
+     36.8
+    ],
+    [
+     "y",
+     37.269
+    ],
+    [
+     "comparte",
+     37.449
+    ],
+    [
+     "este",
+     37.918
+    ],
+    [
+     "video",
+     38.243
+    ],
+    [
+     "para",
+     38.712
+    ],
+    [
+     "aprender",
+     39.037
+    ],
+    [
+     "más",
+     39.505
+    ],
+    [
+     "sobre",
+     39.686
+    ],
+    [
+     "tesis",
+     40.011
+    ],
+    [
+     "y",
+     40.335
+    ],
+    [
+     "normas",
+     40.516
+    ],
+    [
+     "Apa",
+     40.84
+    ],
+    [
+     "siete!",
+     41.165
+    ]
+   ]
+  },
+  {
+   "id": "s8_marca",
+   "src": "apa7_05.wav",
+   "speaker": "buho",
+   "text": "Grupo Cea. Investigación con responsabilidad.",
+   "sub": "GROUP CEA. Investigación con responsabilidad.",
+   "cut": [
+    41.85,
+    99.0
+   ],
+   "marks": {
+    "grupo": 42.16,
+    "cea": 42.475,
+    "investigacion": 43.19,
+    "con": 43.947,
+    "responsabilidad": 44.128
+   },
+   "words": [
+    [
+     "Grupo",
+     42.16
+    ],
+    [
+     "Cea.",
+     42.475
+    ],
+    [
+     "Investigación",
+     43.19
+    ],
+    [
+     "con",
+     43.947
+    ],
+    [
+     "responsabilidad.",
+     44.128
+    ]
+   ]
+  }
+ ]
+}

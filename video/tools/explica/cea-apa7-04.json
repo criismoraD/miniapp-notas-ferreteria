@@ -1,0 +1,570 @@
+{
+ "src": "apa7_04.wav",
+ "segments": [
+  {
+   "id": "s1_gancho",
+   "src": "apa7_04.wav",
+   "speaker": "buho",
+   "text": "¡Atención, tesista! Si copiaste un párrafo completo de un autor, no debes presentarlo como una cita corta.",
+   "sub": "¡Atención, tesista! Si copiaste un párrafo completo de un autor, no debes presentarlo como una cita corta.",
+   "cut": [
+    0.0,
+    7.65
+   ],
+   "marks": {
+    "atencion": 0.27,
+    "tesista": 0.892,
+    "si": 2.06,
+    "copiaste": 2.234,
+    "un": 2.685,
+    "parrafo": 2.859,
+    "completo": 3.31,
+    "de": 3.762,
+    "un_2": 3.935,
+    "autor": 4.109,
+    "no": 4.69,
+    "debes": 4.887,
+    "presentarlo": 5.241,
+    "como": 5.909,
+    "una": 6.263,
+    "cita": 6.617,
+    "corta": 6.971
+   },
+   "words": [
+    [
+     "¡Atención,",
+     0.27
+    ],
+    [
+     "tesista!",
+     0.892
+    ],
+    [
+     "Si",
+     2.06
+    ],
+    [
+     "copiaste",
+     2.234
+    ],
+    [
+     "un",
+     2.685
+    ],
+    [
+     "párrafo",
+     2.859
+    ],
+    [
+     "completo",
+     3.31
+    ],
+    [
+     "de",
+     3.762
+    ],
+    [
+     "un",
+     3.935
+    ],
+    [
+     "autor,",
+     4.109
+    ],
+    [
+     "no",
+     4.69
+    ],
+    [
+     "debes",
+     4.887
+    ],
+    [
+     "presentarlo",
+     5.241
+    ],
+    [
+     "como",
+     5.909
+    ],
+    [
+     "una",
+     6.263
+    ],
+    [
+     "cita",
+     6.617
+    ],
+    [
+     "corta.",
+     6.971
+    ]
+   ]
+  },
+  {
+   "id": "s2_intro",
+   "src": "apa7_04.wav",
+   "speaker": "buho",
+   "text": "Hoy aprenderás cómo presentar una cita textual larga según Apa siete.",
+   "sub": "Hoy aprenderás cómo presentar una cita textual larga según APA 7.",
+   "cut": [
+    7.65,
+    12.32
+   ],
+   "marks": {
+    "hoy": 7.92,
+    "aprenderas": 8.112,
+    "como": 8.766,
+    "presentar": 9.113,
+    "una": 9.613,
+    "cita": 9.959,
+    "textual": 10.305,
+    "larga": 10.651,
+    "segun": 10.997,
+    "apa": 11.344,
+    "siete": 11.69
+   },
+   "words": [
+    [
+     "Hoy",
+     7.92
+    ],
+    [
+     "aprenderás",
+     8.112
+    ],
+    [
+     "cómo",
+     8.766
+    ],
+    [
+     "presentar",
+     9.113
+    ],
+    [
+     "una",
+     9.613
+    ],
+    [
+     "cita",
+     9.959
+    ],
+    [
+     "textual",
+     10.305
+    ],
+    [
+     "larga",
+     10.651
+    ],
+    [
+     "según",
+     10.997
+    ],
+    [
+     "Apa",
+     11.344
+    ],
+    [
+     "siete.",
+     11.69
+    ]
+   ]
+  },
+  {
+   "id": "s3_error",
+   "src": "apa7_04.wav",
+   "speaker": "buho",
+   "text": "¡Ese es el error! Cuando la cita tiene cuarenta palabras o más, debes presentarla en un bloque independiente.",
+   "sub": "¡Ese es el error! Cuando la cita tiene 40 palabras o más, debes presentarla en un bloque independiente.",
+   "cut": [
+    12.32,
+    19.77
+   ],
+   "marks": {
+    "ese": 12.55,
+    "es": 12.856,
+    "el": 13.026,
+    "error": 13.196,
+    "cuando": 14.1,
+    "la": 14.406,
+    "cita": 14.576,
+    "tiene": 14.882,
+    "cuarenta": 15.188,
+    "palabras": 15.63,
+    "o": 16.072,
+    "mas": 16.242,
+    "debes": 16.82,
+    "presentarla": 17.171,
+    "en": 17.835,
+    "un": 18.03,
+    "bloque": 18.225,
+    "independiente": 18.576
+   },
+   "words": [
+    [
+     "¡Ese",
+     12.55
+    ],
+    [
+     "es",
+     12.856
+    ],
+    [
+     "el",
+     13.026
+    ],
+    [
+     "error!",
+     13.196
+    ],
+    [
+     "Cuando",
+     14.1
+    ],
+    [
+     "la",
+     14.406
+    ],
+    [
+     "cita",
+     14.576
+    ],
+    [
+     "tiene",
+     14.882
+    ],
+    [
+     "cuarenta",
+     15.188
+    ],
+    [
+     "palabras",
+     15.63
+    ],
+    [
+     "o",
+     16.072
+    ],
+    [
+     "más,",
+     16.242
+    ],
+    [
+     "debes",
+     16.82
+    ],
+    [
+     "presentarla",
+     17.171
+    ],
+    [
+     "en",
+     17.835
+    ],
+    [
+     "un",
+     18.03
+    ],
+    [
+     "bloque",
+     18.225
+    ],
+    [
+     "independiente.",
+     18.576
+    ]
+   ]
+  },
+  {
+   "id": "s4_puntuacion",
+   "src": "apa7_04.wav",
+   "speaker": "buho",
+   "text": "Si utilizas una cita parentética, coloca la referencia después de la puntuación final del bloque.",
+   "sub": "Si utilizas una cita parentética, coloca la referencia después de la puntuación final del bloque.",
+   "cut": [
+    19.77,
+    25.675
+   ],
+   "marks": {
+    "si": 20.09,
+    "utilizas": 20.231,
+    "una": 20.711,
+    "cita": 20.964,
+    "parentetica": 21.218,
+    "coloca": 22.15,
+    "la": 22.608,
+    "referencia": 22.784,
+    "despues": 23.383,
+    "de": 23.7,
+    "la_2": 23.876,
+    "puntuacion": 24.052,
+    "final": 24.51,
+    "del": 24.827,
+    "bloque": 25.004
+   },
+   "words": [
+    [
+     "Si",
+     20.09
+    ],
+    [
+     "utilizas",
+     20.231
+    ],
+    [
+     "una",
+     20.711
+    ],
+    [
+     "cita",
+     20.964
+    ],
+    [
+     "parentética,",
+     21.218
+    ],
+    [
+     "coloca",
+     22.15
+    ],
+    [
+     "la",
+     22.608
+    ],
+    [
+     "referencia",
+     22.784
+    ],
+    [
+     "después",
+     23.383
+    ],
+    [
+     "de",
+     23.7
+    ],
+    [
+     "la",
+     23.876
+    ],
+    [
+     "puntuación",
+     24.052
+    ],
+    [
+     "final",
+     24.51
+    ],
+    [
+     "del",
+     24.827
+    ],
+    [
+     "bloque.",
+     25.004
+    ]
+   ]
+  },
+  {
+   "id": "s5_cierre",
+   "src": "apa7_04.wav",
+   "speaker": "buho",
+   "text": "¡Recuerda! Menos de cuarenta palabras: comillas. Cuarenta palabras o más: bloque independiente.",
+   "sub": "¡Recuerda! Menos de 40 palabras: comillas. 40 palabras o más: bloque independiente.",
+   "cut": [
+    25.675,
+    33.065
+   ],
+   "marks": {
+    "recuerda": 25.98,
+    "menos": 27.05,
+    "de": 27.343,
+    "cuarenta": 27.507,
+    "palabras": 27.93,
+    "comillas": 28.73,
+    "cuarenta_2": 29.84,
+    "palabras_2": 30.281,
+    "o": 30.723,
+    "mas": 30.893,
+    "bloque": 31.49,
+    "independiente": 31.828
+   },
+   "words": [
+    [
+     "¡Recuerda!",
+     25.98
+    ],
+    [
+     "Menos",
+     27.05
+    ],
+    [
+     "de",
+     27.343
+    ],
+    [
+     "cuarenta",
+     27.507
+    ],
+    [
+     "palabras:",
+     27.93
+    ],
+    [
+     "comillas.",
+     28.73
+    ],
+    [
+     "Cuarenta",
+     29.84
+    ],
+    [
+     "palabras",
+     30.281
+    ],
+    [
+     "o",
+     30.723
+    ],
+    [
+     "más:",
+     30.893
+    ],
+    [
+     "bloque",
+     31.49
+    ],
+    [
+     "independiente.",
+     31.828
+    ]
+   ]
+  },
+  {
+   "id": "s6_cta",
+   "src": "apa7_04.wav",
+   "speaker": "buho",
+   "text": "¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!",
+   "sub": "¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!",
+   "cut": [
+    33.065,
+    38.575
+   ],
+   "marks": {
+    "siguenos": 33.46,
+    "y": 33.934,
+    "comparte": 34.116,
+    "este": 34.59,
+    "video": 34.918,
+    "para": 35.392,
+    "aprender": 35.72,
+    "mas": 36.194,
+    "sobre": 36.376,
+    "tesis": 36.704,
+    "y_2": 37.032,
+    "normas": 37.215,
+    "apa": 37.543,
+    "siete": 37.871
+   },
+   "words": [
+    [
+     "¡Síguenos",
+     33.46
+    ],
+    [
+     "y",
+     33.934
+    ],
+    [
+     "comparte",
+     34.116
+    ],
+    [
+     "este",
+     34.59
+    ],
+    [
+     "video",
+     34.918
+    ],
+    [
+     "para",
+     35.392
+    ],
+    [
+     "aprender",
+     35.72
+    ],
+    [
+     "más",
+     36.194
+    ],
+    [
+     "sobre",
+     36.376
+    ],
+    [
+     "tesis",
+     36.704
+    ],
+    [
+     "y",
+     37.032
+    ],
+    [
+     "normas",
+     37.215
+    ],
+    [
+     "Apa",
+     37.543
+    ],
+    [
+     "siete!",
+     37.871
+    ]
+   ]
+  },
+  {
+   "id": "s7_marca",
+   "src": "apa7_04.wav",
+   "speaker": "buho",
+   "text": "Grupo Cea. Aprende sin complicarte.",
+   "sub": "GROUP CEA. Aprende sin complicarte.",
+   "cut": [
+    38.575,
+    99.0
+   ],
+   "marks": {
+    "grupo": 38.9,
+    "cea": 39.239,
+    "aprende": 40.02,
+    "sin": 40.545,
+    "complicarte": 40.747
+   },
+   "words": [
+    [
+     "Grupo",
+     38.9
+    ],
+    [
+     "Cea.",
+     39.239
+    ],
+    [
+     "Aprende",
+     40.02
+    ],
+    [
+     "sin",
+     40.545
+    ],
+    [
+     "complicarte.",
+     40.747
+    ]
+   ]
+  }
+ ]
+}

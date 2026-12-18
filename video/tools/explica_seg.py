@@ -410,6 +410,9 @@ OMITIR = {}
 
 # correcciones manuales verificadas con tools/plot_align.py (tiempo del archivo original)
 FIX = {
+    # APA 7 · 2: «¡Cuidado!» y una respiración (0,98–1,32 s) que el detector de pausas toma como voz
+    'cea-apa7-02': {'s1_gancho': {'no': 1.32, 'todas': 1.68, 'las': 1.95, 'citas': 2.11, 'apa': 2.38, 'siete': 2.65, 'se': 2.93,
+                                  'escriben': 3.08, 'de': 3.47, 'la': 3.63, 'misma': 3.78, 'manera': 4.05}},
     'cea2-problema': {'s3_pregunta': {'ejemplo': 15.47}, 's4_coherencia': {'esa': 24.62, 'ambos': 25.70}},
     'cea2-metodologia': {'s1_gancho': {'si': 0.40, 'el': 0.50, 'jurado': 0.56}, 's3_ejemplo': {'ejemplo': 11.12}},
     # curso de IA: palabras ubicadas por las sibilantes (quiere[s], tu[s], venta[s], [s]esiones, aprenderá[s],
@@ -667,8 +670,193 @@ AVIMAX = {
          'Prueba la demo de AviMax hoy mismo, o escríbenos por WhatsApp y la vemos con los números de tu granja.'),
     ],
 }
+# «BÚHO CEA TE ENSEÑA – NORMAS APA 7» (TikTok / Reels, 9:16, 50–60 s): el búho (voice-02) dice sus líneas del guion
+# tal cual; los títulos de cada error y los ejemplos INCORRECTO / CORRECTO van solo en pantalla. Cuatro tomas por video
+# (gancho + introducción · errores 1–3 · errores 4–5 · cierre + marca) que build3 reparte en sus escenas. La voz dice
+# «Apa siete», «et al» y «Grupo Cea»; los subtítulos muestran «APA 7», «et al.», «GROUP CEA» y las cifras.
+#   escena: (id, archivo, hablante, texto de la voz, subtítulo con las mismas palabras)
+APA7 = {
+    'cea-apa7-01': [
+        ('s1_gancho', 'apa7_01_a.wav', 'buho',
+         '¡Alto, tesista! Si estás haciendo tu tesis, podrías estar cometiendo estos cinco errores al citar con Apa '
+         'siete. ¡Y quizás ni siquiera te has dado cuenta!',
+         '¡Alto, tesista! Si estás haciendo tu tesis, podrías estar cometiendo estos 5 errores al citar con APA 7. '
+         '¡Y quizás ni siquiera te has dado cuenta!'),
+        ('s2_intro', 'apa7_01_a.wav', 'buho',
+         'Quédate hasta el final, porque el quinto error puede hacer que presentes incorrectamente tus fuentes de '
+         'información.'),
+        ('s3_error1', 'apa7_01_b.wav', 'buho',
+         'Si reproduces literalmente las palabras de un autor, debes incluir la página o un localizador alternativo '
+         'cuando la fuente no esté paginada.'),
+        ('s4_error2', 'apa7_01_b.wav', 'buho', '¡Aunque escribas con tus propias palabras, también debes citar!'),
+        ('s5_error3', 'apa7_01_b.wav', 'buho',
+         'Para una obra de tres o más autores, Apa siete utiliza el primer apellido seguido de et al, desde la primera '
+         'cita, salvo casos de ambigüedad.',
+         'Para una obra de 3 o más autores, APA 7 utiliza el primer apellido seguido de et al., desde la primera '
+         'cita, salvo casos de ambigüedad.'),
+        ('s6_error4', 'apa7_01_c.wav', 'buho',
+         '¡No basta con citar! También debes permitir que el lector encuentre la fuente.'),
+        ('s7_error5', 'apa7_01_c.wav', 'buho',
+         'La cita identifica la fuente dentro del texto; la referencia proporciona los datos necesarios para '
+         'localizarla.'),
+        ('s8_cierre', 'apa7_01_d.wav', 'buho',
+         '¡Ahora ya conoces estos cinco errores! ¡Síguenos y comparte este video para aprender más sobre tesis y '
+         'normas Apa siete!',
+         '¡Ahora ya conoces estos 5 errores! ¡Síguenos y comparte este video para aprender más sobre tesis y '
+         'normas APA 7!'),
+        ('s9_marca', 'apa7_01_d.wav', 'buho', 'Grupo Cea. Tu investigación merece calidad.',
+         'GROUP CEA. Tu investigación merece calidad.'),
+    ],
+}
+# Videos 2–11: una toma por video (apa7_NN.wav). Las invitaciones a comentar (2, 3, 6, 9 y 11) las pidió el cliente
+# «para que tenga interacción»; van antes de la llamada final. Subtítulo como lista = fichas visibles una a una
+# ('' = se funde con la anterior), p. ej. «quince de marzo de dos mil veintiséis» → «15 de marzo de 2026».
+APA7.update({
+    'cea-apa7-02': [
+        ('s1_gancho', 'apa7_02.wav', 'buho', '¡Cuidado! No todas las citas Apa siete se escriben de la misma manera. ¿Sabes diferenciar una cita narrativa de una parentética?',
+         '¡Cuidado! No todas las citas APA 7 se escriben de la misma manera. ¿Sabes diferenciar una cita narrativa de una parentética?'),
+        ('s2_intro', 'apa7_02.wav', 'buho', 'Te lo explico con dos ejemplos sencillos para que nunca vuelvas a confundirlas.'),
+        ('s3_narrativa', 'apa7_02.wav', 'buho', 'Aquí el apellido del autor forma parte de la redacción y el año va entre paréntesis.'),
+        ('s4_parentetica', 'apa7_02.wav', 'buho', 'Aquí tanto el apellido como el año aparecen dentro de los paréntesis.'),
+        ('s5_cierre', 'apa7_02.wav', 'buho', '¡Así de sencillo! Ambas formas son correctas, siempre que reconozcas adecuadamente la fuente.'),
+        ('s6_comenta', 'apa7_02.wav', 'buho', '¿Y tú cuál usas más? Comenta: narrativa o parentética.'),
+        ('s7_cta', 'apa7_02.wav', 'buho', '¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!',
+         '¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!'),
+        ('s8_marca', 'apa7_02.wav', 'buho', 'Grupo Cea. Aprende a investigar correctamente.',
+         'GROUP CEA. Aprende a investigar correctamente.'),
+    ],
+    'cea-apa7-03': [
+        ('s1_gancho', 'apa7_03.wav', 'buho', '¿Copiaste una frase de un libro o artículo y solo colocaste el apellido del autor? ¡Cuidado! Te falta información.'),
+        ('s2_intro', 'apa7_03.wav', 'buho', 'Te enseño cómo realizar una cita textual corta según Apa siete.',
+         'Te enseño cómo realizar una cita textual corta según APA 7.'),
+        ('s3_incorrecto', 'apa7_03.wav', 'buho', '¡No tan rápido! Cuando reproduces literalmente las palabras de un autor, debes incluir un localizador.'),
+        ('s4_correcto', 'apa7_03.wav', 'buho', 'Recuerda: las citas textuales de menos de cuarenta palabras llevan comillas y deben incluir autor, año y página.',
+         'Recuerda: las citas textuales de menos de 40 palabras llevan comillas y deben incluir autor, año y página.'),
+        ('s5_sinpaginas', 'apa7_03.wav', 'buho', '¿La fuente no tiene páginas? Puedes utilizar otro localizador, como el número de párrafo o una marca de tiempo, según el material.'),
+        ('s6_cierre', 'apa7_03.wav', 'buho', '¡No confundas una paráfrasis con una cita textual!'),
+        ('s7_comenta', 'apa7_03.wav', 'buho', '¿Alguna vez olvidaste la página? Cuéntanos en los comentarios.'),
+        ('s8_cta', 'apa7_03.wav', 'buho', '¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!',
+         '¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!'),
+        ('s9_marca', 'apa7_03.wav', 'buho', 'Grupo Cea. Tu tesis merece calidad.',
+         'GROUP CEA. Tu tesis merece calidad.'),
+    ],
+    'cea-apa7-04': [
+        ('s1_gancho', 'apa7_04.wav', 'buho', '¡Atención, tesista! Si copiaste un párrafo completo de un autor, no debes presentarlo como una cita corta.'),
+        ('s2_intro', 'apa7_04.wav', 'buho', 'Hoy aprenderás cómo presentar una cita textual larga según Apa siete.',
+         'Hoy aprenderás cómo presentar una cita textual larga según APA 7.'),
+        ('s3_error', 'apa7_04.wav', 'buho', '¡Ese es el error! Cuando la cita tiene cuarenta palabras o más, debes presentarla en un bloque independiente.',
+         '¡Ese es el error! Cuando la cita tiene 40 palabras o más, debes presentarla en un bloque independiente.'),
+        ('s4_puntuacion', 'apa7_04.wav', 'buho', 'Si utilizas una cita parentética, coloca la referencia después de la puntuación final del bloque.'),
+        ('s5_cierre', 'apa7_04.wav', 'buho', '¡Recuerda! Menos de cuarenta palabras: comillas. Cuarenta palabras o más: bloque independiente.',
+         '¡Recuerda! Menos de 40 palabras: comillas. 40 palabras o más: bloque independiente.'),
+        ('s6_cta', 'apa7_04.wav', 'buho', '¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!',
+         '¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!'),
+        ('s7_marca', 'apa7_04.wav', 'buho', 'Grupo Cea. Aprende sin complicarte.',
+         'GROUP CEA. Aprende sin complicarte.'),
+    ],
+    'cea-apa7-05': [
+        ('s1_gancho', 'apa7_05.wav', 'buho', '¡Ojo! Cambiar algunas palabras de un autor no significa que la idea ya sea tuya.'),
+        ('s2_intro', 'apa7_05.wav', 'buho', 'Te enseño cómo parafrasear correctamente sin olvidar la cita.'),
+        ('s3_original', 'apa7_05.wav', 'buho', 'Imagina que esa idea pertenece a un autor. No debes limitarte a cambiar dos o tres palabras.'),
+        ('s4_incorrecto', 'apa7_05.wav', 'buho', 'Si esa idea procede de otro autor, debes reconocer su autoría.'),
+        ('s5_correcto', 'apa7_05.wav', 'buho', 'Una paráfrasis debe expresar la idea con una redacción propia, sin alterar su significado, e incluir autor y año. La página es opcional, aunque puede ayudar a localizar la idea.'),
+        ('s6_cierre', 'apa7_05.wav', 'buho', '¡No confundas parafrasear con apropiarte de una idea!'),
+        ('s7_cta', 'apa7_05.wav', 'buho', '¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!',
+         '¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!'),
+        ('s8_marca', 'apa7_05.wav', 'buho', 'Grupo Cea. Investigación con responsabilidad.',
+         'GROUP CEA. Investigación con responsabilidad.'),
+    ],
+    'cea-apa7-06': [
+        ('s1_gancho', 'apa7_06.wav', 'buho', '¿Todavía escribes los apellidos de todos los autores dentro de tus citas? ¡Podrías estar cometiendo un error!'),
+        ('s2_intro', 'apa7_06.wav', 'buho', 'Te explico cómo utilizar correctamente et al en Apa siete.',
+         'Te explico cómo utilizar correctamente et al. en APA 7.'),
+        ('s3_regla', 'apa7_06.wav', 'buho', 'Para una obra con tres o más autores, Apa siete utiliza el apellido del primer autor seguido de et al, desde la primera cita.',
+         'Para una obra con 3 o más autores, APA 7 utiliza el apellido del primer autor seguido de et al., desde la primera cita.'),
+        ('s4_importante', 'apa7_06.wav', 'buho', '¡Importante! Et al no se escribe en cursiva. Lleva punto después de al, porque es una abreviatura.',
+         '¡Importante! Et al. no se escribe en cursiva. Lleva punto después de al., porque es una abreviatura.'),
+        ('s5_ambiguedad', 'apa7_06.wav', 'buho', 'Y recuerda: si la abreviación genera ambigüedad entre dos trabajos, debes incluir más apellidos para diferenciarlos.'),
+        ('s6_cierre', 'apa7_06.wav', 'buho', '¡Ahora ya sabes cómo hacerlo!'),
+        ('s7_comenta', 'apa7_06.wav', 'buho', '¿Lo sabías? Comenta sí o no.'),
+        ('s8_cta', 'apa7_06.wav', 'buho', '¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!',
+         '¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!'),
+        ('s9_marca', 'apa7_06.wav', 'buho', 'Grupo Cea. Apa siete explicado fácilmente.',
+         'GROUP CEA. APA 7 explicado fácilmente.'),
+    ],
+    'cea-apa7-07': [
+        ('s1_gancho', 'apa7_07.wav', 'buho', '¿Entrevistaste a un especialista y quieres utilizar su declaración en tu tesis? ¡No la cites como si fuera un libro!'),
+        ('s2_intro', 'apa7_07.wav', 'buho', 'Te explico cómo citar una comunicación personal según Apa siete.',
+         'Te explico cómo citar una comunicación personal según APA 7.'),
+        ('s3_soloTexto', 'apa7_07.wav', 'buho', 'Las comunicaciones personales, como entrevistas no recuperables, correos privados o conversaciones, se citan únicamente dentro del texto.'),
+        ('s4_narrativa', 'apa7_07.wav', 'buho', 'También puedes incorporarla de manera narrativa: A. López, comunicación personal, quince de marzo de dos mil veintiséis, explicó que…',
+         ['También', 'puedes', 'incorporarla', 'de', 'manera', 'narrativa:', 'A.', 'López', '(comunicación', 'personal,', '15', 'de', 'marzo', 'de', '2026)', '', '', 'explicó', 'que…']),
+        ('s5_recuerda', 'apa7_07.wav', 'buho', '¡Recuerda! No se incluye en la lista de referencias porque el lector no puede recuperar esa comunicación.'),
+        ('s6_cierre', 'apa7_07.wav', 'buho', '¡Un detalle pequeño que puede evitarte una observación!'),
+        ('s7_cta', 'apa7_07.wav', 'buho', '¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!',
+         '¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!'),
+        ('s8_marca', 'apa7_07.wav', 'buho', 'Grupo Cea. Metodología que marca la diferencia.',
+         'GROUP CEA. Metodología que marca la diferencia.'),
+    ],
+    'cea-apa7-08': [
+        ('s1_gancho', 'apa7_08.wav', 'buho', '¡Tu tesis puede tener muchas citas y aun así presentar errores en sus referencias!'),
+        ('s2_intro', 'apa7_08.wav', 'buho', 'Te enseño una revisión que debes hacer antes de entregar tu investigación.'),
+        ('s3_falta', 'apa7_08.wav', 'buho', '¿Te diste cuenta? ¡Falta López!'),
+        ('s4_excepcion', 'apa7_08.wav', 'buho', 'Existen excepciones, como las comunicaciones personales, que se citan en el texto, pero no se incluyen en referencias.'),
+        ('s5_cierre', 'apa7_08.wav', 'buho', 'Antes de entregar tu tesis, compara ambas listas. ¡No dejes ninguna fuente olvidada!'),
+        ('s6_cta', 'apa7_08.wav', 'buho', '¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!',
+         '¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!'),
+        ('s7_marca', 'apa7_08.wav', 'buho', 'Grupo Cea. Tu investigación merece calidad.',
+         'GROUP CEA. Tu investigación merece calidad.'),
+    ],
+    'cea-apa7-09': [
+        ('s1_gancho', 'apa7_09.wav', 'buho', '¿Tienes libros en tu marco teórico, pero no sabes cómo colocarlos en las referencias? ¡Aprende esta estructura!'),
+        ('s2_intro', 'apa7_09.wav', 'buho', 'En unos segundos aprenderás cómo elaborar la referencia de un libro con Apa siete.',
+         'En unos segundos aprenderás cómo elaborar la referencia de un libro con APA 7.'),
+        ('s3_ejemplo', 'apa7_09.wav', 'buho', 'Vamos con un ejemplo ilustrativo.'),
+        ('s4_elementos', 'apa7_09.wav', 'buho', 'Observa los elementos: Primero, apellido e inicial del autor. Segundo, año de publicación entre paréntesis. Tercero, título del libro en cursiva y con mayúscula solo donde corresponde. Cuarto, nombre de la editorial.'),
+        ('s5_ciudad', 'apa7_09.wav', 'buho', '¡Y atención! En Apa siete ya no se coloca la ciudad de publicación.',
+         '¡Y atención! En APA 7 ya no se coloca la ciudad de publicación.'),
+        ('s6_cierre', 'apa7_09.wav', 'buho', '¡Así se estructura una referencia de libro!'),
+        ('s7_comenta', 'apa7_09.wav', 'buho', '¿Qué referencia quieres aprender ahora: artículo, tesis o página web? Déjalo en los comentarios.'),
+        ('s8_cta', 'apa7_09.wav', 'buho', '¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!',
+         '¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!'),
+        ('s9_marca', 'apa7_09.wav', 'buho', 'Grupo Cea. Aprende Apa siete paso a paso.',
+         'GROUP CEA. Aprende APA 7 paso a paso.'),
+    ],
+    'cea-apa7-10': [
+        ('s1_gancho', 'apa7_10.wav', 'buho', '¡Atención! Si utilizas artículos científicos en tu tesis, no olvides revisar si tienen DOI.'),
+        ('s2_intro', 'apa7_10.wav', 'buho', 'Te enseño cómo presentar correctamente el DOI en una referencia Apa siete.',
+         'Te enseño cómo presentar correctamente el DOI en una referencia APA 7.'),
+        ('s3_incorrecto', 'apa7_10.wav', 'buho', 'En Apa siete, el DOI debe presentarse como un enlace URL, no con la etiqueta DOI.',
+         'En APA 7, el DOI debe presentarse como un enlace URL, no con la etiqueta «DOI».'),
+        ('s4_impresa', 'apa7_10.wav', 'buho', 'Además, si el artículo tiene DOI, debes incluirlo en la referencia, incluso si consultaste la versión impresa.'),
+        ('s5_ilustrativo', 'apa7_10.wav', 'buho', 'Y recuerda: ese enlace es solo un ejemplo ilustrativo; debes utilizar el DOI real de tu artículo.'),
+        ('s6_cierre', 'apa7_10.wav', 'buho', '¡No pierdas este detalle al elaborar tus referencias!'),
+        ('s7_cta', 'apa7_10.wav', 'buho', '¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!',
+         '¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!'),
+        ('s8_marca', 'apa7_10.wav', 'buho', 'Grupo Cea. Apa siete sin complicaciones.',
+         'GROUP CEA. APA 7 sin complicaciones.'),
+    ],
+    'cea-apa7-11': [
+        ('s1_gancho', 'apa7_11.wav', 'buho', '¿Tus tablas y figuras están desordenadas? ¡Cuidado! Apa siete también establece cómo debes presentarlas.',
+         '¿Tus tablas y figuras están desordenadas? ¡Cuidado! APA 7 también establece cómo debes presentarlas.'),
+        ('s2_intro', 'apa7_11.wav', 'buho', 'Te enseño los elementos básicos que debes revisar en tu tesis.'),
+        ('s3_numero', 'apa7_11.wav', 'buho', 'Primero: el número de la tabla debe ir en negrita.'),
+        ('s4_titulo', 'apa7_11.wav', 'buho', 'Segundo: el título debe colocarse debajo del número, en cursiva y con una descripción clara.'),
+        ('s5_contenido', 'apa7_11.wav', 'buho', 'Tercero: coloca el contenido de la tabla debajo del título.'),
+        ('s6_nota', 'apa7_11.wav', 'buho', 'Cuarto: agrega una nota debajo cuando necesites explicar abreviaturas, información o la procedencia de los datos.'),
+        ('s7_figura', 'apa7_11.wav', 'buho', 'Ahora observa una figura. ¡Las figuras también llevan número en negrita, título en cursiva y una nota cuando sea necesaria!'),
+        ('s8_orden', 'apa7_11.wav', 'buho', 'Recuerda que las tablas y figuras deben numerarse en el orden en que aparecen y mencionarse en el texto.'),
+        ('s9_cierre', 'apa7_11.wav', 'buho', '¡No basta con insertar una tabla o imagen! También debes presentarla correctamente.'),
+        ('s10_comenta', 'apa7_11.wav', 'buho', '¿Qué otro tema de Apa siete quieres que expliquemos? Escríbelo en los comentarios.',
+         '¿Qué otro tema de APA 7 quieres que expliquemos? Escríbelo en los comentarios.'),
+        ('s11_cta', 'apa7_11.wav', 'buho', '¡Síguenos y comparte este video para aprender más sobre tesis y normas Apa siete!',
+         '¡Síguenos y comparte este video para aprender más sobre tesis y normas APA 7!'),
+        ('s12_marca', 'apa7_11.wav', 'buho', 'Grupo Cea. Calidad en cada detalle de tu tesis.',
+         'GROUP CEA. Calidad en cada detalle de tu tesis.'),
+    ],
+})
 # videos con diálogo de varias voces (una toma por personaje o por frase): build3
-DIALOGOS = {**JURADO3, **AVIMAX}
+DIALOGOS = {**JURADO3, **AVIMAX, **APA7}
 
 
 def build(project):
@@ -728,6 +916,25 @@ def build(project):
               + '  '.join(f'{k}={v:.2f}' for k, v in s['marks'].items()))
 
 
+# cortes manuales entre escenas de una misma toma (build3): {proyecto: {escena siguiente: segundo del archivo original}}
+# · APA 7 · 1: entre «…te has dado cuenta!» y «Quédate…» hay dos pausas con una inspiración en medio (10,78–10,99 s); el
+#   corte va en la primera pausa para que la inspiración quede con la frase que sigue y no alargue el gancho.
+CORTES = {'cea-apa7-01': {'s2_intro': 10.62}}
+
+# APA 7 · videos 2–11: palabras que el DTW ubica en el tramo de voz vecino (verificado con la energía de cada tramo:
+# sílabas por segundo fuera de lo normal); el tiempo solo indica el tramo correcto, luego repartir() las reparte.
+TRAMO_FIX = {
+    'cea-apa7-02': {'s3_narrativa': {'el': 14.63, 'y': 17.66, 'el_2': 17.7}, 's4_parentetica': {'tanto': 20.85, 'el': 20.9}},
+    'cea-apa7-03': {'s4_correcto': {'y_2': 27.59}},
+    'cea-apa7-04': {'s6_cta': {'siguenos': 33.47}},
+    'cea-apa7-05': {'s5_correcto': {'la_2': 29.28}},
+    'cea-apa7-07': {'s5_recuerda': {'recuerda': 30.3, 'no': 31.26, 'se': 31.3, 'incluye': 31.35, 'en': 31.4, 'porque': 33.56,
+                                    'el': 33.6}},
+    'cea-apa7-09': {'s7_comenta': {'o': 40.8}},
+    'cea-apa7-11': {'s7_figura': {'y': 40.06, 'una_2': 40.1}},
+}
+
+
 def build3(project):
     """Nivel 3: varias tomas (una por personaje) → escenas en el orden del guion, cada una con src y speaker."""
     lineas = DIALOGOS[project]
@@ -737,6 +944,22 @@ def build3(project):
     hechas = {}
     for src, escenas in por_src.items():
         r = alinear(str(RAW / src), ' '.join(e[2] for e in escenas))
+        v0, v1 = r['voz']
+        if r['pausas'] and r['pausas'][0][0] <= v0 + 0.05:   # «voz» desde 0 por un ruidito: empieza tras la 1.ª pausa
+            r['voz'] = (r['pausas'][0][1], v1)
+        tf = TRAMO_FIX.get(project, {})
+        if tf:                                   # palabras que el DTW deja en el tramo vecino (se corrige antes de repartir)
+            ini, off = list(r['inicios']), 0
+            for sid, _q, text, _s in escenas:
+                vistos = {}
+                for j, p in enumerate(TOKEN.findall(text)):
+                    k = clave(p)
+                    vistos[k] = vistos.get(k, 0) + 1
+                    kk = k if vistos[k] == 1 else f'{k}_{vistos[k]}'
+                    if kk in tf.get(sid, {}):
+                        ini[off + j] = tf[sid][kk]
+                off += len(TOKEN.findall(text))
+            r['inicios'] = ini
         r['inicios'] = repartir(r)
         words, starts, pauses = r['palabras'], r['inicios'], r['pausas']
         lst, i = [], 0
@@ -753,8 +976,15 @@ def build3(project):
                 claves.append(kk)
             marks.update(FIX.get(project, {}).get(sid, {}))
             # (first: la marca de la primera palabra ya corregida, para que el corte entre escenas use el tiempo bueno)
+            if isinstance(sub, list):              # fichas visibles una a una ('' = se funde con la anterior)
+                if len(sub) != n:
+                    raise SystemExit(f'{project}/{sid}: {len(sub)} fichas de subtítulo para {n} palabras')
+                pares = [[v, marks[k]] for v, k in zip(sub, claves) if v]
+                sub = ' '.join(v for v in sub if v)
+            else:
+                pares = [[v, marks[k]] for v, k in zip(toks, claves)]
             lst.append(dict(id=sid, src=src, speaker=quien, text=text, sub=sub, first=marks[claves[0]], marks=marks,
-                            words=[[v, marks[k]] for v, k in zip(toks, claves)]))
+                            words=pares))
             i += n
         if i != len(words):
             raise SystemExit(f'{project}/{src}: {len(words)} palabras alineadas, {i} repartidas')
@@ -762,6 +992,7 @@ def build3(project):
             tb = b['first']
             prev = [(pa, pb) for pa, pb in pauses if pb <= tb + 0.06 and pb >= tb - 0.8]
             cut = (prev[-1][0] + prev[-1][1]) / 2 if prev else tb - 0.08
+            cut = CORTES.get(project, {}).get(b['id'], cut)      # corte manual (tiempo del archivo original)
             a['cut_b'] = b['cut_a'] = round(cut, 3)
         lst[0]['cut_a'], lst[-1]['cut_b'] = 0.0, 99.0
         print(f'{project} · {src}: {r["dur"]:.2f} s · voz {r["voz"][0]:.2f}–{r["voz"][1]:.2f} · pausas '

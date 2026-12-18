@@ -683,6 +683,48 @@ EXPLICA_OPTS["avimax-promo"] = dict(
           "s7_atiempo": 0.35, "s8_panel": 0.65, "s9_beneficios": 0.6, "s10_familia": 0.12, "s11_cta": 0.7})
 
 
+# «BÚHO CEA TE ENSEÑA – NORMAS APA 7» (tutorial dinámico de 50–60 s): voz del búho ágil (como en el Nivel 3) y un respiro
+# antes de cada error para el número y el título en pantalla (el búho no los lee); tras las líneas cortas de los errores
+# 2 y 4 queda un poco más de aire para leer el ejemplo correcto; el 5 (el que anuncia la introducción) entra con pausa.
+EXPLICA_TEMPO["cea-apa7-01"] = 1.18
+EXPLICA_OPTS["cea-apa7-01"] = dict(
+    at=0.22, max_inner_pause=0.22, outro_tail=1.9,
+    max_pause={"s1_gancho": 0.3},
+    gaps={"s2_intro": 0.34, "s3_error1": 0.85, "s4_error2": 0.8, "s5_error3": 1.0, "s6_error4": 0.8,
+          "s7_error5": 1.0, "s8_cierre": 0.72, "s9_marca": 0.3})
+
+
+# Videos 2–11 (una toma por video): tempo según la duración que pide cada guion y respiros donde la pantalla muestra
+# algo que el búho no lee (el ejemplo, la lista de requisitos, la comparación de listas, la regla general…). La llamada
+# final entra con un respiro corto y la firma («Grupo Cea…») casi pegada.
+APA7_SERIE = {
+    2: (1.08, {"s2_intro": 0.34, "s3_narrativa": 1.2, "s4_parentetica": 1.15, "s5_cierre": 0.65, "s6_comenta": 0.5,
+               "s7_cta": 0.45, "s8_marca": 0.3}),
+    3: (1.18, {"s2_intro": 0.34, "s3_incorrecto": 1.0, "s4_correcto": 1.05, "s5_sinpaginas": 0.5, "s6_cierre": 0.7,
+               "s7_comenta": 0.5, "s8_cta": 0.45, "s9_marca": 0.3}),
+    4: (1.02, {"s2_intro": 0.34, "s3_error": 1.3, "s4_puntuacion": 6.6, "s5_cierre": 0.8, "s6_cta": 0.5, "s7_marca": 0.3}),
+    5: (1.15, {"s2_intro": 0.34, "s3_original": 1.3, "s4_incorrecto": 1.5, "s5_correcto": 1.5, "s6_cierre": 0.7,
+               "s7_cta": 0.45, "s8_marca": 0.3}),
+    6: (1.2, {"s2_intro": 0.34, "s3_regla": 1.05, "s4_importante": 1.0, "s5_ambiguedad": 0.4, "s6_cierre": 0.6,
+              "s7_comenta": 0.4, "s8_cta": 1.1, "s9_marca": 0.3}),
+    7: (1.08, {"s2_intro": 0.34, "s3_soloTexto": 1.7, "s4_narrativa": 1.4, "s5_recuerda": 0.5, "s6_cierre": 0.7,
+               "s7_cta": 0.45, "s8_marca": 0.3}),
+    8: (0.93, {"s2_intro": 0.34, "s3_falta": 1.9, "s4_excepcion": 2.0, "s5_cierre": 0.8, "s6_cta": 0.5, "s7_marca": 0.3}),
+    9: (1.12, {"s2_intro": 0.34, "s3_ejemplo": 1.5, "s4_elementos": 1.3, "s5_ciudad": 0.6, "s6_cierre": 0.6,
+               "s7_comenta": 0.5, "s8_cta": 0.45, "s9_marca": 0.3}),
+    10: (1.1, {"s2_intro": 0.34, "s3_incorrecto": 1.1, "s4_impresa": 1.3, "s5_ilustrativo": 0.5, "s6_cierre": 0.7,
+                "s7_cta": 0.45, "s8_marca": 0.3}),
+    11: (1.24, {"s2_intro": 0.3, "s3_numero": 0.9, "s4_titulo": 0.45, "s5_contenido": 0.45, "s6_nota": 0.45,
+                "s7_figura": 0.7, "s8_orden": 0.5, "s9_cierre": 0.6, "s10_comenta": 0.45, "s11_cta": 0.45, "s12_marca": 0.3}),
+}
+for _n, (_tempo, _gaps) in APA7_SERIE.items():
+    EXPLICA_TEMPO[f"cea-apa7-{_n:02d}"] = _tempo
+    EXPLICA_OPTS[f"cea-apa7-{_n:02d}"] = dict(at=0.22, max_inner_pause=0.17 if _n == 11 else 0.2, outro_tail=1.9,
+                                              max_pause={"s1_gancho": 0.3}, gaps=dict(_gaps))
+
+# La nueva toma del gancho necesita un poco menos de cola, sin acelerar la frase.
+EXPLICA_OPTS["cea-apa7-11"]["outro_tail"] = 1.7
+
 def explica_project(name):
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "explica", f"{EXPLICA_ALIAS.get(name, name)}.json")
     with open(path, encoding="utf-8") as f:
@@ -701,6 +743,16 @@ def explica_project(name):
             seg["max_pause"] = s["max_pause"]
         if s["id"] in opts.get("tempos", {}):      # tempo propio de la escena (p. ej. respuestas más pausadas)
             seg["tempo"] = opts["tempos"][s["id"]]
+        if name == "cea-apa7-11" and s["id"] == "s1_gancho":
+            # Toma nueva, grabada completa para pronunciar «cuidado» con claridad.
+            # Marcas medidas en el WAV nuevo (segundos de la toma original).
+            tiempos = [0.24, 0.50, 0.86, 1.00, 1.44, 1.78, 3.06, 4.07, 4.40, 4.69, 5.06, 5.88, 6.21, 6.57]
+            claves = ["tus", "tablas", "y", "figuras", "estan", "desordenadas", "cuidado", "apa", "siete", "tambien", "establece", "como", "debes", "presentarlas"]
+            seg["src"] = "apa7_11_gancho_v2.wav"
+            seg["cut"] = (0.0, 99.0)
+            seg["marks"] = dict(zip(claves, tiempos))
+            seg["words"] = [[w[0], t] for w, t in zip(s["words"], tiempos)]
+            seg["tempo"] = 1.16
         segs.append(seg)
     sched = {segs[0]["id"]: dict(at=opts.get("at", 0.35))}   # «at»: cuándo empieza la voz (apertura más larga)
     gap = opts.get("gap")              # separación general entre escenas (por defecto 0.36 s; 0.40 s antes del cierre)
@@ -965,6 +1017,26 @@ def main():
         if p["speaker"] not in tracks:          # otros hablantes (Nivel 3: jurado, tesista, búho)
             tracks[p["speaker"]] = np.zeros(n, dtype=np.float32)
         tracks[p["speaker"]][i0: i0 + len(a)] += a
+    # Video 4: narrar la lista visual durante el hueco entre escenas, sin alterar sus marcas.
+    extra_subs = []
+    if PROJECT == "cea-apa7-04":
+        fast = os.path.join(BUILD, "apa7_04_reglas_tempo.wav")
+        stretch(os.path.join(RAW, "apa7_04_reglas.wav"), fast, 1.5)
+        a = normalize_speech(fade_edges(sosfilt(hp, load_wav(fast)).astype(np.float32)))
+        inicio = next(p["speechEnd"] for p in placed if p["id"] == "s3_error") + 0.12
+        limite = next(p["speechStart"] for p in placed if p["id"] == "s4_puntuacion") - 0.08
+        assert inicio + len(a) / SR <= limite, "La narración de reglas invade la escena siguiente"
+        i = round(inicio * SR)
+        voice[i:i + len(a)] += a
+        tracks["buho"][i:i + len(a)] += a
+        texto = "En párrafo aparte, sin comillas, con sangría e interlineado doble. Incluye autor, año y página."
+        tiempos = [0.30, 0.48, 0.91, 1.80, 2.10, 3.10, 3.35, 4.20, 4.35, 5.05, 6.15, 6.55, 7.75, 8.20, 8.45]
+        palabras = texto.split()
+        assert len(palabras) == len(tiempos)
+        extra_subs.append(dict(id="s3_reglas", text=texto, sub=texto, speaker="buho",
+            start=inicio, end=inicio + len(a) / SR, speechStart=inicio + 0.2,
+            speechEnd=inicio + 9.1 / 1.5,
+            words=[[w, round(inicio + t / 1.5, 3)] for w, t in zip(palabras, tiempos)]))
     wavfile.write(os.path.join(BUILD, "voice.wav"), SR, voice)
 
     def env_db(sig):
@@ -978,7 +1050,7 @@ def main():
 
     timeline = dict(
         fps=30, width=1080, height=1920, duration=total, bpm=BPM, beat=BEAT,
-        envRate=ENV_RATE,
+        envRate=ENV_RATE, extraSubs=extra_subs,
         segments=[{k: v for k, v in p.items() if k != "audio"} for p in placed],
         env={name: env_db(sig) for name, sig in tracks.items()},
     )
