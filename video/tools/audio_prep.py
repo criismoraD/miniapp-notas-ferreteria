@@ -709,12 +709,12 @@ APA7_SERIE = {
               "s7_comenta": 0.4, "s8_cta": 1.1, "s9_marca": 0.3}),
     7: (1.08, {"s2_intro": 0.34, "s3_soloTexto": 1.7, "s4_narrativa": 1.4, "s5_recuerda": 0.5, "s6_cierre": 0.7,
                "s7_cta": 0.45, "s8_marca": 0.3}),
-    8: (0.93, {"s2_intro": 0.34, "s3_falta": 1.9, "s4_excepcion": 2.0, "s5_cierre": 0.8, "s6_cta": 0.5, "s7_marca": 0.3}),
-    9: (1.12, {"s2_intro": 0.34, "s3_ejemplo": 1.5, "s4_elementos": 1.3, "s5_ciudad": 0.6, "s6_cierre": 0.6,
+    8: (1.01, {"s2_intro": 0.25, "s3_falta": 0.55, "s4_excepcion": 0.45, "s5_cierre": 0.45, "s6_cta": 0.3, "s7_marca": 0.25}),
+    9: (1.12, {"s2_intro": 0.34, "s3_ejemplo": 0.55, "s4_elementos": 0.55, "s5_ciudad": 0.4, "s6_cierre": 0.6,
                "s7_comenta": 0.5, "s8_cta": 0.45, "s9_marca": 0.3}),
-    10: (1.1, {"s2_intro": 0.34, "s3_incorrecto": 1.1, "s4_impresa": 1.3, "s5_ilustrativo": 0.5, "s6_cierre": 0.7,
+    10: (1.1, {"s2_intro": 0.34, "s3_incorrecto": 0.55, "s4_impresa": 0.55, "s5_ilustrativo": 0.4, "s6_cierre": 0.7,
                 "s7_cta": 0.45, "s8_marca": 0.3}),
-    11: (1.24, {"s2_intro": 0.3, "s3_numero": 0.9, "s4_titulo": 0.45, "s5_contenido": 0.45, "s6_nota": 0.45,
+    11: (1.24, {"s2_intro": 0.3, "s3_numero": 0.5, "s4_titulo": 0.4, "s5_contenido": 0.45, "s6_nota": 0.45,
                 "s7_figura": 0.7, "s8_orden": 0.5, "s9_cierre": 0.6, "s10_comenta": 0.45, "s11_cta": 0.45, "s12_marca": 0.3}),
 }
 for _n, (_tempo, _gaps) in APA7_SERIE.items():

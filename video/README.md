@@ -1,4 +1,6 @@
-> **Estado actual:** se conservan únicamente los videos finales APA 7 del 1 al 6. Se retiraron los videos APA 7 del 7 al 11 y los videos exportados de series anteriores, incluido AviMax. La vista previa genera un ZIP con los seis videos conservados. Las secciones históricas siguientes pueden describir entregas ya retiradas.
+> **Vista previa actual:** videos APA 7 del 1 al 11. Los videos 9 al 11 se actualizaron con la misma voz, pausas más breves y aperturas 2D animadas; los videos 1 al 7 se preservan. El ZIP de descarga continúa incluyendo los videos 1 al 6.
+
+> **Estado actual:** se conservan los videos finales APA 7 del 1 al 6 y hay nuevas propuestas de los videos 7 al 11 para revisión. Se retiraron las versiones anteriores de los videos APA 7 del 7 al 11 y los videos exportados de series anteriores, incluido AviMax. La vista previa genera un ZIP con los seis videos conservados. Las secciones históricas siguientes pueden describir entregas ya retiradas.
 
 # Videos promocionales (9:16 y 16:9) · Manos a la Obra y GROUP CEA
 

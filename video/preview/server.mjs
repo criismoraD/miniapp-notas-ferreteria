@@ -12,7 +12,7 @@
 //   /poster.jpg               portada del video 1
 //   /icono.png                ícono de la app
 //   /cea-isotipo.webp         isotipo de GROUP CEA
-//   <video> = apa7-01 … apa7-06
+//   <video> = apa7-01 … apa7-11
 //
 // Las portadas están guardadas en el repo para que la página no necesite ffmpeg. Si falta alguna y hay
 // ffmpeg (FFMPEG, imageio-ffmpeg vía PYTHON/python3, o ffmpeg del PATH), se genera al arrancar.
@@ -31,12 +31,12 @@ const ICON = path.resolve(VIDEO_DIR, '..', 'app/src/main/res/drawable-xxxhdpi/ic
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.HOST || '0.0.0.0';
 
-// Solo se conservan los videos 1–6 de APA 7.
+// Videos APA 7 del 1 al 11; 01–06 se mantienen como versiones conservadas.
 const PESTANAS = [{ id: 'normas-apa-7', titulo: 'Búho CEA te enseña · Normas APA 7' }];
 const GRUPOS = [{
   id: 'apa7', pestana: 'normas-apa-7', titulo: 'GROUP CEA · Búho CEA te enseña – Normas APA 7', icono: '/cea-isotipo.webp',
-  zip: { slug: 'apa7-videos-01-06', archivo: 'group-cea_apa7_videos_01-06.zip', carpeta: 'GROUP-CEA_APA7', videos: Array.from({length: 6}, (_, i) => `apa7-${String(i + 1).padStart(2, '0')}`) },
-  nota: 'Videos 1 al 6 de la serie de normas APA 7. Ejemplos ilustrativos; consulta también los requisitos de tu universidad.'
+  zip: { etiqueta: 'Videos 1 a 6', slug: 'apa7-videos-01-06', archivo: 'group-cea_apa7_videos_01-06.zip', carpeta: 'GROUP-CEA_APA7', videos: Array.from({length: 6}, (_, i) => `apa7-${String(i + 1).padStart(2, '0')}`) },
+  nota: 'Videos APA 7 del 1 al 11. Los videos 7 al 11 son propuestas revisadas; los ejemplos son ilustrativos. Consulta también los requisitos de tu universidad.'
 }];
 
 // portada = segundo del fotograma que se usa como portada
@@ -71,6 +71,19 @@ const VIDEOS = [
     archivo: 'group-cea_apa7-06_como-usar-et-al_45s_9x16.mp4',
     desc: 'Gancho desde el primer instante: una cita gigante «(Pérez, López, García, Torres, Ramírez, Flores, Rojas y Vargas, 2023)» que no cabe en la pantalla; los apellidos entran al compás, cada vez más rápido, y el contador de AUTORES sube hasta 8. En «citas» la cámara se aleja para mostrar lo larguísima que es (cota roja y «¡8 APELLIDOS EN UNA CITA!»), tiembla y cae el sello ¡ERROR!. Intro, ¡LA SOLUCIÓN!: la misma tira se pliega como un acordeón, apellido por apellido, hasta quedar «(Pérez et al., 2023)» con «et al.» en dorado, borde verde y APA 7. Parte 1, 3 o más autores: la ficha de una obra con 4 autores y la cita INCORRECTA con todos los apellidos; se resalta el primer autor (1.º), se tachan los demás, sus fichas se funden en «et al.» y la tarjeta gira a CORRECTO → DESDE LA 1.ª CITA. Parte 2, ¡importante!: «et al.» en cursiva ✗ frente a normal ✓; la buena crece, el punto cae en su sitio después de «al» y se explica que es una abreviatura (et al. = et alii, «y otros»). Parte 3, si hay ambigüedad: dos obras distintas quedan iguales al abreviar → ¿CUÁL ES CUÁL?; se agregan apellidos, «(Pérez, López, García, et al., 2023)» y «(Pérez, López, Ramos, et al., 2023)» → ¡YA SE DIFERENCIAN!. Cierre «¡AHORA YA SABES!» con el resumen y confeti, y la encuesta ¡COMENTA! «¿LO SABÍAS?» SÍ / NO (cada barra se llena al decir la opción). SÍGUENOS → SIGUIENDO, COMPARTE y la tarjeta de GROUP CEA con «APA 7 explicado fácilmente». Ejemplos ilustrativos.',
   },
+  {
+    slug: 'apa7-07', grupo: 'apa7', tipo: 'Video 7 · nueva propuesta', titulo: '¿Cómo citar una comunicación personal en APA 7?', portada: 1.4,
+    archivo: 'group-cea_apa7-07_comunicacion-personal_47s_9x16.mp4',
+    desc: 'El búho explica cómo citar una entrevista, correo o conversación no recuperable: ejemplo entre paréntesis y ejemplo narrativo, y por qué no se incluye en referencias. Ejemplos ilustrativos.',
+  },
+  { slug: 'apa7-08', grupo: 'apa7', tipo: 'Video 8 · nueva propuesta', titulo: '¿Todas tus citas aparecen en las referencias?', portada: 2.2,
+    archivo: 'group-cea_apa7-08_citas-y-referencias_35s_9x16.mp4', desc: 'Revisión de citas y referencias con una apertura sobre la tesis, comparación visual y excepción de comunicaciones personales.' },
+  { slug: 'apa7-09', grupo: 'apa7', tipo: 'Video 9 · nueva propuesta', titulo: '¿Cómo elaborar la referencia de un libro?', portada: 1.5,
+    archivo: 'group-cea_apa7-09_referencia-de-libro_44s_9x16.mp4', desc: 'Autor, año, título en cursiva y editorial, con un ejemplo ilustrativo.' },
+  { slug: 'apa7-10', grupo: 'apa7', tipo: 'Video 10 · nueva propuesta', titulo: '¿Cómo colocar correctamente el DOI?', portada: 1.5,
+    archivo: 'group-cea_apa7-10_como-escribir-el-doi_41s_9x16.mp4', desc: 'Conversión al formato de enlace DOI y uso del identificador real.' },
+  { slug: 'apa7-11', grupo: 'apa7', tipo: 'Video 11 · nueva propuesta', titulo: '¿Cómo presentar tablas y figuras?', portada: 1.5,
+    archivo: 'group-cea_apa7-11_tablas-y-figuras_55s_9x16.mp4', desc: 'Número, título, contenido, nota y orden de aparición de tablas y figuras.' },
 ];
 const POR_SLUG = new Map(VIDEOS.map((v) => [v.slug, v]));
 const ALIAS = { 'poster.jpg': 'apa7-01.jpg', 'favicon.ico': 'icono.png' };
@@ -553,7 +566,7 @@ function pagina(req) {
 <link rel="icon" href="/icono.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Videos APA 7 · GROUP CEA">
-<meta property="og:description" content="Seis videos educativos de GROUP CEA sobre normas APA 7.">
+<meta property="og:description" content="Videos educativos de GROUP CEA sobre normas APA 7.">
 <meta property="og:image" content="${esc(origen(req))}/poster.jpg">
 <script>document.documentElement.classList.add('js')</script>
 <style>${CSS}</style>
@@ -564,7 +577,7 @@ function pagina(req) {
     <span class="icono"><img src="/icono.png" alt="" onerror="this.parentNode.remove()"></span>
     <div>
       <h1>Videos de normas APA 7</h1>
-      <p class="sub">GROUP CEA · Videos 1 al 6 — verticales 9:16, voz en español</p>
+      <p class="sub">GROUP CEA · Videos 1 al 11 — verticales 9:16, voz en español</p>
       <span class="wa">WhatsApp 997 489 442</span>
     </div>
   </div>
