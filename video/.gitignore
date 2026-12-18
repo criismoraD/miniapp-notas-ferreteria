@@ -4,3 +4,7 @@ build/
 # ZIP generado por la vista previa; excede el límite de archivos de GitHub.
 export/group-cea_apa7_serie-completa_01-11.zip
 export/group-cea_apa7_serie-completa_01-11.zip.tmp
+
+# ZIP generado de los seis videos conservados
+export/group-cea_apa7_videos_01-06.zip
+export/group-cea_apa7_videos_01-06.zip.tmp

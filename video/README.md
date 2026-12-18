@@ -1,3 +1,5 @@
+> **Estado actual:** se conservan únicamente los videos finales APA 7 del 1 al 6. Se retiraron los videos APA 7 del 7 al 11 y los videos exportados de series anteriores, incluido AviMax. La vista previa genera un ZIP con los seis videos conservados. Las secciones históricas siguientes pueden describir entregas ya retiradas.
+
 # Videos promocionales (9:16 y 16:9) · Manos a la Obra y GROUP CEA
 
 Videos verticales con motion graphics para redes sociales (Reels / TikTok / Shorts / Estados).
